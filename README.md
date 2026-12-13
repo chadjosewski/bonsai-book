@@ -4,7 +4,7 @@ A comprehensive, versioned, openly licensed book on native IFC authoring with [B
 
 - **Edition:** first, in progress. Written for Bonsai 0.9.0post1 on Blender 5.2.
 - **Status:** all eight parts written and tested, first draft. See [`docs/about/edition.md`](docs/about/edition.md).
-- **Licence:** text CC BY-SA 4.0 ([`LICENSE.md`](LICENSE.md)); code samples and scripts GPL-3.0-or-later ([`LICENSE-CODE`](LICENSE-CODE)). The generated Reference part (`docs/reference/`) quotes Bonsai's labels and tooltips, so it's GPL-3.0-or-later.
+- **Licence:** text CC BY-SA 4.0 ([`LICENSE.md`](LICENSE.md)); code samples and scripts GPL-3.0-or-later ([`LICENSE-CODE`](LICENSE-CODE)). The Reference's generated lists (`snippets/reference/`, shown folded on the Reference pages) and its operator index (`docs/reference/operator-index.md`) quote Bonsai's labels and tooltips, so they're GPL-3.0-or-later; the Reference pages' own text and screenshots are CC BY-SA 4.0.
 
 ## Layout
 

@@ -348,7 +348,7 @@ The cube disappears into the counter's shape as a cut. **UNION** would add it in
 
 ## Representation items in the Properties editor
 
-*Geometry and Materials › Representation › Representation Items* lists the items of the active representation, the way Item Mode shows them in the Viewport. Click the arrow to load the list. For the highlighted item, it shows and sets its surface style, its presentation layer and its shape aspect, the named part of the shape it belongs to, such as a window's frame or glazing. Remove an item with the X. [Studio in full](../../studio/geometry-and-materials.md#representation-items) lists every control.
+*Geometry and Materials › Representation › Representation Items* lists the items of the active representation, the way Item Mode shows them in the Viewport. Click the arrow to load the list. For the highlighted item, it shows and sets its surface style, its presentation layer and its shape aspect, the named part of the shape it belongs to, such as a window's frame or glazing. Remove an item with the X. [Reference › Representation Items](../../reference/geometry-and-materials.md#representation-items) lists every control.
 
 ## Common problems
 

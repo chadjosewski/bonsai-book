@@ -24,7 +24,7 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 | 6 · Analysis and management | Written, first draft |
 | 7 · Coordination | Written, first draft |
 | 8 · Extending Bonsai | Written, first draft |
-| Studio in full | Written, first draft: 12 pages, 313 screenshots |
+| Reference | Written, first draft: 14 pages, 313 screenshots |
 
 "First draft" means the steps match the upstream documentation and source at the pinned version. It does **not** yet mean every step has been clicked through by a second person on all three operating systems. Chapters move to "Reviewed" when that has happened.
 
@@ -37,6 +37,7 @@ The first edition is published in stages:
 | 1.1 | *Studio in full*: every Properties tab, the toolbar tools, the Viewport's panels and menus, and the preferences, with screenshots |
 | 1.2 | Sub-chapters on snapping, clip boxes and section cutaways, assemblies and nesting, arrays, and booleans and representation items |
 | 1.3 | Eleven more sub-chapters: project metadata, wall connections, space boundaries, groups, presentation layers, resources and crews, solar access, Brick, smart clash grouping, CityJSON and Radiance |
+| 1.4 | *Studio in full* and the Reference combined into one Reference |
 
 ## Privacy
 

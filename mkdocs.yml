@@ -39,7 +39,7 @@ extra:
   # Cloudflare Web Analytics site token (public; it ends up in every page). Empty: off.
   cloudflare_web_analytics: "5f2ca1381ed5420c970b0c54998bc32a"
   edition:
-    release: "1.3"
+    release: "1.4"
     bonsai: "0.9.0post1"
     blender: "5.2"
     blender_supported: "5.1 or 5.2"
@@ -163,20 +163,6 @@ nav:
       - part-8-extending/46-visualization-in-cycles/index.md
       - part-8-extending/46-visualization-in-cycles/1-radiance.md
       - part-8-extending/47-automating-the-book.md
-  - Studio in full:
-      - studio/index.md
-      - studio/project-overview.md
-      - studio/object-information.md
-      - studio/geometry-and-materials.md
-      - studio/drawings-and-documents.md
-      - studio/services-and-systems.md
-      - studio/structural-analysis.md
-      - studio/costing-and-scheduling.md
-      - studio/facility-management.md
-      - studio/quality-and-coordination.md
-      - studio/toolbar-tools.md
-      - studio/viewport-panels-and-menus.md
-      - studio/preferences.md
   - Reference:
       - reference/index.md
       - reference/project-overview.md
@@ -190,6 +176,7 @@ nav:
       - reference/quality-and-coordination.md
       - reference/toolbar-tools.md
       - reference/viewport-panels-and-menus.md
+      - reference/preferences.md
       - reference/operator-index.md
   - Appendices:
       - appendices/index.md
@@ -198,6 +185,25 @@ nav:
       - appendices/glossary.md
       - appendices/upstream-errata.md
       - appendices/further-resources.md
+
+plugins:
+  - search
+  - redirects:
+      redirect_maps:
+        # 2026-12-13 (release 1.4): Studio in full merged into the Reference
+        studio/index.md: reference/index.md
+        studio/project-overview.md: reference/project-overview.md
+        studio/object-information.md: reference/object-information.md
+        studio/geometry-and-materials.md: reference/geometry-and-materials.md
+        studio/drawings-and-documents.md: reference/drawings-and-documents.md
+        studio/services-and-systems.md: reference/services-and-systems.md
+        studio/structural-analysis.md: reference/structural-analysis.md
+        studio/costing-and-scheduling.md: reference/costing-and-scheduling.md
+        studio/facility-management.md: reference/facility-management.md
+        studio/quality-and-coordination.md: reference/quality-and-coordination.md
+        studio/toolbar-tools.md: reference/toolbar-tools.md
+        studio/viewport-panels-and-menus.md: reference/viewport-panels-and-menus.md
+        studio/preferences.md: reference/preferences.md
 
 hooks:
   - hooks/contents.py

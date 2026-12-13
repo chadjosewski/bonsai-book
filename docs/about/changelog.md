@@ -7,6 +7,11 @@ hide:
 
 What changed in each update of this edition, newest first.
 
+## 2026-12-13: Release 1.4, one Reference
+
+- *Studio in full* and the generated *Reference* covered the same panels twice. They're now one [Reference](../reference/index.md): for each panel, its path and the chapters that teach it, then the screenshots with numbered callouts, then a folded **Buttons and settings** box with every tooltip, choice and operator from Bonsai's source. Panels Studio in full didn't describe have entries of their own. Bonsai's preferences and the operator index are in the Reference too.
+- The old *Studio in full* addresses redirect to the matching Reference pages.
+
 ## 2026-12-10: Release 1.3, eleven sub-chapters
 
 - [7.1 Project metadata](../part-2-project-setup/07-schemas-units-templates/1-project-metadata.md): organisations, people, users and owner history, actors and applications.
@@ -43,7 +48,7 @@ What changed in each update of this edition, newest first.
 
 ## 2026-12-10: Release 1.1, Studio in full
 
-- New part, [*Studio in full*](../studio/index.md): every tab of the Properties editor panel by panel, in Bonsai's own order, then the toolbar tools, what Bonsai adds to the Viewport and to Blender's menus, and Bonsai's preferences. 12 pages and 313 screenshots, every panel shown in each of its states with its buttons, fields and lists numbered and explained, all checked against the Bonsai 0.9.0post1 source.
+- New part, [*Studio in full*](../reference/index.md): every tab of the Properties editor panel by panel, in Bonsai's own order, then the toolbar tools, what Bonsai adds to the Viewport and to Blender's menus, and Bonsai's preferences. 12 pages and 313 screenshots, every panel shown in each of its states with its buttons, fields and lists numbered and explained, all checked against the Bonsai 0.9.0post1 source.
 - The screenshots are taken by script from the KMU reference building as the book's second edition builds it. Two places differ from this edition's model, and the Studio pages say where: the stair arrow from Chapter 27 and the members of Chapter 34's analysis model.
 - Bugs found along the way are noted on the pages, among them **Add Ceiling From Cursor** failing when anything is selected, and Brick relation types missing from their list.
 - Each [Reference](../reference/index.md) page now links to its *Studio in full* page.

@@ -260,7 +260,7 @@ Boundaries are objects only while they're loaded. Selecting them, colouring them
 | Show every boundary in the project | **Load All Project Space Boundaries** in *Project Overview › Geometry › Space Boundaries* |
 | Outline them | ++alt+v++ (**Toggle Boundaries Decorations**) |
 
-Decorations draw each loaded boundary as an outlined, see-through patch in Bonsai's decorator colours, with selected boundaries in the selection colour (both are set in Bonsai's preferences, [Studio in full](../../studio/preferences.md)). They make boundaries easy to see against the walls without hiding anything.
+Decorations draw each loaded boundary as an outlined, see-through patch in Bonsai's decorator colours, with selected boundaries in the selection colour (both are set in Bonsai's preferences, [Reference › Preferences](../../reference/preferences.md)). They make boundaries easy to see against the walls without hiding anything.
 
 ![Screenshot 18-1-02 · The same boundaries with decorations on](../images/18-1-02-boundaries-decorated.png){ width="925" }
 

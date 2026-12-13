@@ -1,15 +1,22 @@
-"""Write the book's Reference part from an inventory of the Bonsai source.
+"""Write the generated half of the book's Reference from an inventory of the Bonsai source.
 
 Usage:
-    python3 scripts/reference/build_reference.py [--docs DOCS] [--out OUT_DIR]
+    python3 scripts/reference/build_reference.py [--docs DOCS] [--check]
 
 Reads inventory-0.9.0post1.json and tabs-0.9.0post1.json (both made by inventory.py from the
-pinned Bonsai release) and writes one Markdown page per Properties editor tab, plus pages for
-the toolbar tools, the Viewport panels, Bonsai's menus and an index of every operator. Every
-panel links to the chapters that describe it, found by searching the book's own pages.
+pinned Bonsai release). For each Reference page (one per Properties editor tab, plus the toolbar
+tools and the Viewport panels and menus) it writes snippets/reference/<page>.md, with two
+sections per panel: KEY-about (the panel's path and the chapters that describe it, found by
+searching the book's own pages) and KEY (its buttons, settings and messages). The hand-written
+pages in docs/reference/ include them under each panel heading, the lists in a folded box.
+It also writes docs/reference/operator-index.md whole.
+
+It reports any section no page includes, such as a panel a new release adds, and any include
+it doesn't write; --check only reports, and fails if there's anything to report.
 
 The labels and tooltips come straight from Bonsai's source, which is GPL-3.0-or-later, so the
-generated pages are too. Edit this script, not the pages: they are overwritten on every run.
+generated sections and the operator index are too. Edit this script, not them: they're
+overwritten on every run.
 
 Licence: GPL-3.0-or-later.
 """
@@ -94,9 +101,10 @@ class Chapters:
     def __init__(self, docs):
         self.docs = docs
         self.pages = []
-        for path in sorted(docs.glob("part-*/*.md")) + sorted(docs.glob("appendices/*.md")):
-            if path.name == "index.md":
-                continue
+        pages = sorted(docs.glob("part-*/*.md")) + sorted(docs.glob("part-*/*/*.md")) + sorted(docs.glob("appendices/*.md"))
+        for path in pages:
+            if path.name == "index.md" and path.parent.parent == docs:
+                continue   # a part's index page; a folder chapter's index.md is the chapter
             text = path.read_text(encoding="utf-8")
             m = re.search(r"^# (.+)$", text, re.M)
             title = m.group(1).strip() if m else path.stem
@@ -261,82 +269,68 @@ def table(header, rows):
 
 # --- page writers -----------------------------------------------------------------------------
 
-def panel_block(inv, chapters, out_dir, panel_id, path, closed, level):
+def panel_entry(inv, chapters, out_dir, panel_id, path, closed, level):
+    """One panel: its path and chapter links (shown) and its lists (folded)."""
     p = inv.panels.get(panel_id)
     if not p:
-        return ""
+        return None
     label = clean(p.get("bl_label")) or panel_id
-    lines = [f"{'#' * level} {label}\n"]
     meta = f"*{' › '.join(path + [label])}*"
     meta += " · starts closed" if closed else ""
     if "HIDE_HEADER" in (p.get("bl_options") or []):
         meta += " · no header"
-    lines.append(meta + "\n")
+    about = [meta + "\n"]
     hits = chapters.find(label)
     if hits:
-        lines.append("Described in " + "; ".join(chapters.link(out_dir, h) for h in hits) + ".\n")
+        about.append("Described in " + "; ".join(chapters.link(out_dir, h) for h in hits) + ".\n")
+    details = []
     ops = dedupe([op_row(inv, o) for o in p.get("ops", [])])
     props = dedupe([prop_row(inv, pr, p["file"]) for pr in p.get("props", [])])
     if ops:
-        lines.append(table(["Button", "Tooltip", "Operator"], ops))
+        details.append(table(["Button", "Tooltip", "Operator"], ops))
     if props:
-        lines.append(table(["Setting", "Tooltip", "Choices"], props))
+        details.append(table(["Setting", "Tooltip", "Choices"], props))
     labels = [clean(l) for l in p.get("labels", [])]
     if "[IFC attributes]" in labels:
-        lines.append("While editing, the panel also lists the IFC attributes of what you're editing, each with its own field.\n")
+        details.append("While editing, the panel also lists the IFC attributes of what you're editing, each with its own field.\n")
     messages = dedupe([(l,) for l in labels if l and l != "[IFC attributes]" and len(l) > 1])
     if messages:
-        lines.append("**Labels and messages:** " + " · ".join(f"*{m[0]}*" for m in messages) + "\n")
+        details.append("**Labels and messages:** " + " · ".join(f"*{m[0]}*" for m in messages) + "\n")
     if not ops and not props and not messages:
-        lines.append("Draws its content from other panels or from data only; it has no buttons of its own.\n")
-    return "\n".join(lines) + "\n"
+        details.append("Draws its content from other panels or from data only; it has no buttons of its own.\n")
+    return entry(path + [label], label, level, "\n".join(about), "\n".join(details))
+
+
+def entry(path, label, level, about, details):
+    key = slugify(" ".join(path))
+    if not key[:1].isalpha():
+        key = "the-" + key   # snippet section names start with a letter
+    return {"key": key, "label": label, "level": level, "path": path,
+            "about": about.strip() + "\n", "details": details.strip() + "\n"}
 
 
 def walk_panels(inv, chapters, out_dir, panels, path, level):
     out = []
     for panel in panels:
-        out.append(panel_block(inv, chapters, out_dir, panel["id"], path, panel["closed"], level))
+        e = panel_entry(inv, chapters, out_dir, panel["id"], path, panel["closed"], level)
+        if e:
+            out.append(e)
         if panel["children"]:
-            out.append(walk_panels(inv, chapters, out_dir, panel["children"], path + [clean(panel["label"])], min(level + 1, 6)))
-    return "".join(out)
+            out += walk_panels(inv, chapters, out_dir, panel["children"], path + [clean(panel["label"])], min(level + 1, 6))
+    return out
 
 
-def studio_tip(out_dir, name, what):
-    """A pointer to the Studio in full page of the same name, if the book has one."""
-    studio = out_dir.parent / "studio" / (slugify(name) + ".md")
-    if not studio.exists():
-        return ""
-    return f"!!! tip \"With screenshots\"\n    [Studio in full › {name}](../studio/{studio.name}) describes {what}.\n\n"
-
-
-def tab_page(inv, chapters, out_dir, tab, subtabs):
+def tab_entries(inv, chapters, out_dir, tab, subtabs):
     name = TAB_NAMES[tab]
-    parts = [f"# {name}\n\n", GENERATED]
-    parts.append(
-        f"The *{name}* tab of the Properties editor, in Bonsai's own order: each sub-tab, then each "
-        "panel in it, with every button and setting the panel can show. Panels nested inside others "
-        "follow their parent. What a panel shows at any moment depends on what's selected and on "
-        "the project, so no single screen has all of it.\n\n"
-    )
-    parts.append(studio_tip(out_dir, name, "this tab panel by panel, with a screenshot of every panel in each of its states"))
-    parts.append("**Sub-tabs:** " + " · ".join(f"[{s['label']}](#{slugify(s['label'])})" for s in subtabs) + "\n\n")
+    out = []
     for s in subtabs:
-        parts.append(f"## {s['label']}\n\n")
-        parts.append(walk_panels(inv, chapters, out_dir, s["panels"], [name, s["label"]], 3))
-    return "".join(parts)
+        out.append(entry([name, s["label"]], s["label"], 2, "", ""))
+        out += walk_panels(inv, chapters, out_dir, s["panels"], [name, s["label"]], 3)
+    return out
 
 
-def tools_page(inv, chapters, out_dir):
+def tools_entries(inv, chapters, out_dir):
     tools = inv.data["tools"]
-    parts = ["# Toolbar tools\n\n", GENERATED]
-    parts.append(
-        "The tools Bonsai adds to the 3D Viewport's toolbar. Choose one, and its settings and "
-        "commands appear in the tool header above the Viewport, and in the sidebar's *Tool* tab. "
-        "Hotkeys work while the pointer is over the Viewport. Blender's own keys are in "
-        "[Appendix: Hotkeys](../appendices/hotkeys.md).\n\n"
-    )
-    parts.append(studio_tip(out_dir, "Toolbar tools", "each tool with nothing selected and with elements "
-                            "selected, with a screenshot of each"))
     multi = next(t for t in tools if t["bl_label"] == "Multi Object Tool")
     element_tools = [t for t in tools if t.get("ifc_element_type") not in (None, "all") and "ui" not in t]
     others = [t for t in tools if t not in element_tools]
@@ -350,62 +344,76 @@ def tools_page(inv, chapters, out_dir):
         "SpatialToolUI": "Header",
         "StructuralToolUI": "Header",
     }
+    out = []
     for t in others:
         label = clean(t["bl_label"])
-        parts.append(f"## {label}\n\n")
+        about = []
         if t.get("bl_description"):
-            parts.append(clean(t["bl_description"]) + ".\n\n" if not clean(t["bl_description"]).endswith(".") else clean(t["bl_description"]) + "\n\n")
+            d = clean(t["bl_description"])
+            about.append(d if d.endswith(".") else d + ".")
         if t is multi:
-            parts.append(
-                "Every element tool below shares this header; each is limited to its own class of "
-                "element type.\n\n"
-            )
+            about.append("Every element tool shares this header; each is limited to its own class of element type.")
         hits = chapters.find(label)
         if hits:
-            parts.append("Described in " + "; ".join(chapters.link(out_dir, h) for h in hits) + ".\n\n")
+            about.append("Described in " + "; ".join(chapters.link(out_dir, h) for h in hits) + ".")
+        details = []
         for gname, g in t.get("ui", {}).items():
             ops = dedupe([op_row(inv, o) for o in g["ops"]])
             props = dedupe([prop_row(inv, pr, t["file"]) for pr in g["props"]])
             if not ops and not props:
                 continue
-            parts.append(f"### {group_names.get(gname, gname)}\n\n")
-            parts.append(table(["Command", "Tooltip", "Operator"], ops))
-            parts.append(table(["Setting", "Tooltip", "Choices"], props))
-    parts.append("## Element tools\n\n")
-    parts.append(
-        "Each of these is the Multi Object Tool limited to one class of element type. The header is "
-        "the one described above.\n\n"
-    )
+            details.append(f"**{group_names.get(gname, gname)}**\n")
+            details.append(table(["Command", "Tooltip", "Operator"], ops))
+            details.append(table(["Setting", "Tooltip", "Choices"], props))
+        if not details:
+            details.append("Its header has no commands or settings of its own.\n")
+        out.append(entry(["Toolbar", label], label, 2, "\n\n".join(about), "\n".join(details)))
     rows = []
     for t in element_tools:
         label = clean(t["bl_label"])
         hits = chapters.find(label, limit=1)
         rows.append((f"**{label}**", f"`{t['ifc_element_type']}`", tooltip(t.get("bl_description")),
                      chapters.link(out_dir, hits[0]) if hits else ""))
-    parts.append(table(["Tool", "Types", "Tooltip", "Described in"], rows))
-    return "".join(parts)
+    out.append(entry(["Toolbar", "Element tools"], "Element tools", 2,
+                     "Each of these is the Multi Object Tool limited to one class of element type, with the same header.",
+                     table(["Tool", "Types", "Tooltip", "Described in"], rows)))
+    return out
 
 
-def viewport_page(inv, chapters, out_dir):
-    parts = ["# Viewport panels and menus\n\n", GENERATED]
-    parts.append("Panels Bonsai adds outside the Properties editor, and its menus.\n\n")
-    parts.append(studio_tip(out_dir, "Viewport panels and menus", "Bonsai's additions to the Viewport and to "
-                            "Blender's menus, with a screenshot of each"))
-    parts.append("## Panels\n\n")
+def viewport_entries(inv, chapters, out_dir):
+    out = []
     for p in inv.data["panels"]:
         if p.get("bl_space_type") == "PROPERTIES" or p["class"] == "BIM_PT_fatal_error":
             continue
         where = {"UI": "3D Viewport › Sidebar", "HEADER": "3D Viewport › Header"}.get(p.get("bl_region_type"), p.get("bl_region_type"))
         if p.get("bl_category"):
             where += f" › {p['bl_category']}"
-        parts.append(panel_block(inv, chapters, out_dir, p.get("bl_idname", p["class"]), [where], False, 3))
-    parts.append("## Menus\n\n")
+        e = panel_entry(inv, chapters, out_dir, p.get("bl_idname", p["class"]), [where], False, 3)
+        if e:
+            out.append(e)
     for m in inv.data["menus"]:
         label = clean(m.get("bl_label")) or m["class"]
-        parts.append(f"### {label}\n\n")
         ops = dedupe([op_row(inv, o) for o in m.get("ops", [])])
-        parts.append(table(["Item", "Tooltip", "Operator"], ops) or "Its items are built at run time.\n\n")
-    return "".join(parts)
+        out.append(entry(["Menu", label], label, 3, f"*Menu · {label}*",
+                         table(["Item", "Tooltip", "Operator"], ops) or "Its items are built at run time.\n"))
+    return out
+
+
+SNIPPET_HEAD = (
+    "<!-- Generated by scripts/reference/build_reference.py from the Bonsai 0.9.0post1 source. Don't edit by\n"
+    "     hand. The Reference pages in docs/reference/ include its sections: KEY-about (the panel's path and\n"
+    "     the chapters that describe it) and KEY (its buttons, settings and messages). Quoted from Bonsai's\n"
+    "     source, so GPL-3.0-or-later. -->\n\n"
+)
+
+
+def write_snippets(path, entries):
+    parts = [SNIPPET_HEAD]
+    for e in entries:
+        for key, body in ((e["key"] + "-about", e["about"]), (e["key"], e["details"])):
+            if body.strip():
+                parts.append(f"--8<-- [start:{key}]\n{body.rstrip()}\n--8<-- [end:{key}]\n\n")
+    path.write_text("".join(parts), encoding="utf-8")
 
 
 def operators_page(inv):
@@ -429,69 +437,56 @@ def operators_page(inv):
     return "".join(parts)
 
 
-def index_page(tabs):
-    lines = [
-        "# Reference\n\n",
-        "This part lists every panel, button, setting and tool Bonsai 0.9.0post1 has, in the order "
-        "you meet them on screen. The chapters teach; the Reference is where you look something up.\n\n",
-        "## How it's organised\n\n",
-        "- One page per tab of the Properties editor. Each page follows Bonsai's own order: sub-tab, "
-        "then panel, then any panels nested inside it.\n",
-        "- [Toolbar tools](toolbar-tools.md): every tool in the 3D Viewport's toolbar, with the "
-        "commands and hotkeys its header offers.\n",
-        "- [Viewport panels and menus](viewport-panels-and-menus.md): Bonsai's panels outside the "
-        "Properties editor, and its menus.\n",
-        "- [Operator index](operator-index.md): every command, with the identifier scripts use.\n\n",
-        "[Studio in full](../studio/index.md) covers the same ground with a screenshot of every panel, tool "
-        "and menu, and adds Bonsai's preferences.\n\n",
-        "**Tabs:** " + " · ".join(f"[{TAB_NAMES[t]}]({TAB_FILES[t]})" for t in tabs) + "\n\n",
-        "## Reading an entry\n\n",
-        "Each panel starts with its path, as in *Project Overview › Spatial › Spatial Decomposition*, "
-        "and says whether the panel starts closed. *Described in* links to the chapters that teach "
-        "it, usually to a section called \"… in full\", which explains what each control is for.\n\n",
-        "Then come up to three lists:\n\n",
-        "| List | Holds |\n| --- | --- |\n",
-        "| **Buttons** | Every command the panel can show: its label (*(icon)* when the button shows "
-        "only an icon), Bonsai's tooltip, and the operator behind it |\n",
-        "| **Settings** | Every field, tick box and drop-down, with its tooltip and its choices or default |\n",
-        "| **Labels and messages** | The text the panel shows in different states, such as "
-        "*No Materials Available*. A … stands for a value filled in at run time |\n\n",
-        "A panel shows only the controls that apply at the moment: some appear only while you edit, "
-        "or only for certain elements. The Reference lists them all, so not everything in an entry "
-        "is on screen at once.\n\n",
-        "## Where it comes from\n\n",
-        "The Reference is generated from the source code of the Bonsai 0.9.0post1 release by "
-        "`scripts/reference/inventory.py` and `scripts/reference/build_reference.py`, so it "
-        "can't drift from the software, and it's rebuilt for each new release. Labels and "
-        "tooltips are Bonsai's own, in Bonsai's spelling. Because they're quoted from Bonsai's "
-        "source, these pages are licensed GPL-3.0-or-later, like Bonsai, rather than under the "
-        "book's own licence.\n\n",
-        "A static reading of the source can't see everything: a few controls are built at run "
-        "time from data, and a few tooltips are written by code rather than as text. Those "
-        "entries say less, and the chapter it links to says more.\n",
-    ]
-    return "".join(lines)
+PAGES = None   # filled by all_entries: page file name -> entries
+
+
+def all_entries(docs, out_dir):
+    inv = Inventory(json.loads(INVENTORY.read_text(encoding="utf-8")))
+    tabs = json.loads(TABS.read_text(encoding="utf-8"))
+    chapters = Chapters(docs)
+    pages = {TAB_FILES[tab]: tab_entries(inv, chapters, out_dir, tab, subtabs) for tab, subtabs in tabs.items()}
+    pages["toolbar-tools.md"] = tools_entries(inv, chapters, out_dir)
+    pages["viewport-panels-and-menus.md"] = viewport_entries(inv, chapters, out_dir)
+    return inv, pages
+
+
+INCLUDE = re.compile(r'--8<-- "reference/([\w.-]+):([\w-]+)"')
+
+
+def check(out_dir, pages):
+    """Every generated section is included by its Reference page, and every include exists."""
+    problems = []
+    for name, entries in pages.items():
+        page = out_dir / name
+        text = page.read_text(encoding="utf-8") if page.exists() else ""
+        used = {(f, k) for f, k in INCLUDE.findall(text)}
+        keys = {e["key"] for e in entries if e["details"].strip()} | {e["key"] + "-about" for e in entries if e["about"].strip()}
+        for k in sorted(keys - {k for f, k in used if f == name}):
+            problems.append(f"{name}: section {k} isn't included (a new panel? add it to the page)")
+        for f, k in sorted(used):
+            if f != name or k not in keys:
+                problems.append(f"{name}: includes {f}:{k}, which the generator doesn't write")
+    return problems
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--docs", default=str(HERE.parents[1] / "docs"))
-    ap.add_argument("--out", default=None)
+    ap.add_argument("--check", action="store_true", help="only report sections missing from the pages")
     args = ap.parse_args()
     docs = pathlib.Path(args.docs)
-    out_dir = pathlib.Path(args.out) if args.out else docs / "reference"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    inv = Inventory(json.loads(INVENTORY.read_text(encoding="utf-8")))
-    tabs = json.loads(TABS.read_text(encoding="utf-8"))
-    chapters = Chapters(docs)
-    (out_dir / "index.md").write_text(index_page(tabs), encoding="utf-8")
-    for tab, subtabs in tabs.items():
-        (out_dir / TAB_FILES[tab]).write_text(tab_page(inv, chapters, out_dir, tab, subtabs), encoding="utf-8")
-    (out_dir / "toolbar-tools.md").write_text(tools_page(inv, chapters, out_dir), encoding="utf-8")
-    (out_dir / "viewport-panels-and-menus.md").write_text(viewport_page(inv, chapters, out_dir), encoding="utf-8")
+    out_dir = docs / "reference"
+    snip_dir = docs.parent / "snippets" / "reference"
+    inv, pages = all_entries(docs, out_dir)
+    problems = check(out_dir, pages)
+    if args.check:
+        print("\n".join(problems) or "Reference: every section is included")
+        raise SystemExit(1 if problems else 0)
+    snip_dir.mkdir(parents=True, exist_ok=True)
+    for name, entries in pages.items():
+        write_snippets(snip_dir / name, entries)
     (out_dir / "operator-index.md").write_text(operators_page(inv), encoding="utf-8")
-    for f in sorted(out_dir.glob("*.md")):
-        print(f.name, len(f.read_text(encoding="utf-8").splitlines()))
+    print("\n".join(problems) or "Reference: every section is included")
 
 
 if __name__ == "__main__":

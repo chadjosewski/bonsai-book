@@ -319,7 +319,7 @@ Each calculated figure has a lock beside it (**Constrain Resource Work**). Lock 
 
 ## Costs from resources
 
-Resources can carry rates too: highlight one, click the disc (**Enable Editing Resource Costs**), and add a cost value, such as an hourly rate for the bricklayers. A cost item in [Chapter 32's](../32-cost-schedules.md) cost schedule can then be priced from the resources assigned to it, with the disc in its **Resources** list (**Calculate Cost Item Resource Value**). [Studio in full](../../studio/costing-and-scheduling.md#resources) shows every resource field.
+Resources can carry rates too: highlight one, click the disc (**Enable Editing Resource Costs**), and add a cost value, such as an hourly rate for the bricklayers. A cost item in [Chapter 32's](../32-cost-schedules.md) cost schedule can then be priced from the resources assigned to it, with the disc in its **Resources** list (**Calculate Cost Item Resource Value**). [Reference › Resources](../../reference/costing-and-scheduling.md#resources) shows every resource field.
 
 ## Common problems
 

@@ -32,8 +32,8 @@ Bonsai is three free, open-source applications from the IfcOpenShell project:
 | A Blender user new to BIM | [BIM and IFC](part-1-foundations/01-bim-and-ifc.md), then [Exploring an IFC model](part-1-foundations/05-exploring-a-model/index.md) |
 | A coordinator who receives models from others | [Bonsai Viewer](part-1-foundations/02-installation/1-bonsai-viewer.md), then [Exploring an IFC model](part-1-foundations/05-exploring-a-model/index.md) and Part 7 · Coordination |
 | A developer | Part 8 · Extending Bonsai |
-| Looking up a panel, button or menu you don't recognise | [Studio in full](studio/index.md), with a screenshot of every panel, or the [Reference](reference/index.md) |
+| Looking up a panel, button or menu you don't recognise | The [Reference](reference/index.md): every panel, tool and menu, with screenshots and the full list of its buttons and settings |
 
 ## Status of this edition
 
-This is the **first edition, in progress**, at **release 1.3**, written for **Bonsai 0.9.0post1 on Blender 5.2**. All eight parts are written and tested, and *Studio in full* shows every panel, tool, menu and preference with screenshots, and sixteen sub-chapters go deeper into topics the chapters touch on only briefly, from wall connections to Radiance; the book now moves to review. [This edition](about/edition.md) tracks what's done.
+This is the **first edition, in progress**, at **release 1.4**, written for **Bonsai 0.9.0post1 on Blender 5.2**. All eight parts are written and tested, the [Reference](reference/index.md) shows every panel, tool, menu and preference with screenshots and lists every button and setting, and sixteen sub-chapters go deeper into topics the chapters touch on only briefly, from wall connections to Radiance; the book now moves to review. [This edition](about/edition.md) tracks what's done.
