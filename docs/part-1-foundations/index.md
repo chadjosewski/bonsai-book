@@ -17,4 +17,4 @@ Don't skip the first chapter, even if you already use Revit or Archicad. Almost 
 
 - A 64-bit Windows, macOS or Linux computer that runs Blender. Bonsai needs nothing beyond Blender's own [requirements](https://www.blender.org/download/requirements/). A dedicated graphics card helps with large models and rendering, but you don't need one to learn.
 - A mouse with a scroll wheel that clicks. Blender can be driven from a trackpad, but this book assumes a three-button mouse.
-- About three hours for the whole part.
+- About three hours for this whole section.
