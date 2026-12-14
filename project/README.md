@@ -21,6 +21,7 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 
 | File | State after |
 | --- | --- |
+| `06-first-project.ifc` | Chapter 6, a standalone exercise not used by later chapters: IFC4 in metres, the default site, building and storey, and column C-01, 2 m high, standing on the storey |
 | `07-project-setup.ifc` | Chapter 7: schema, units, header and project name |
 | `08-spatial-structure.ifc` | Chapter 8: site, building and four storeys |
 | `09-grids.ifc` | Chapter 9: structural grid |

@@ -25,6 +25,8 @@ An `IfcZone` groups spaces for a purpose that cuts across the spatial tree: a fi
 
 ## Make a space type
 
+Carry on in your file from the previous chapter, or open [`17-coverings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/17-coverings.ifc) if you're starting here. Do it now, before you make anything: opening a file later throws away what you've added. Then use **Save IFC Project As** to save it as `18-spaces.ifc` (or a name of your own).
+
 Bonsai's space tool needs a space type to work with.
 
 1. In the Viewport header, choose **Add › IFC Element**.
@@ -32,8 +34,6 @@ Bonsai's space tool needs a space type to work with.
 3. Click **OK**.
 
 ## Generate the spaces
-
-If you're starting here, open [`17-coverings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/17-coverings.ifc).
 
 Bonsai can find a room's outline from the walls around it, the same way it found the floor finish in [Chapter 17](../17-coverings-and-finishes.md). It cuts through the walls at **RL** above the default container and takes the closed area around the 3D cursor.
 
@@ -49,7 +49,7 @@ Bonsai adds a space aggregated under the Ground Floor, following the inside face
 !!! note "Spaces are hidden by default"
     New spaces are added but not shown, so they don't hide everything else in the Viewport. To see and select them, click the **eye** toggle in the **Spatial Decomposition** header. That shows all spatial elements. Click it again to hide them.
 
-The spaces are 3.0 m high, Bonsai's default. That's enough for areas. For accurate volumes, set each space's height to the floor-to-soffit height in Part 4, where you'll also set up quantities properly.
+The spaces are 3.0 m high, Bonsai's default, standing on the storey level. That's enough for floor areas, which are what this book uses spaces for. Their volumes are placeholders, not measurements: the real distance from finished floor to the slab soffit is about 3.70 m on the ground floor and 2.90 m on the upper floors, before any local deductions. Don't use the volumes in this book's files for anything, such as heating loads or a volume schedule, without setting each space to its real height first.
 
 ## The Spatial Tool
 
@@ -83,10 +83,12 @@ The numbering convention here is *storey.room*. It's common, but not universal: 
 
 ## Measure the spaces
 
-1. Show the spaces, and select all three.
+This take-off is for the three spaces only, so select them first.
+
+1. Show the spaces, and select all three, and nothing else.
 2. With the **Wall Tool** or **Slab Tool** active, click **Perform Quantity Take-off** (++shift+q++). You can also use the same button in *Object Information › Quantity Sets* (Part 4).
 
-Each space gets the standard `Qto_SpaceBaseQuantities` set: **NetFloorArea** 196.06 m², **GrossPerimeter** 57.28 m, and volumes based on the 3.0 m height.
+Each space gets the standard `Qto_SpaceBaseQuantities` set: **NetFloorArea** 196.06 m², **GrossPerimeter** 57.28 m, and volumes based on the 3.0 m height, which are placeholders (see above).
 
 !!! warning "Select something first"
     If nothing is selected, Bonsai calculates quantities for *every* element in the model. That's harmless, as it only adds base quantity sets, but it's probably not what you meant. Hidden objects can't be selected, so show the spaces first.
@@ -133,7 +135,7 @@ Under **Zones**, **Zone Property Sets** and **Zone Classifications** give the hi
 
 ## Checkpoint
 
-[`18-spaces.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/18-spaces.ifc): everything from Chapter 17 plus space type SP01, spaces 0.01 *Shop*, 1.01 *Office* and 2.01 *Office* with base quantities, and zones *Shop tenancy* and *Office tenancy*. Running the take-off once with nothing selected also gave the other elements base quantity sets, which Part 4 uses.
+[`18-spaces.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/18-spaces.ifc): everything from Chapter 17 plus space type SP01, spaces 0.01 *Shop*, 1.01 *Office* and 2.01 *Office* with base quantities, and zones *Shop tenancy* and *Office tenancy*. Separately from the steps above, the checkpoint has also had one take-off run with nothing selected, which gave every element base quantities (46 quantity sets in all) for Part 4 to use. If you're carrying on with your own file, do that now as a deliberate second pass: click in empty space to clear the selection, then press ++shift+q++ once.
 
 ## Next
 

@@ -46,7 +46,9 @@ The Outliner shows **IfcFurniture/Shop counter**, contained in the Ground Floor,
 ![Screenshot 19-01 · The shop counter on the ground floor, with the south wall hidden](../images/19-01-shop-counter.png){ width="785" }
 
 !!! warning "Apply the scale before you assign the class"
-    Bonsai writes the mesh as it is in the object's own coordinates. Scale left on the object isn't part of the IFC shape, so other software would see a 1 m cube. Apply it first with ++ctrl+a++ › **Scale**. If you forgot, apply it now and then update the representation in *Geometry and Materials › Representations* with the refresh icon on the **Body** row.
+    Bonsai writes the mesh as it is in the object's own coordinates. Scale left on the object isn't part of the IFC shape, so other software would see Blender's default 2 m cube, not a 2.4 × 0.6 × 1.0 m counter. Apply it first with ++ctrl+a++ › **Scale**.
+
+    If you forgot, don't use the refresh icon on the **Body** row: that reloads the shape from the IFC and throws your correction away. Instead, save a copy of the file first, then select only the counter, apply the scale with ++ctrl+a++ › **Scale**, and click **Manually Save Representation** in *Geometry and Materials › Representation Utilities* ([below](#representation-utilities)). Save, close and reopen the file, and check that the counter's **Dimensions** read 2.4, 0.6 and 1.0 with its **Scale** at 1. This applies to freeform shapes like this counter; parametric elements, such as walls, are changed through their parameters, never by scaling.
 
 ## Furniture from a library
 

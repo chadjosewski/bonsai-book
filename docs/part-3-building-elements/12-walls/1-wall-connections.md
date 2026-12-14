@@ -519,11 +519,18 @@ Select two walls and Bonsai shows a small stack of icons above where they meet. 
 
 ![Screenshot 12-1-01 · The south and east walls, joined at the corner: Unjoin and Fillet](../images/12-1-01-joined-corner.png){ width="925" }
 
-**Not joined, and not parallel.** Click **Unjoin** (or press ++shift+u++). The walls lose their connection and go back to square ends at the ends of their reference lines, so at this outside corner they now overlap: the flickering block at the corner is the two walls occupying the same space. The icons change to three: **Extend to Wall** (the T), **Join** (the L) and **Fillet**.
+**Not joined, and not parallel.** Click **Unjoin** (or press ++shift+u++).
+
+!!! warning "Unjoin disconnects more than this corner"
+    Unjoin isn't a pairwise command. It removes the start *and* end connections of every selected wall, so with the south and east walls selected, three corners come apart: south-east, south-west and north-east. Only the north-west corner keeps its join. To disconnect just one corner, use the link icon in **Edit Wall** instead ([below](#see-and-remove-a-walls-connections)).
+
+At the south-east corner, the walls lose their connection and go back to square ends at the ends of their reference lines, so at this outside corner they now overlap: the flickering block at the corner is the two walls occupying the same space. The icons change to three: **Extend to Wall** (the T), **Join** (the L) and **Fillet**.
 
 ![Screenshot 12-1-02 · After Unjoin: the walls overlap at the corner, and the icons offer T, L and Fillet](../images/12-1-02-unjoined-corner.png){ width="925" }
 
 Click the L to join them again. The order you selected them in doesn't matter for an L: Bonsai connects the nearer end of each wall.
+
+That restores one corner. Restore the other two the same way before you go on: select the south and west walls and click the L, then the east and north walls and click the L. To check, select each of the four outer walls in turn and look at *Geometric Relationships › Connections*: each should list two connections, one at each end.
 
 **In line.** If the two walls are parallel and on the same line, a single **Merge** icon appears at the boundary between them. Merge needs exactly two walls.
 

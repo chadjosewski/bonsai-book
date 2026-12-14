@@ -297,19 +297,21 @@ Give the east wall of Level 2 a sloping top:
 
 1. Select the east wall on Level 2. Hide Level 2's space first if it gets in the way.
 2. Press ++tab++. The wall shows its one item, an `IfcExtrudedAreaSolid`. Select it.
-3. Put the 3D cursor where the cut should be: on the wall, 0.6 m below its top. Click there with ++shift++ + right mouse button, then type the height in *Sidebar (++n++) › View › 3D Cursor › Location Z* if you want it exact.
+3. Put the 3D cursor where the cut should pivot: halfway along the wall, 0.6 m below its top. Type it in *Sidebar (++n++) › View › 3D Cursor › Location*: X `18`, Y `6`, Z `9.58` (the wall's top is at +10.18).
 4. Press ++shift+a++ and choose **Half Space Solid**.
 
 Bonsai adds a level half space at the 3D cursor and subtracts it from the wall straight away. Everything above it is cut off. The small square at the cursor is the half space:
 
 ![Screenshot 19-2-02 · The east wall of Level 2 with a half space 0.6 m below its top, in IFC Item Mode](../images/19-2-02-half-space-added.png){ width="925" }
 
-5. Select the half space (the square) and turn it about the X axis: ++r++ ++x++ `8` ++enter++. The cut turns with it.
+5. Select the half space (the square) and turn it about the global X axis: ++r++ ++x++ `-8` ++enter++. The sign matters: −8° makes the cut fall towards the north end of the wall (higher Y); +8° would make it fall towards the south. The cut turns with it.
 6. Select the wall's item again, so Bonsai writes the half space's new angle, then press ++esc++ to leave Item Mode.
 
-The wall's top now falls 8° along its length:
+The wall's top now falls 8° towards the north:
 
 ![Screenshot 19-2-03 · The wall with its sloping top, back in IFC Object Mode](../images/19-2-03-sloped-wall-top.png){ width="925" }
+
+Look at the south end. From the pivot, half the wall's length is 6 m, and over 6 m an 8° slope rises 6 × tan 8° ≈ 0.84 m, more than the 0.6 m between the pivot and the wall's top. So for the first 1.7 m or so from the south end, the cutting plane is above the wall and cuts nothing: the top stays flat there, then slopes down to +8.74 at the north end. For one uninterrupted slope, put the pivot at the south end instead (Y `0`).
 
 In a real project the top would meet the roof. Leave the gap here: the exercise is about the boolean.
 

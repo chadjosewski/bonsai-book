@@ -110,7 +110,12 @@ The rest of the settings are grouped into collapsible sections.
 
 ### Command Paths
 
-These tell Bonsai which programs to run when it produces drawings and spreadsheets. Leave them blank and Bonsai uses your system's default program for each file type. [Part 5](../../part-5-documentation/index.md) explains when you'd fill them in.
+These tell Bonsai which programs to run for drawings and spreadsheets. They do two different jobs, and a blank field means something different for each:
+
+- **Opening files** (*SVG*, *Layout SVG*, *PDF* and *Spreadsheet Command*): left blank, Bonsai opens the file with your system's default program for that file type, which is usually what you want.
+- **Converting files** (*SVG to PDF* and *SVG to DXF Command*): these run when Bonsai creates a sheet, and there's no system default for a conversion. Left blank, sheets are made as SVG only, and Bonsai makes no PDF until you set a converter such as Inkscape. (The **Convert SVG to DXF** button on a drawing has a converter of its own and doesn't need the DXF command.) [Chapter 29](../../part-5-documentation/29-sheets-and-titleblocks.md#export-pdf-and-dxf) shows how to set one up and test it.
+
+[Part 5](../../part-5-documentation/index.md) explains when you'd fill them in.
 
 | Setting | Used for |
 | --- | --- |

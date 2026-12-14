@@ -18,7 +18,7 @@ Like any other element, the grid is contained in a storey. Bonsai puts it in the
 
 ## Add the grid
 
-The reference building is 18 m × 12 m: four grid lines at 6 m along X (01–04) and three at 6 m along Y (A–C). If you're starting here, open [`08-spatial-structure.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/08-spatial-structure.ifc).
+The reference building is 18 m × 12 m: four grid lines at 6 m along X (01–04) and three at 6 m along Y (A–C). Carry on in your file from Chapter 8, or open [`08-spatial-structure.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/08-spatial-structure.ifc) if you're starting here. Either way, use **Save IFC Project As** now to save it as `09-grids.ifc` (or a name of your own), so the Chapter 8 file stays as it was.
 
 1. Check that *Project Overview › Spatial Decomposition* reads **Default: Ground Floor**.
 2. Make sure you're in Object Mode, with nothing selected.

@@ -111,7 +111,7 @@ All five specifications pass. If you'd left the measure type at its default, the
 
 For anything you'll share, tick **Generate HTML report** before you run. IfcTester writes a self-contained web page listing every specification, requirement and failing element, and opens it in your browser. **Generate ODS report** writes the same as a spreadsheet.
 
-**Export BCF**, below the results, saves the failures as BCF issues, the standard format for model coordination comments. A colleague can open them in their own software, each one linked to the failing element. [Chapter 37](../part-7-coordination/37-federation.md) covers BCF in detail.
+**Export BCF**, below the results, saves the failures as BCF issues, the standard format for model coordination comments. A colleague can open them in their own software, each one linked to the failing element. [Chapter 40](../part-7-coordination/40-bcf.md) covers BCF in detail.
 
 !!! note "Writing IDS files"
     **Start IfcTester Webapp** launches IfcTester's own editor in your browser, where you can write and edit IDS files with forms instead of XML. It's not covered in this edition. Free IDS editors from other vendors also exist, and the format is the same whichever you use.

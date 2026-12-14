@@ -93,7 +93,7 @@ The circle beside each attribute shows whether it has a value. A filled circle m
 
 The wizard has set the units, but it's worth knowing where to see and change them. Open *Project Overview › Geometry › Units*. It starts collapsed. Expand it and you'll see a summary:
 
-- **N Units Found**: how many units the file defines. A new project has many, one for each kind of quantity IFC knows about (length, area, volume, plane angle, mass, time, temperature and so on).
+- **N Units Found**: how many units the file actually assigns. A project made with the wizard's metric template has three: metre, square metre and cubic metre, so expect **3 Units Found**. That's complete, not a fault. IFC has many more kinds of unit (plane angle, mass, time, temperature and so on), but a file only assigns the ones it needs; you add others when a later exercise uses them.
 - **Length Unit**, **Area Unit** and **Volume Unit**: the three the model uses most.
 
 Two buttons sit on the summary row:
@@ -196,8 +196,10 @@ The status bar reports *Migrate patch executed successfully*. The system console
 
 - **ConvertLengthUnit rewrites every length**: geometry, placements, storey elevations, layer thicknesses and length quantities. Areas and volumes have their own units and are left alone. With a map conversion ([Chapter 10](../10-georeferencing.md)), it adjusts the scale between the model and the map, so the model stays in the right place. If the model has drawings, regenerate them and check their scales before you issue anything.
 - **Don't change the unit itself to convert.** As the [Units panel](#check-the-units-the-units-panel) section warns, that only relabels the numbers. Use ConvertLengthUnit, which rescales them.
-- **Upgrading is safe, downgrading isn't.** IFC2X3 to IFC4 maps everything, because IFC4 has an equivalent for nearly everything in IFC2X3. The other way round loses what IFC2X3 can't hold. Migrating the reference building from Chapter 16 to IFC2X3 stops with a list of what couldn't be converted: the column and beam profile sets and the map conversion. Keep your own model in IFC4, and if someone insists on IFC2X3, deliver a migrated copy and check it in their software.
-- **Check the result.** Open it, and validate it with *Quality and Coordination › Debug › Validate IFC File* before you rely on it. Both files in this section validate without errors.
+- **Upgrading usually works; downgrading loses data.** IFC4 has an equivalent for nearly everything in IFC2X3, and the bike shed in this section upgrades cleanly. Nearly isn't always, though: a valid IFC2X3 file with documents attached to a wall was found to stop with entities the recipe couldn't migrate. So always migrate a copy, then compare it with the original: linked documents, relationships, classifications, geometry, and the result of your rules ([Chapter 25](../../part-4-data/25-ids-validation.md)). The other way round, IFC4 to IFC2X3, loses what IFC2X3 can't hold. Migrating the reference building from Chapter 16 to IFC2X3 stops with a list of what couldn't be converted: the column and beam profile sets and the map conversion. Keep your own model in IFC4, and if someone insists on IFC2X3, deliver a migrated copy and check it in their software.
+- **Check the result.** Open it, and validate it with *Quality and Coordination › Debug › Validate IFC File* before you rely on it. Both files in this section validate without errors. A clean validation means the file is well-formed; it doesn't prove nothing was lost, which is what the comparison is for.
+
+The bike shed was a side trip. Close it, and before Chapter 8 reopen your own project from this chapter.
 
 ## Common problems
 

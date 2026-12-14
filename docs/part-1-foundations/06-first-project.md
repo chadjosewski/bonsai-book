@@ -12,7 +12,7 @@ Close Blender and start it again before creating a new project. A fresh session 
 
 ## Create the project
 
-Choose **File › New IFC Project** (++ctrl+n++). The submenu offers:
+Choose **File › New IFC Project**. The submenu offers:
 
 | Option | Creates |
 | --- | --- |
@@ -27,7 +27,7 @@ Choose **File › New IFC Project** (++ctrl+n++). The submenu offers:
 Choose **New Metric (m) Project**.
 
 !!! note "Ctrl+N and the File menu"
-    The File menu prints *Ctrl N* next to Blender's own **New**, not next to **New IFC Project**. With Bonsai installed, the key is reassigned: ++ctrl+n++ opens the New IFC Project menu and ++ctrl+s++ saves the IFC.
+    The File menu prints *Ctrl N* next to Blender's own **New**, not next to **New IFC Project**. With Bonsai installed, the key is reassigned: ++ctrl+n++ opens a menu called **New Project**, with the same choices under shorter names (**Metric (m) Project**, **Metric (mm) Project** and so on) as well as Blender's own new-file templates. **Metric (m) Project** there makes the same project as **New Metric (m) Project** here. ++ctrl+s++ saves the IFC.
 
 !!! note "Metres or millimetres?"
     Both are valid IFC, and other software converts between them. Many architectural offices work in millimetres. This book uses metres because the numbers are easier to read in Blender's interface. [Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md) covers the choice properly.
@@ -149,10 +149,17 @@ If it shows up correctly, your data has survived the trip into another program u
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| Changes vanished after reopening | You saved the `.blend`, not the IFC | Save with **Save IFC Project** (++ctrl+s++) |
+| Changes vanished after reopening | You saved the `.blend`, not the IFC, or didn't save at all | Don't press ++ctrl+s++ now: with the older file open, that saves the older state. If the session with your changes is still open, save it with **Save IFC Project As** under a new name. Otherwise see [Don't lose your work](#dont-lose-your-work) |
 | Object isn't in the IFC file at all | You never assigned an IFC class, so it's still a plain Blender object | *Object Information* › assign a class |
 | "Instance not found" errors | A `.blend` that's out of step with the IFC | Close it. Reopen the `.ifc` with **Open IFC Project** |
 | A wall or column looks squashed after editing | It was scaled with ++s++ | Undo, and change its parameters instead (Part 3) |
+
+## Don't lose your work
+
+- **Name the file early.** Use **Save IFC Project As** as soon as you start, then ++ctrl+s++ often. Until the project has a file name, nothing protects it.
+- **Turn on Bonsai's autosave if you want a safety net.** It's off by default. In Bonsai's preferences ([Chapter 2](02-installation/index.md)), tick **Enable IFC Autosave Timer** and set **Autosave Mode** to **Automatic Backup**: every few minutes Bonsai saves a copy next to your file, as `yourfile_autosaved.ifc`. It only works for a project that has been saved under a name.
+- **After a crash, keep both files.** Copy the original and the `_autosaved` copy somewhere safe before anything else. When you next open the original, Bonsai finds the newer copy and asks **Recover Autosaved File**: **Yes** loads the backup, **Cancel** loads the original. A recovered backup is set to save over the original, so check it first and then use **Save IFC Project As** with a new name; compare the two before you replace anything.
+- **After a normal exit, there's no backup.** When Blender closes normally, Bonsai deletes the autosave copy. Autosave is a safety net for crashes, not a history of your work: keep earlier versions yourself, or use version control.
 
 ## Checkpoint
 

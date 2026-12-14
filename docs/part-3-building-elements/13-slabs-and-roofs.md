@@ -149,9 +149,9 @@ With a slab selected and the **Slab Tool** active, the sidebar shows **Slab Edit
 | **Toggle Openings** | ++alt+o++ | Shows or hides the slab's openings for editing |
 | **Decomposition** | ++alt+d++ | Selects everything the slab is made of or contains |
 
-## Pitched roofs: the Roof Tool
+## Pitched roofs: the Roof Tool (overview)
 
-The reference building's roof is flat, so it doesn't use the **Roof Tool**, the second tool in the Slab Tool's group. This section describes the tool from Bonsai 0.9.0post1's own code, so you know what it does when a project needs a pitched roof. A later chapter will build one step by step.
+The reference building's roof is flat, so it doesn't use the **Roof Tool**, the second tool in the Slab Tool's group. This section describes the tool from Bonsai 0.9.0post1's own code, so you know what it does when a project needs a pitched roof. It's an overview, not an exercise: this edition doesn't build a pitched roof step by step, and the reference building keeps its flat roof. If you try the tool, do it on a copy and go back to your own file afterwards.
 
 The Roof Tool makes an `IfcRoof` whose shape Bonsai generates from a footprint, the outline of the roof seen from above. Its tooltip lists the shapes it can produce: flat, shed, gable, hip, hipped gable, gambrel, mansard, barrel, rainbox, butterfly, pavilion, dome and freeform.
 

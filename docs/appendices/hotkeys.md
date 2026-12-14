@@ -10,7 +10,7 @@ Bonsai replaces these Blender hotkeys so the IFC data stays in step. Prefer them
 
 | Key | Action |
 | --- | --- |
-| ++ctrl+n++ | New IFC Project menu |
+| ++ctrl+n++ | **New Project** menu: the New IFC Project choices, under shorter names, and Blender's own templates |
 | ++ctrl+s++ | Save IFC Project (also saves the `.blend` if one was saved before) |
 | ++g++ | IFC Move (also picks up every part of an assembly) |
 | ++shift+d++ | IFC Duplicate |

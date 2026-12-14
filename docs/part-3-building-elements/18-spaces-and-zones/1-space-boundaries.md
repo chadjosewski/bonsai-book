@@ -237,7 +237,13 @@ IFC4 has three classes of boundary. Plain `IfcRelSpaceBoundary` says nothing abo
 
 Bonsai looks for walls, slabs and virtual elements within 10 cm of the space, finds the faces that lie flat against one of the space's faces (parallel, facing the other way, and less than 5 cm apart) and makes a boundary from each overlap. For every opening in a wall boundary it adds a boundary for the window or door that fills it, with the wall's boundary as its parent. Then it loads the new boundaries as objects and selects them.
 
-The shop gets eight: four walls, the two windows and the door in the north wall, and the ground floor slab.
+The shop gets eight:
+
+- four walls, one on each side;
+- two windows and one door, all in the south wall along grid A (y = 0), the shop front;
+- the ground floor slab.
+
+There's no ceiling boundary. The space is only 3.0 m high ([Chapter 18](index.md#generate-the-spaces)), so its top face is about 0.8 m below the Level 1 slab, far outside the 10 cm Bonsai searches. Give a space its real height and it gets a ceiling boundary too.
 
 ![Screenshot 18-1-01 · The shop's boundaries, coloured by what they face: walls orange, the slab beige, windows blue, the door white. The spaces and elements are hidden](../images/18-1-01-boundaries-by-element.png){ width="925" }
 

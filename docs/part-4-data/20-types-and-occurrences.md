@@ -34,7 +34,7 @@ Select any wall and open *Properties › Object Information*. The **Type** sub-p
 | **Edit** (pencil) | Changes the occurrence to a different type |
 | **Unassign** (×) | Removes the type, leaving an untyped element |
 
-Below it, **Type Attributes** shows the type's own attributes, with the same controls as **Object Attributes** ([Chapter 5](../part-1-foundations/05-exploring-a-model/index.md#attributes)). Click **Edit** there to change them without selecting the type. That's how to fix the door type's `OperationType` from [Chapter 15](../part-3-building-elements/15-openings-doors-windows.md#common-problems).
+Below it, **Type Attributes** shows the type's own attributes, with the same controls as **Object Attributes** ([Chapter 5](../part-1-foundations/05-exploring-a-model/index.md#attributes)). Click **Edit** there to change them without selecting the type. That's how to fix the door type's `OperationType` from [Chapter 15](../part-3-building-elements/15-openings-doors-windows.md#check-the-types-attributes).
 
 ![Screenshot 20-01 · The Type sub-panel of a wall](images/20-01-type-panel.png){ width="612" }
 

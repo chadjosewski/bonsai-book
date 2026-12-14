@@ -24,17 +24,28 @@ Every element in an IFC model lives somewhere: on a storey, in a building, on a 
 The tree is built by *aggregation*: the project aggregates the site, the site aggregates the building, and the building aggregates its storeys. Elements such as walls and doors don't join the tree that way. They're *contained* in one spatial element, normally a storey.
 
 !!! note "Containment and reference"
-    Each element is contained in exactly one place. A column that runs through three storeys is still contained in one of them, usually the storey where it starts. IFC can additionally *reference* an element from other storeys, so that it shows up in their schedules without being moved. Part 3 covers when to use that.
+    An element is contained in at most one place, and for walls, columns, doors and the like, the convention you'll follow in this book is exactly one storey. A column that runs through three storeys is still contained in one of them, usually the storey where it starts. IFC can additionally *reference* an element from other storeys, so that it shows up in their schedules without being moved. Part 3 covers when to use that.
+
+    Not every element needs a container of its own, though. Four relationships place things, and they're easy to confuse:
+
+    - **Containment**: a wall in a storey. One at most.
+    - **Aggregation**: a storey in a building, or a part in an assembly. The part takes its location from the whole.
+    - **Voiding**: an opening in the wall it cuts. The opening has no container: its wall gives it one. A checker that flags every uncontained element will flag openings, and it's wrong to "fix" them.
+    - **Reference**: an extra, secondary place, as for the column above.
 
 ### What a storey's elevation means
 
-Bonsai shows each container's height in the **Spatial Decomposition** list. Change it there and Bonsai moves the storey's placement up or down. The storey's object, and anything placed relative to it, moves with it.
+Bonsai shows each container's height in the **Spatial Decomposition** list. Change it there and Bonsai moves the storey's placement up or down. The storey moves; what's already on it doesn't. Bonsai keeps every element where it is in the world and adjusts its placement to suit, so a wall that stood at 0 m still stands at 0 m, now 1 m below a storey you raised by 1 m.
+
+That's why this chapter sets the levels before anything is placed on them. If you must move a populated storey later, note one element's height first (*Object Properties › Transform*), change the elevation, then select everything on the storey and move it by the same amount. Check that element's height again afterwards, and after reopening the file.
 
 IFC also has a separate `Elevation` attribute on `IfcBuildingStorey`, which other software reads in place of the placement. Typing a height into the list doesn't fill in that attribute (checked on Bonsai 0.9.0post1), so this chapter sets both.
 
 ## Rename the starting structure
 
-Open *Properties › Project Overview › Spatial Decomposition*. If you're starting here, open [`07-project-setup.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/07-project-setup.ifc) first.
+Start from [`07-project-setup.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/07-project-setup.ifc), or from your own Chapter 7 project, not from the bike shed you may have migrated in Chapter 7. Open it, check that the Spatial Decomposition list shows *My Site*, *My Building* and *My Storey*, and use **Save IFC Project As** to save it under a new name, such as `08-spatial-structure.ifc`, before you change anything. That keeps the Chapter 7 file as it was.
+
+Open *Properties › Project Overview › Spatial Decomposition*.
 
 Names and long names in the list are editable in place: double-click one, type, and press ++enter++.
 
@@ -104,7 +115,7 @@ Outdoor areas that belong to the project, such as a yard, a car park or a garden
 
 ![Screenshot 08-03 · A second building and a yard added under the site, for illustration](../images/08-03-a-second-building-and-a-yard.png){ width="612" }
 
-The screenshot shows a *Bike Shed* building and a *Yard* added to a copy of the reference model. Don't add them to yours. Chapter 42, in the Intermediate volume, sets up the Rheinhafen Quarter with two buildings and a bridge between them, and works through what that changes.
+The screenshot shows a *Bike Shed* building and a *Yard* added to a copy of the reference model. Don't add them to yours. If you want to try it, use a copy and throw it away afterwards. This edition doesn't go further into several buildings on one site.
 
 ## Fixing a spatial tree you've received
 

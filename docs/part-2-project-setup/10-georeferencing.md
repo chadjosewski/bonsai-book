@@ -33,7 +33,7 @@ Two entities do the work:
 
 ## Add georeferencing
 
-If you're starting here, open [`09-grids.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/09-grids.ifc).
+Carry on in your file from Chapter 9, or open [`09-grids.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/09-grids.ifc) if you're starting here. Either way, use **Save IFC Project As** now to save it as `10-georeferenced.ifc` (or a name of your own), so the Chapter 9 file stays as it was.
 
 1. Open *Project Overview › Geometry › Georeferencing*. It reads **Not Georeferenced**.
 2. Leave the drop-down on `IfcMapConversion` and click **+**.
@@ -81,7 +81,7 @@ Below the editing fields, every attribute of the CRS and the coordinate operatio
 
 ### Blender Coordinates
 
-Read-only. Where Blender's scene origin sits in the project's coordinates: its **Eastings**, **Northings** and **OrthogonalHeight**, and the **Angle to Grid North**. They're zero unless Bonsai moved the model near Blender's origin when it opened (see *False Origin Mode* in [Chapter 5](../part-1-foundations/05-exploring-a-model/index.md#advanced-load-settings)). Then the panel also says **Temporary Offset Is Active**. The offset is only for display, and isn't saved to the IFC.
+Read-only. Where Blender's scene origin sits in the project's *local* coordinates: its **Eastings**, **Northings** and **OrthogonalHeight**, and the **Angle to Grid North**. Zeros here mean only that Blender's origin and the project's origin are the same point; they say nothing about where that point is on the map. In this chapter's file the same origin is at 456500 E, 5428500 N, 115 m on the map. The values are zero unless Bonsai moved the model near Blender's origin when it opened (see *False Origin Mode* in [Chapter 5](../part-1-foundations/05-exploring-a-model/index.md#advanced-load-settings)). Then the panel also says **Temporary Offset Is Active**. The offset is only for display, and isn't saved to the IFC.
 
 ### World Coordinate System
 
@@ -93,7 +93,16 @@ The direction of true north, for sun studies. It reads **No True North Found** u
 
 ### Georeferencing Calculator
 
-Converts single points between coordinate systems. Type **Local** coordinates and the **Map** coordinates update, or the other way round. The target button beside **Local** fills it in from the 3D cursor. If Blender's display is offset, a **Blender** row appears as well. Use it to check a point against the survey: put the 3D cursor on a grid intersection, click the target button, and compare the map coordinates with the surveyor's.
+Converts single points between coordinate systems. Type **Local** coordinates and the **Map** coordinates update, or the other way round. The target button beside **Local** fills it in from the 3D cursor. If Blender's display is offset, a **Blender** row appears as well. Use it to check a point against the survey: put the 3D cursor on a grid intersection, click the target button, and compare the map coordinates with the surveyor's. If the Blender row is showing, an offset is active: the target button sits on the **Blender** row then, so read the **Local** and **Map** rows it fills in.
+
+Check two points, not one. One point only tests the origin; a second, well away from it, also tests direction and scale. In this chapter's model:
+
+| Grid intersection | Local (x, y, z) | Map (E, N, height) |
+| --- | --- | --- |
+| A/01 | 0, 0, 0 | 456500, 5428500, 115 |
+| C/04 | 18, 12, 0 | 456518, 5428512, 115 |
+
+A wrong angle would move C/04 sideways on the map, and a wrong scale would make the distance between the two points something other than 21.6 m.
 
 ## Georeferencing in IFC2X3
 

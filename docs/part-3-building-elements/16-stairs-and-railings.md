@@ -52,12 +52,15 @@ The flight's origin is at its bottom corner, and it runs along its own X axis. R
 
 1. Open *Parametric Geometry › Stair* and click the **edit** icon.
 2. Leave **Stair Type** as **Concrete**. Set **Width** `1.2` m, **Height** `4` m, **Number of Treads** `22` and **Tread Run** `0.28` m.
-3. Check the results at the bottom of the panel: **Number of Risers** 23, **Tread Rise** 0.174 m, **Length** 6.44 m.
+3. Check the results at the bottom of the panel: **Number of Risers** 23, **Tread Rise** 0.174 m, **Length** 6.44 m. The **Length** here is calculated; it isn't the 6.4 m you may see elsewhere in the panel.
 4. Click **Finish Editing**.
 
 ![Screenshot 16-01 · ST01's parameters, with the calculated risers and length](images/16-01-stair-parameters.png){ width="612" }
 
 The flight now runs from x = 17.6 m down to x ≈ 11.1 m, with its top tread at +4.000.
+
+!!! warning "The exported tread length is wrong"
+    The going you set, 0.28 m, is what the geometry uses. But Bonsai 0.9.0post1 writes the flight's IFC `TreadLength`, and the `TreadLength` in its `Pset_StairFlightCommon`, from **Tread Depth**, the tread's thickness, so they say 0.25 m ([upstream errata, E-31](../appendices/upstream-errata.md)). Other software and schedules that read those values will be wrong. Check it after any change to the stair: select the flight and compare **Tread Run** in the Stair panel with `TreadLength` in *Object Information › Attributes*. Until it's fixed upstream, correct `TreadLength` to `0.28` in both places by hand after the last edit to the stair, because editing the stair again rewrites them.
 
 ### The Stair panel in full
 

@@ -44,7 +44,7 @@ Most BIM tools store your work in their own private format and translate it to I
 | **IFC** | The model itself: elements, types, properties, geometry, spatial structure | Every chapter |
 | **bSDD** (buildingSMART Data Dictionary) | Shared definitions of classes and properties, such as a national classification system | [Chapter 23](../part-4-data/23-classification-and-bsdd.md) |
 | **IDS** (Information Delivery Specification) | A checkable list of what a model must contain, such as "every door has a fire rating" | [Chapter 25](../part-4-data/25-ids-validation.md) |
-| **BCF** (BIM Collaboration Format) | Issues about a model: a comment, a camera view and the elements involved | [Chapter 37](../part-7-coordination/37-federation.md) |
+| **BCF** (BIM Collaboration Format) | Issues about a model: a comment, a camera view and the elements involved | [Chapter 40](../part-7-coordination/40-bcf.md) |
 
 The value of these standards is that they work between tools. A consultant can write an IDS in one program, you can check your model against it in Bonsai, and the issues can go back to them as BCF for their own software to open.
 
@@ -91,7 +91,7 @@ Everything else about an element lives in **properties**: name–value pairs gro
 
 Most building elements come from a **type**, the thing an architect would put in a schedule: wall type WT-01, door type D-A, pump model X. The individual walls, doors and pumps in the building are **occurrences** of those types.
 
-Anything defined on the type is shared by every occurrence: properties, materials, and sometimes geometry. Change the fire rating on the type and every door of that type changes.
+Anything defined on the type is shared by every occurrence: properties, materials, and sometimes geometry. Change the fire rating on the type and every door of that type changes. The exception is an occurrence that sets its own value for a property: its own value wins, and changing the type doesn't touch it ([Chapter 22](../part-4-data/22-property-sets/index.md#override-a-value-on-one-occurrence) shows how and when to do that).
 
 There are two kinds of type geometry:
 
@@ -110,7 +110,7 @@ IfcProject
             └── IfcSpace        (rooms; optional)
 ```
 
-Each element has exactly one **spatial container**, its primary location. A wall is usually contained in a storey, and a chair in a space. An element that genuinely belongs to several places, such as a column running through three storeys, still has one container but can also *reference* the others.
+An element has at most one **spatial container**, its primary location. A wall is usually contained in a storey, and a chair in a space. Some elements correctly have none: an opening takes its place from the wall it cuts, and a part of an assembly from the assembly. An element that genuinely belongs to several places, such as a column running through three storeys, still has one container but can also *reference* the others.
 
 ### Representations and contexts
 

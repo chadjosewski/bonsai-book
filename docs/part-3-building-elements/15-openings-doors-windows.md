@@ -171,6 +171,23 @@ After the first W01 and the first W02, edit their parameters. The rest follow, b
 
 ![Screenshot 15-03 · The south facade with its door and windows](images/15-03-south-facade.png){ width="625" }
 
+## Check the types' attributes
+
+The shapes are right now, but in Bonsai 0.9.0post1 the *types* aren't quite. Editing a door's or window's parameters updates the occurrence and the type's `BBIM_Door` or `BBIM_Window` property set, but not the type's own IFC attribute, which is what other software reads. Check and fix the three types before you go on:
+
+| Type | Attribute | Should be |
+| --- | --- | --- |
+| D01 | `OperationType` | `DOUBLE_DOOR_SINGLE_SWING` |
+| W01 | `PartitioningType` | `DOUBLE_PANEL_VERTICAL` |
+| W02 | `PartitioningType` | `DOUBLE_PANEL_VERTICAL` |
+
+1. Select an occurrence of the type, such as the shop door.
+2. In *Object Information › Type*, look at **Type Attributes**. If the value is `NOTDEFINED` or empty, click **Edit**, choose the value from the table, and click the tick. ([Chapter 20](../part-4-data/20-types-and-occurrences.md#the-type-panel) explains this panel.)
+3. Do the same for a W01 and a W02 window.
+4. Save, close and reopen the file, and check the three values again.
+
+The checkpoint file has these values set.
+
 ## Door and Window Edit Tools
 
 The Door and Window Tools show the type, **Add** and **Relative Level**, as you've used them. With a door or window selected, their **Edit Tools** add:
@@ -203,7 +220,7 @@ The other tools, such as Align and Aggregation, work as for walls.
 : Select the door and press ++shift+f++ (with the Door Tool active) to flip it.
 
 **The type's operation type doesn't match the door.**
-: In Bonsai 0.9.0post1, editing the door parameters updates the door you edited (`IfcDoor.OperationType`) and the type's `BBIM_Door` property set, but not the type's own `OperationType` attribute. Windows have the same issue with `PartitioningType`. The geometry is right. Part 4 shows how to edit type attributes, and the checkpoint has them corrected.
+: In Bonsai 0.9.0post1, editing the door parameters updates the door you edited (`IfcDoor.OperationType`) and the type's `BBIM_Door` property set, but not the type's own `OperationType` attribute. Windows have the same issue with `PartitioningType`. The geometry is right. Fix the types as in [Check the types' attributes](#check-the-types-attributes).
 
 **A hole without a door, or a door without a hole.**
 : Select the door, the wall, or the opening, and check *Object Information › Object* for the relationships. ++shift+o++ with both selected repairs most cases.
