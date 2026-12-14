@@ -32,6 +32,8 @@ Bonsai is distributed through Blender's official extensions platform, so install
 5. Click **Install** next to Bonsai. The download is large (over 100 MB), so give it a minute.
 6. When it finishes, Bonsai appears in your list of installed add-ons with its checkbox ticked.
 
+![Screenshot 02-08 · Before installing: the online access prompt in a fresh Blender, then the Bonsai entry with its version, size and Install button](../images/02-08-before-install.png){ width="700" }
+
 ![Screenshot 02-01 · Get Extensions with Bonsai searched and installed, and the Allow Online Access prompt](../images/02-01-bonsai-in-get-extensions.png)
 
 Close Preferences. Open the **File** menu: you should see new items such as **New IFC Project** and **Open IFC Project**. If they're there, Bonsai is installed.

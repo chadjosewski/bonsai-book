@@ -250,6 +250,8 @@ Panels and menus not shown above, with what the source says about them.
 
 --8<-- "reference/viewport-panels-and-menus.md:menu-clip-box-settings-about"
 
+![Screenshot vp-16 · Clip Box Settings open, with the clip box active and the face under the pointer highlighted as a handle](images/vp-16-clip-box-settings.png){ width="560" }
+
 ??? info "Buttons and settings"
 
     --8<-- "reference/viewport-panels-and-menus.md:menu-clip-box-settings"

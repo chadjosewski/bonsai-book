@@ -410,6 +410,8 @@ The bSDD is buildingSMART's online library of classification systems and their p
 
 Once loaded, the panel lists the dictionaries with their organisation and status; you tick the ones to use. The selected one shows its language and version, with **Open bSDD In Browser**. The ticked dictionaries are what **All Active bSDDs** searches on the Object Information tab, when [classifying an element](object-information.md#classification-references) or adding properties.
 
+![Screenshot po-16b · Loaded: Raumnutzungsarten nach DIN 277-2 2024.0.1 ticked and selected](images/po-16b-bsdd-loaded.png){ width="600" }
+
 ??? info "Buttons and settings"
 
     --8<-- "reference/project-overview.md:project-overview-project-setup-buildingsmart-data-dictionary"
