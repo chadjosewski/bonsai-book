@@ -97,6 +97,8 @@ You get a lot for free: cut walls filled black, the grid with bubbles at both en
     2. Click **Add Search Group**, then **Add Filter** with **Class** selected, and type `IfcCovering`.
     3. Click **Save Exclude Filter**, then **Create Drawing** again.
 
+    ![Screenshot 26-07 · The first plan without the swing, the exclude filter, and the plan created again](../images/26-07-exclude-coverings.png){ width="900" }
+
     The filter uses the search syntax from [Chapter 24](../../part-4-data/24-bulk-editing.md#selector-queries), so it can exclude anything a search can find.
 
 ## Add the other views

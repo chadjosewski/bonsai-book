@@ -313,6 +313,8 @@ The task's **Outputs** are the four Level 1 walls Chapter 33 assigned: that's wh
 5. Click **Re-calculate Schedule** to move the dates ([Chapter 33](index.md#calculate-the-dates)). A40 now finishes a week earlier, and so does everything after it on the critical path.
 6. Check both dates in A40's *Task Time*: **ScheduleFinish** and **EarlyFinish** should both read 9 April 2027, and A100's both 28 May 2027. If only **EarlyFinish** has moved (and **ScheduleFinish** still says 16 April), the duration wasn't committed in step 4: do it, then recalculate again.
 
+![Screenshot 33-1-05 · A40 before and after committing its 5-day duration and re-calculating, and the downstream A100](../images/33-1-05-dates-after-commit.png){ width="900" }
+
 A working day is 8 hours unless the schedule's `Pset_WorkControlCommon.WorkDayDuration` says otherwise.
 
 ## Fix a figure

@@ -115,6 +115,8 @@ A schedule is a snapshot of the model at export time. After the model changes:
 
 Run **Perform Quantity Take-off** first if any spaces changed, so their areas are current.
 
+![Screenshot 30-04 · Deleting the eight windows: a preserved .xlsx keeps nine rows, a fresh export has one, and the rebuilt schedule lists the door only](images/30-04-refresh-after-deletion.png){ width="900" }
+
 ## The schedule panels in full
 
 ### Spreadsheet Import/Export

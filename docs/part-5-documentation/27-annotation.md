@@ -91,6 +91,8 @@ The stair arrow shows the direction of travel. The quick way is to select the st
 
 Bonsai draws the arrow with *UP* at its start.
 
+![Screenshot 27-05 · The arrow assigned to the flight, and the plan created from the reopened file](images/27-05-stair-arrow-assigned.png){ width="900" }
+
 ## Dimension the plan
 
 1. Choose **Dimension** and click **Add**. Bonsai creates a two-point dimension and puts you straight into edit mode.
