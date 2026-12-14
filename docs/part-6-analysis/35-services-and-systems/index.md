@@ -63,6 +63,8 @@ Real ducts don't mitre. Select both segments and press ++shift+y++ (**Add Fittin
 | Bend | 90°, 400 × 200 |
 | South run | 5.50 m |
 
+Check that the bend really fits. Look at it from above: its two ends should meet the ends of the runs face to face, with no gap and no overlap, the east run ending at x = 14.50 and the bend picking up there, the south run starting at y = 8.50. *Connected* in the Ports panel isn't proof on its own: two ports can be connected however far apart they are. With **Show Ports** on (below), the bend's ports should sit exactly on the runs' ports, at (14.50, 9.00) and (15.00, 8.50). If they don't, undo the bend (++ctrl+z++), check that the two runs meet at the corner, and add it again.
+
 The Duct Tool has more for editing a run: **Extend** (++shift+e++) to the 3D cursor, **Add Transition** between two sizes, **Add Bend**, and **Add Obstruction** for a cap.
 
 ## Put the run in a system
@@ -162,7 +164,7 @@ Each listed element has an **X** to unassign it and an arrow to select it.
 
 ## Checkpoint
 
-[`35-services.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/35-services.ifc): everything from Chapter 34, with the DU-400x200 duct type, two duct segments and a bend on Level 1, the SA-01 Supply air system, and flow directions from the east run onwards.
+[`35-services.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/35-services.ifc): everything from Chapter 34, with the DU-400x200 duct type in galvanised steel, two duct segments and a bend on Level 1, their ports meeting, the SA-01 Supply air system, and flow directions from the east run onwards.
 
 ## Next
 

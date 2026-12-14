@@ -93,6 +93,15 @@ Repeat **Add Flooring From Walls** for Level 1 and Level 2, with the matching st
 
 The Level 1 covering doesn't know about the stairwell, so it covers the hole. Cut it the same way as the slab in [Chapter 16](16-stairs-and-railings.md#cut-the-stairwell): a cube at the stairwell (location `14.33`, `11.06`, `4.04`; dimensions `6.66`, `1.2`, `0.3`), then select the Level 1 covering and the cube and press ++shift+o++.
 
+Now the stair and the finishes meet. In section, along the flight:
+
+| Where | Structure | Finish | Stair |
+| --- | --- | --- | --- |
+| Foot of the stair | Ground slab top ±0.000 | Floor finish top +0.080 | Bottom of the first riser +0.080 |
+| Head of the stair | Level 1 slab top +4.000, edge at x = 11.0 | Floor finish top +4.080, cut back to x = 11.0 | Top step +4.080, ending at x = 11.0 |
+
+So you step off the stair onto the finish at the same level at both ends, with no gap at the stairwell's edge. The concrete flight's sloping underside starts below the foot, about 0.17 m down into the ground slab: that's deliberate, the flight bearing on the slab, and the two overlap only in the model. If you changed the stair in [Chapter 16](16-stairs-and-railings.md), check both ends again: the first and last risers should be the same height as the others.
+
 ## Add the roof build-up
 
 The roof build-up covers the whole roof, edge to edge. Trace it like a slab:

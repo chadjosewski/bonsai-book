@@ -44,7 +44,7 @@ The stair runs along the inside of the north wall, between grids 03 and 04. It s
 
 1. Check that the default container is **Ground Floor**, and that **ST01** is the active type.
 2. Press ++shift+a++ over the Viewport and click on the ground-floor slab, anywhere near grid C/04. Bonsai places a short default flight.
-3. With the flight selected, open *Geometry and Materials › Placement* and set **X** `17.6`, **Y** `11.66`, **Z** `0`, and **Rotation Z** `180`.
+3. With the flight selected, open *Geometry and Materials › Placement* and set **X** `17.44`, **Y** `11.66`, **Z** `0.08`, and **Rotation Z** `180`. **Z** is 80 mm because the stair rises between *finished* floors: from the ground floor finish at +0.080 to the Level 1 finish at +4.080, both of which you'll add in [Chapter 17](17-coverings-and-finishes.md). Measured that way, every riser is the same height. **X** puts the top step exactly at the edge of the stairwell, at x = 11.0, and leaves 0.22 m between the foot of the stair and the east wall.
 
 The flight's origin is at its bottom corner, and it runs along its own X axis. Rotating it 180° turns it to run westwards, with the inside of the north wall along its side.
 
@@ -57,7 +57,7 @@ The flight's origin is at its bottom corner, and it runs along its own X axis. R
 
 ![Screenshot 16-01 · ST01's parameters, with the calculated risers and length](images/16-01-stair-parameters.png){ width="612" }
 
-The flight now runs from x = 17.6 m down to x ≈ 11.1 m, with its top tread at +4.000.
+The flight now runs from x = 17.44 m down to x = 11.0 m, the edge of the stairwell, with its top step at +4.080, level with the Level 1 finish. Its 23 risers are equal, 174 mm each, counting from finished floor to finished floor.
 
 !!! warning "The exported tread length is wrong"
     The going you set, 0.28 m, is what the geometry uses. But Bonsai 0.9.0post1 writes the flight's IFC `TreadLength`, and the `TreadLength` in its `Pset_StairFlightCommon`, from **Tread Depth**, the tread's thickness, so they say 0.25 m ([upstream errata, E-31](../appendices/upstream-errata.md)). Other software and schedules that read those values will be wrong. Check it after any change to the stair: select the flight and compare **Tread Run** in the Stair panel with `TreadLength` in *Object Information › Attributes*. Until it's fixed upstream, correct `TreadLength` to `0.28` in both places by hand after the last edit to the stair, because editing the stair again rewrites them.
@@ -180,7 +180,7 @@ A ramp with landings is built like a stair with landings: several flights and `L
 
 ## Checkpoint
 
-[`16-stair.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/16-stair.ifc): everything from Chapter 15 plus stair flight ST01 (23 risers of 174 mm, 280 mm going, 1.2 m wide) from the ground floor to Level 1, a stairwell opening in the Level 1 slab, and railing RL01 along its edge.
+[`16-stair.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/16-stair.ifc): everything from Chapter 15 plus stair flight ST01 (23 risers of 174 mm, 280 mm going, 1.2 m wide) from the ground floor finish to the Level 1 finish, placed at (17.44, 11.66, 0.08), with `TreadLength` corrected to 0.28, a stairwell opening in the Level 1 slab, and railing RL01 along its edge.
 
 The stair from Level 1 to Level 2 is left for you to add the same way: its height is 3.2 m.
 

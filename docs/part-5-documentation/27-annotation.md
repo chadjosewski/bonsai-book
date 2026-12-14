@@ -84,10 +84,10 @@ The tag reads its own element's type, so selecting all three and copying the lit
 The stair arrow shows the direction of travel. The quick way is to select the stair flight and **Bulk Tag** with **Stair Arrow**. In 0.9.0post1 that stops with an error (see [errata](../appendices/upstream-errata.md) E-9), so add it by hand:
 
 1. Choose **Stair Arrow** and click **Add** with nothing selected.
-2. Move its two points to run along the flight, from the bottom step to the top. On the reference stair that's from X 17.3 to X 11.4, at Y 11.06.
+2. Move its two points to run along the flight, from the bottom step to the top. On the reference stair that's from X 17.3 to X 11.8, at Y 11.06.
 3. Press ++tab++ to leave Edit Mode. Select the stair flight first, then ++shift++-click the arrow, so the arrow is selected last and *active*. The **Product Assignments** panel only shows for an annotation that's active.
 4. In *Object Information › Product Assignments*, click the **pencil**, then **Assign Selected Object As Product**. The panel now names the flight.
-5. Save, reopen the file, select the arrow and check that **Product Assignments** still names the flight, and that the arrow still runs west over the flight, from X 17.3 to X 11.4.
+5. Save, reopen the file, select the arrow and check that **Product Assignments** still names the flight, and that the arrow still runs west over the flight, from X 17.3 to X 11.8.
 
 Bonsai draws the arrow with *UP* at its start.
 
