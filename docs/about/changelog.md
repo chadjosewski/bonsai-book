@@ -7,6 +7,16 @@ hide:
 
 What changed in each update of this edition, newest first.
 
+## 2026-12-14: The rest of the release 1.4 review
+
+All 59 findings of the review are addressed. The larger changes:
+
+- **The reference model.** The stair now rises between the finished floors, +0.080 to +4.080, and its top step meets the stairwell edge ([Chapter 16](../part-3-building-elements/16-stairs-and-railings.md)); its `TreadLength` is the 0.28 m going, and Bonsai's export of the tread thickness there is upstream erratum E-31. The stair arrow runs west down the flight ([Chapter 27](../part-5-documentation/27-annotation.md)). The duct bend was mirrored, its ports 0.8 m apart; it now fits, and the ducts are galvanised steel ([Chapter 35](../part-6-analysis/35-services-and-systems/index.md)). The checkpoints were corrected in place, so GlobalIds and entity numbers are unchanged. `06-first-project.ifc` is now in the repository.
+- **Steps that could lose work or data:** recovering an IFC ([Chapter 6](../part-1-foundations/06-first-project.md#dont-lose-your-work)), moving a populated storey ([Chapter 8](../part-2-project-setup/08-spatial-structure/index.md#what-a-storeys-elevation-means)), Unjoin ([12.1](../part-3-building-elements/12-walls/1-wall-connections.md)), spreadsheet import and *Preserve Existing* ([Chapter 30](../part-5-documentation/30-schedules.md)), refreshing a CSV cost schedule ([Chapter 32](../part-6-analysis/32-cost-schedules.md)), reimporting a programme and resetting 4D ([Chapter 33](../part-6-analysis/33-work-schedules-4d/index.md)), and saving Brick relations ([36.1](../part-6-analysis/36-facility-management/1-brick.md)).
+- **Results that looked better than they were:** IDS specifications that pass with nothing to check ([Chapter 25](../part-4-data/25-ids-validation.md)), unticked booleans that aren't *false* ([Chapter 22](../part-4-data/22-property-sets/index.md)), a COBie export with references that don't resolve ([Chapter 36](../part-6-analysis/36-facility-management/index.md)), a noon shadow taken for all-day shade ([35.1](../part-6-analysis/35-services-and-systems/1-solar-access.md)), and a Radiance run taken for a measurement ([46.1](../part-8-extending/46-visualization-in-cycles/1-radiance.md)).
+- **Ten new diagrams**, among them a section through the stair, what Unjoin disconnects, and the Git history of [Chapter 45](../part-8-extending/45-git-and-revisions.md).
+- **Checks:** the site build now checks every link to the reference files and pins it to the published commit, and checks the version banners; `check_checkpoints.py` fails on a missing checkpoint and compares known issues by signature ([Chapter 47](../part-8-extending/47-automating-the-book.md)). [This edition](edition.md#what-tested-means) now says what *tested* means.
+
 ## 2026-12-13: Fixes from the release 1.4 review
 
 - [7.1 Project metadata](../part-2-project-setup/07-schemas-units-templates/1-project-metadata.md) no longer suggests removing users to fix the recorded author: that deletes the owner history of everything they made. The actor exercise now finishes by assigning the actor to an element.
