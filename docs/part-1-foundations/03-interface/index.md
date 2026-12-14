@@ -10,6 +10,9 @@ This chapter is a map of the screen. It names every part of the interface that B
 
 You don't need to memorise it. Read it once, then come back when you're lost.
 
+!!! tip "Every tool and button"
+    This chapter is the overview. For every panel, tool, button and setting in the interface, with a screenshot of each, see the [Reference](../../reference/index.md) at the back of the book.
+
 ## Five areas
 
 With Bonsai installed, Blender's screen has five main areas:
@@ -441,5 +444,7 @@ The Topbar and Status Bar can't be customised. If a layout works well for you, k
     Blender's hotkeys are **context-sensitive**. A key does different things depending on which area the mouse pointer is over. ++numpad-7++ over the 3D Viewport switches to top view. Over a text field it types 7. Over the Outliner it does something else entirely. Before pressing a hotkey, check where your pointer is. Unless this book says otherwise, hotkeys assume the pointer is over the 3D Viewport.
 
 Bonsai replaces several of Blender's standard hotkeys with IFC-aware versions, so that duplicating or deleting an element also updates the IFC data properly. The full list is in the [hotkeys appendix](../../appendices/hotkeys.md), and [Chapter 4](../04-blender-for-cad-users.md) explains why it matters.
+
+For a guide to every tool and button in the interface, see the [Reference](../../reference/index.md) at the back of the book.
 
 Next: [3.1 Snapping and viewport aids](1-snapping-and-viewport-aids.md), then [Blender essentials for CAD users](../04-blender-for-cad-users.md).
