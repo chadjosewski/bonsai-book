@@ -72,7 +72,7 @@ Bonsai 0.9.0post1 ships 38 recipes. Here is every one, grouped by what it's for,
 | AssignConstituentFractions | Sets each material constituent's fraction from its width | — |
 | ExtractPropertiesToSQLite | Writes properties and relationships to an SQLite database, as simple key–value pairs | — |
 | Ifc2Sql | Converts the whole model to SQLite or MySQL | **Sql Type**, server details for MySQL, and options for the full schema, inverses, property sets and geometry |
-| PurgeData | Strips the model to bare geometry: properties, quantities, materials, styles, types, classifications, documents, groups, systems, owner data and header metadata all go. For confidentiality or resets, not for tidying | — |
+| PurgeData | Removes properties, quantities, materials, styles, types, classifications, documents, groups and systems, leaving mainly geometry. It keeps people, organisations and owner history, georeferencing, GlobalIds, cost and work schedules, and the file header (see [Chapter 38](../part-7-coordination/38-merging-and-patching.md)). For resets, or as a first pass on a copy before you check it by hand; not, on its own, for confidentiality | — |
 
 **Schema and units**
 
@@ -98,6 +98,9 @@ Each recipe's description, with its arguments, is the tooltip on the **Recipes**
 ### From Bonsai
 
 *Quality and Coordination › Quality Control › Patch*, as in [Chapter 38](../part-7-coordination/38-merging-and-patching.md#the-patch-panel): choose a recipe, an input and an output file, fill in its arguments, and click **Execute IFCPatch**.
+
+!!! danger "Give the output its own name"
+    In Bonsai, as on the command line, an empty output writes the result over the input file. Check the output box holds a new file name before you click **Execute IFCPatch**.
 
 **Preset** saves the arguments you've filled in under a name, per recipe, so a query you use every week is one click away.
 

@@ -302,14 +302,20 @@ For an IFC4 file, owner history is optional and Bonsai records none until there'
 
 ## Actors
 
-An actor gives a person, organisation or user a role on the project that elements can point to: *the client*, *the facilities manager*, *the tenant of unit 2*. Chapter 36 uses one for the facilities contact.
+An actor gives a person, organisation or user a role on the project that elements can point to: *the client*, *the facilities manager*, *the tenant of unit 2*. (A COBie contact, such as the facilities contact in Chapter 36, is a different record: a user, not an actor.)
 
 1. In *Actors*, choose **Actor** and **Organisation**, pick *KMU-IMMO*, and click **+**.
 2. Click its pencil and set **Name** to *Client*.
 
 ![Screenshot 07-1-05 · The client as an actor](../images/07-1-05-actors.png){ width="610" }
 
-To say who is responsible for an element, select it and assign the actor in *Object Information › Misc › Actor*. The other class, **Occupant**, is an actor who occupies a space, such as a tenant or an owner-occupier, with a predefined type to say which.
+To say who is responsible for an element, assign the actor to it. Try it on a copy of the file:
+
+3. Select *My Building* in the Outliner.
+4. In *Object Information › Misc › Actor*, choose *Client* and click **+** (**Assign Actor**). The client appears in the panel's list.
+5. Save, reopen the file and select the building again: the assignment is still there. **X** beside it removes it.
+
+The other class, **Occupant**, is an actor who occupies a space, such as a tenant or an owner-occupier, with a predefined type to say which.
 
 ## Applications
 
@@ -319,10 +325,10 @@ To say who is responsible for an element, select it and assign the actor in *Obj
 
 **Elements have no owner history.** It's an IFC4 file with no user. Add one.
 
-**The wrong person is recorded as the author.** The first user in the file is always used ([E-29](../../appendices/upstream-errata.md)). Remove the users and add the right one first.
+**The wrong person is recorded as the author.** The first user in the file is always used ([E-29](../../appendices/upstream-errata.md)). Don't remove users to fix it: removing a user also deletes every owner history that names it, so the elements lose their record of who created and changed them, and an IFC2X3 file, where owner history is mandatory, then fails validation. In a new file, add the right user first, before you model anything. In an existing model, work on a copy: add the right user, make one test edit, and check which user its owner history records. Adding a user doesn't change earlier records.
 
 **Validation reports an owner history whose application isn't an `IfcApplication`.** The stale application ID ([E-28](../../appendices/upstream-errata.md)). Fix the file with a short script that points each such owner history at the Bonsai application, or redo the changes after restarting Blender.
 
-**A person or organisation can't be removed.** Something refers to it: a user, an actor or an application. Remove that first.
+**A person or organisation can't be removed.** Something refers to it: a user, an actor or an application. Remove that first, but keep the warning above in mind: removing a user also deletes the owner histories that name it.
 
 Next: [Chapter 8](../08-spatial-structure/index.md) builds the spatial structure: the site, the building and four storeys.

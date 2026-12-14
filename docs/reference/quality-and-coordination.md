@@ -133,7 +133,7 @@ Runs an IfcPatch recipe: a script that changes a whole file at once, such as ext
 | 1 | **Recipes** | The recipe. **ExtractElements** saves the elements a query finds as a new file |
 | 2 | Search | Finds a recipe by name |
 | 3 | **Load from Memory** | Runs on the open model. Off, an **IFC Patch Input IFC** field appears |
-| 4 | **IFC Patch Output IFC** | Where the result goes, with a folder to pick it |
+| 4 | **IFC Patch Output IFC** | Where the result goes, with a folder to pick it. **Left empty, the result overwrites the input file**: always give a new name |
 | 5 | **Preset** | Saved settings for this recipe |
 | 6 | + and − | Save the current settings as a preset, or remove the active one |
 | 7 | **Query** | This recipe's own setting: which elements to keep, as a selector query such as `IfcWall` |
@@ -149,7 +149,7 @@ Runs an IfcPatch recipe: a script that changes a whole file at once, such as ext
 | 2 | Search | Finds one by name |
 | 3 | **Load from Memory** | Off: the recipe reads a file on disk, |
 | 4 | **IFC Patch Input IFC** | this one |
-| 5 | **IFC Patch Output IFC** | Where the result goes. Not shown for recipes that only report |
+| 5 | **IFC Patch Output IFC** | Where the result goes. Not shown for recipes that only report. **Left empty, the result overwrites the input file**: always give a new name |
 | 6 | **Preset** | Saved settings for this recipe |
 | 7 | + and − | Save the current settings as a preset, or remove the active one |
 | 8 | Recipe settings | The recipe's own arguments: here **Filepaths**, the files to merge in |

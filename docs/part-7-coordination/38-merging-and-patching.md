@@ -16,9 +16,12 @@ A recipe takes an input IFC and some arguments, and writes an output IFC. It's a
 | **Optimise** | Removes duplicate geometry, styles and other repeated data | Files that have grown through editing |
 | **OffsetObjectPlacements**, **SetFalseOrigin**, **ResetAbsoluteCoordinates** | Move a model's coordinates | Models delivered in the wrong place, or with huge coordinates |
 | **MergeDuplicateTypes**, **MergeStyles** | Clean up duplicated types and styles | Models from other software |
-| **PurgeData** | Strips everything but geometry: properties, materials, types, classifications, owner data | Sharing geometry without the data, for confidentiality |
+| **PurgeData** | Removes properties, materials, types and classifications, leaving mainly geometry. It doesn't remove everything: see the warning below | A lighter copy for viewing. Not, on its own, a way to make a model safe to share |
 | **Migrate** | Convert between IFC versions | Delivering IFC2X3 ([Chapter 41](41-interoperability/index.md)) |
 | **Fix…** recipes | Repair known faults from specific software | Revit and Archicad exports |
+
+!!! danger "PurgeData doesn't make a model confidential"
+    Run on the reference model, PurgeData removed the property sets and materials but kept the people and organisations, the owner history, the map coordinates, the GlobalIds, all 13 cost items and the 11 construction tasks, and the author and organisation in the file header. If you're sharing a model to keep information back, treat PurgeData as a first pass on a copy. Then open the output and check the header, the stakeholders, the georeferencing, the cost and work schedules and any remaining text before you send it, and validate it.
 
 The full list, with each recipe's arguments, is in the recipe dropdown and the [IfcPatch documentation](https://docs.ifcopenshell.org/ifcpatch.html).
 
@@ -26,8 +29,8 @@ The full list, with each recipe's arguments, is in the recipe dropdown and the [
 
 Before you send a model anywhere, or combine it with others, make sure it's valid. If you're starting here, open [`37-federated.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/37-federated.ifc).
 
-1. Open **Quality and Coordination › Debug** and click the tick icon (**Validate IFC File**).
-2. Bonsai checks the model against the IFC schema and its rules, and reports *Check validation results in the system console*. Open it with **Window › Toggle System Console**.
+1. Open **Quality and Coordination › Quality Control › Debug** and click the tick icon (**Validate IFC File**).
+2. Bonsai checks the model open in Bonsai against the IFC schema and its rules, and reports *Check validation results in the system console*. On Windows, open it with **Window › Toggle System Console**. On macOS and Linux, the results go to the terminal Blender was started from, so start Blender from a terminal to see them.
 
 The reference model has 25 errors:
 
@@ -38,7 +41,7 @@ The reference model has 25 errors:
 
 Both are easy to fix inside Bonsai:
 
-1. In **Quality and Coordination › Purge Data**, click **Purge Unused Representations**. Bonsai reports *24 representations were purged*.
+1. In **Quality and Coordination › Quality Control › Purge Data**, click **Purge Unused Representations**. Bonsai reports *24 representations were purged*.
 2. Select the type `IfcRailingType/RL01` in the Outliner's `IfcTypeProduct` collection. In *Object Information › Object › Attributes*, set **ElementType** to `Balustrade`.
 3. Validate again: *No validation issues found*.
 
@@ -46,13 +49,13 @@ Save as `38-validated.ifc`. Patching starts from here.
 
 ## The Debug panel in full
 
-*Quality and Coordination › Debug* collects tools for checking files and finding faults. Most are for troubleshooting, but a few are useful every day.
+*Quality and Coordination › Quality Control › Debug* collects tools for checking files and finding faults. Most are for troubleshooting, but a few are useful every day.
 
 **Files and validation**
 
 | Control | What it does |
 | --- | --- |
-| File path, tick and folder | **Validate IFC File**: checks the open model, or the file in the box, against the schema and its rules. Results go to the system console |
+| File path, tick and folder | **Validate IFC File**: checks the model open in Bonsai against the schema and its rules, whatever the box says. To check another file, such as a patch result, open it first and check the title bar shows its name. Results go to the system console |
 | EXPRESS path, import and folder | **Parse Express**: loads a custom IFC schema from an EXPRESS file. For schema developers |
 | Package name and **Pip Install** | Installs a Python package from PyPI into Blender, such as `scikit-learn` for Smart Clash Manager |
 | **Validate IFC Assets** | Checks Bonsai's own conventions: profiles, materials and styles should have unique names |
@@ -80,7 +83,7 @@ Save as `38-validated.ifc`. Patching starts from here.
 
 ## The Patch panel
 
-Open **Quality and Coordination › Patch**:
+Open **Quality and Coordination › Quality Control › Patch**:
 
 ![Screenshot 38-01 · The Patch panel, set up to merge the services model into the architectural one](images/38-01-patch-merge.png)
 
@@ -89,11 +92,14 @@ Open **Quality and Coordination › Patch**:
 | **Recipes** | The recipe to run |
 | **Load from Memory** | Use the model open in Bonsai as the input, instead of a file |
 | **IFC Patch Input IFC** | The input file, when not loading from memory |
-| **IFC Patch Output IFC** | Where to write the result |
+| **IFC Patch Output IFC** | Where to write the result. **If you leave it empty, the result overwrites the input file** |
 | **Preset** | Save and reuse a recipe's settings |
 | Recipe arguments | Below the preset: one field per argument |
 
 Every result in this chapter goes to a new file in a `patches/` folder.
+
+!!! danger "Give every patch its own output file"
+    Before you click **Execute IFCPatch**, check that the output box holds a new file name, different from the input. If it's empty, Bonsai writes the result over the input file, and a recipe that removes data, such as PurgeData, then removes it from your only copy. Work on a copy of the input, and open the result on its own afterwards to check it, and to check the input is unchanged.
 
 !!! danger "Load from Memory can change your open model"
     With **Load from Memory**, the recipe works on the model you have open. Recipes that build a new file, such as ExtractElements, leave it alone. Recipes that edit their input, such as MergeProjects, change your open model too, but Bonsai doesn't show the change in the Viewport, and saving would write it. Run those on files, not from memory. If it happens, reopen the model without saving. Listed as [E-16](../appendices/upstream-errata.md).
@@ -116,7 +122,9 @@ Some recipients want one file. Merge the consultant's model into yours:
 2. Set the input to `38-validated.ifc`, **Filepaths** to `disciplines/kmu-mep.ifc`, and the output to `patches/kmu-merged.ifc`.
 3. Click **Execute IFCPatch**.
 
-The result has everything from both models in one project. Now validate it, as above. Both inputs were valid, but the merge has six errors:
+The result has everything from both models in one project, including the services elements themselves. It also keeps the link to `disciplines/kmu-mep.ifc` from Chapter 37, which is now redundant: open with the link loaded, the services would show twice. And because the merged file is in `patches/`, the link's relative path now points to `patches/disciplines/kmu-mep.ifc`, which doesn't exist. Open `patches/kmu-merged.ifc`, remove the link in *Project Overview › Project Setup › Links* with **Unlink IFC**, and save.
+
+Now validate it, as above, with the merged file open. Both inputs were valid, but the merge has six errors:
 
 - **Four duplicate GlobalIds**: the site, the building and two storeys exist twice. The consultant's model was made from the architect's, so it reused their GlobalIds, and MergeProjects merges *projects* but not their spatial structures. The merged file has two sites, two buildings and six storeys.
 - **Two duplicate applications**: both models were written by Bonsai, and IFC allows each application to appear once.

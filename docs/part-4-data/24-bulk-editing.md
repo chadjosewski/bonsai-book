@@ -33,7 +33,7 @@ Find the one wall with REI 120:
 
 ![Screenshot 24-01 · A search group: walls whose FireRating is REI 120](images/24-01-search.png){ width="610" }
 
-One wall, `EW-340.003`, is selected. Search *adds* to the current selection, so deselect everything first (++alt+a++ in the Viewport) when you want only the results.
+One wall is selected: the south wall you gave REI 120 in the property sets chapter. (If the Outliner shows it as `EW-340.003`, the `.003` is Blender's suffix for objects with the same name; its IFC **Name** is `EW-340`, like the other eleven.) Search *adds* to the current selection, so deselect everything first (++alt+a++ in the Viewport) when you want only the results.
 
 The **funnel** icon next to **Add Search Group** shows the query the group builds, in selector syntax, and lets you edit it as text. Each extra search group is an alternative: elements matching *any* group are selected.
 
@@ -133,7 +133,7 @@ Each search group is a box. Its drop-down picks the kind of filter that **Add Fi
 | Filter | Row | Example |
 | --- | --- | --- |
 | **Class** | A class name | `IfcWall` |
-| **Attribute** | An attribute name and a value | `Name`, `EW-340.003` |
+| **Attribute** | An attribute name and a value | `Name`, `EW-340` |
 | **Property** | A property set, a property, a comparison and a value | `Pset_WallCommon`, `FireRating`, *equal to*, `REI 120` |
 | **Material** | A material name | `Reinforced concrete` |
 | **Classification** | A classification code or name | `EF_25_10` |
@@ -197,7 +197,7 @@ For an enumerated property, **Add Enum** adds a choice below the row, with a tic
 : The keys come from the active element. Select an element that has the property you want and look again, or choose **Custom Query** and type the key yourself.
 
 **Bulk-edited values have the wrong data type.**
-: Check the measure type on each row (see the warning above). To fix it, remove the set with **Bulk Remove Psets** and apply again.
+: Check the measure type on each row (see the warning above). To fix a property with the wrong type, select only the elements that have it, add a row for **that property alone** with the right measure type, and click **Apply Changes**: the property is rewritten and the set's other properties are kept. Don't remove the whole set with **Bulk Remove Psets** to start again: that also deletes the properties you didn't bulk-edit, such as **Warranty**, and applying again doesn't bring them back. Before you save, check that an element you corrected still has its other values.
 
 ## Checkpoint
 

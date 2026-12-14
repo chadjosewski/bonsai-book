@@ -7,6 +7,12 @@ hide:
 
 What changed in each update of this edition, newest first.
 
+## 2026-12-13: Fixes from the release 1.4 review
+
+- [7.1 Project metadata](../part-2-project-setup/07-schemas-units-templates/1-project-metadata.md) no longer suggests removing users to fix the recorded author: that deletes the owner history of everything they made. The actor exercise now finishes by assigning the actor to an element.
+- [Bulk editing](../part-4-data/24-bulk-editing.md) fixes a wrong data type by rewriting the one property, instead of removing the whole set, which also lost **Warranty**. The exercise wall is identified by its position and GlobalId, not by Blender's `.003` suffix, here and in [Chapter 22](../part-4-data/22-property-sets/index.md).
+- [Merging and patching](../part-7-coordination/38-merging-and-patching.md): PurgeData doesn't make a model confidential, and an empty patch output overwrites the input; both now have warnings, also in [Chapter 44](../part-8-extending/44-ifcpatch-recipes.md) and the [Reference](../reference/quality-and-coordination.md#patch). **Validate IFC File** checks the open model only, the console differs on macOS and Linux, and the merged model drops its redundant link to the services model.
+
 ## 2026-12-13: Release 1.4, one Reference
 
 - *Studio in full* and the generated *Reference* covered the same panels twice. They're now one [Reference](../reference/index.md): for each panel, its path and the chapters that teach it, then the screenshots with numbered callouts, then a folded **Buttons and settings** box with every tooltip, choice and operator from Bonsai's source. Panels Studio in full didn't describe have entries of their own. Bonsai's preferences and the operator index are in the Reference too.

@@ -89,7 +89,7 @@ The stair and railing types already have `Pset_StairFlightCommon` and `Pset_Rail
 
 ## Override a value on one occurrence
 
-Say the fire engineer asks for REI 120 on one external wall, the one nearest the neighbouring building, instead of the type's REI 90. For this exercise the reference project uses `EW-340.003`.
+Say the fire engineer asks for REI 120 on one external wall, the one nearest the neighbouring building, instead of the type's REI 90. For this exercise the reference project uses the south wall of the ground floor, along grid A at Y = 0 (in the supplied files its GlobalId is `0KeXedU8rBXxmHtMKfZM9v`). The Outliner may show it as `EW-340.003`: the `.003` is the suffix Blender adds to tell objects of the same name apart, and it changes between sessions. In the IFC, all twelve external walls are named `EW-340`, so select the wall by where it is, not by that suffix.
 
 1. Select that wall. In its **Property Sets** sub-panel, choose `Pset_WallCommon` and click **+**.
 2. Fill in **FireRating** only: REI 120. Leave everything else empty.
@@ -97,7 +97,7 @@ Say the fire engineer asks for REI 120 on one external wall, the one nearest the
 
 The wall now shows `Pset_WallCommon` twice: its own copy under **Occurrence Properties**, with one value, and the type's under **Inherited Type Properties**, with five. Any program reading the wall gets REI 120 for **FireRating** and the type's values for the rest.
 
-![Screenshot 22-03 · EW-340.003 overrides FireRating and keeps the type's other values](../images/22-03-occurrence-override.png){ width="610" }
+![Screenshot 22-03 · The south wall overrides FireRating and keeps the type's other values](../images/22-03-occurrence-override.png){ width="610" }
 
 !!! warning "Only fill in what's different"
     If you fill in all five properties on the occurrence, they'll stay fixed even when someone later updates the type. Copy only the values that genuinely differ.
@@ -106,7 +106,7 @@ The wall now shows `Pset_WallCommon` twice: its own copy under **Occurrence Prop
 
 The office wants handover data that no standard set covers: a cost group, a supplier and a warranty period. That's a custom set.
 
-1. Select `EW-340.003` again. In the **Property Sets** drop-down choose **Custom Pset** and click **+**.
+1. Select the same wall again. In the **Property Sets** drop-down choose **Custom Pset** and click **+**.
 2. An empty set called `My_Data` opens for editing. Rename it `KMU_Handover` in the box in its header.
 3. At the bottom of the set are a name box and a value box. Type **CostGroup** and **331**, then click **+** to add the property. Add **Supplier** with **TBC** and **Warranty** with **5** the same way.
 4. Save.
@@ -151,7 +151,7 @@ Select another external wall. Its **Property Sets** drop-down now lists `KMU_Han
 
 Fill in 331, TBC and 5, and save. **CostGroup** is now text, whatever you type.
 
-Now fix the first wall. Select `EW-340.003`, remove its hand-built `KMU_Handover` with the **cross** in the set's header, and add it again from the template. Every `KMU_Handover` in the model now has the same names and data types, which is what [Chapter 25](../25-ids-validation.md) will check automatically.
+Now fix the first wall. Select it, note its three values, remove its hand-built `KMU_Handover` with the **cross** in the set's header, add it again from the template and fill in the same three values: 331, TBC and 5. Removing a set removes every value in it, so this is only safe on a set you've just made and can retype. Every `KMU_Handover` in the model now has the same names and data types, which is what [Chapter 25](../25-ids-validation.md) will check automatically.
 
 !!! tip "Save an existing set as a template"
     A set with no template shows a **Save Pset As Template** icon in its header. Once a template file exists, that's a quicker way to start: it copies the set's properties into the file, and you only have to correct the data types.
@@ -266,7 +266,7 @@ The *Quantity Sets* panel sits just below *Property Sets*. It has the same searc
 
 ## Checkpoint
 
-[`22-psets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/22-psets.ifc): everything from Chapter 21 plus standard property sets on every wall, slab, column, beam, door and window type; the REI 120 override on `EW-340.003`; and `KMU_Handover`, from the template, on two walls. The template file is [`project/templates/kmu-psets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/templates/kmu-psets.ifc).
+[`22-psets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/22-psets.ifc): everything from Chapter 21 plus standard property sets on every wall, slab, column, beam, door and window type; the REI 120 override on the south ground-floor wall; and `KMU_Handover`, from the template, on two walls. The template file is [`project/templates/kmu-psets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/templates/kmu-psets.ifc).
 
 ## Next
 
