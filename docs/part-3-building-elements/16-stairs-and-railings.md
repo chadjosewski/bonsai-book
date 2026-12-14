@@ -52,7 +52,7 @@ The flight's origin is at its bottom corner, and it runs along its own X axis. R
 
 1. Open *Parametric Geometry › Stair* and click the **edit** icon.
 2. Leave **Stair Type** as **Concrete**. Set **Width** `1.2` m, **Height** `4` m, **Number of Treads** `22` and **Tread Run** `0.28` m.
-3. Check the results at the bottom of the panel: **Number of Risers** 23, **Tread Rise** 0.174 m, **Length** 6.44 m. The **Length** here is calculated; it isn't the 6.4 m you may see elsewhere in the panel.
+3. Check the results at the bottom of the panel: **Number of Risers** 23, **Tread Rise** 0.174 m, **Length** 6.44 m. The **Length** here is calculated. The **Total Length Target** under **Height** rounds it, and may show 6.4 m.
 4. Click **Finish Editing**.
 
 ![Screenshot 16-01 · ST01's parameters, with the calculated risers and length](images/16-01-stair-parameters.png){ width="612" }
@@ -75,6 +75,7 @@ Which settings appear depends on **Stair Type**:
 | **Stair Type** | ✓ | ✓ | ✓ | **Concrete** is a cast flight: steps on a sloping waist slab. **Wood / Steel** is a flight of separate treads. **Generic** is a plain stepped shape |
 | **Width** | ✓ | ✓ | ✓ | The flight's width. Default 1.2 m |
 | **Height** | ✓ | ✓ | ✓ | The total rise. Default 1.0 m |
+| **Total Length Target**, with a padlock | ✓ | ✓ | ✓ | The flight's length. With the padlock open, it follows **Number of Treads** and **Tread Run**. Closed, it holds the length: changing **Number of Treads** changes **Tread Run** to fit, and changing **Tread Run** changes **Number of Treads** |
 | **Number of Treads** | ✓ | ✓ | ✓ | Default 6. There's one more riser than treads |
 | **Tread Run** | ✓ | ✓ | ✓ | The going of each step. Default 0.3 m |
 | **Nosing Length** | ✓ | ✓ | ✓ | How far each tread overhangs the riser below, not counted in the going. Default 0 |
@@ -84,7 +85,7 @@ Which settings appear depends on **Stair Type**:
 | **Has Top Nib** | ✓ | | | Adds a nib at the top, where the flight meets the floor. On by default |
 | **Lock First/Last Treads to Tread Run** and **Custom First / Last Treads Widths** | ✓ | ✓ | ✓ | Unlock to give the first and last treads a different going. 0 means "same as Tread Run" |
 
-Under the settings, Bonsai shows what it worked out: **Number of Risers**, **Tread Rise** and **Length**. **Finish Editing** saves, and the cross cancels.
+Under the settings, Bonsai shows what it worked out: **Number of Risers**, **Tread Rise**, **Length** and **Pitch**, the rise over the going as a percentage and an angle. **Finish Editing** saves, and the cross cancels.
 
 !!! note "Checking against your code (a worked example, not a rule)"
     Stair rules vary by country and by building use. Check the stair against the code that applies to your project. As an example of the kind of check you'd do, many codes use some version of the *step formula*, which says that twice the riser plus the going should fall in a comfortable range of about 590–650 mm:

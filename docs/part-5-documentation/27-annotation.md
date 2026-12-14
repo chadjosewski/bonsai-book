@@ -91,7 +91,7 @@ The stair arrow shows the direction of travel. The quick way is to select the st
 
 Bonsai draws the arrow with *UP* at its start.
 
-![Screenshot 27-05 · The arrow assigned to the flight, and the plan created from the reopened file](images/27-05-stair-arrow-assigned.png){ width="900" }
+![Screenshot 27-03 · The arrow assigned to the flight, and the plan created from the reopened file](images/27-03-stair-arrow-assigned.png){ width="900" }
 
 ## Dimension the plan
 
@@ -101,13 +101,13 @@ Bonsai draws the arrow with *UP* at its start.
 4. Press ++tab++ to finish. Bonsai saves the dimension.
 5. Add an overall dimension, 0 to 18 m, 1.1 m further out (Y −4.1), and a chain on the west side through grids A, B and C, 2.8 m outside the facade (X −2.8).
 
-![Screenshot 27-03 · The annotated ground floor plan](images/27-03-annotated-plan.png){ width="560" }
+![Screenshot 27-04 · The annotated ground floor plan](images/27-04-annotated-plan.png){ width="560" }
 
 A dimension stores its own points. Snapping put them on the grid lines, but it doesn't tie them there: move a grid and the dimension's points stay where they were. The value written on the drawing is recalculated from those points each time the drawing is created, so it's always the true distance between them, which may no longer be the distance between the grids. After moving a grid or a wall, edit the affected dimensions (++tab++), snap their points to the new positions, and create the drawing again. They're written in the project's length unit, metres for the reference project, with three decimal places. To change that for one drawing, add a **DecimalPlaces** property to the drawing's `EPset_Drawing` (select the drawing's camera, then *Object Information › Property Sets*). With **DecimalPlaces** set to 2, the plan's dimensions read `6.00` and `18.00`. **MetricPrecision** rounds values, for example to the nearest 0.005 m.
 
 ## Tidy grids and levels
 
-Bonsai generates the grid lines, level lines and section marks on each drawing from the model, as annotations you can edit. In elevations and sections they span the whole view, so their bubbles sit on the edge, half cut off (see screenshot 26-05). Shorten them:
+Bonsai generates the grid lines, level lines and section marks on each drawing from the model, as annotations you can edit. In elevations and sections they span the whole view, so their bubbles sit on the edge, half cut off (see screenshot 26-06). Shorten them:
 
 1. Activate the south elevation and select a grid line, such as `01`.
 2. Press ++tab++ to edit it, select its top point, and move it down to 12.6 m. Move the bottom point up to −1.2 m.
@@ -115,7 +115,7 @@ Bonsai generates the grid lines, level lines and section marks on each drawing f
 4. Shorten each level line from both ends, so its label sits just outside the building on the right.
 5. Repeat in the section, and for the section mark on the plans.
 
-![Screenshot 27-04 · The south elevation with trimmed grid and level marks](images/27-04-tidy-elevation.png){ width="560" }
+![Screenshot 27-05 · The south elevation with trimmed grid and level marks](images/27-05-tidy-elevation.png){ width="560" }
 
 The level marks now show their names and levels, such as *Level 1 RL +4.000*. That text comes from the storeys, so it updates if a storey moves. Elevation and section marks still read `-` until the drawings are on sheets ([Chapter 29](29-sheets-and-titleblocks.md)).
 

@@ -7,7 +7,7 @@ Using a newer release? Tools move between versions; see [This edition](../about/
 
 Bonsai adds its own tools to the 3D Viewport's toolbar, on the left: one for each kind of element, plus tools for profiles, coverings, annotation, exploring, spaces and structure. Choose a tool, and its settings and commands appear in three places: in the **tool header**, a row above the Viewport; in the sidebar's **Tool** tab (++n++); and in the Properties editor's **Tool** tab. They're the same commands. This page shows them in the Properties editor, where they're drawn as a column with their names, and gives each tool's settings with nothing selected and with elements selected, since that changes what a tool offers.
 
-![The Bonsai tools in the Viewport toolbar](../part-1-foundations/images/03-05-bonsai-tools-in-the-viewport-toolbar.png){ width="465" }
+![The Bonsai tools in the Viewport toolbar](../part-1-foundations/images/03-06-bonsai-tools-in-the-viewport-toolbar.png){ width="465" }
 
 Most commands have a hotkey, shown on the right of the button: an arrow is ++shift++. The hotkeys work while the pointer is over the Viewport and the tool is active. The **Options** and **Workspace** panels under each tool are Blender's own: **Affect Only** moves origins, locations or parents instead of whole objects.
 

@@ -87,7 +87,7 @@ Repeat for the other types. The reference project uses these values:
 
     So click the round button at the right of **IsExternal** to give it a value (it fills in), and leave the box unticked. Save the set, then check one: save the IFC, reopen it, select the type and look at `Pset_SlabCommon`. **IsExternal** should be listed, unticked, with its round button filled. A property that was left empty isn't listed in the saved set at all.
 
-    ![Screenshot 22-06 · Both boxes unticked after reopening: IsExternal holds False, Combustible holds nothing](../images/22-06-false-versus-unset.png){ width="752" }
+    ![Screenshot 22-03 · Both boxes unticked after reopening: IsExternal holds False, Combustible holds nothing](../images/22-03-false-versus-unset.png){ width="752" }
 
 The stair and railing types already have `Pset_StairFlightCommon` and `Pset_RailingCommon`, which Bonsai's tools created with them. Look at what they hold before adding values.
 
@@ -104,7 +104,7 @@ Say the fire engineer asks for REI 120 on one external wall, the one nearest the
 
 The wall now shows `Pset_WallCommon` twice: its own copy under **Occurrence Properties**, with one value, and the type's under **Inherited Type Properties**, with five. Any program reading the wall gets REI 120 for **FireRating** and the type's values for the rest.
 
-![Screenshot 22-03 · The south wall overrides FireRating and keeps the type's other values](../images/22-03-occurrence-override.png){ width="610" }
+![Screenshot 22-04 · The south wall overrides FireRating and keeps the type's other values](../images/22-04-occurrence-override.png){ width="610" }
 
 !!! warning "Only fill in what's different"
     If you fill in all five properties on the occurrence, they'll stay fixed even when someone later updates the type. Copy only the values that genuinely differ.
@@ -118,7 +118,7 @@ The office wants handover data that no standard set covers: a cost group, a supp
 3. At the bottom of the set are a name box and a value box. Type **CostGroup** and **331**, then click **+** to add the property. Add **Supplier** with **TBC** and **Warranty** with **5** the same way.
 4. Save.
 
-![Screenshot 22-04 · Building KMU_Handover by hand: two properties added, Warranty about to be](../images/22-04-custom-pset.png){ width="610" }
+![Screenshot 22-05 · Building KMU_Handover by hand: two properties added, Warranty about to be](../images/22-05-custom-pset.png){ width="610" }
 
 Bonsai guesses each property's data type from what you type: whole numbers become integers, decimals become real numbers, `true` and `false` become booleans, and everything else becomes text. So **Warranty** is saved as an integer, which is reasonable, but so is **CostGroup**, though `331` is a code, not a quantity. The next wall someone does by hand may get `0331` as text, or `WarrantyYears` instead of `Warranty`. A template prevents both.
 
@@ -163,7 +163,7 @@ The reference template is in the repository as [`project/templates/kmu-psets.ifc
 
 Select another external wall. Its **Property Sets** drop-down now lists `KMU_Handover` alongside the standard sets. Choose it, click **+**, and the set opens with its three properties already there, each with the right kind of field.
 
-![Screenshot 22-05 · KMU_Handover added from the template: named fields, Warranty as a number](../images/22-05-pset-from-template.png){ width="610" }
+![Screenshot 22-06 · KMU_Handover added from the template: named fields, Warranty as a number](../images/22-06-pset-from-template.png){ width="610" }
 
 Fill in 331, TBC and 5, and save. **CostGroup** is now text, whatever you type.
 

@@ -88,7 +88,7 @@ The style appears under the list as a row reading *Model · Body · MODEL_VIEW �
 
 The Viewport updates to show the new colours.
 
-![Screenshot 21-02 · The reference building with styled materials](images/21-02-coloured-model.png){ width="490" }
+![Screenshot 21-01 · The reference building with styled materials](images/21-01-coloured-model.png){ width="490" }
 
 ## Add physical properties
 
@@ -103,7 +103,7 @@ Energy, acoustic and structural calculations need to know more than a material's
 2. Choose `Pset_MaterialCommon` in its drop-down and click **+**. Enter **MassDensity** and save.
 3. Add `Pset_MaterialThermal` the same way and enter **ThermalConductivity**.
 
-![Screenshot 21-01 · Reinforced concrete: its style and its two material property sets](images/21-01-material-style-and-psets.png){ width="612" }
+![Screenshot 21-02 · Reinforced concrete: its style and its two material property sets](images/21-02-material-style-and-psets.png){ width="612" }
 
 The reference project uses these typical design values:
 

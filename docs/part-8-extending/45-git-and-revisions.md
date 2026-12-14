@@ -55,7 +55,7 @@ Make a change to try it: select the shop counter, move it 2 m east (*Object Prop
 - **Discard uncommitted changes** throws the saved changes away and reloads the last commit.
 - **Commit changes** records them, with the **Commit message** you type above it.
 
-![Screenshot 45-02 · Show uncommitted changes: the moved shop counter in blue](images/45-02-uncommitted.png)
+![Screenshot 45-01 · Show uncommitted changes: the moved shop counter in blue](images/45-01-uncommitted.png)
 
 Write messages that a colleague will understand in a year: *Shop door to EI 60, per fire engineer*, not *update*. The message is the only place the *why* is kept.
 
@@ -67,7 +67,7 @@ Commit the counter move now, with a message such as *Shop counter moved 2 m east
 
 The list in the Git panel shows the commits on the branch chosen in **Browse branch**. Select one to see its author, date and message.
 
-![Screenshot 45-01 · The history after a merge, with the merge commit selected](images/45-01-git-history.png)
+![Screenshot 45-02 · The history after a merge, with the merge commit selected](images/45-02-git-history.png)
 
 - **Colourise Revision** colours the elements that differ between the selected commit and the one you have open.
 - **Switch Revision** opens the model as it was at that commit. Switching to the newest commit of a branch puts you back on that branch.

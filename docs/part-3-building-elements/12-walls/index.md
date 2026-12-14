@@ -52,7 +52,7 @@ The reference building's exterior walls are a typical central European build-up:
 2. Click the **load** icon on the right to show the project's materials, grouped by category.
 3. Click **+** and enter the **Name** and, optionally, a **Category**. Add the four materials in the table. The reference project gives *Calcium silicate masonry* the category `block` and *Gypsum plaster* the category `gypsum`. These are among the category names IFC recommends, which other software can recognise. It leaves the other two uncategorised.
 
-![Screenshot 12-06 · The Materials panel, grouped by category](../images/12-06-materials-panel.png){ width="612" }
+![Screenshot 12-01 · The Materials panel, grouped by category](../images/12-01-materials-panel.png){ width="612" }
 
 ### Duplicate a type
 
@@ -63,9 +63,9 @@ The quickest way to a new wall type is to copy one you already have. WAL200, fro
 3. Click **Launch Type Manager**. It shows one card per wall type.
 4. Click the **gear** on the WAL200 card, and choose **Duplicate Type**.
 
-![Screenshot 12-01 · The Type Manager, with the gear on the WAL200 card highlighted](../images/12-01-type-manager.png){ width="848" }
+![Screenshot 12-02 · The Type Manager, with the gear on the WAL200 card highlighted](../images/12-02-type-manager.png){ width="848" }
 
-![Screenshot 12-02 · The type menu](../images/12-02-type-menu.png){ width="510" }
+![Screenshot 12-03 · The type menu](../images/12-03-type-menu.png){ width="510" }
 
 Bonsai adds a copy called *Unnamed* and makes it the active type. Click the gear on the new card, choose **Rename Type**, and name it `EW-340` (exterior wall, 340 mm). Click **Close**.
 
@@ -136,9 +136,9 @@ The walls go round the outside of the grid, from A/01 to A/04, C/04, C/01 and ba
 9. Press ++c++ to close the polyline back to the first point.
 10. Press ++enter++ to create the walls.
 
-![Screenshot 12-03 · The closed polyline before the walls are created](../images/12-03-drawing-the-polyline.png){ width="850" }
+![Screenshot 12-04 · The closed polyline before the walls are created](../images/12-04-drawing-the-polyline.png){ width="850" }
 
-![Screenshot 12-04 · The polyline tool's status bar, in three rows: its keys, then the current settings, ending with the offset type and value](../images/12-04-polyline-status-bar.png){ width="780" }
+![Screenshot 12-05 · The polyline tool's status bar, in three rows: its keys, then the current settings, ending with the offset type and value](../images/12-05-polyline-status-bar.png){ width="780" }
 
 !!! note "How the angle works"
     For the first segment, the angle is measured from the X axis. For every segment after that, it's measured from the previous one. In this edition, `270` turns left and `90` turns right. Bonsai then labels a left turn as −90° on screen. Watch the preview before you press ++enter++: if the line points the wrong way, press ++backspace++ to remove the last point and type it again.
@@ -158,7 +158,7 @@ Bonsai creates four walls on the Ground Floor and joins them at the corners. Bec
 6. In **LayerSetName**, type `EW-340`.
 7. Click the **tick** at the top of the panel to save.
 
-![Screenshot 12-05 · EW-340's four layers, from exterior to interior](../images/12-05-material-layers.png){ width="612" }
+![Screenshot 12-06 · EW-340's four layers, from exterior to interior](../images/12-06-material-layers.png){ width="612" }
 
 All four walls grow from 200 mm to 340 mm at once, and the corners still meet, because they're all occurrences of EW-340.
 

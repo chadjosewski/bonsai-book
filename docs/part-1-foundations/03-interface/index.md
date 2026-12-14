@@ -75,7 +75,7 @@ When you choose **Open IFC Project**, Blender's file browser has Bonsai's option
 - **Upgrade to IFC4** or **Upgrade to IFC4X3.** If the highlighted `.ifc` file is in an older schema (IFC2X3 or IFC4), a button offers to upgrade it. It writes a *new* file next to the original, with `-IFC4` or `-IFC4X3` added to the name. The original isn't touched.
 - **Use Relative Path.** Stores the path to the IFC relative to the `.blend` file, so you can move both together. It's only offered once the `.blend` file has been saved. Otherwise the sidebar says *Save the .blend file first to use relative paths for .ifc.*
 
-![Screenshot 03-07 · The Open IFC Project file browser with an IFC2X3 file highlighted: its header, and Upgrade to IFC4](../images/03-07-open-ifc-project-file-browser.png){ width="614" }
+![Screenshot 03-03 · The Open IFC Project file browser with an IFC2X3 file highlighted: its header, and Upgrade to IFC4](../images/03-03-open-ifc-project-file-browser.png){ width="614" }
 
 ### File › Import and File › Export
 
@@ -120,7 +120,7 @@ Paths in this book read from the tab inwards. *Project Overview › Spatial › 
 
 ### The tab bar
 
-![Screenshot 03-03 · The Properties tab icons, numbered left to right in table order](../images/03-03-properties-tab-bar.png){ width="327" }
+![Screenshot 03-04 · The Properties tab icons, numbered left to right in table order](../images/03-04-properties-tab-bar.png){ width="327" }
 
 | # | Tab | Holds |
 | --- | --- | --- |
@@ -239,7 +239,7 @@ Use the Outliner to:
 - toggle visibility with the eye icon,
 - expand and collapse parts of the tree. ++alt++-click a triangle to expand or collapse all its children at once.
 
-![Screenshot 03-04 · The Outliner after opening FZK-Haus](../images/03-04-outliner-after-opening-an-ifc.png){ width="584" }
+![Screenshot 03-05 · The Outliner after opening FZK-Haus](../images/03-05-outliner-after-opening-an-ifc.png){ width="584" }
 
 Right-click an object in the Outliner and Bonsai adds two items to the bottom of the menu:
 
@@ -256,7 +256,7 @@ The Outliner shows Blender's view of the model. For the authoritative IFC hierar
 
 Along the Viewport's left edge is a vertical **toolbar** (++t++ shows or hides it). With Bonsai installed, it holds BIM tools below Blender's own. Hover over any tool for a moment to see its name and description.
 
-![Screenshot 03-05 · Bonsai's tools in the Viewport toolbar](../images/03-05-bonsai-tools-in-the-viewport-toolbar.png){ width="464" }
+![Screenshot 03-06 · Bonsai's tools in the Viewport toolbar](../images/03-06-bonsai-tools-in-the-viewport-toolbar.png){ width="464" }
 
 From the top, the toolbar holds:
 
@@ -336,9 +336,9 @@ While you're in IFC Edit Mode, a **Discard Changes** button sits beside it. It l
 | **Object**, **Polyline**, **Measure** (under *Bonsai Target Selection*) | What it snaps against: other objects, the line you're drawing, and measurements |
 | **Use GPU Snapping** | Works out snaps to objects on the graphics card instead of the processor |
 
-![Screenshot 03-08a · The IFC mode drop-down in the Viewport header, with a slab selected](../images/03-08-ifc-mode-menu.png){ width="390" }
-![Screenshot 03-08b · Bonsai Decorators at the bottom of the Overlays drop-down](../images/03-08-bonsai-decorators.png){ width="439" }
-![Screenshot 03-08c · Bonsai Snap Target at the bottom of the Snapping drop-down](../images/03-08-bonsai-snap-target.png){ width="321" }
+![Screenshot 03-07 · The IFC mode drop-down in the Viewport header, with a slab selected](../images/03-08-ifc-mode-menu.png){ width="390" }
+![Screenshot 03-08a · Bonsai Decorators at the bottom of the Overlays drop-down](../images/03-08-bonsai-decorators.png){ width="439" }
+![Screenshot 03-08b · Bonsai Snap Target at the bottom of the Snapping drop-down](../images/03-08-bonsai-snap-target.png){ width="321" }
 
 At the top right of the Viewport are the **navigation gizmo**, the viewport shading buttons (wireframe, solid, material preview, rendered) and the **X-Ray** toggle. [Chapter 4](../04-blender-for-cad-users.md) covers navigation.
 
@@ -381,7 +381,7 @@ The Status Bar along the bottom shows:
 - **On the right:** Blender's version and, if enabled, **Scene Statistics** (right-click the bar to turn it on). Statistics such as *Objects 4/120* tell you how many objects are selected out of how many visible, which is a quick way to count doors or toilets.
 - **Bonsai v…**: Bonsai's version. Click it to open **System Info**, which shows the version and system details that bug reports need and copies them to the clipboard.
 
-![Screenshot 03-06 · Scene Statistics showing 5 of 96 objects selected](../images/03-06-status-bar-with-scene-statistics.png){ width="1140" }
+![Screenshot 03-08c · Scene Statistics showing 5 of 96 objects selected](../images/03-08c-status-bar-with-scene-statistics.png){ width="1140" }
 
 ## Right-clicking a field
 

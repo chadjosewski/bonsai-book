@@ -117,7 +117,7 @@ The walls were drawn floor-to-floor, so each storey's walls run 220 mm into the 
 
 The walls now stop at +3.780, the underside of the slab. Repeat for the Level 1 walls with the Level 2 slab, and the Level 2 walls with the roof slab.
 
-![Screenshot 13-03 · The four slabs, with the south walls hidden](images/13-03-slabs-cutaway.png){ width="620" }
+![Screenshot 13-02 · The four slabs, with the south walls hidden](images/13-02-slabs-cutaway.png){ width="620" }
 
 !!! note "Where the slab edge goes"
     The slabs in this chapter run to the outside face of the walls, so the slab edge shows on the facade between floors. In a real building with external insulation, the insulation and render would run continuously past the slab edge. You can model that by making the slabs stop at the masonry and running the insulation as a separate layer or covering. Part 3 keeps the simpler version.
@@ -133,7 +133,7 @@ The walls now stop at +3.780, the underside of the slab. Repeat for the Level 1 
 
 With a slab selected and the **Slab Tool** active, the sidebar shows **Slab Edit Tools**:
 
-![Screenshot 13-02 · Slab Edit Tools](images/13-02-slab-edit-tools.png){ width="365" }
+![Screenshot 13-03 · Slab Edit Tools](images/13-03-slab-edit-tools.png){ width="365" }
 
 | Tool | Shortcut | What it does |
 | --- | --- | --- |

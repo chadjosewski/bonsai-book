@@ -100,11 +100,11 @@ Then point the existing drawings at it:
 
 To check both settings, open one of the five drawings' SVGs and a new drawing's: both should show the wall layers hatched, as below. A new drawing in plain black means the default isn't set.
 
-![Screenshot 28-04 · EPset_Drawing on the ground floor plan, pointing at kmu.css](images/28-04-epset-drawing.png){ width="610" }
+![Screenshot 28-01 · EPset_Drawing on the ground floor plan, pointing at kmu.css](images/28-01-epset-drawing.png){ width="610" }
 
 `EPset_Drawing` holds the rest of the drawing's settings too: the exclude filter from Chapter 26, the scale, and the paths to markers, symbols and patterns.
 
-![Screenshot 28-01 · The ground floor plan in the office standard](images/28-01-styled-plan.png){ width="560" }
+![Screenshot 28-02 · The ground floor plan in the office standard](images/28-02-styled-plan.png){ width="560" }
 
 The walls now show their build-up, the columns are hatched as concrete, and the grid sits back behind the building. Zoomed in, each layer of the external wall is visible: render, insulation, masonry and plaster.
 
@@ -112,7 +112,7 @@ The walls now show their build-up, the columns are hatched as concrete, and the 
 
 The section shows the same standard applied to slabs and the roof build-up:
 
-![Screenshot 28-02 · The east section in the office standard](images/28-02-styled-section.png){ width="520" }
+![Screenshot 28-04 · The east section in the office standard](images/28-04-styled-section.png){ width="520" }
 
 !!! note "Why two settings"
     **Default Stylesheet** is only read when a drawing is added, to fill in its `EPset_Drawing`. Drawings that already exist keep the stylesheet they were created with, which is why the five drawings above needed editing one by one.

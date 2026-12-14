@@ -32,13 +32,13 @@ Bonsai is distributed through Blender's official extensions platform, so install
 5. Click **Install** next to Bonsai. The download is large (over 100 MB), so give it a minute.
 6. When it finishes, Bonsai appears in your list of installed add-ons with its checkbox ticked.
 
-![Screenshot 02-08 · Before installing: the online access prompt in a fresh Blender, then the Bonsai entry with its version, size and Install button](../images/02-08-before-install.png){ width="700" }
+![Screenshot 02-01 · Before installing: the online access prompt in a fresh Blender, then the Bonsai entry with its version, size and Install button](../images/02-01-before-install.png){ width="700" }
 
-![Screenshot 02-01 · Get Extensions with Bonsai searched and installed, and the Allow Online Access prompt](../images/02-01-bonsai-in-get-extensions.png)
+![Screenshot 02-02 · Get Extensions with Bonsai searched and installed, and the Allow Online Access prompt](../images/02-02-bonsai-in-get-extensions.png)
 
 Close Preferences. Open the **File** menu: you should see new items such as **New IFC Project** and **Open IFC Project**. If they're there, Bonsai is installed.
 
-![Screenshot 02-02 · The File menu with Bonsai's IFC items and the New IFC Project submenu](../images/02-02-file-menu-with-bonsai-s-ifc-items.png){ width="550" }
+![Screenshot 02-03 · The File menu with Bonsai's IFC items and the New IFC Project submenu](../images/02-03-file-menu-with-bonsai-s-ifc-items.png){ width="550" }
 
 ### Installing without internet access in Blender
 
@@ -49,7 +49,7 @@ Some company networks block Blender from going online. You can install from a do
 3. In Blender, open **Edit › Preferences › Get Extensions**, click the drop-down arrow at the top right, and choose **Install from Disk…**.
 4. Select the `.zip` file.
 
-![Screenshot 02-03 · The menu under the top-right arrow, with Install from Disk](../images/02-03-install-from-disk.png){ width="535" }
+![Screenshot 02-04 · The menu under the top-right arrow, with Install from Disk](../images/02-04-install-from-disk.png){ width="535" }
 
 You can also drag the `.zip` straight onto the Blender window.
 
@@ -60,7 +60,7 @@ Before you report a problem or follow a version-specific step, check what you're
 - **Blender version:** shown at the right-hand end of the status bar at the bottom of the window. If it's missing, right-click the status bar and enable it.
 - **Bonsai version:** shown in the same place, just right of the Blender version, once Bonsai is installed. You can also find it in **Edit › Preferences › Add-ons** by expanding **Bonsai**.
 
-![Screenshot 02-04 · The Status Bar showing Blender 5.2.5 and Bonsai v0.9.0-post1](../images/02-04-where-to-read-the-versions.png){ width="1140" }
+![Screenshot 02-05 · The Status Bar showing Blender 5.2.5 and Bonsai v0.9.0-post1](../images/02-05-where-to-read-the-versions.png){ width="1140" }
 
 This edition of the book is tested on Bonsai 0.9.0post1 and Blender 5.2.
 
@@ -86,7 +86,7 @@ GPU settings, such as enabling OptiX or CUDA under **System › Cycles Render De
 
 Bonsai has its own preferences page as well. Open **Edit › Preferences › Add-ons**, find **Bonsai** in the list and click the arrow beside it to expand it. Most settings can stay at their defaults while you learn. This section lists them all, so you know what's there when a later chapter sends you back.
 
-![Screenshot 02-07 · Bonsai's preferences: the four Visit buttons, the file-association buttons and the section headers](../images/02-07-bonsai-preferences.png){ width="610" }
+![Screenshot 02-06 · Bonsai's preferences: the four Visit buttons, the file-association buttons and the section headers](../images/02-06-bonsai-preferences.png){ width="610" }
 
 At the top are four buttons that open Bonsai's websites in your browser: **Visit Homepage**, **Visit Documentation**, **Visit Wiki** and **Visit Community**.
 
@@ -213,7 +213,7 @@ Bonsai ships a new stable release roughly every two months. To update:
 2. If an update is available, an **Update** button appears next to Bonsai. Click it.
 3. Restart Blender.
 
-![Screenshot 02-05 · Get Extensions offering an update for Bonsai](../images/02-05-update-button-for-bonsai.png){ width="760" }
+![Screenshot 02-07 · Get Extensions offering an update for Bonsai](../images/02-07-update-button-for-bonsai.png){ width="760" }
 
 !!! tip
     Read the release notes on the [OSArch forum](https://community.osarch.org/) before updating in the middle of a project, and save a copy of your IFC first. Bonsai is still pre-1.0 software, and behavior does change between releases.
@@ -238,7 +238,7 @@ Bonsai is still alpha-quality software, and sometimes an operation fails. When i
 2. Save your work under a *new* file name if you can, so you don't overwrite a good file with a damaged one.
 3. Report the bug at [github.com/IfcOpenShell/IfcOpenShell/issues](https://github.com/IfcOpenShell/IfcOpenShell/issues/new). Paste the error, say what you were doing, and attach the IFC or screenshots if you can share them.
 
-![Screenshot 02-06 · Bonsai's error panel](../images/02-06-bonsai-error-dialog.png){ width="607" }
+![Screenshot 02-08 · Bonsai's error panel](../images/02-08-bonsai-error-dialog.png){ width="607" }
 
 Reporting bugs is how Bonsai gets better. The developers are responsive, and a clear report with a sample file usually gets fixed quickly.
 

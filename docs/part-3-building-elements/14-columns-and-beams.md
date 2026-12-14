@@ -147,13 +147,13 @@ Then give BE-300x500 its profile, as you did for the column: name `BE-300x500`, 
 
 Press ++alt+h++ over the Viewport to show the rest of the building.
 
-![Screenshot 14-04 · The shop floor's frame, with the south and west walls hidden](images/14-04-shop-floor-frame.png){ width="650" }
+![Screenshot 14-03 · The shop floor's frame, with the south and west walls hidden](images/14-03-shop-floor-frame.png){ width="650" }
 
 ## Column Edit Tools
 
 With a column selected and the **Column Tool** active, the sidebar shows **Column Edit Tools**:
 
-![Screenshot 14-03 · Column Edit Tools](images/14-03-column-edit-tools.png){ width="365" }
+![Screenshot 14-04 · Column Edit Tools](images/14-04-column-edit-tools.png){ width="365" }
 
 | Tool | Shortcut | What it does |
 | --- | --- | --- |

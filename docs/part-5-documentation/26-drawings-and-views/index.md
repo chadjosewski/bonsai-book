@@ -97,7 +97,7 @@ You get a lot for free: cut walls filled black, the grid with bubbles at both en
     2. Click **Add Search Group**, then **Add Filter** with **Class** selected, and type `IfcCovering`.
     3. Click **Save Exclude Filter**, then **Create Drawing** again.
 
-    ![Screenshot 26-07 · The first plan without the swing, the exclude filter, and the plan created again](../images/26-07-exclude-coverings.png){ width="900" }
+    ![Screenshot 26-05 · The first plan without the swing, the exclude filter, and the plan created again](../images/26-05-exclude-coverings.png){ width="900" }
 
     The filter uses the search syntax from [Chapter 24](../../part-4-data/24-bulk-editing.md#selector-queries), so it can exclude anything a search can find.
 
@@ -114,7 +114,7 @@ Repeat the steps for **Plan › Level 1**, with the same width, height and exclu
 3. Set **Width** 28 m, **Height** 20 m and **Depth** 20 m, so the camera sees right through the building.
 4. Click **Create Drawing**.
 
-![Screenshot 26-05 · SOUTH ELEVATION.svg: facade, storey levels and grid lines](../images/26-05-south-elevation.png){ width="560" }
+![Screenshot 26-06 · SOUTH ELEVATION.svg: facade, storey levels and grid lines](../images/26-06-south-elevation.png){ width="560" }
 
 ### Section through the stair
 
@@ -123,7 +123,7 @@ Repeat the steps for **Plan › Level 1**, with the same width, height and exclu
 3. Set **Width** 26 m, **Height** 20 m and **Depth** 4 m. The short depth keeps the drawing to what's just behind the cut.
 4. Click **Create Drawing**.
 
-![Screenshot 26-06 · EAST SECTION.svg: slabs, walls, the beam and the stair opening, cut](../images/26-06-east-section.png){ width="520" }
+![Screenshot 26-07 · EAST SECTION.svg: slabs, walls, the beam and the stair opening, cut](../images/26-07-east-section.png){ width="520" }
 
 Look back at the plans and the elevation: Bonsai has added section and elevation marks to them automatically, pointing the way each view looks. Their labels read `-` until the drawings are placed on sheets ([Chapter 29](../29-sheets-and-titleblocks.md)), which gives them drawing and sheet numbers.
 

@@ -145,10 +145,10 @@ Try this:
 1. Click the ground-floor storey ("Erdgeschoss") in the container list.
 2. In the element list, click the `IfcDoor` row and note the count on it.
 3. Click **Isolate**, the first button in the row of tools (outlined in Screenshot 05-03). Only the ground floor's doors are left in the Viewport.
-4. Hold ++alt++ and click **Isolate** again. Now everything on the ground floor is shown, and everything else, including the attic storey and the roof, is hidden. You can see into the rooms from above, as in Screenshot 05-12.
+4. Hold ++alt++ and click **Isolate** again. Now everything on the ground floor is shown, and everything else, including the attic storey and the roof, is hidden. You can see into the rooms from above, as in Screenshot 05-04.
 5. Press ++alt+h++ over the Viewport to bring everything back.
 
-![Screenshot 05-12 · The ground floor isolated: the attic and roof are hidden](../images/05-12-ground-floor-isolated.png){ width="760" }
+![Screenshot 05-04 · The ground floor isolated: the attic and roof are hidden](../images/05-04-ground-floor-isolated.png){ width="760" }
 6. Use the magnifying glass under the element list to filter it by name.
 
 !!! tip
@@ -162,7 +162,7 @@ Click any wall in the Viewport. Its name shows at the top left of the Viewport, 
 
 The first panel has no header. It shows the element's **class**, for example `IfcWallStandardCase`, followed in square brackets by the **predefined type** if one is set. Click a roof and you'll see `IfcSlab[ROOF]`: a slab classified as a roof. A small chain icon before the class means the predefined type comes from the element's type rather than the element itself.
 
-![Screenshot 05-04 · The roof's Object panel showing IfcSlab[ROOF]](../images/05-04-class-and-predefined-type-of-the-roof.png){ width="607" }
+![Screenshot 05-05 · The roof's Object panel showing IfcSlab[ROOF]](../images/05-05-class-and-predefined-type-of-the-roof.png){ width="607" }
 
 The buttons on the right:
 
@@ -178,7 +178,7 @@ Ask yourself whether the class is right. In a well-made model, a chair is `IfcFu
 
 The **Object Attributes** panel lists the fixed IFC fields: `GlobalId`, `Name`, `Description`, `Tag` and so on, plus a few that depend on the class, such as `OverallHeight` and `OverallWidth` for a window. Only attributes that have a value are listed. Check that `Name` holds something a person would use. A window's name should match the window mark on the drawings. If every window is called "Window", the data isn't much use.
 
-![Screenshot 05-05 · A window's Object Attributes](../images/05-05-attributes.png){ width="607" }
+![Screenshot 05-06 · A window's Object Attributes](../images/05-06-attributes.png){ width="607" }
 
 Each value is also a button: click it to **select every element with the same value**. Click the `Name` of a window and every window with that name is selected. ++shift++-click removes matching elements from the selection instead, and for numbers, ++ctrl++-click shows the sum of that value across the selected elements.
 
@@ -210,7 +210,7 @@ Types are kept in a collection called **`IfcTypeProduct`** in the Outliner, whic
 2. Click a type in the Outliner.
 3. Press ++numpad-slash++ for local view. Press it again to go back.
 
-![Screenshot 05-09 · The entrance-door type in local view, with the IfcTypeProduct collection in the Outliner](../images/05-09-a-type-in-local-view.png)
+![Screenshot 05-07 · The entrance-door type in local view, with the IfcTypeProduct collection in the Outliner](../images/05-07-a-type-in-local-view.png)
 
 Types whose occurrences vary in size, like most wall and slab types, usually have no geometry of their own (see [Chapter 1](../01-bim-and-ifc.md#types-and-occurrences)), so there may be nothing to see.
 
@@ -236,7 +236,7 @@ Scroll down to **Property Sets**. Under *Occurrence Properties*, each set is a b
 - Sets starting `Pset_` are **standard** sets defined by IFC. Look for `Pset_WallCommon` on a wall. The standard defines properties such as `IsExternal` and `LoadBearing` for it, but a model only contains what its author filled in. On this wall in FZK-Haus, `Pset_WallCommon` holds just `ThermalTransmittance`.
 - Any other name means a **custom** set defined by whoever made the model. FZK-Haus was exported from Archicad, so you'll also see sets like `ArchiCADProperties`.
 
-![Screenshot 05-06 · Property sets of an external wall, with Pset_WallCommon expanded](../images/05-06-property-sets-of-an-external-wall.png){ width="607" }
+![Screenshot 05-09 · Property sets of an external wall, with Pset_WallCommon expanded](../images/05-09-property-sets-of-an-external-wall.png){ width="607" }
 
 The panel can have up to three groups:
 
@@ -264,7 +264,7 @@ Above the sets, a drop-down and **+** add a new property set. The drop-down offe
 
 Below Property Sets is **Quantity Sets**, which works the same way for measurements. In current IFC4 models the standard sets start with `Qto_`, such as `Qto_WallBaseQuantities`. Older exports, including this one, use the earlier name `BaseQuantities`, so recognise both. Whether a model has quantities, and whether they're current, depends on the software and person who made it.
 
-![Screenshot 05-07 · Quantity sets, with BaseQuantities expanded](../images/05-07-quantity-sets.png){ width="607" }
+![Screenshot 05-10 · Quantity sets, with BaseQuantities expanded](../images/05-10-quantity-sets.png){ width="607" }
 
 At the bottom of the panel are the tools for recalculating them:
 
@@ -295,7 +295,7 @@ The buttons beside the first row are a magnifier that finds the material set in 
 
 Further down, the **Materials** panel lists every material in the project. It starts collapsed as a summary, such as *6 Materials*, with a drop-down to choose which kind to list (**IfcMaterial**, **IfcMaterialConstituentSet**, **IfcMaterialLayerSet**, **IfcMaterialProfileSet** or **IfcMaterialList**). Click the load icon beside it to show the list. Each row shows the material and the number of elements that use it.
 
-![Screenshot 05-10 · Materials list with one material selected](../images/05-10-materials-list.png){ width="607" }
+![Screenshot 05-11 · Materials list with one material selected](../images/05-11-materials-list.png){ width="607" }
 
 Click a material, and a row of tools appears above the list:
 
@@ -337,7 +337,7 @@ Under the list, each style assigned to the highlighted material is shown with it
 | **Min Decomposed Z** and **Max Decomposed Z** | The same for everything inside it, for containers and assemblies |
 | **Storey Height** | For a storey, the distance up to the next storey. *N/A* for the top one |
 
-![Screenshot 05-11 · Derived Coordinates showing the wall's XYZ dimensions](../images/05-11-derived-coordinates.png){ width="607" }
+![Screenshot 05-12 · Derived Coordinates showing the wall's XYZ dimensions](../images/05-12-derived-coordinates.png){ width="607" }
 
 ## Exercise: audit the house
 

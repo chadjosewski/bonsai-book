@@ -45,7 +45,7 @@ Both are easy to fix inside Bonsai:
 2. Select the type `IfcRailingType/RL01` in the Outliner's `IfcTypeProduct` collection. In *Object Information › Object › Attributes*, set **ElementType** to `Balustrade`.
 3. Validate again: *No validation issues found*.
 
-![Screenshot 38-02 · The 25 findings (console output, shortened) and the clean result after the two repairs](images/38-02-validation-before-after.png){ width="900" }
+![Screenshot 38-01 · The 25 findings (console output, shortened) and the clean result after the two repairs](images/38-01-validation-before-after.png){ width="900" }
 
 Save as `38-validated.ifc`. Patching starts from here.
 
@@ -87,7 +87,7 @@ Save as `38-validated.ifc`. Patching starts from here.
 
 Open **Quality and Coordination › Quality Control › Patch**:
 
-![Screenshot 38-01 · The Patch panel, set up to merge the services model into the architectural one](images/38-01-patch-merge.png)
+![Screenshot 38-02 · The Patch panel, set up to merge the services model into the architectural one](images/38-02-patch-merge.png)
 
 | Field | Meaning |
 | --- | --- |
