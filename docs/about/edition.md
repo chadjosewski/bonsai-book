@@ -4,11 +4,11 @@
 
 | Component | Version |
 | --- | --- |
-| This book | Release 1.3 (2026-12-10) |
+| This book | Release 1.4 (2026-12-13) |
 | Bonsai | 0.9.0post1 (current stable at the time of writing; 0.9.1 exists only as daily alpha builds) |
 | Blender | 5.2 (Bonsai 0.9.0post1 supports Blender 5.1 or 5.2 with Python 3.13) |
 | Upstream documentation checked against | IfcOpenShell tag `bonsai-0.9.0post1`, commit `2744f842` |
-| Last full check | 2026-12-04 |
+| Last full check of the software | 2026-12-04 (the date the steps were checked against Bonsai, which a new release of the book doesn't change) |
 
 Bonsai publishes a stable release roughly every two months, and each one carries hundreds of changes. The book tracks stable releases only, never the daily builds. When a new stable release ships, every written chapter is re-tested and its "Tested on" banner updated.
 

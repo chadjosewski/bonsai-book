@@ -51,9 +51,11 @@ shots:
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
-Cycles, in Chapter 46, makes pictures that look right. [Radiance](https://www.radiance-online.org/) makes pictures that are right: it traces light with measured material properties and a physically correct sky, so the brightness in its images is a real quantity. Lighting designers and daylighting consultants use it to check glare and daylight levels. Bonsai's **Radiance Exporter** sends the model to Radiance and renders a view, from the open IFC model.
+Cycles, in Chapter 46, makes pictures that look right. [Radiance](https://www.radiance-online.org/) makes pictures that are right: it traces light with measured material properties and a physically correct sky, so with the right inputs the brightness in its images is a real quantity. Lighting designers and daylighting consultants use it to check glare and daylight levels.
 
-This sub-chapter renders the reference building on a March morning. Open [`46-render.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/46-render.ifc).
+The run in this sub-chapter is an illustration, not a measurement. Only the two styles you map, Glass and Aluminium, have chosen material properties; every other surface falls back to the exporter's default, a white plastic that reflects 80% of the light, which is far brighter than real render, concrete or carpet. And the exporter lets light bounce only once between surfaces (Radiance's `ambbounce` is fixed at 1 in this release, with no setting in the panel), which leaves interiors far too dark. Before you read numbers off a Radiance image, map every surface the light falls on, and run Radiance yourself with more bounces, increasing them until the result stops changing. This is also different from the window-to-floor ratio of [Chapter 43](../43-ifcopenshell-python.md#changing-a-model-inside-bonsai): that ratio counts frame area; Radiance simulates the light. Bonsai's **Radiance Exporter** sends the model to Radiance and renders a view, from the open IFC model.
+
+This sub-chapter renders the reference building on a March morning. Open [`46-render.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/46-render.ifc), with the `render` folder and its `kmu-materials.blend` beside it.
 
 ## Before you start
 

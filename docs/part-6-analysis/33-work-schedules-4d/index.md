@@ -120,6 +120,9 @@ Bars of critical tasks are red; in this programme, all of them. Switch between d
 
 ## 4D: see the model on a date
 
+!!! warning "4D changes your Blender scene"
+    The snapshot, the animation and **Reset Animation** all work on the Blender objects of the IFC elements: they hide and show them, colour them, and add and clear keyframes. Reset doesn't put back what was there before: it clears the animation and colours and shows the elements again. If any object in this file has animation, colours or visibility of its own that you care about, do 4D in a separate session on a copy, not in the file you model in. The IFC data itself isn't changed.
+
 ### Snapshot
 
 1. Open **Animation Tools** and expand **Snapshot Settings**.
@@ -138,7 +141,7 @@ Elements of tasks that haven't started are hidden, elements under construction a
 Bonsai keyframes every element's visibility and colour: 327 frames, about 14 seconds at 24 fps. Press ++space++ in the viewport to play it. Each element appears in green when its task starts and fades to its normal colour as the task finishes. **Add Camera** adds a camera for rendering the animation to a video with Blender's usual render settings.
 
 !!! warning "Reset before you carry on modelling"
-    The snapshot and the animation hide elements and colour them with keyframes. Click **Reset Animation** when you're done, or elements stay hidden and the viewport stays in object colours. Reset Animation leaves behind the date counter, a text object named `Timeline`: delete it in the Outliner. It's a Blender object only, not part of the IFC.
+    The snapshot and the animation hide elements and colour them with keyframes. Click **Reset Animation** when you're done, or elements stay hidden and the viewport stays in object colours. Reset clears every keyframe on the elements, the animation's and any you set yourself, and sets their colours and visibility back to plain. Reset Animation leaves behind the date counter, a text object named `Timeline`: delete it in the Outliner. It's a Blender object only, not part of the IFC.
 
 ## Exchange with scheduling software
 
@@ -155,7 +158,12 @@ They're in Blender's **File** menu: **File › Import** has *Work Schedule (.csv
 
 The programme exported with **File › Export › Microsoft Project (.xml)** is in the repository as [`construction-programme.xml`](https://github.com/cjosewski/bonsai-book/blob/main/project/schedules/construction-programme.xml). It carries the tasks, durations, dates, dependencies, critical flags and the 5-day calendar. It doesn't carry the outputs: the link to the model lives only in the IFC. The export takes the file's first work schedule, whichever one is being edited.
 
-An imported programme has no outputs. The workflow is: import the planner's programme, assign outputs in Bonsai, and re-import updated dates as the programme moves.
+An imported programme has no outputs. The workflow is: import the planner's programme once, and assign outputs in Bonsai.
+
+!!! danger "Importing again adds a second schedule"
+    Importing an updated programme doesn't update the schedule you have. It adds a new one beside it. Importing `construction-programme.xml` into this chapter's checkpoint leaves two schedules and 22 tasks: the old one with all 34 outputs, the new one with none. And the 4D tools then show whichever schedule you pick, perhaps the one with no outputs.
+
+    So when the planner sends new dates, work on a copy. Either update the dates of the existing tasks from the planner's programme, matching each task by its identification (A10, A20 and so on, which must be unique), or import the new programme and move the outputs to it deliberately, then delete the old schedule. Afterwards check that there's one schedule, with its 11 tasks and 34 outputs: A20 should have eight and A90 nine.
 
 ## The scheduling panels in full
 

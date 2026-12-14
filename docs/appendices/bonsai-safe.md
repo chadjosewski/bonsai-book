@@ -79,14 +79,14 @@ If an item fails, note which one, with your exact Blender version (**Help › Ab
 
 ## What it changes
 
-Every guard acts only when an **IFC element** is selected or active. Plain Blender objects, such as a context model or a render prop, behave exactly as usual.
+The menu and hotkey guards act only when an **IFC element** is selected or active; with a plain Blender object, such as a context model or a render prop, menus and keys behave exactly as usual. The toolbar is different: while you're in Bonsai Safe, its Object Mode tools are removed whatever is selected ([below](#hidden-tools-and-guarded-keys)).
 
 ### Replaced menu items
 
 | Blender's item | Becomes |
 | --- | --- |
 | *Object › Join*, and Join in the right-click menu | **IFC Join**, the same as ++ctrl+j++ |
-| *Object › Duplicate Linked* | **IFC Duplicate Linked**, the same as ++alt+d++ |
+| *Object › Duplicate Linked* | **IFC Duplicate Linked**, the same as ++alt+d++: it makes the linked copy and starts moving it, so move the mouse (or type a distance) and click to place it. Right-click or ++esc++ leaves the copy exactly on top of the original, where it would be counted twice; move it or delete it |
 
 ### Hidden menu items
 
@@ -98,7 +98,7 @@ Every guard acts only when an **IFC element** is selected or active. Plain Blend
 
 ### Hidden tools and guarded keys
 
-- **Toolbar:** in Object Mode, **Scale**, **Scale Cage** and **Transform** are removed. They're still there in Edit Mode, where scaling a shape is safe.
+- **Toolbar:** in Object Mode, **Scale**, **Scale Cage** and **Transform** are removed, for every object, IFC or not, as long as you're in the Bonsai Safe template. They're still there in Edit Mode, where scaling a shape is safe. For a plain object, scale it with ++s++, which still works.
 - **Hotkeys:** in Object Mode, ++s++ (scale), ++ctrl+a++ (apply), ++ctrl+p++ (parent) and ++ctrl+0++ to ++ctrl+5++ (add a Subdivision modifier) show a message explaining why, instead of running. With no IFC element selected, they work as normal.
 
 ### A trimmed layout

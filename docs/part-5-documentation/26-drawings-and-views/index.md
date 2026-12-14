@@ -221,6 +221,9 @@ The **+** or **pencil** on a row opens the same search editor as *Search* ([Chap
 
 [`26-drawings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/26-drawings.ifc): everything from Chapter 25 plus five drawings: the ground floor and Level 1 plans (both excluding coverings), the Level 1 RCP, the south elevation and the east section through the stair. Open it, save it to its own folder, and create the drawings to get the SVGs.
 
+!!! note "What validation says now"
+    If you validate this checkpoint (*Quality and Coordination › Quality Control › Debug › Validate IFC File*), it reports 25 errors, not the one from Part 4: the railing type as before, plus 24 annotation shapes that no element uses any more. This is the first checkpoint that has them. They're harmless while you work, and [Chapter 38](../../part-7-coordination/38-merging-and-patching.md#check-your-own-model-first) removes them before the model is exchanged.
+
 ## Next
 
 [26.1 Presentation layers](1-presentation-layers.md) covers IFC's CAD-style layers, for models going to software that uses them. Then [Chapter 27](../27-annotation.md) adds what a drawing needs beyond linework: dimensions, room labels, door and window tags, and tidy grid and level marks.

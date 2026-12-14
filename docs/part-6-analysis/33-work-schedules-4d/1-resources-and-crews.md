@@ -264,7 +264,7 @@ This sub-chapter builds a masonry crew, gives its bricklayers a productivity rat
 | `IfcConstructionProductResource` | A product the work uses but doesn't build in, such as formwork | Count |
 | `IfcSubContractResource` | Work bought in as a package | Money |
 
-Only labour and equipment can have a productivity rate, and only they make a task take longer or shorter. A crew gathers them, so a schedule or a cost plan can refer to "the masonry crew" as one thing.
+Only labour and equipment make a task take longer or shorter, and in Bonsai's editor only they get the controls to edit a productivity rate. A crew gathers them, so a schedule or a cost plan can refer to "the masonry crew" as one thing.
 
 ## Build the crew
 
@@ -279,7 +279,7 @@ All of this happens in *Construction Scheduling › Resources*.
 
 A productivity rate says how much of a quantity a resource produces in a given time. The quantity is named after the base quantities Bonsai calculates for the elements a task builds ([Chapter 31](../31-quantity-takeoff.md)): for walls, `NetSideArea` is the wall area to build, openings left out.
 
-1. With *Bricklayers* highlighted, click **Resource Tools**.
+1. With *Bricklayers* highlighted (the labour resource, not the crew), click **Resource Tools**.
 2. Click **+** beside *No productivity data found* (**Add Productivity**). Bonsai adds an empty rate, stored in a property set on the resource, `EPset_Productivity`.
 3. Click the pencil beside it (**Edit Productivity**). In the dialog, set **Quantity** to 20 and `NetSideArea`, the square metres one gang builds, and **Time** to 1 day (D), the time that takes. Click **OK**.
 
@@ -287,7 +287,7 @@ The tools now show the rate, and **Schedule Work** as *None h\**: there's nothin
 
 ![Screenshot 33-1-01 · The masonry crew, with the bricklayers' productivity: 20 m² of NetSideArea a day](../images/33-1-01-crew-derived-work.png){ width="610" }
 
-A crew can have a rate too. Labour and equipment inside it without one of their own use the crew's, shown with an asterisk.
+In IFC, a crew can carry a rate too, and labour and equipment inside it without one of their own use the crew's, shown with an asterisk. You may meet that in a file from elsewhere. But Bonsai 0.9.0post1 only offers **Edit Productivity** on labour and equipment, so in this exercise the rate goes on *Bricklayers*. The crew's work is then the sum of what its labour and equipment do on the task.
 
 ## Assign the bricklayers to a task
 
@@ -309,7 +309,9 @@ The task's **Outputs** are the four Level 1 walls Chapter 33 assigned: that's wh
 
     ![Screenshot 33-1-04 · A40's time data: ScheduleDuration is now 5 days. Its start and finish haven't moved yet](../images/33-1-04-task-duration.png){ width="610" }
 
-4. Click **Re-calculate Schedule** to move the dates ([Chapter 33](index.md#calculate-the-dates)). A40 now finishes a week earlier, and so does everything after it on the critical path.
+4. Commit the new duration: click the clock icon (*Task Time*) for A40, check that **ScheduleDuration** reads 5 days, and click the tick to save it.
+5. Click **Re-calculate Schedule** to move the dates ([Chapter 33](index.md#calculate-the-dates)). A40 now finishes a week earlier, and so does everything after it on the critical path.
+6. Check both dates in A40's *Task Time*: **ScheduleFinish** and **EarlyFinish** should both read 9 April 2027, and A100's both 28 May 2027. If only **EarlyFinish** has moved (and **ScheduleFinish** still says 16 April), the duration wasn't committed in step 4: do it, then recalculate again.
 
 A working day is 8 hours unless the schedule's `Pset_WorkControlCommon.WorkDayDuration` says otherwise.
 

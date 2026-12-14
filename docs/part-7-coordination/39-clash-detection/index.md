@@ -41,7 +41,7 @@ Open **Quality and Coordination › Clash Detection › Clash Sets**.
 
 ![Screenshot 39-01 · The intersection clash set: structure in group A, the services model in group B](../images/39-01-clash-set.png){ width="610" }
 
-**Include** keeps only the filtered elements; **Exclude** keeps everything except them. Without a filter, furniture, coverings and spaces would clash too: the duct passes through the ceiling void of the office space, which is exactly where it should be.
+**Include** keeps only the filtered elements; **Exclude** keeps everything except them. **All Elements** isn't literally everything: it takes every `IfcElement` except openings and other features, so spaces, which aren't elements, are never included, and neither are openings. What it does include is coverings, furniture, doors, windows and the like. For this building, group A unfiltered happens to give the same single clash, but on a real project it would bring in floor finishes, ceilings and furniture that you don't want to coordinate against services. Filter group A to the disciplines you mean to check.
 
 ### Clearance under the structure
 
@@ -60,6 +60,8 @@ Both sets run in a fraction of a second for the reference building. Bonsai saves
 | --- | --- | --- |
 | Services vs structure | 1 | The SA-02 branch through beam BE-300x500: a pierce of 200 mm |
 | Services clearance | 6 | Every duct run is 80 mm below a slab, less than 100 mm: SA-01's two segments and bend under the Level 2 slab, SA-02's main run and branch under the Level 1 slab. And the branch passes through the beam |
+
+That's seven results, but only six problems: the branch and the beam appear in both sets. These figures are with **Tolerance** at 2 mm and **Check All** off, the defaults. With **Check All** on, Bonsai keeps looking for the worst point of each clash, and the same branch reports a pierce of 300 mm instead of 200 mm. Compare depths only between runs with the same settings.
 
 ![Screenshot 39-02 · The clearance results under Clash Sets](../images/39-02-clash-results.png)
 
@@ -117,7 +119,7 @@ The panel itself is empty at this version. **Smart Clash Manager**, inside it, g
 ## Common problems
 
 **Every element clashes with everything.**
-: The groups aren't filtered: spaces, coverings and openings are clashing. Include only what matters in group A.
+: The groups aren't filtered, so coverings, furniture and other non-structural elements are being checked. (Spaces and openings never are.) Include only what matters in group A.
 
 **Execute IFC Clash says a source doesn't exist.**
 : Clash sources are absolute file paths. Save your model first, and check the path.

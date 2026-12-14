@@ -46,7 +46,7 @@ The pieces you'll use most:
 | Call | Returns |
 | --- | --- |
 | `model.by_type("IfcWall")` | Every wall, including subclasses |
-| `model.by_guid("3h0l…")`, `model.by_id(2687)` | One entity, by GlobalId or by its `#` number in the file |
+| `model.by_guid(door.GlobalId)`, `model.by_id(door.id())` | One entity, by GlobalId (here the door's is `3h0lM$NJz609UxOc3cGysa`) or by its `#` number in the file (`2794` for the door in `38-validated.ifc`; numbers change between files, GlobalIds don't) |
 | `element.Name`, `element.is_a()`, `element.is_a("IfcElement")` | Attributes, the class, a class test |
 | `E.get_type`, `E.get_types` | An occurrence's type; a type's occurrences |
 | `E.get_container`, `E.get_aggregate`, `E.get_contained` | The storey an element is in; the whole a part belongs to; what a storey contains |
@@ -86,9 +86,13 @@ with open(sys.argv[2], "w", newline="", encoding="utf-8") as f:
         ])
 ```
 
+Run it from the `project` folder of a copy of the repository, where the checkpoint is and the script is in `scripts/`, with Python that has the same IfcOpenShell version as Bonsai ([below](#which-python)):
+
 ```
-python window_report.py 38-validated.ifc windows.csv
+python scripts/window_report.py 38-validated.ifc windows.csv
 ```
+
+`windows.csv` should have a header row and eight data rows, one per window:
 
 ```
 Name,Type,Storey,Width,Height,U-value,GlobalId
@@ -111,26 +115,26 @@ Any Python 3 with IfcOpenShell installed runs these scripts. Two ways to get one
 
         ```powershell
         $env:PYTHONPATH = "$env:APPDATA\Blender Foundation\Blender\5.2\extensions\.local\lib\python3.13\site-packages"
-        & "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\bin\python.exe" window_report.py 38-validated.ifc windows.csv
+        & "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\bin\python.exe" scripts/window_report.py 38-validated.ifc windows.csv
         ```
 
     === "macOS"
 
         ```bash
         export PYTHONPATH="$HOME/Library/Application Support/Blender/5.2/extensions/.local/lib/python3.13/site-packages"
-        /Applications/Blender.app/Contents/Resources/5.2/python/bin/python3.13 window_report.py 38-validated.ifc windows.csv
+        /Applications/Blender.app/Contents/Resources/5.2/python/bin/python3.13 scripts/window_report.py 38-validated.ifc windows.csv
         ```
 
     === "Linux"
 
         ```bash
         export PYTHONPATH="$HOME/.config/blender/5.2/extensions/.local/lib/python3.13/site-packages"
-        /path/to/blender-5.2/5.2/python/bin/python3.13 window_report.py 38-validated.ifc windows.csv
+        /path/to/blender-5.2/5.2/python/bin/python3.13 scripts/window_report.py 38-validated.ifc windows.csv
         ```
 
 ## Changing a model, inside Bonsai
 
-The office wants every office space to have windows of at least 10% of its floor area. [`daylight.py`](https://github.com/cjosewski/bonsai-book/blob/main/project/scripts/daylight.py) works out each space's ratio and records it in a property set, `KMU_Daylight`, so it can be scheduled and checked like any other data.
+The practice's design brief asks for windows of at least 10% of the floor area in every room, the shop included. [`daylight.py`](https://github.com/cjosewski/bonsai-book/blob/main/project/scripts/daylight.py) works out each space's ratio and records it in a property set, `KMU_Daylight`, so it can be scheduled and checked like any other data.
 
 1. Save your model.
 2. Switch an area to the **Text Editor**, click **Open** and choose `daylight.py`, or **New** and paste it in.
@@ -143,15 +147,24 @@ import bonsai.tool as tool
 import ifcopenshell.api.pset
 import ifcopenshell.util.element as E
 
-TARGET = 0.10  # the office's target: windows at least 10% of the floor area
+TARGET = 0.10  # the brief: windows at least 10% of the floor area
 
 model = tool.Ifc.get()
 
-for space in model.by_type("IfcSpace"):
+spaces = model.by_type("IfcSpace")
+for space in spaces:
     storey = E.get_aggregate(space)
+    # Every window on the storey is counted for the space, so this only works
+    # with one space per storey, as in the reference building.
+    if sum(E.get_aggregate(other) == storey for other in spaces) > 1:
+        print(f"{space.Name}: skipped, its storey has more than one space")
+        continue
     windows = [e for e in E.get_contained(storey) if e.is_a("IfcWindow")]
-    window_area = sum(w.OverallWidth * w.OverallHeight for w in windows)
+    window_area = sum((w.OverallWidth or 0) * (w.OverallHeight or 0) for w in windows)
     floor_area = E.get_pset(space, "Qto_SpaceBaseQuantities", "NetFloorArea")
+    if not floor_area or floor_area <= 0:
+        print(f"{space.Name}: skipped, no floor area (run the quantity take-off)")
+        continue
     ratio = window_area / floor_area
 
     pset = E.get_pset(space, "KMU_Daylight")
@@ -190,6 +203,8 @@ Three things in the script are worth copying into your own:
 - **It runs twice safely.** It looks for an existing `KMU_Daylight` set before adding one. Without that check, each run would add another set with the same name.
 - **It uses the API to write.** `add_pset` creates the property set and its relationship to the space; `edit_pset` picks IFC data types from the Python values: `IfcReal` for the numbers, `IfcBoolean` for `MeetsTarget`.
 - **The window area is the frame size**, `OverallWidth × OverallHeight`. Good enough for a first check; glass area needs the window's lining and panel data.
+
+Know the script's limits before you reuse it. It counts every window on a space's storey for that space, which is right only when each storey has one space, as in the reference building; with two rooms on a floor, each would be credited with the whole facade, so the script skips such spaces rather than give a wrong answer. For a real building, each window has to be tied to the room it lights, for example through the space boundaries of [18.1](../part-3-building-elements/18-spaces-and-zones/1-space-boundaries.md). It also assumes the model is in metres, and that the quantity take-off has given each space a floor area; a space without one is skipped. And a frame-area ratio is a rule of thumb, not a measure of light: [46.1](46-visualization-in-cycles/1-radiance.md) simulates the light itself.
 
 ### What Bonsai doesn't notice
 

@@ -31,15 +31,25 @@ Git must be installed: [git-scm.com](https://git-scm.com/downloads). On Windows,
 
 ## Start a repository
 
-1. Save the model in a folder of its own. Git tracks the folder, so keep each project separate.
-2. In *Project Overview › Project Info*, open the **Git** panel.
-3. Click **Create '<folder>' repository**, then **Add '<file>' to repository**.
+Start from a clean base: a copy of [`38-validated.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/38-validated.ifc), not your file from Chapter 43, which may already have the daylight data that the branch exercise below adds.
 
-Bonsai makes the first commit, *Added kmu-office.ifc*. Every commit records an author: Git uses the name and email set with `git config user.name` and `git config user.email`. Set them once, in a terminal, before you start.
+1. Every commit records an author, so tell Git who you are first, once, in a terminal:
+
+    ```
+    git config --global user.name "Your Name"
+    git config --global user.email "you@example.com"
+    ```
+
+    `git config user.name` with no value shows what's set.
+2. Make a new, empty folder, copy `38-validated.ifc` into it, and rename it `kmu-office.ifc`. Git tracks the folder, so keep each project separate. Open it in Bonsai.
+3. In *Project Overview › Project Info*, open the **Git** panel.
+4. Click **Create '<folder>' repository**, then **Add '<file>' to repository**.
+
+Bonsai makes the first commit, *Added kmu-office.ifc*, on the branch Git creates by default. Depending on your Git settings it's called *master* or *main*; this chapter says *master*, so read *main* if that's yours. The Git panel also needs IfcMerge for merging, which Bonsai ships ([below](#branches-and-merging)): if the panel reports it missing, update Bonsai before the merge step.
 
 ## Record changes
 
-Work as usual and save with ++ctrl+s++. The Git panel then says *Saved changes have not been committed*, with three tools:
+Make a change to try it: select the shop counter, move it 2 m east (*Object Properties › Transform*: **Location X** from 4 to 6), and save with ++ctrl+s++. The Git panel then says *Saved changes have not been committed*, with three tools:
 
 - **Show uncommitted changes** colours the Viewport: changed elements blue, new ones green, deleted ones red, the rest translucent white.
 - **Discard uncommitted changes** throws the saved changes away and reloads the last commit.
@@ -50,6 +60,8 @@ Work as usual and save with ++ctrl+s++. The Git panel then says *Saved changes h
 Write messages that a colleague will understand in a year: *Shop door to EI 60, per fire engineer*, not *update*. The message is the only place the *why* is kept.
 
 **Save** and **commit** are different steps. Saving writes the file; committing records it in the history. Commit when a change is complete and makes sense on its own.
+
+Commit the counter move now, with a message such as *Shop counter moved 2 m east*, before you go on. The branch exercise below starts from it.
 
 ## Browse the history
 
@@ -67,8 +79,10 @@ The **Git History** panel below it has **Selected Object History**: the commits 
 
 The office wants to try the daylight check from [Chapter 43](43-ifcopenshell-python.md) without disturbing the main model, while the fire engineer's changes carry on.
 
+Before each step, check that the Git panel doesn't say *Saved changes have not been committed*: switching branch or merging with uncommitted changes would mix them in or lose them.
+
 1. **Branch.** Run the daylight script and save. Before committing, type `daylight` in **Optionally create a branch**, then **Commit changes**. The commit goes onto a new branch, *daylight*, and you're now on it.
-2. **Go back.** Choose *master* in **Browse branch**, select its newest commit and click **Switch Revision**. The model reloads without the daylight data.
+2. **Go back.** Choose *master* (or *main*) in **Browse branch**, select its newest commit and click **Switch Revision**. The model reloads without the daylight data.
 3. **Carry on.** Change the shop door's fire rating to *EI 60*, save and commit, on *master*.
 4. **Merge.** Choose *daylight* in **Browse branch** and click **Merge this branch**.
 
@@ -112,7 +126,7 @@ python -m ifcdiff 38-validated.ifc kmu-office.ifc -o diff.json -r "attributes ge
 }
 ```
 
-The three spaces gained `KMU_Daylight`, and the counter shows as *attributes changed*: its placement.
+The five are the door, the three spaces, which gained `KMU_Daylight`, and the counter, which shows as *attributes changed*: its placement. If you didn't move and commit the counter, expect four. To check the five by GlobalId, look for the door, `3h0lM$NJz609UxOc3cGysa`, and the counter, `0iOZZNF0jEeeQ4QxAinrFK`, in `diff.json`.
 
 ## Sharing through a remote
 

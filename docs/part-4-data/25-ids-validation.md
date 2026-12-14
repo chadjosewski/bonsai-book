@@ -102,7 +102,19 @@ The two walls that pass are the ones that got **Warranty** from the template in 
 
 ![Screenshot 25-03 · All five specifications pass](images/25-03-all-passed.png){ width="610" }
 
-All five specifications pass. If you'd left the measure type at its default, the walls would still fail, now with a data type error: the IDS has your back on the pitfall from Chapter 24.
+All five specifications pass. A pass only means something if the specification found what it was meant to check, though, so look at how many elements each one applied to. Expand a specification in the results, or open the HTML report ([below](#reports-and-bcf)), which lists the applicable elements of each:
+
+| Specification | Elements it should apply to |
+| --- | --- |
+| Wall fire and exposure data | 12 |
+| Structural elements have materials | 19 |
+| Elements are classified with Uniclass | 28 |
+| Spaces are numbered and named | 3 |
+| External walls have handover data | 12 |
+
+To see why this matters, run the same IDS against an empty project, such as the Chapter 7 file: all five specifications pass, each with nothing to check. In this IDS, every specification's applicability is optional, which means "if there are any of these, they must…". An IDS can instead make a specification *required*, so that finding nothing is itself a failure; ask for that when you write requirements for a delivery, so an empty or incomplete model can't pass.
+
+If you'd left the measure type at its default, the walls would still fail, now with a data type error: the IDS has your back on the pitfall from Chapter 24.
 
 !!! tip "One more than you selected"
     Bonsai may report *11 elements changed* after you selected ten. The bulk editor includes the active element even when it isn't selected. Here that's harmless, because it's another external wall; in general, check what's active before you apply.
@@ -149,7 +161,7 @@ Flagging changes the Viewport's colour mode to *Object*. Set **Color** back in t
 : The IDS doesn't conform to the IDS 1.0 schema. The details are in Blender's system console (*Window › Toggle System Console* on Windows). Common causes are IDS 0.9 files and hand-edited XML.
 
 **A specification shows a tick but tests nothing.**
-: If nothing in the model matches its applicability, a specification has no checks and passes by default. Tick **Hide skipped Specifications** to hide those, and check the applicability if you expected matches.
+: If nothing in the model matches its applicability, a specification has no checks and passes by default, unless the IDS makes it required. Don't hide those with **Hide skipped Specifications** until you've checked that each specification applied to the number of elements you expected ([Run the IDS](#run-the-ids)).
 
 **Values I can see in Bonsai fail the test.**
 : Look at the reason in the failed entities list. It's usually the data type (a label where the IDS asks for a count, say) or a set or property name that differs by a letter or its case.
@@ -159,7 +171,9 @@ Flagging changes the Viewport's colour mode to *Object*. Set **Color** back in t
 
 ## Checkpoint
 
-[`25-validated.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/25-validated.ifc): everything from Chapter 24 plus **Warranty** on every external wall. It passes every specification in [`kmu-requirements.ids`](https://github.com/cjosewski/bonsai-book/raw/main/project/ids/kmu-requirements.ids).
+[`25-validated.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/25-validated.ifc): everything from Chapter 24 plus **Warranty** on every external wall. It passes every specification in [`kmu-requirements.ids`](https://github.com/cjosewski/bonsai-book/raw/main/project/ids/kmu-requirements.ids), with the applicable counts above.
+
+Passing the IDS isn't the same as being a valid IFC file. An IDS checks that the information you asked for is present and has the right values; it doesn't check the file against IFC's own rules, and it says nothing about whether the geometry is coordinated. This checkpoint has one known IFC rule failure: the railing type RL01 is `USERDEFINED` without saying what it is (`IfcRailingType.CorrectPredefinedType`). [Chapter 38](../part-7-coordination/38-merging-and-patching.md#check-your-own-model-first) finds and fixes it with *Validate IFC File*, and clashes in the geometry are a job for coordination ([Chapter 39](../part-7-coordination/39-clash-detection/index.md)).
 
 ## Next
 

@@ -94,15 +94,18 @@ for level in range(storeys):
         box(wall, length, 0.3, height - 0.25)
         api.material.assign_material(f, products=[wall], material=concrete)
         step = length / count
+        # Window width: 1.2 m, narrowed where the windows are closer together,
+        # so that neighbouring openings never overlap or run past the wall's ends.
+        width = min(1.2, 0.6 * step)
         for i in range(count):
             opening = api.root.create_entity(f, ifc_class="IfcOpeningElement")
-            local = np.array([step * (i + 0.5) - 0.6, -0.1, 0.9])
+            local = np.array([step * (i + 0.5) - width / 2, -0.1, 0.9])
             matrix = np.eye(4)
             c, s = np.cos(rotation), np.sin(rotation)
             matrix[:2, :2] = [[c, -s], [s, c]]
             matrix[:3, 3] = np.array([x, y, z]) + matrix[:3, :3] @ local
             api.geometry.edit_object_placement(f, product=opening, matrix=matrix)
-            box(opening, 1.2, 0.5, 1.5)
+            box(opening, width, 0.5, 1.5)
             api.feature.add_feature(f, feature=opening, element=wall)
         contents.append(wall)
 

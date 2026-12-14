@@ -85,21 +85,23 @@ The stair arrow shows the direction of travel. The quick way is to select the st
 
 1. Choose **Stair Arrow** and click **Add** with nothing selected.
 2. Move its two points to run along the flight, from the bottom step to the top. On the reference stair that's from X 17.3 to X 11.4, at Y 11.06.
-3. Select the arrow, then ++shift++-click the stair flight. In *Object Information › Product Assignments*, click the **pencil**, then **Assign Selected Object As Product**.
+3. Press ++tab++ to leave Edit Mode. Select the stair flight first, then ++shift++-click the arrow, so the arrow is selected last and *active*. The **Product Assignments** panel only shows for an annotation that's active.
+4. In *Object Information › Product Assignments*, click the **pencil**, then **Assign Selected Object As Product**. The panel now names the flight.
+5. Save, reopen the file, select the arrow and check that **Product Assignments** still names the flight, and that the arrow still runs west over the flight, from X 17.3 to X 11.4.
 
 Bonsai draws the arrow with *UP* at its start.
 
 ## Dimension the plan
 
 1. Choose **Dimension** and click **Add**. Bonsai creates a two-point dimension and puts you straight into edit mode.
-2. Move the two points to grids 01 and 02 along the south side, 2.8 m outside the facade. Turn on snapping to place them exactly.
+2. Move the two points to grids 01 and 02 along the south side, 3 m outside the facade (Y −3.0). Turn on snapping to place them exactly.
 3. Select the end point and press ++e++ to extrude a third point to grid 03, and again to grid 04. Each segment gets its own value: a chain dimension.
 4. Press ++tab++ to finish. Bonsai saves the dimension.
-5. Add an overall dimension, 0 to 18 m, 1 m further out, and a chain on the west side through grids A, B and C.
+5. Add an overall dimension, 0 to 18 m, 1.1 m further out (Y −4.1), and a chain on the west side through grids A, B and C, 2.8 m outside the facade (X −2.8).
 
 ![Screenshot 27-03 · The annotated ground floor plan](images/27-03-annotated-plan.png){ width="560" }
 
-Dimensions are measured when the drawing is created, so they update when the geometry under them moves. They're written in the project's length unit, metres for the reference project, with three decimal places. To change that for one drawing, add a **DecimalPlaces** property to the drawing's `EPset_Drawing` (select the drawing's camera, then *Object Information › Property Sets*). With **DecimalPlaces** set to 2, the plan's dimensions read `6.00` and `18.00`. **MetricPrecision** rounds values, for example to the nearest 0.005 m.
+A dimension stores its own points. Snapping put them on the grid lines, but it doesn't tie them there: move a grid and the dimension's points stay where they were. The value written on the drawing is recalculated from those points each time the drawing is created, so it's always the true distance between them, which may no longer be the distance between the grids. After moving a grid or a wall, edit the affected dimensions (++tab++), snap their points to the new positions, and create the drawing again. They're written in the project's length unit, metres for the reference project, with three decimal places. To change that for one drawing, add a **DecimalPlaces** property to the drawing's `EPset_Drawing` (select the drawing's camera, then *Object Information › Property Sets*). With **DecimalPlaces** set to 2, the plan's dimensions read `6.00` and `18.00`. **MetricPrecision** rounds values, for example to the nearest 0.005 m.
 
 ## Tidy grids and levels
 

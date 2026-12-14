@@ -221,7 +221,7 @@ Tools for finding out why something's wrong, mostly for bug reports. Most of the
 
 --8<-- "reference/quality-and-coordination.md:quality-and-coordination-clash-detection-clash-sets-about"
 
-Finds where elements clash: overlap, touch or come too close. A clash set compares two groups of elements, from the open model or from files on disk. [Chapter 39](../part-7-coordination/39-clash-detection/index.md) checks the KMU services against its structure.
+Finds where elements clash: overlap, touch or come too close. A clash set compares two groups of elements, each read from an IFC file on disk, at the path its source names. It doesn't see unsaved changes in the model you have open, so save first, and check that each source path points at the file you mean. (*Debug › Validate IFC File* is the opposite: it checks only the model that's open.) [Chapter 39](../part-7-coordination/39-clash-detection/index.md) checks the KMU services against its structure.
 
 ![Screenshot qc-11 · No clash sets](images/qc-11-clash-sets.png){ width="610" }
 
@@ -441,7 +441,7 @@ Exports element data as a spreadsheet, and imports changes made to it back into 
 | 10 | **Add CSV Attribute** | Adds a column |
 | 11 | Column options | Show sorting, grouping, a summary row and formatting for each column (below) |
 | 12 | **Open Web UI** | Exports, in the chosen format. With **web**, it opens the data in your browser, where you can edit it |
-| 13 | **Import to IFC** | Reads a spreadsheet back, and changes the model where its values differ |
+| 13 | **Import to IFC** | Reads a spreadsheet back, and changes the model where its values differ. With **Load from Memory** off, it writes straight into the IFC file on disk, with no undo: work on a copy |
 
 ![Screenshot qc-21 · The output settings](images/qc-21-spreadsheet-settings.png){ width="610" }
 
@@ -450,7 +450,7 @@ Exports element data as a spreadsheet, and imports changes made to it back into 
 | 1 | Settings (gear) | On |
 | 2 | **Output format** | **csv**, **xlsx**, **ods** or **web**. With **csv**, a delimiter setting appears |
 | 3 | **Generate SVG** | Also writes the table as an SVG, to place on a sheet |
-| 4 | **Preserve Existing** | Updates an existing spreadsheet instead of replacing it, keeping its formatting |
+| 4 | **Preserve Existing** | Updates an existing spreadsheet instead of replacing it, keeping its formatting. For `.xlsx`, rows beyond a shorter new export are left behind |
 | 5 | **Include GlobalId** | Adds each element's GlobalId as the first column. **Import to IFC** needs it to match rows to elements |
 | 6 | **Null Value** | What to write for a value that isn't set |
 | 7 | **Empty String Value** | For empty text |

@@ -184,15 +184,25 @@ g = BrickStore.graph
 BRICK = Namespace("https://brickschema.org/schema/Brick#")
 
 def find(label):
-    """The entity whose label starts with this text."""
-    return next(s for s, l in g.subject_objects(RDFS.label) if str(l).startswith(label))
+    """The one entity labelled exactly this. Stops if there are none, or several."""
+    found = {s for s, l in g.subject_objects(RDFS.label) if str(l) == label}
+    if len(found) != 1:
+        raise ValueError(f"{len(found)} entities labelled {label!r}, expected 1")
+    return found.pop()
 
-g.add((find("AHU-01"), BRICK.isPartOf, find("SA-01")))
-g.add((find("AHU-01"), BRICK.feeds, find("1.01")))
-g.add((find("TS-1.01"), BRICK.isPointOf, find("1.01")))
+ahu, system, room, sensor = find("AHU-01"), find("SA-01"), find("1.01"), find("TS-1.01")
+
+with BrickStore.new_changeset() as cs:  # a PROJECT changeset, as Bonsai uses
+    cs.add((ahu, BRICK.isPartOf, system))
+    cs.add((ahu, BRICK.feeds, room))
+    cs.add((sensor, BRICK.isPointOf, room))
 ```
 
-Then click **Refresh Brick Viewer** in *Viewport*, and **Save** in *Project Info*.
+Two details matter. `find` matches the whole label and insists on exactly one match: a label that only *starts* with `1.01` could be room `1.010`, and a wrong link would look perfectly plausible in the graph. And the three relations are added inside a changeset on the `PROJECT` graph, the way Bonsai's own tools add entities. Added straight to the graph with `g.add`, they show up in the Viewer but are left out when the project is saved, and are gone when you reopen it.
+
+Then click **Refresh Brick Viewer** in *Viewport*, and **Save** in *Project Info*. Save the IFC model too, under its own name, so its library reference to `kmu-brick.ttl` is kept.
+
+To check, close both and open them again. In *Viewport*, highlight *AHU-01*: it should list `isPartOf` SA-01 and `feeds` 1.01, and *TS-1.01* should list `isPointOf` 1.01. The room links back to IFC space 1.01; the AHU and the sensor exist only in the Brick model, since the IFC model has no air handler or sensor.
 
 ## Browse the model
 

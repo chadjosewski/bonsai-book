@@ -122,9 +122,17 @@ When the saved file differs from the last commit, the panel adds a warning, **Sh
 
     --8<-- "reference/project-overview.md:project-overview-project-info-git"
 
+#### Git History
+
+--8<-- "reference/project-overview.md:project-overview-project-info-git-git-history-about"
+
+??? info "Buttons and settings"
+
+    --8<-- "reference/project-overview.md:project-overview-project-info-git-git-history"
+
 ### With no project open
 
-With no project open, the tab shows only the **New Project Wizard**. It's what **File > New > IFC Project > Wizard** opens, and [Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md) explains when to use it:
+With no project open, the tab shows only the **New Project Wizard**. It's what **File › New IFC Project › New Project Wizard** opens, and [Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md) explains when to use it:
 
 ![Screenshot po-45 · The New Project Wizard](images/po-45-new-project-wizard.png){ width="610" }
 
@@ -137,17 +145,9 @@ With no project open, the tab shows only the **New Project Wizard**. It's what *
 | 5 | **Create Project** | Makes the project |
 | 6 | **Clone a remote Git repository** | Instead of a new project, clone one: a **Git URL**, a **Local folder**, and **Clone repository**. Only shown when Git is installed |
 
-A project made with **File > New** and not yet saved shows *No File Found* and *File Not Saved* in place of the file name and date, until you save it:
+A project made with **File › New IFC Project** and not yet saved shows *No File Found* and *File Not Saved* in place of the file name and date, until you save it:
 
 ![Screenshot po-46 · A new project, not yet saved](images/po-46-unsaved-project.png){ width="610" }
-
-#### Git History
-
---8<-- "reference/project-overview.md:project-overview-project-info-git-git-history-about"
-
-??? info "Buttons and settings"
-
-    --8<-- "reference/project-overview.md:project-overview-project-info-git-git-history"
 
 ## Spatial
 

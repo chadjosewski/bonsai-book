@@ -37,9 +37,9 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `19-custom-elements.ifc` | Chapter 19: the shop counter as IfcFurniture |
 | `20-types.ifc` | Chapter 20: occurrences named by type, unused types purged |
 | `21-materials.ifc` | Chapter 21: surface styles and physical properties on every material |
-| `22-psets.ifc` | Chapter 22: standard property sets on every type, an occurrence override, the KMU_Handover custom set |
+| `22-psets.ifc` | Chapter 22: standard property sets on the wall, slab, column, beam, door and window types (the stair and railing types keep the sets their tools made; FL-80, RF-260 and SP01 have none), an occurrence override, the KMU_Handover custom set |
 | `templates/kmu-psets.ifc` | Chapter 22: property set template for KMU_Handover |
-| `23-classification.ifc` | Chapter 23: Uniclass on every type and space; DIN 277-2 room-use codes from the bSDD |
+| `23-classification.ifc` | Chapter 23: Uniclass on the eleven element types (not SP01) and the three spaces; DIN 277-2 room-use codes (bSDD version 2024.0.1) on the spaces |
 | `24-bulk.ifc` | Chapter 24: KMU_Handover cost group and supplier on all external walls |
 | `25-validated.ifc` | Chapter 25: Warranty added; passes every specification in `ids/kmu-requirements.ids` |
 | `ids/kmu-requirements.ids` | Chapter 25: the reference project's IDS; `ids/make_ids.py` regenerates it with IfcTester |

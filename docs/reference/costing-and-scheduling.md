@@ -748,7 +748,7 @@ Plays the schedule in the viewport, the 4D view: each task's outputs appear, col
 | 10 | Color scheme | A saved colour scheme to use, or *No Color Scheme Saved*: then the default colours are used (see *Animation Color Scheme*) |
 | 11 | **Create Animation** | Animates the outputs over the date range: keyframes their visibility and colour, adds a date text, and draws any task bars. Greyed out until the dates are set |
 | 12 | **Add Camera** | Adds a camera, *4D Camera*, framing the visible model |
-| 13 | **Reset Animation** | Removes the animation, leaving the model as it was |
+| 13 | **Reset Animation** | Removes the animation: clears the elements' keyframes (including any of your own), colours and hidden state. It doesn't restore animation or colours they had before |
 
 ![Screenshot cs-46 · Task bar options](images/cs-46-animation-settings.png){ width="610" }
 

@@ -36,7 +36,7 @@ The reference model has 25 errors:
 
 | Errors | Rule broken | Cause |
 | --- | --- | --- |
-| 24 | A shape representation must belong to exactly one product or type | Annotation geometry left behind when the grid and level marks were trimmed in [Chapter 27](../part-5-documentation/27-annotation.md) |
+| 24 | A shape representation must belong to exactly one product or type | Annotation shapes no element uses any more. They first appear in the checkpoint from [Chapter 26](../part-5-documentation/26-drawings-and-views/index.md), when the drawings were created; this book hasn't pinned the cause down further |
 | 1 | A `USERDEFINED` railing type needs an `ElementType` | The stair balustrade type RL01 from [Chapter 16](../part-3-building-elements/16-stairs-and-railings.md) |
 
 Both are easy to fix inside Bonsai:

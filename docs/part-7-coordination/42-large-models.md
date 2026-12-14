@@ -26,7 +26,7 @@ It's not in the repository: at 5 MB it's quicker to make than to download. The t
 
 **File › Open IFC Project** opens the tower in **11 seconds**. Two things happen along the way:
 
-- The console warns *Excessive voids were found and skipped* for the 20 south facades, each with 36 openings. Bonsai's **Void Limit** is 30: an element with more openings is loaded uncut, because cutting dozens of openings is slow. The Project panel then shows **Opening Cuts Skipped**, with **Apply Openings** to cut them now, or the cancel icon to leave them.
+- The console warns *Excessive voids were found and skipped* for the 20 south facades, each with 36 openings (0.6 m windows at 1 m centres, separate openings that don't overlap). Bonsai's **Void Limit** is 30: an element with more openings is loaded uncut, because cutting dozens of openings is slow. The Project panel then shows **Opening Cuts Skipped**, with **Apply Openings** to cut them now, or the cancel icon to leave them.
 - Every element becomes a Blender object: 5,144 of them, three quarters of them desks. Creating objects, not reading the file, is where the time goes, as the table below shows.
 
 Once open, the model behaves normally on this machine. On a smaller one, the Viewport slows down first: every object costs something to draw, however simple.

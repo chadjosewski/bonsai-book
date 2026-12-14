@@ -19,7 +19,7 @@ Two versions are in use: **BCF 2.1**, the most widely supported, and **BCF 3.0**
 
 ## Clashes to topics
 
-If you're starting here, open [`38-validated.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/38-validated.ifc), link the services model, and set up the clash sets from [Chapter 39](39-clash-detection/index.md).
+If you're starting here, open [`38-validated.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/38-validated.ifc), with `disciplines/kmu-mep.ifc` beside it as in [Chapter 37](37-federation.md). The file already links the services model: check that *Project Overview › Links* has one row for it, and don't link it again. Then set up the clash sets from [Chapter 39](39-clash-detection/index.md). If you did the smart grouping in [39.1](39-clash-detection/1-smart-clash-grouping.md), restore both clash sets first: *Services vs structure* first, then *Services clearance*.
 
 1. In *Clash Detection › Clash Sets*, tick **Create Snapshots**.
 2. Set **Export Path** to `clash/kmu-clashes.bcf`, and click **Execute IFC Clash**.
@@ -71,18 +71,22 @@ Choose the topic's viewpoint in **BCF Viewpoints** and click the scene icon (**A
 
 Not every issue comes from a clash check. The clearance results from Chapter 39 deserve one topic, not six:
 
-1. Set up the view: orbit to the ground floor ceiling, and select the Level 1 slab.
-2. Click **+** next to the topics list. Edit the new topic: title *Ducts 80 mm below slabs, 100 mm required*, type *Request*, status *Open*, priority *Normal*, assigned to `mep@example.com`.
-3. Click the **+** next to **BCF Viewpoints** to save the current view, selection and a full-size snapshot as a viewpoint.
-
 !!! bug "Add Viewpoint fails with grids or links visible"
-    **Add Viewpoint** stores the GlobalIds of every visible element, and fails with an `AttributeError` on visible grid axes and on a linked model, neither of which has a GlobalId. The viewpoint is still added, with its camera, snapshot and selection, but without the visibility list. For a complete viewpoint, hide the grid axes and unload the link first. Listed as [E-19](../appendices/upstream-errata.md).
+    **Add Viewpoint**, in step 3 below, stores the GlobalIds of every visible element, and fails with an `AttributeError` on visible grid axes and on a linked model, neither of which has a GlobalId. The viewpoint is still added, with its camera, snapshot and selection, but without the visibility list. So hide the grid axes and unload the link *before* step 3, and show them again afterwards. Listed as [E-19](../appendices/upstream-errata.md).
+
+1. Set up the view: orbit to the ground floor ceiling, and select the Level 1 slab. Hide the grid axes and unload the services link.
+2. Click **+** next to the topics list. Edit the new topic: title *Ducts 80 mm below slabs, 100 mm required*, type *Request*, status *Open*, priority *Normal*, assigned to `mep@example.com`, due date `2027-01-15`, and this description:
+
+    > All supply air runs on the ground floor and Level 1 are 80 mm below the slab soffit. The services brief asks for 100 mm for hangers and insulation.
+
+3. Click the **+** next to **BCF Viewpoints** to save the current view, selection and a full-size snapshot as a viewpoint.
+4. Show the grid axes again, and reload the link.
 
 ## Save and send
 
-Click **Save Project As...**, choose `bcf/kmu-coordination.bcf`, and send it to the consultant with the models it refers to. The file is in the repository: [`kmu-coordination.bcf`](https://github.com/cjosewski/bonsai-book/raw/main/project/bcf/kmu-coordination.bcf).
+Give the BCF project a name first: in *BCF Project*, set **Name** to *KMU coordination*. Then click **Save Project As...**, choose `bcf/kmu-coordination.bcf`, and send it to the consultant with the models it refers to. The file is in the repository: [`kmu-coordination.bcf`](https://github.com/cjosewski/bonsai-book/raw/main/project/bcf/kmu-coordination.bcf).
 
-Reloaded, it has the project name *KMU coordination* and both topics, with their status, priority, assignee, the comment and one viewpoint each.
+Reloaded, it has the project name *KMU coordination* and both topics, with their title, description, status, priority, assignee, due date, the comment and one viewpoint each. To check the viewpoints, start a new session, open the IFC with the services link, load the BCF and activate each topic's viewpoint: the camera should move and the beam, or the slab, should be selected. The comment's viewpoint should do the same. (In release 1.4 of the book, the sample file's comment pointed at its viewpoint wrongly and wouldn't open it; use the topic's viewpoint if you have that copy.)
 
 ### Round trips
 

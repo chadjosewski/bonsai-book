@@ -2,7 +2,7 @@
 
 --8<-- "tested-on.md"
 
-An IFC class tells you what an element *is* in IFC's terms: `IfcWall`, `IfcSpace`. Cost planners, facility managers and clients usually sort the same things by their own system: a cost group, a work section, a room-use code. That's classification. In this chapter you'll classify every type in the reference building with Uniclass, which ships with Bonsai, and the three spaces with the German DIN 277 room-use codes, taken live from the buildingSMART Data Dictionary.
+An IFC class tells you what an element *is* in IFC's terms: `IfcWall`, `IfcSpace`. Cost planners, facility managers and clients usually sort the same things by their own system: a cost group, a work section, a room-use code. That's classification. In this chapter you'll classify the eleven types of physical elements in the reference building, from EW-340 to RL01, with Uniclass, which ships with Bonsai, and the three spaces themselves with Uniclass and with the German DIN 277 room-use codes, taken live from the buildingSMART Data Dictionary. The space type SP01 stays unclassified: its spaces carry their own codes, because each room's use differs.
 
 ## Concepts
 
@@ -100,7 +100,7 @@ Next, the German room-use codes. They're not in Bonsai's library folder, but the
 ### Choose the dictionary
 
 1. Open *Project Overview › Project Setup › buildingSMART Data Dictionary* and click **Load bSDD Dictionaries**. Bonsai downloads the list of published dictionaries. You need an internet connection.
-2. In the list, tick **Raumnutzungsarten nach DIN 277-2** (the newest version). Ticked dictionaries are the ones Bonsai searches.
+2. In the list, tick **Raumnutzungsarten nach DIN 277-2**. This book used version **2024.0.1**; the reference file records it in the dictionary's location, `https://identifier.buildingsmart.org/uri/cafmring/din277-2/2024.0.1`. Tick that version if it's listed, so your codes match. If only a newer one is offered, use it, and compare the two codes you add (2.1 and 4.5) with the steps below: a newer version may renumber or rename them. Ticked dictionaries are the ones Bonsai searches.
 
 ### Search and add
 
@@ -174,7 +174,7 @@ The same reference panels appear for other things IFC lets you classify: **Mater
 
 ## Checkpoint
 
-[`23-classification.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/23-classification.ifc): everything from Chapter 22 plus Uniclass references on every type and space, and DIN 277-2 references from the bSDD on the three spaces.
+[`23-classification.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/23-classification.ifc): everything from Chapter 22 plus Uniclass references on the eleven element types (not on the space type SP01) and on the three spaces, and DIN 277-2 references (version 2024.0.1) from the bSDD on the three spaces.
 
 ## Next
 

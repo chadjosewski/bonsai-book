@@ -23,11 +23,15 @@ Two connected ports say *these two elements are joined here*. A port's **flow di
 
 ## Create a duct type
 
+Carry on in your file from the previous chapter, or open [`34-structural.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/34-structural.ifc) if you're starting here.
+
 1. In *Spatial Decomposition*, set **Level 1** as the default container, so the duct is placed on that storey.
 2. In the toolbar, choose the **Duct Tool**.
 3. With no duct type in the project yet, the tool header shows **Quick Create IfcDuctSegmentType**. Click it.
 
 Bonsai creates a rectangular duct type with a 400 × 200 mm profile. As with other types ([Chapter 20](../../part-4-data/20-types-and-occurrences.md)), rename it `DU-400x200`, and name its profile `Duct 400x200`. Pipe and cable carrier types are made the same way with the **Pipe Tool** and **Cable Carrier Tool**; a pipe's default profile is round.
+
+Now look at the profile's **Material**. Quick Create doesn't know what a duct is made of, so it takes a material that's already in the project: here *Render*, the external wall finish. Left like that, the ducts would count as render in a material schedule and in anything you export. Add a material `Galvanised steel` (category *steel*), as in [Chapter 21](../../part-4-data/21-materials-layers-profiles.md), and set it as the profile's material. Whenever you use Quick Create, check the material it chose.
 
 ## Draw the run
 

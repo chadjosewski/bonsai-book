@@ -230,7 +230,7 @@ Spreadsheets added to the project as documents, so they can go on sheets. Bonsai
 
 | # | Control | What it does |
 | --- | --- | --- |
-| 1 | **Add Schedule** | Picks an `.ods`, `.xls` or `.xlsx` file and adds it |
+| 1 | **Add Schedule** | Picks an `.ods`, `.xls` or `.xlsx` file and adds it. **Build Schedule** can only draw `.ods` and `.xlsx` |
 | 2 | Close (X) | Closes the list |
 | 3 | **Open Schedule** | Opens the spreadsheet in your default program |
 | 4 | **Build Schedule** | Makes an SVG of the spreadsheet, the form it takes on a sheet, and opens it |

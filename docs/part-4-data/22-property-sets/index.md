@@ -82,6 +82,11 @@ Repeat for the other types. The reference project uses these values:
 | D01 | `Pset_DoorCommon` | Reference D01, IsExternal ticked, FireRating EI 30, ThermalTransmittance 1.3 |
 | W01, W02 | `Pset_WindowCommon` | Reference (W01 or W02), IsExternal ticked, ThermalTransmittance 1.1 |
 
+!!! warning "Unticked isn't the same as false"
+    For SL-220, CO-300 and BE-300x500, **IsExternal** must be stored as *false*, not left empty. An unticked box on its own may just be an empty property, which isn't written to the file at all. A receiving program, or an IDS check ([Chapter 25](../25-ids-validation.md)), treats those differently: *false* says "internal", empty says "not known".
+
+    So click the round button at the right of **IsExternal** to give it a value (it fills in), and leave the box unticked. Save the set, then check one: save the IFC, reopen it, select the type and look at `Pset_SlabCommon`. **IsExternal** should be listed, unticked, with its round button filled. A property that was left empty isn't listed in the saved set at all.
+
 The stair and railing types already have `Pset_StairFlightCommon` and `Pset_RailingCommon`, which Bonsai's tools created with them. Look at what they hold before adding values.
 
 !!! tip "Units"
@@ -139,7 +144,16 @@ Typing property names by hand on every element invites `Warranty`, `warranty` an
 
 5. Click the **tick** next to the template's name to save it.
 
-**Template Type** records where the set is meant to go: only on types (*Pset - IfcTypeObject*), on types but overridable on occurrences (*… - Override*, the default), only on occurrences (*Pset - IfcObject*), on performance history, or the matching *Qto* choices for a quantity set. **Applicable Entity** decides where the set is offered. `IfcElement` covers walls, slabs, doors and every other physical element, but not spaces or types.
+**Template Type** records where the set is meant to go: only on types (*Pset - IfcTypeObject*), on types but overridable on occurrences (*… - Override*, the default), only on occurrences (*Pset - IfcObject*), on performance history, or the matching *Qto* choices for a quantity set. **Applicable Entity** decides where the set is offered. `IfcElement` covers walls, slabs, doors and every other physical element, but not spaces. The template type matters too: with the default *… - Override*, a set is meant to be given to a type and overridden on occurrences, so Bonsai offers it on the elements' types as well. With the reference template, the drop-down offers `KMU_Handover` like this:
+
+| Selected | Offered? |
+| --- | --- |
+| A wall (`IfcWall`) | Yes |
+| A wall type (`IfcWallType`) | Yes |
+| A space (`IfcSpace`) | No |
+| A space type (`IfcSpaceType`) | No |
+
+In this chapter you add the set to occurrences, the walls themselves, because that's where this project records them.
 
 The reference template is in the repository as [`project/templates/kmu-psets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/templates/kmu-psets.ifc). Copy it into the folder the **folder** icon opens to skip the steps above.
 

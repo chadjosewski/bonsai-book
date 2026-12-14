@@ -54,7 +54,7 @@ Bonsai 0.9.0post1 ships 38 recipes. Here is every one, grouped by what it's for,
 | FixArchiCADToRevitDoorSwings | Converts Archicad's 2D door swings into a form Revit can show | — |
 | FixArchiCADToRevitSpaces | Rebuilds Archicad spaces so Revit opens them as rooms | — |
 | ConvertNestToAggregate | Turns nesting into aggregation, which Revit loads | — |
-| RegenerateGlobalIds | Gives elements new GlobalIds | **Only Duplicates**: just fix duplicated ones (safe), or renew all |
+| RegenerateGlobalIds | Gives elements new GlobalIds | **Only Duplicates**: replace only GlobalIds that are duplicated or malformed, or renew all. Either way some IDs change, so BCF topics, links and other files that point at those elements can lose them: keep the output's before-and-after list of IDs, and reopen an existing BCF ([Chapter 40](../part-7-coordination/40-bcf.md)) against the patched copy to check that its viewpoints still select the right elements |
 
 **Help a weak viewer**
 
@@ -170,14 +170,19 @@ class Patcher(ifcpatch.BasePatcher):
         self.target = float(target)
 
     def patch(self) -> None:
-        for space in self.file.by_type("IfcSpace"):
+        spaces = self.file.by_type("IfcSpace")
+        for space in spaces:
             storey = E.get_aggregate(space)
             floor_area = E.get_pset(space, "Qto_SpaceBaseQuantities", "NetFloorArea")
-            if not storey or not floor_area:
+            if not storey or not floor_area or floor_area <= 0:
                 self.logger.warning("Skipped %s: no storey or no floor area", space.Name)
                 continue
+            # Every window on the storey counts for the space: one space per storey only.
+            if sum(E.get_aggregate(other) == storey for other in spaces) > 1:
+                self.logger.warning("Skipped %s: its storey has more than one space", space.Name)
+                continue
             windows = [e for e in E.get_contained(storey) if e.is_a("IfcWindow")]
-            window_area = sum(w.OverallWidth * w.OverallHeight for w in windows)
+            window_area = sum((w.OverallWidth or 0) * (w.OverallHeight or 0) for w in windows)
             ratio = window_area / floor_area
 
             pset = E.get_pset(space, "KMU_Daylight")

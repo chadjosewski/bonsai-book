@@ -284,7 +284,7 @@ Open *Services and Systems › Solar Analysis › Solar Access / Shadow*.
 
 The blue lines are the sun path: each figure-of-eight loop (an analemma) shows where the sun is at one hour of the day through the year. The line from the building points at the sun now.
 
-At noon in midwinter the sun is only about 17.5° above the horizon in Karlsruhe (90° − 49° latitude − 23.4° tilt of the Earth), so the 10 m building throws a shadow about 33 m long. Anything within that distance to the north is in shade all day in December.
+At noon in midwinter the sun is only about 17.5° above the horizon in Karlsruhe (90° − 49° latitude − 23.4° tilt of the Earth), so the 10 m building throws a shadow about 33 m long, due north. That describes noon on that day only. Earlier and later the sun is lower but also further east or west, so the shadow is longer but points north-west in the morning and north-east in the afternoon, and the building is only 18 m wide: a point north of it can see past its corners for part of the day. Whether a point is in shade *all day* needs the same check at several times, at least 09:00, 12:00 and 15:00 (local time, with north shown), and a real answer needs a sunlight-hours study ([below](#what-it-doesnt-do)).
 
 Change the month to 6:
 

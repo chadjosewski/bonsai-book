@@ -21,10 +21,11 @@ Bonsai replaces these Blender hotkeys so the IFC data stays in step. Prefer them
 | ++tab++ | Next IFC interaction mode: Object, Item, Edit. In Edit Mode, saves and returns to Object Mode |
 | ++space++ | IFC Direct Profile Edit (enter or leave profile and axis editing) |
 | ++esc++ | Leave Item or Edit Mode without saving, hide openings, cancel a parametric edit |
-| ++x++ | IFC Delete |
-| ++shift+x++ | IFC Delete (global) |
-| ++delete++ | IFC Delete without confirmation |
-| ++shift+delete++ | IFC Delete without confirmation (global) |
+| ++x++ | IFC Delete. For an IFC element this removes it from the IFC model, not just from the view; it may still ask for confirmation when you delete several at once |
+| ++shift+x++ | IFC Delete (global). For IFC elements, the same as ++x++; the *global* only makes a difference for plain Blender objects, which it removes from every scene |
+| ++delete++ | IFC Delete without confirmation. Removes IFC elements from the model, as ++x++ does |
+| ++shift+delete++ | IFC Delete without confirmation (global). For IFC elements, the same as ++delete++ |
+| ++h++ | Hide. To take an element out of view for a while, hide it (++alt+h++ shows everything again); don't delete it |
 | ++p++ | IFC Separate (in mesh edit mode) |
 | ++x++ / ++delete++ over the Outliner | IFC Delete |
 | ++ctrl+v++ over the Outliner | IFC Paste |

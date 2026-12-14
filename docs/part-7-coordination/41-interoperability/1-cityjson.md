@@ -164,7 +164,9 @@ Both files have the same map conversion, so the neighbours land in place without
 
 With the neighbours in place, [35.1](../../part-6-analysis/35-services-and-systems/1-solar-access.md)'s shadow study shows where they shade the building, and where it shades them.
 
-A city model is context, not design: link it, don't merge it. Its elements carry no types, materials or properties beyond the attributes the CityJSON had, and you'll want to replace it when the city publishes a new one.
+A city model is context, not design: link it, don't merge it.
+
+The converted file isn't a clean IFC, either. Validated on its own (open it and run *Validate IFC File*, as in [Chapter 38](../38-merging-and-patching.md#check-your-own-model-first)), it reports eight issues: three shape representations without the placement they need, three shape representations whose type doesn't match their items, a person with no name at all, and a project without a name. They come from the converter. For visual context they don't matter, and the three buildings still land in the right place, but don't pass this file on as an IFC deliverable, and validate your own model separately, without the link. Its elements carry no types, materials or properties beyond the attributes the CityJSON had, and you'll want to replace it when the city publishes a new one.
 
 ## Common problems
 

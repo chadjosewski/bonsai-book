@@ -2,7 +2,7 @@
 
 --8<-- "tested-on.md"
 
-Bonsai's default drawings are legible but crude: everything cut is solid black, and every projected line has the same weight. In this chapter you'll write the reference office's drawing standard as a stylesheet: a line hierarchy, and a hatch for each material in the walls and slabs. Every drawing that uses the stylesheet picks the standard up, and so does every drawing you add later.
+Bonsai's default drawings are legible but crude: everything cut is solid black, and every projected line has the same weight. In this chapter you'll write the reference office's drawing standard as a stylesheet: a line hierarchy, and a hatch for each material in the walls and slabs. Every drawing that's set to use the stylesheet picks the standard up. New drawings pick it up too, but only once you've made it the default ([below](#use-the-stylesheet)); until then, each new drawing starts with Bonsai's own `default.css`.
 
 ## Concepts
 
@@ -87,10 +87,18 @@ Two rules are there because of mistakes made while testing them:
 
 If you're starting here, open [`27-annotation.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/27-annotation.ifc).
 
-1. Copy `kmu.css` into the `drawings/assets/` folder next to your IFC file, beside `default.css`.
-2. Select a drawing's camera. A quick way: activate the drawing, then click its camera's frame in the Viewport.
-3. In *Object Information › Property Sets*, click the **pencil** on `EPset_Drawing`, set **Stylesheet** to `drawings/assets/kmu.css`, and save.
-4. Repeat for the other four drawings, then tick them all and ++shift++-click **Create Drawing**.
+There are two separate settings: each existing drawing's own **Stylesheet**, and the default that new drawings start with. Set up both, in this order:
+
+1. Copy [`kmu.css`](https://github.com/cjosewski/bonsai-book/blob/main/project/drawings/assets/kmu.css) into the `drawings/assets/` folder next to your IFC file, beside `default.css`. The path is relative to the IFC file, so the folder must be there, not anywhere else.
+2. Make it the default for new drawings: in Bonsai's add-on preferences, set **Default Stylesheet** to `drawings/assets/kmu.css`. This is a preference of yours, stored with your Blender settings, not in the IFC: on another computer, or for a colleague, it's `default.css` again unless they set it too ([Per-project defaults](#drawing-preferences) shows how to put it in the file instead).
+
+Then point the existing drawings at it:
+
+1. Select a drawing's camera. A quick way: activate the drawing, then click its camera's frame in the Viewport.
+2. In *Object Information › Property Sets*, click the **pencil** on `EPset_Drawing`, set **Stylesheet** to `drawings/assets/kmu.css`, and save.
+3. Repeat for the other four drawings, then tick them all and ++shift++-click **Create Drawing**.
+
+To check both settings, open one of the five drawings' SVGs and a new drawing's: both should show the wall layers hatched, as below. A new drawing in plain black means the default isn't set.
 
 ![Screenshot 28-04 · EPset_Drawing on the ground floor plan, pointing at kmu.css](images/28-04-epset-drawing.png){ width="610" }
 
@@ -106,8 +114,8 @@ The section shows the same standard applied to slabs and the roof build-up:
 
 ![Screenshot 28-02 · The east section in the office standard](images/28-02-styled-section.png){ width="520" }
 
-!!! tip "Make it the default"
-    Bonsai's add-on preferences have a **Default Stylesheet** setting, `drawings/assets/default.css` out of the box. Set it to `drawings/assets/kmu.css`, and drawings you add from then on use the office standard without editing `EPset_Drawing`. Drawings that already exist keep the stylesheet they were created with.
+!!! note "Why two settings"
+    **Default Stylesheet** is only read when a drawing is added, to fill in its `EPset_Drawing`. Drawings that already exist keep the stylesheet they were created with, which is why the five drawings above needed editing one by one.
 
 ## Test changes in a browser
 

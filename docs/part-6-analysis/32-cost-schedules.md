@@ -90,6 +90,8 @@ The columns are narrow at this panel width; widen the Properties editor, or read
 | 363 Roof coverings | 216.00 m² | 160 | 34,560.00 |
 | **300 Building construction** | | | **488,425.87** |
 
+The quantities are shown rounded, but each total is worked out from the stored value. That's why 566.21 × 420 = 237,808.20 doesn't match the table: the stored area is 566.2136642… m², and 566.2136642 × 420 = 237,809.74. Check a line by multiplying the full value (in *Object Information › Quantity Sets*, or in the export), not the rounded one.
+
 The quantities match the by-type totals from [Chapter 31](31-quantity-takeoff.md#export-quantities-by-type), as they should.
 
 ## When the design changes
@@ -151,7 +153,9 @@ It adds one item the manual schedule left out: 343 *Columns and beams*, priced b
 
 Bonsai creates a schedule named after the file, `design-estimate`, with the items nested by `Index`, rates as fixed values, and quantities assigned from the queries. Set its predefined type and status as for the manual schedule. With the extra 3.29 m³ of columns and beams at €650, its total is **€490,564.63**.
 
-The schedule stays linked to the CSV (*Linked CSV* in the schedule's settings). After editing rates in the CSV, click the refresh icon to update the schedule.
+The schedule stays linked to the CSV (*Linked CSV* in the schedule's settings), and the refresh icon updates it from the file. Know what refresh does before you click it: it doesn't edit the existing items, it *deletes* them and imports the CSV again. The new items have new identities (GlobalIds), and anything you added to the items inside Bonsai and not in the CSV, such as a description, is lost.
+
+So treat the CSV as the master. Before a refresh, save a copy of the IFC, and carry any edits you made in Bonsai back into the CSV. After it, check the item count, that each item still has its quantities assigned, and the total, against the copy.
 
 !!! tip "Which route?"
     Build by hand to learn how items, quantities and values fit together. Use CSV for real estimates: the item list and rates live in a file the estimator can edit, and the queries make the element assignment repeatable.

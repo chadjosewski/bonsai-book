@@ -155,7 +155,17 @@ Know what you're sending: the DXF of the reference ground floor plan contains on
 
 ## Checkpoint
 
-[`29-sheets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/29-sheets.ifc): everything from Chapter 28 plus sheets `A-101`, `A-102` (A3) and `A-201` (A2) at revision `P01`, with `A-101` on the KMU-A3 title block. To build the sheets, put the repository's [`layouts`](https://github.com/cjosewski/bonsai-book/tree/main/project/layouts) folder next to the IFC file, copy `A2.svg` and `A3.svg` from Bonsai's `bim/data/templates/titleblocks` folder into `layouts/titleblocks` and `view-title.svg` from `bim/data/assets` into `layouts/assets`, and make `KMU-A3.svg` as described above.
+[`29-sheets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/29-sheets.ifc): everything from Chapter 28 plus sheets `A-101`, `A-102` (A3) and `A-201` (A2) at revision `P01`, with `A-101` on the KMU-A3 title block.
+
+The repository has the *inputs* for the sheets, not the *outputs*: drawing SVGs and sheets are generated, so they aren't in it, and the IFC refers to files you'll create. To rebuild everything from a clean folder:
+
+1. Put the IFC file in an empty folder.
+2. Copy the repository's [`layouts`](https://github.com/cjosewski/bonsai-book/tree/main/project/layouts) folder next to it, and [`drawings/assets/kmu.css`](https://github.com/cjosewski/bonsai-book/blob/main/project/drawings/assets/kmu.css) into `drawings/assets` ([Chapter 28](28-drawing-styles.md#use-the-stylesheet)).
+3. Copy `A2.svg` and `A3.svg` from Bonsai's `bim/data/templates/titleblocks` folder into `layouts/titleblocks`, and `view-title.svg` from `bim/data/assets` into `layouts/assets`. Make `KMU-A3.svg` as described [above](#customise-the-title-block).
+4. Open the IFC. In *Drawings*, tick all five drawings and ++shift++-click **Create Drawing**. This writes the drawing SVGs into `drawings/`.
+5. In *Sheets*, create each sheet, then open it and check that every drawing and the title block appear, with no broken-image boxes.
+
+The layouts use forward slashes in their links, so the same files work on Windows, macOS and Linux.
 
 ## Next
 

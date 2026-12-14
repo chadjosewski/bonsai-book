@@ -35,7 +35,9 @@ The difference is exactly the openings: two windows at 2.4 × 2.4 m and the door
 
 ### Weights come from materials
 
-The weight quantities (`GrossWeight`, `NetWeight`) multiply each layer's volume by its material's `MassDensity`. That's the density you entered in [Chapter 21](../part-4-data/21-materials-layers-profiles.md#add-physical-properties). The front wall weighs 18.1 t net. A material without a density contributes nothing.
+The weight quantities (`GrossWeight`, `NetWeight`) multiply each layer's volume by its material's `MassDensity`. That's the density you entered in [Chapter 21](../part-4-data/21-materials-layers-profiles.md#add-physical-properties). The front wall weighs 18.1 t net.
+
+Every layer needs a density. If even one layer's material has none, the element gets no weight at all, not a smaller one: take the 1,800 kg/m³ masonry density away from EW-340 and its walls lose their weights entirely. So when a weight is missing, look for a material without **MassDensity** first. After adding one, run the take-off again with the affected elements selected, and check that **NetWeight** now appears in their `Qto_…BaseQuantities` set. A weight that's present but older than your last material change is stale: run the take-off again whenever densities change.
 
 ## Run the take-off
 

@@ -90,7 +90,7 @@ A load has three parts: the **load** itself (a value, defined once and reusable)
 3. While the case is open for editing, click its **+** to add a load group, and name it `G - Beam line load`.
 4. Select the three beam members `B-B1-2`, `B-B2-3` and `B-B3-4`. Click the group's activities icon, choose `IfcStructuralLoadLinearForce` and the 36 kN/m load, and click **Add**.
 
-The 36 kN/m is the slab's self-weight and finishes over the 6 m it spans onto the beam, rounded up; your engineer will have their own figures.
+The 36 kN/m is a round teaching figure, chosen so the exercise has a load to send; it isn't worked out from this building. Worked out from the slab and floor finish in this model, the load over a 6 m strip would be about 41 kN/m (0.22 m of concrete at 2,400 kg/m³, 70 mm of screed at 2,000 kg/m³ and 10 mm of tiles at 2,300 kg/m³: 691 kg/m², × 6 m × 9.81 m/s²), and that's before imposed loads and safety factors. Loads for a real design come from your structural engineer, not from this book.
 
 !!! bug "Adding activities shows an error"
     **Add** creates the three activities, then fails with an `AttributeError` while listing them, and the list stays empty. The activities are in the model. Listed as [E-12](../appendices/upstream-errata.md).

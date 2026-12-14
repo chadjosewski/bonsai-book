@@ -188,7 +188,7 @@ The spatial structure says where an element is, and a type says what it is. A **
 
 IFC uses groups for several special purposes too. A zone ([Chapter 18](../../part-3-building-elements/18-spaces-and-zones/index.md#group-the-spaces-into-zones)) is a group of spaces, a distribution system ([Chapter 35](../../part-6-analysis/35-services-and-systems/index.md)) a group of the elements in one circuit, and a structural load group a group of loads. Those have panels of their own. This sub-chapter is about plain groups, `IfcGroup`, which carry no meaning except the one you give them.
 
-Open [`22-property-sets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/22-property-sets.ifc). The exercise adds groups that later chapters don't expect, so don't save over the checkpoint.
+Open [`22-psets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/22-psets.ifc) and use **Save IFC Project As** to save a copy under another name: the exercise adds groups that later chapters don't expect, so don't save over the checkpoint. The model should have eight windows and twelve exterior walls.
 
 ## Make a group with two subgroups
 
@@ -198,9 +198,12 @@ The exercise builds a *Facade review* group for a meeting with the facade consul
 2. Click **+** in the panel header (**Add New Group**). A group called *Unnamed* appears.
 3. With it highlighted, click the pencil in the row of buttons above the list (**Enable Editing Group**), set **Name** to *Facade review* and **Description** to *Elements to check with the facade consultant*, and click **Save Group**.
 4. Click **+** in the row of buttons twice. Each click adds a subgroup to the highlighted group. Name them *Windows* and *External walls* in the same way.
-5. Select all the windows, for example with a search for `IfcWindow` ([Chapter 24](../24-bulk-editing.md)).
-6. Highlight *Windows* in the list and click **Assign Group** (the folder with an arrow).
-7. Do the same for the twelve exterior walls and *External walls*.
+5. Clear the selection: click in empty space in the Viewport, or press ++alt+a++. A search *adds* to whatever is already selected, so always start from nothing.
+6. Select all the windows with a search for `IfcWindow` ([Chapter 24](../24-bulk-editing.md)). The status bar should show eight objects selected.
+7. Highlight *Windows* in the list and click **Assign Group** (the folder with an arrow).
+8. Clear the selection again. Then change the search to `IfcWall` (replace `IfcWindow`, don't add to it) and run it: twelve walls selected, and nothing else.
+9. Highlight *External walls* and click **Assign Group**.
+10. Check both: highlight *Windows* and click the arrow (**Select**): eight objects, all `IfcWindow`. Clear the selection, then do the same for *External walls*: twelve, all `IfcWall`.
 
 ![Screenshot 22-1-01 · The Facade review group, unfolded, with Windows highlighted](../images/22-1-01-groups-panel.png){ width="610" }
 

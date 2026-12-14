@@ -108,12 +108,18 @@ The export for the reference building:
 | System | 0 | See below |
 | Job | 11 | The construction programme from Chapter 33 |
 | Document | 13 | Drawings, sheets and schedules from Part 5 |
+| Connection | 2 | The duct segment to bend joints, from Chapter 35 (see below) |
 | Attribute | 96 | Properties of all the above |
 
-The file is in the repository as [`kmu-cobie.xlsx`](https://github.com/cjosewski/bonsai-book/raw/main/project/fm/kmu-cobie.xlsx).
+The file is in the repository as [`kmu-cobie.xlsx`](https://github.com/cjosewski/bonsai-book/raw/main/project/fm/kmu-cobie.xlsx). It's a partial teaching export, showing what Bonsai produces from this model, not a handover-ready COBie file: read the next section before you treat any of it as complete.
 
 ### Read it critically
 
+COBie sheets refer to each other by name: a Component row names its Type and its Space, a Connection row names two Components. A quick way to test a file is to follow those references. Take Component `W02-01`: its **TypeName**, `W02`, is a row in the Type sheet, so that link works. Its **Space** says `n/a`, so there's nothing to follow. And the two Connection rows name `DuctSegment` and `DuctFitting` in **RowName1** and **RowName2**, which aren't rows in the Component sheet at all. Every lookup should land on a row; here several don't.
+
+- **Components have no space.** All 13 Component rows say `n/a` for **Space**, although there are three spaces. COBie takes a component's space from the space it's in, and the windows, door and finishes in this model are contained in storeys, not spaces. An owner who wants assets located by room will need them assigned to spaces.
+- **The connections point at nothing.** COBie's Connection sheet joins components, but duct segments and fittings aren't COBie component classes, so their rows name element classes that the Component sheet doesn't have. Delete the rows, or include the services as maintainable assets if the owner asks for them.
+- **CreatedOn dates are placeholders.** `1900-12-31T23:59:59` means the element has no creation date in its owner history; it isn't a real date.
 - **System is empty.** COBie systems list *components*, and duct segments and fittings aren't COBie component classes. A system of air terminals, fans or valves would appear.
 - **Job is the construction programme.** COBie's Job sheet is meant for *maintenance* jobs. Delete the construction rows before handover, or keep construction schedules in a separate file.
 - **`n/a` everywhere else.** Serial numbers, installation dates and replacement costs are blank because the model doesn't have them yet. They're usually added by the contractor at the end of construction, in the same property sets.

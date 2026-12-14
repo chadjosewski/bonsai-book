@@ -58,8 +58,10 @@ A Shade colour is enough for Solid shading. For a render, give a style a **Rende
 
 1. *Geometry and Materials › Styles*, load the surface styles, and select **Glass**.
 2. Under *Surface Style Element*, click **Render**.
-3. Set **Diffuse** to the glass colour, **Transparency** to 0.8 and **Roughness** to 0.05. Leave **Reflectance Method** as *NOTDEFINED*.
+3. Set **Diffuse** to the glass colour (R 0.55, G 0.7, B 0.75), **Transparency** to 0.8 and **Roughness** to 0.05. Leave **Reflectance Method** as *NOTDEFINED*.
 4. Click **Save Rendering Style**.
+5. Do the same for **Aluminium**, the window frames: **Diffuse** R 0.35, G 0.36, B 0.38, **Transparency** 0, **Roughness** 0.35, and **Save Rendering Style**.
+6. Check both: select a window and look in *Styles* that its frames show **Aluminium** and its glass **Glass**, each with a **Render** element. The next sub-chapter, [Radiance](1-radiance.md), lists only the styles that have one.
 
 Two things to know:
 

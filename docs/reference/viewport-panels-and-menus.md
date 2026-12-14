@@ -10,7 +10,7 @@ Bonsai 0.9.0post1 adds no panel of its own to the Viewport's sidebar (++n++): it
 
 | Item | What it does |
 | --- | --- |
-| **New IFC Project** | Starts a new project from a template: metric in metres or millimetres, imperial in feet, a small demo building, or the **New Project Wizard**, which asks for the schema, units and spatial structure first ([Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md)) |
+| **New IFC Project** | Starts a new project from a template: metric in metres or millimetres, imperial in feet, a small demo building, or the **New Project Wizard**, which asks for the schema, the units and a template first. The demo project is a small sample model; the templates supply types, not walls or slabs ([Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md)) |
 | **Open IFC Project** | Opens an IFC file, starting a fresh session |
 | **Open Recent IFC Project** | The IFC files opened lately, below |
 | **Save IFC Project** | Saves the IFC file (++ctrl+s++ does the same while a project is open) |

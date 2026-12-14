@@ -2,7 +2,7 @@
 
 --8<-- "tested-on.md"
 
-A schedule is a table read from the model: every door with its size and fire rating, every room with its area. Because it's generated, it can't disagree with the drawings. In this chapter you'll produce a door and window schedule and a room schedule, and put both on a sheet.
+A schedule is a table read from the model: every door with its size and fire rating, every room with its area. Because it's generated from the model, it agrees with the model at the moment you export it. It's a snapshot, though: after the model changes, it's out of date until you refresh it ([Keep schedules current](#keep-schedules-current)). In this chapter you'll produce a door and window schedule and a room schedule, and put both on a sheet.
 
 ## Concepts
 
@@ -79,6 +79,8 @@ Bonsai reads the column widths from the spreadsheet when it draws the table, so 
 !!! warning "Exporting again overwrites your edits"
     Exporting the schedule again replaces the file, column widths included. Do the formatting last, or tick **Preserve Existing**, which updates the values in the existing spreadsheet and keeps the rest.
 
+    **Preserve Existing** is safe when the rows and columns stay the same. It isn't safe for an `.xlsx` file when the export gets *smaller*: the new values are written over the old ones, and rows past the end of the new export stay behind. Exporting one door over a schedule of a door and eight windows leaves nine rows, eight of them stale. `.ods` files don't have this problem. After deleting elements or columns, export to a fresh file instead, then check the row count and the IDs against the model.
+
 ## Publish the schedules
 
 1. In the **Drawings and Documents** tab, under **Schedules**, click the **import** icon, then **Add Schedule**, and choose both `.ods` files.
@@ -89,6 +91,8 @@ Bonsai reads the column widths from the spreadsheet when it draws the table, so 
 Windows show `N/A` for fire rating, the export's value for a property that doesn't exist. That's correct here: the windows have no fire rating requirement. You can change the text with **Null Value** in the export settings.
 
 ![Screenshot 30-02 · The room schedule, with its total](images/30-02-room-schedule.png){ width="360" }
+
+The total is added up from the stored values, before rounding for display: 3 × 196.0624 m² = 588.1872 m², shown as 588.2. Adding the rounded rows would give 588.3, so don't check a total that way.
 
 ## Put the schedules on a sheet
 
@@ -105,7 +109,7 @@ The view titles show the schedule file names. To get a proper title such as *DOO
 
 A schedule is a snapshot of the model at export time. After the model changes:
 
-1. Export the spreadsheet again (or with **Preserve Existing** ticked, to keep your column widths).
+1. Export the spreadsheet again (or with **Preserve Existing** ticked, to keep your column widths, but see the warning in [Format the columns](#format-the-columns) if anything was deleted). Check that the number of rows matches the model.
 2. **Build Schedule**.
 3. **Create Sheets**.
 
@@ -148,9 +152,12 @@ Each row has arrows to reorder it and an **X**.
 
 **The buttons.** **Export IFC to ODS** (the label follows the format; *Open Web UI* for *web*) and **Import to IFC**, which reads a spreadsheet back and writes changed values into the model. Import needs the GlobalId column, so leave **Include GlobalId** on for a sheet you'll send out for filling in.
 
+!!! danger "Import to IFC can write straight to the file"
+    With **Load from Memory** ticked, Import changes the model open in Bonsai, and you can look before you save. With it *unticked*, Import writes the changes into the IFC file you picked, on disk, at once: there's nothing to inspect first and no undo. Before importing a filled-in sheet, work on a copy of the IFC, keep the exported columns exactly as they were (GlobalId first), and try one changed row first. Then compare the copy with the original before going further. Keep tables you've rounded or reformatted for publishing separate from sheets meant for import.
+
 ### Schedules
 
-*Drawings and Documents › Schedules* starts collapsed as *N Schedules Found*, with the **import** icon to load the list. **Add Schedule** takes `.ods`, `.xls` or `.xlsx` files. For the highlighted schedule: the **globe** (**Open Schedule**) opens the spreadsheet, **Build Schedule** writes and opens the SVG, and **X** removes it from the project.
+*Drawings and Documents › Schedules* starts collapsed as *N Schedules Found*, with the **import** icon to load the list. **Add Schedule** accepts `.ods`, `.xls` or `.xlsx` files, but **Build Schedule** can only draw `.ods` and `.xlsx`. Use `.ods`, as this chapter does, and convert an old `.xls` file before adding it. For the highlighted schedule: the **globe** (**Open Schedule**) opens the spreadsheet, **Build Schedule** writes and opens the SVG, and **X** removes it from the project.
 
 ## Common problems
 
@@ -164,7 +171,10 @@ Each row has arrows to reorder it and an **X**.
 : Widen the column in the spreadsheet, save, and build the schedule again.
 
 **Add Schedule doesn't offer the CSV file.**
-: Schedules must be `.ods`, `.xls` or `.xlsx`. Export as ODS.
+: Schedules must be `.ods` or `.xlsx` (`.xls` is accepted by **Add Schedule**, but **Build Schedule** can't draw it). Export as ODS.
+
+**The schedule still lists an element you deleted.**
+: An `.xlsx` exported with **Preserve Existing** over a longer one keeps the old rows. Export to a fresh file, build the schedule, then create the sheet again.
 
 ## Checkpoint
 
