@@ -143,6 +143,8 @@ Then give BE-300x500 its profile, as you did for the column: name `BE-300x500`, 
 !!! note "A teaching simplification"
     The beam runs the full 18 m, from grid 01 to grid 04, so its ends pass through the 340 mm east and west walls, which aren't cut for it. Beam and walls both claim the same concrete at each end: 2 × 0.34 × 0.30 × 0.50 = 0.102 m³. That keeps the exercise short, and it's why the beam's take-off reports 2.70 m³ (18 × 0.30 × 0.50). In a real project you'd model the seat the beam bears on, or cut the walls for it, and you wouldn't add the gross beam and wall volumes together for costing without taking the overlap off once ([Chapter 31](../part-6-analysis/31-quantity-takeoff.md)).
 
+    ![Section on grid line B at the west wall: the beam's end and the wall share 0.34 × 0.50 × 0.30 m of concrete](images/14-00-beam-end-overlap.svg){ width="620" }
+
 Press ++alt+h++ over the Viewport to show the rest of the building.
 
 ![Screenshot 14-04 · The shop floor's frame, with the south and west walls hidden](images/14-04-shop-floor-frame.png){ width="650" }

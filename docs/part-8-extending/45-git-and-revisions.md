@@ -126,6 +126,8 @@ python -m ifcdiff 38-validated.ifc kmu-office.ifc -o diff.json -r "attributes ge
 }
 ```
 
+![The history: the base, the counter move, the daylight branch, the EI 60 commit on master (or main), and the merge; IfcDiff of the base checkpoint against the merged file finds five changes](images/45-00-branch-history.svg){ width="800" }
+
 The five are the door, the three spaces, which gained `KMU_Daylight`, and the counter, which shows as *attributes changed*: its placement. If you didn't move and commit the counter, expect four. To check the five by GlobalId, look for the door, `3h0lM$NJz609UxOc3cGysa`, and the counter, `0iOZZNF0jEeeQ4QxAinrFK`, in `diff.json`.
 
 ## Sharing through a remote

@@ -313,6 +313,8 @@ The wall's top now falls 8° towards the north:
 
 Look at the south end. From the pivot, half the wall's length is 6 m, and over 6 m an 8° slope rises 6 × tan 8° ≈ 0.84 m, more than the 0.6 m between the pivot and the wall's top. So for the first 1.7 m or so from the south end, the cutting plane is above the wall and cuts nothing: the top stays flat there, then slopes down to +8.74 at the north end. For one uninterrupted slope, put the pivot at the south end instead (Y `0`).
 
+![The east wall seen from the east: the cutting plane turns −8° about the 3D cursor at (18, 6, 9.58); for the first 1.73 m from the south end it's above the wall, so the top stays flat there](../images/19-2-00-sloped-cut.svg){ width="800" }
+
 In a real project the top would meet the roof. Leave the gap here: the exercise is about the boolean.
 
 ## The Booleans panel

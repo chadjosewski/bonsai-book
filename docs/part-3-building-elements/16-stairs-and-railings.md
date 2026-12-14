@@ -59,6 +59,8 @@ The flight's origin is at its bottom corner, and it runs along its own X axis. R
 
 The flight now runs from x = 17.44 m down to x = 11.0 m, the edge of the stairwell, with its top step at +4.080, level with the Level 1 finish. Its 23 risers are equal, 174 mm each, counting from finished floor to finished floor.
 
+![Section along the stair: from the ground floor finish at +0.080 to the Level 1 finish at +4.080, the top step ending at the stairwell edge, 0.22 m left at the foot](images/16-00-stair-section.svg){ width="800" }
+
 !!! warning "The exported tread length is wrong"
     The going you set, 0.28 m, is what the geometry uses. But Bonsai 0.9.0post1 writes the flight's IFC `TreadLength`, and the `TreadLength` in its `Pset_StairFlightCommon`, from **Tread Depth**, the tread's thickness, so they say 0.25 m ([upstream errata, E-31](../appendices/upstream-errata.md)). Other software and schedules that read those values will be wrong. Check it after any change to the stair: select the flight and compare **Tread Run** in the Stair panel with `TreadLength` in *Object Information › Attributes*. Until it's fixed upstream, correct `TreadLength` to `0.28` in both places by hand after the last edit to the stair, because editing the stair again rewrites them.
 

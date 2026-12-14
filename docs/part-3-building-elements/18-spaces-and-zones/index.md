@@ -88,6 +88,10 @@ This take-off is for the three spaces only, so select them first.
 1. Show the spaces, and select all three, and nothing else.
 2. With the **Wall Tool** or **Slab Tool** active, click **Perform Quantity Take-off** (++shift+q++). You can also use the same button in *Object Information › Quantity Sets* (Part 4).
 
+![Level 1: the space's floor area includes the stairwell, the floor finish's net area doesn't; in section, the space is Bonsai's default 3.0 m while finish to soffit is 2.90 m](../images/18-00-space-and-finish-areas.svg){ width="800" }
+
+The space and the floor finish of [Chapter 17](../17-coverings-and-finishes.md) share an outline, but not an area. On Level 1 the space's **NetFloorArea**, 196.0624 m², includes the stairwell, because the space generator follows the walls; the finish's **NetArea**, 188.0704 m², leaves out the 7.992 m² hole. Which one you report depends on your measurement standard: many exclude voids like a stairwell from a room's area. Say which convention you used when you hand areas over.
+
 Each space gets the standard `Qto_SpaceBaseQuantities` set: **NetFloorArea** 196.06 m², **GrossPerimeter** 57.28 m, and volumes based on the 3.0 m height, which are placeholders (see above).
 
 !!! warning "Select something first"

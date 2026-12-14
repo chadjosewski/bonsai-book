@@ -117,6 +117,8 @@ The file is in the repository as [`kmu-cobie.xlsx`](https://github.com/cjosewski
 
 COBie sheets refer to each other by name: a Component row names its Type and its Space, a Connection row names two Components. A quick way to test a file is to follow those references. Take Component `W02-01`: its **TypeName**, `W02`, is a row in the Type sheet, so that link works. Its **Space** says `n/a`, so there's nothing to follow. And the two Connection rows name `DuctSegment` and `DuctFitting` in **RowName1** and **RowName2**, which aren't rows in the Component sheet at all. Every lookup should land on a row; here several don't.
 
+![Following references in kmu-cobie.xlsx: a Connection row names DuctSegment, which isn't a Component; W02-01's type W02 is a Type row; its space is n/a; and the CreatedOn date is a placeholder](../images/36-00-cobie-references.svg){ width="800" }
+
 - **Components have no space.** All 13 Component rows say `n/a` for **Space**, although there are three spaces. COBie takes a component's space from the space it's in, and the windows, door and finishes in this model are contained in storeys, not spaces. An owner who wants assets located by room will need them assigned to spaces.
 - **The connections point at nothing.** COBie's Connection sheet joins components, but duct segments and fittings aren't COBie component classes, so their rows name element classes that the Component sheet doesn't have. Delete the rows, or include the services as maintainable assets if the owner asks for them.
 - **CreatedOn dates are placeholders.** `1900-12-31T23:59:59` means the element has no creation date in its owner history; it isn't a real date.

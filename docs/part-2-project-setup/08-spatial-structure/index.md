@@ -37,6 +37,8 @@ The tree is built by *aggregation*: the project aggregates the site, the site ag
 
 Bonsai shows each container's height in the **Spatial Decomposition** list. Change it there and Bonsai moves the storey's placement up or down. The storey moves; what's already on it doesn't. Bonsai keeps every element where it is in the world and adjusts its placement to suit, so a wall that stood at 0 m still stands at 0 m, now 1 m below a storey you raised by 1 m.
 
+![Raising the Ground Floor by 1 m: the wall stays at world Z = 0.000, and its placement relative to the storey becomes −1.000](../images/08-00-storey-move.svg){ width="780" }
+
 That's why this chapter sets the levels before anything is placed on them. If you must move a populated storey later, note one element's height first (*Object Properties › Transform*), change the elevation, then select everything on the storey and move it by the same amount. Check that element's height again afterwards, and after reopening the file.
 
 IFC also has a separate `Elevation` attribute on `IfcBuildingStorey`, which other software reads in place of the placement. Typing a height into the list doesn't fill in that attribute (checked on Bonsai 0.9.0post1), so this chapter sets both.

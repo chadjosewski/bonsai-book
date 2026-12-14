@@ -524,6 +524,8 @@ Select two walls and Bonsai shows a small stack of icons above where they meet. 
 !!! warning "Unjoin disconnects more than this corner"
     Unjoin isn't a pairwise command. It removes the start *and* end connections of every selected wall, so with the south and east walls selected, three corners come apart: south-east, south-west and north-east. Only the north-west corner keeps its join. To disconnect just one corner, use the link icon in **Edit Wall** instead ([below](#see-and-remove-a-walls-connections)).
 
+    ![Unjoin with the south and east walls selected removes the joins at SE, SW and NE; the link icon at SE removes only that one](../images/12-1-00-what-unjoin-disconnects.svg){ width="780" }
+
 At the south-east corner, the walls lose their connection and go back to square ends at the ends of their reference lines, so at this outside corner they now overlap: the flickering block at the corner is the two walls occupying the same space. The icons change to three: **Extend to Wall** (the T), **Join** (the L) and **Fillet**.
 
 ![Screenshot 12-1-02 · After Unjoin: the walls overlap at the corner, and the icons offer T, L and Fillet](../images/12-1-02-unjoined-corner.png){ width="925" }

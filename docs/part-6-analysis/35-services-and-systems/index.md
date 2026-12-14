@@ -65,6 +65,8 @@ Real ducts don't mitre. Select both segments and press ++shift+y++ (**Add Fittin
 
 Check that the bend really fits. Look at it from above: its two ends should meet the ends of the runs face to face, with no gap and no overlap, the east run ending at x = 14.50 and the bend picking up there, the south run starting at y = 8.50. *Connected* in the Ports panel isn't proof on its own: two ports can be connected however far apart they are. With **Show Ports** on (below), the bend's ports should sit exactly on the runs' ports, at (14.50, 9.00) and (15.00, 8.50). If they don't, undo the bend (++ctrl+z++), check that the two runs meet at the corner, and add it again.
 
+![The bend from above: in release 1.4 of this book's files it was mirrored, its inlet 0.80 m from the run it was connected to; corrected, both pairs of ports meet](../images/35-00-bend-ports.svg){ width="800" }
+
 The Duct Tool has more for editing a run: **Extend** (++shift+e++) to the 3D cursor, **Add Transition** between two sizes, **Add Bend**, and **Add Obstruction** for a cap.
 
 ## Put the run in a system

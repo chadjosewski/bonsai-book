@@ -110,7 +110,11 @@ IfcProject
             └── IfcSpace        (rooms; optional)
 ```
 
-An element has at most one **spatial container**, its primary location. A wall is usually contained in a storey, and a chair in a space. Some elements correctly have none: an opening takes its place from the wall it cuts, and a part of an assembly from the assembly. An element that genuinely belongs to several places, such as a column running through three storeys, still has one container but can also *reference* the others.
+An element has at most one **spatial container**, its primary location. A wall is usually contained in a storey, and a chair in a space. Some elements correctly have none: an opening takes its place from the wall it cuts, and a part of an assembly from the assembly.
+
+![How a wall, an opening and a door are related: the storey contains the wall and the door, the opening voids the wall, the door fills the opening, and each element is typed by its type](images/01-00-wall-opening-door.svg){ width="760" }
+
+Each arrow in the picture is a relationship of its own, with its own name in the file. That's why a door can't just be "in" a wall: it fills an opening, the opening voids the wall, and the door has its own container, like the wall. An element that genuinely belongs to several places, such as a column running through three storeys, still has one container but can also *reference* the others.
 
 ### Representations and contexts
 
