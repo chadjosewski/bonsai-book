@@ -138,7 +138,7 @@ The walls go round the outside of the grid, from A/01 to A/04, C/04, C/01 and ba
 
 ![Screenshot 12-03 · The closed polyline before the walls are created](../images/12-03-drawing-the-polyline.png){ width="850" }
 
-![Screenshot 12-04 · The keys the polyline tool accepts, from the status bar](../images/12-04-polyline-status-bar.png)
+![Screenshot 12-04 · The polyline tool's status bar, in three rows: its keys, then the current settings, ending with the offset type and value](../images/12-04-polyline-status-bar.png){ width="780" }
 
 !!! note "How the angle works"
     For the first segment, the angle is measured from the X axis. For every segment after that, it's measured from the previous one. In this edition, `270` turns left and `90` turns right. Bonsai then labels a left turn as −90° on screen. Watch the preview before you press ++enter++: if the line points the wrong way, press ++backspace++ to remove the last point and type it again.
@@ -184,7 +184,7 @@ The copies are still 4 m high, but the office floors are 3.2 m floor-to-floor.
 1. Select the eight upper walls.
 2. With the **Wall Tool** active, the sidebar shows **Wall Edit Tools**. Set **Height** to `3.2` m and click the **refresh** icon next to it.
 
-![Screenshot 12-08 · Wall Edit Tools for the selected walls](../images/12-08-wall-edit-tools.png){ width="365" }
+![Screenshot 12-08 · Wall Edit Tools for the selected walls, in the starting state: Height still reads 4 m, before you set 3.2](../images/12-08-wall-edit-tools.png){ width="365" }
 
 ### Join the copied corners
 

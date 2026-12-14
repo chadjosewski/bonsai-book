@@ -87,6 +87,8 @@ Repeat for the other types. The reference project uses these values:
 
     So click the round button at the right of **IsExternal** to give it a value (it fills in), and leave the box unticked. Save the set, then check one: save the IFC, reopen it, select the type and look at `Pset_SlabCommon`. **IsExternal** should be listed, unticked, with its round button filled. A property that was left empty isn't listed in the saved set at all.
 
+    ![Screenshot 22-06 · Both boxes unticked after reopening: IsExternal holds False, Combustible holds nothing](../images/22-06-false-versus-unset.png){ width="752" }
+
 The stair and railing types already have `Pset_StairFlightCommon` and `Pset_RailingCommon`, which Bonsai's tools created with them. Look at what they hold before adding values.
 
 !!! tip "Units"

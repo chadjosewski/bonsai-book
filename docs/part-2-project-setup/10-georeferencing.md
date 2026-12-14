@@ -102,6 +102,8 @@ Check two points, not one. One point only tests the origin; a second, well away 
 | A/01 | 0, 0, 0 | 456500, 5428500, 115 |
 | C/04 | 18, 12, 0 | 456518, 5428512, 115 |
 
+![The Georeferencing Calculator with A/01 and C/04 typed in as local coordinates, and the map coordinates it gives](images/10-03-two-coordinate-checks.png){ width="760" }
+
 A wrong angle would move C/04 sideways on the map, and a wrong scale would make the distance between the two points something other than 21.6 m.
 
 ## Georeferencing in IFC2X3

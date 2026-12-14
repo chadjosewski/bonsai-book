@@ -29,6 +29,8 @@ The reference building is 18 m × 12 m: four grid lines at 6 m along X (01–04)
     - **V Spacing**: 6 m
     - **Number of V Grids**: 4
 
+    ![Adjust Last Operation after Add Grids (here opened with F9): 3 U grids become axes A–C, 4 V grids become axes 01–04, all 6 m apart](images/09-03-adjust-last-operation.png){ width="760" }
+
 Each axis line runs 2 m past the outermost grid on each side, so the tags at both ends sit clear of the building.
 
 Press ++7++ on the numeric keypad for a top view, then hover over the Viewport and press ++home++ to fit the grid on screen.

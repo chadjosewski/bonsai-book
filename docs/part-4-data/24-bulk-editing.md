@@ -99,6 +99,8 @@ Every external wall should carry the office's handover data. Two walls already h
 
 Bonsai reports *12 elements changed*. Where a wall already had `KMU_Handover`, the two properties are updated and its other properties, such as **Warranty**, are kept. Where it didn't, the set is created.
 
+![Screenshot 24-05 · Wall #256 before and after: Supplier changes, CostGroup and Warranty survive](images/24-05-bulk-before-after.png){ width="900" }
+
 !!! warning "Set the measure type every time"
     A new row's measure type defaults to the first in the alphabetical list, `IfcAbsorbedDoseMeasure`, a radiation dose. The bulk editor doesn't use your property set templates to choose it, so check it on every row before you click **Apply Changes**.
 

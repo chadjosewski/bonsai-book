@@ -158,7 +158,11 @@ If it shows up correctly, your data has survived the trip into another program u
 
 - **Name the file early.** Use **Save IFC Project As** as soon as you start, then ++ctrl+s++ often. Until the project has a file name, nothing protects it.
 - **Turn on Bonsai's autosave if you want a safety net.** It's off by default. In Bonsai's preferences ([Chapter 2](02-installation/index.md)), tick **Enable IFC Autosave Timer** and set **Autosave Mode** to **Automatic Backup**: every few minutes Bonsai saves a copy next to your file, as `yourfile_autosaved.ifc`. It only works for a project that has been saved under a name.
-- **After a crash, keep both files.** Copy the original and the `_autosaved` copy somewhere safe before anything else. When you next open the original, Bonsai finds the newer copy and asks **Recover Autosaved File**: **Yes** loads the backup, **Cancel** loads the original. A recovered backup is set to save over the original, so check it first and then use **Save IFC Project As** with a new name; compare the two before you replace anything.
+- **After a crash, keep both files.** Copy the original and the `_autosaved` copy somewhere safe before anything else. When you next open the original, Bonsai finds the newer copy and asks **Recover Autosaved File**: **Yes** loads the backup, **Cancel** loads the original.
+
+    ![The original and its newer autosaved copy, and the prompt Bonsai shows when you open the original](images/06-06-recover-autosaved.png){ width="640" }
+
+    A recovered backup is set to save over the original, so check it first and then use **Save IFC Project As** with a new name; compare the two before you replace anything.
 - **After a normal exit, there's no backup.** When Blender closes normally, Bonsai deletes the autosave copy. Autosave is a safety net for crashes, not a history of your work: keep earlier versions yourself, or use version control.
 
 ## Checkpoint

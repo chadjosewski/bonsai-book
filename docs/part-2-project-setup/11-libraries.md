@@ -37,7 +37,11 @@ Carry on in your file from Chapter 10, or open [`10-georeferenced.ifc`](https://
 6. Click the **back** button (the arrow with a bar, above the list) to return to the classes.
 7. Repeat for **FLR200** under `IfcSlabType`, **C1** under `IfcColumnType` and **DT01** under `IfcDoorType`.
 
-![Screenshot 11-01 · The Project Library after appending WAL200: the folder button, the append button and the tick](images/11-01-project-library.png){ width="612" }
+![Screenshot 11-02 · The stock IFC4 Demo Library with WAL200 highlighted, then the same row after appending, with its tick](images/11-02-demo-library-wal200.png){ width="760" }
+
+If you use a library of your own instead, the panel looks like this: **Custom Library** in the drop-down, with the **folder** button beside it to pick the file.
+
+![Screenshot 11-01 · The custom route: Custom Library chosen, with the folder button](images/11-01-project-library.png){ width="612" }
 
 A **tick** replaces the paperclip on types already in your project, so you can't append the same one twice by accident. The **diamond** next to it is for *declaring* a type as part of a project library, which matters when you build a library of your own. You don't need it here.
 

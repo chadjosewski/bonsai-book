@@ -114,6 +114,8 @@ All five specifications pass. A pass only means something if the specification f
 
 To see why this matters, run the same IDS against an empty project, such as the Chapter 7 file: all five specifications pass, each with nothing to check. In this IDS, every specification's applicability is optional, which means "if there are any of these, they must…". An IDS can instead make a specification *required*, so that finding nothing is itself a failure; ask for that when you write requirements for a delivery, so an empty or incomplete model can't pass.
 
+![Screenshot 25-04 · The same IDS on an empty project and on the completed model: every specification passes on both, but only one has anything to check](images/25-04-applicability-counts.png){ width="900" }
+
 If you'd left the measure type at its default, the walls would still fail, now with a data type error: the IDS has your back on the pitfall from Chapter 24.
 
 !!! tip "One more than you selected"
