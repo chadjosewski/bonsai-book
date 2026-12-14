@@ -4,7 +4,7 @@ shots:
   file: ../images/33-1-01-crew-derived-work.png
   kind: ui
   status: recipe
-  checkpoint: 36-work-schedule
+  checkpoint: 33-work-schedule
   crop: properties
   wait: 4
   cut_top: 150
@@ -59,7 +59,7 @@ shots:
   file: ../images/33-1-02-crew-calculated.png
   kind: ui
   status: recipe
-  checkpoint: 36-work-schedule
+  checkpoint: 33-work-schedule
   crop: properties
   wait: 4
   cut_top: 150
@@ -117,7 +117,7 @@ shots:
   file: ../images/33-1-03-task-resources.png
   kind: ui
   status: recipe
-  checkpoint: 36-work-schedule
+  checkpoint: 33-work-schedule
   crop: properties
   wait: 4
   cut_top: 150
@@ -183,7 +183,7 @@ shots:
   file: ../images/33-1-04-task-duration.png
   kind: ui
   status: recipe
-  checkpoint: 36-work-schedule
+  checkpoint: 33-work-schedule
   crop: properties
   wait: 4
   cut_top: 150

@@ -207,3 +207,4 @@ plugins:
 
 hooks:
   - hooks/contents.py
+  - hooks/assets.py

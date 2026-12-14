@@ -4,7 +4,7 @@ shots:
   file: ../images/26-1-01-layers-panel.png
   kind: ui
   status: recipe
-  checkpoint: 29-drawings
+  checkpoint: 26-drawings
   crop: properties
   wait: 4
   cut_top: 150
@@ -55,7 +55,7 @@ shots:
   file: ../images/26-1-02-wall-representation-layer.png
   kind: ui
   status: recipe
-  checkpoint: 29-drawings
+  checkpoint: 26-drawings
   crop: properties
   wait: 4
   cut_top: 150
@@ -106,7 +106,7 @@ shots:
   file: ../images/26-1-03-layer-editing.png
   kind: ui
   status: recipe
-  checkpoint: 29-drawings
+  checkpoint: 26-drawings
   crop: properties
   wait: 4
   cut_top: 150
@@ -159,7 +159,7 @@ shots:
   file: ../images/26-1-04-layer-products.png
   kind: ui
   status: recipe
-  checkpoint: 29-drawings
+  checkpoint: 26-drawings
   crop:
   - 683
   - 77

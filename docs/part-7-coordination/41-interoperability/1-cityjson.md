@@ -4,7 +4,7 @@ shots:
   file: ../images/41-1-01-cityjson-converter.png
   kind: ui
   status: recipe
-  checkpoint: 40-federated
+  checkpoint: 37-federated
   crop: properties
   wait: 4
   cut_top: 150
@@ -49,7 +49,7 @@ shots:
   file: ../images/41-1-02-neighbours-linked.png
   kind: ui
   status: recipe
-  checkpoint: 40-federated
+  checkpoint: 37-federated
   crop:
   - 683
   - 77

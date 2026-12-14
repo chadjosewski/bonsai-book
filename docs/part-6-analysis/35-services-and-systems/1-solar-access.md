@@ -4,7 +4,7 @@ shots:
   file: ../images/35-1-01-solar-panel.png
   kind: ui
   status: recipe
-  checkpoint: 38-services
+  checkpoint: 35-services
   crop: properties
   wait: 5
   cut_top: 150
@@ -69,7 +69,7 @@ shots:
   file: ../images/35-1-02-winter-noon.png
   kind: ui
   status: recipe
-  checkpoint: 38-services
+  checkpoint: 35-services
   crop: &id001
   - 683
   - 77
@@ -131,7 +131,7 @@ shots:
   file: ../images/35-1-03-summer-noon.png
   kind: ui
   status: recipe
-  checkpoint: 38-services
+  checkpoint: 35-services
   crop: *id001
   wait: 5
   setup: |
@@ -189,7 +189,7 @@ shots:
   file: ../images/35-1-04-view-from-sun.png
   kind: ui
   status: recipe
-  checkpoint: 38-services
+  checkpoint: 35-services
   crop: *id001
   wait: 5
   setup: |

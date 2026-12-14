@@ -28,6 +28,19 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 
 "First draft" means the steps match the upstream documentation and source at the pinned version. It does **not** yet mean every step has been clicked through by a second person on all three operating systems. Chapters move to "Reviewed" when that has happened.
 
+### What "tested" means
+
+The *Tested on* banner at the top of a chapter names the Bonsai and Blender versions and the date the chapter was last checked. Within a chapter, a procedure is one of these:
+
+| Kind | What was done |
+| --- | --- |
+| **Carried out** | The steps were done in Bonsai, at the pinned version, and the result saved as the chapter's checkpoint or captured in its screenshots. Most procedures in the book |
+| **Checked against the source** | The behaviour was read from Bonsai's code at the pinned version, or reproduced with IfcOpenShell outside Blender, but not clicked through. Warnings such as the spreadsheet import in Chapter 30 and the 4D reset in Chapter 33 come from reading the code |
+| **Preview** | Described from a release that's still in development, such as Bonsai Web ([2.2](../part-1-foundations/02-installation/2-bonsai-web.md)), and marked as a preview |
+| **Not tested here** | Couldn't be run on the test machine, and says so, like the scikit-learn install in [39.1](../part-7-coordination/39-clash-detection/1-smart-clash-grouping.md) |
+
+The banner's *Windows, macOS and Linux* are the systems the steps are written for. The steps were carried out on Windows; macOS and Linux differences, such as where Blender's console output goes, come from Blender's and Bonsai's documentation and source. Independent reproduction on all three systems is what the review stage adds.
+
 ## Releases
 
 The first edition is published in stages:

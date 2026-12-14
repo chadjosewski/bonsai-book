@@ -4,7 +4,7 @@ shots:
   file: ../images/03-1-01-measuring.png
   kind: ui
   status: recipe
-  checkpoint: 21-spaces
+  checkpoint: 18-spaces
   crop: &id001
   - 1100
   - 560
@@ -104,7 +104,7 @@ shots:
   file: ../images/03-1-02-measure-status-bar.png
   kind: ui
   status: recipe
-  checkpoint: 21-spaces
+  checkpoint: 18-spaces
   crop:
   - 0
   - 2016
@@ -204,7 +204,7 @@ shots:
   file: ../images/03-1-03-polyline-measurement.png
   kind: ui
   status: recipe
-  checkpoint: 21-spaces
+  checkpoint: 18-spaces
   crop: *id001
   wait: 4
   setup: |
@@ -300,7 +300,7 @@ shots:
   file: ../images/03-1-04-wall-axis.png
   kind: ui
   status: recipe
-  checkpoint: 21-spaces
+  checkpoint: 18-spaces
   crop:
   - 1100
   - 340
@@ -348,7 +348,7 @@ shots:
   file: ../images/03-1-05-bounding-box-dimensions.png
   kind: ui
   status: recipe
-  checkpoint: 21-spaces
+  checkpoint: 18-spaces
   crop:
   - 1200
   - 480
@@ -389,7 +389,7 @@ shots:
   file: ../images/03-1-06-item-mode.png
   kind: ui
   status: recipe
-  checkpoint: 21-spaces
+  checkpoint: 18-spaces
   crop:
   - 1200
   - 480

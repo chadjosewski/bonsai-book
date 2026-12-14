@@ -4,7 +4,7 @@ shots:
   file: ../images/18-1-01-boundaries-by-element.png
   kind: ui
   status: recipe
-  checkpoint: 21-spaces
+  checkpoint: 18-spaces
   crop: &id001
   - 683
   - 77
@@ -59,7 +59,7 @@ shots:
   file: ../images/18-1-02-boundaries-decorated.png
   kind: ui
   status: recipe
-  checkpoint: 21-spaces
+  checkpoint: 18-spaces
   crop: *id001
   wait: 5
   setup: |
@@ -101,7 +101,7 @@ shots:
   file: ../images/18-1-03-space-boundaries-panel.png
   kind: ui
   status: recipe
-  checkpoint: 21-spaces
+  checkpoint: 18-spaces
   crop: properties
   wait: 5
   cut_top: 150
@@ -151,7 +151,7 @@ shots:
   file: ../images/18-1-04-boundary-panel.png
   kind: ui
   status: recipe
-  checkpoint: 21-spaces
+  checkpoint: 18-spaces
   crop: properties
   wait: 5
   cut_top: 150

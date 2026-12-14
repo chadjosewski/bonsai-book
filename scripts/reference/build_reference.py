@@ -62,12 +62,10 @@ def clean(text):
     return text
 
 
-def tooltip(text, limit=420):
-    text = clean(text)
-    if len(text) > limit:
-        cut = text[:limit]
-        text = cut[: cut.rfind(" ")] + " …"
-    return text
+def tooltip(text):
+    """The whole tooltip. Long ones aren't shortened: their last sentences are often the
+    warnings and modifier-key behaviour (Alt-click, Shift-click) that matter most."""
+    return clean(text)
 
 
 def code_or_dash(s):
@@ -239,7 +237,11 @@ def prop_row(inv, pr, file):
     choices = ""
     if p.get("items"):
         labels = [clean(i[1]) for i in p["items"] if len(i) > 1 and i[1]]
-        choices = ", ".join(f"*{x}*" for x in labels[:12]) + (" …" if len(labels) > 12 else "")
+        # Long lists (IFC classes, say) are cut at 12; say how many more, so the cut can't be
+        # mistaken for a value filled in at run time (which the Reference marks with …).
+        choices = ", ".join(f"*{x}*" for x in labels[:12])
+        if len(labels) > 12:
+            choices += f", and {len(labels) - 12} more"
     default = p.get("default")
     if default not in (None, "") and not choices:
         choices = f"Default `{default}`"
@@ -420,18 +422,29 @@ def operators_page(inv):
     parts = ["# Operator index\n\n", GENERATED]
     parts.append(
         "Every operator in Bonsai 0.9.0post1, grouped by the part of Bonsai it belongs to. The "
-        "label is what menus and buttons show; the identifier is what you call from Python, for "
-        "example `bpy.ops.bim.add_wall()`. Search the page for a label or identifier.\n\n"
+        "label is what menus and buttons show; the identifier is what you call from Python. For "
+        "example, with a model open, `bpy.ops.bim.validate_ifc_file()` in Blender's Python Console "
+        "runs **Validate IFC File**, and the results appear in the system console. Search the page "
+        "for a label or identifier.\n\n"
     )
-    by_mod = {}
+    # One row per identifier. A few operators are registered twice, once as a fallback in the
+    # add-on's __init__.py for when the rest fails to load; the index lists the real one.
+    unique = {}
     for o in inv.data["operators"]:
+        if o["idname"] not in unique or unique[o["idname"]]["file"] == "__init__.py":
+            unique[o["idname"]] = o
+    for o in unique.values():
+        if not o["idname"].replace("_", "").replace(".", "").isalnum() or o["idname"].count(".") != 1:
+            raise SystemExit(f"Not an operator identifier: {o['idname']!r}")
+    by_mod = {}
+    for o in unique.values():
         mod = Inventory.module_of(o["file"]).replace("bim/module/", "") or "bim"
         by_mod.setdefault(mod, []).append(o)
     order = sorted(by_mod, key=lambda m: (m != "bim", m))
     parts.append("**Modules:** " + " · ".join(f"[{m}](#{slugify(m)})" for m in order) + "\n\n")
     for mod in order:
         parts.append(f"## {mod}\n\n")
-        rows = [(f"**{clean(o.get('label')) or '—'}**", f"`{o['idname']}`", tooltip(o.get("description"), 300))
+        rows = [(f"**{clean(o.get('label')) or '—'}**", f"`{o['idname']}`", tooltip(o.get("description")))
                 for o in sorted(by_mod[mod], key=lambda o: o["idname"])]
         parts.append(table(["Label", "Identifier", "Tooltip"], rows))
     return "".join(parts)

@@ -4,7 +4,7 @@ shots:
   file: ../images/22-1-01-groups-panel.png
   kind: ui
   status: recipe
-  checkpoint: 25-psets
+  checkpoint: 22-psets
   crop: properties
   wait: 4
   cut_top: 150
@@ -47,7 +47,7 @@ shots:
   file: ../images/22-1-02-group-editing.png
   kind: ui
   status: recipe
-  checkpoint: 25-psets
+  checkpoint: 22-psets
   crop: properties
   wait: 4
   cut_top: 150
@@ -92,7 +92,7 @@ shots:
   file: ../images/22-1-03-object-groups.png
   kind: ui
   status: recipe
-  checkpoint: 25-psets
+  checkpoint: 22-psets
   crop: properties
   wait: 4
   cut_top: 150
@@ -136,7 +136,7 @@ shots:
   file: ../images/22-1-04-isolated-group.png
   kind: ui
   status: recipe
-  checkpoint: 25-psets
+  checkpoint: 22-psets
   crop:
   - 683
   - 77

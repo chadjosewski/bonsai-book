@@ -4,7 +4,7 @@ shots:
   file: ../images/36-1-01-ahu.png
   kind: ui
   status: recipe
-  checkpoint: 39-handover
+  checkpoint: 36-handover
   crop: properties
   wait: 4
   cut_top: 150
@@ -67,7 +67,7 @@ shots:
   file: ../images/36-1-02-sensor.png
   kind: ui
   status: recipe
-  checkpoint: 39-handover
+  checkpoint: 36-handover
   crop: properties
   wait: 4
   cut_top: 150

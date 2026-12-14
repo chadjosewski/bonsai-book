@@ -4,7 +4,7 @@ shots:
   file: ../images/39-1-01-smart-groups.png
   kind: ui
   status: recipe
-  checkpoint: 40-federated
+  checkpoint: 37-federated
   crop: properties
   wait: 4
   cut_top: 150

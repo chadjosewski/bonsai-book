@@ -4,7 +4,7 @@ shots:
   file: ../images/19-1-01-array-editing.png
   kind: ui
   status: recipe
-  checkpoint: 22-custom-elements
+  checkpoint: 19-custom-elements
   crop: properties
   wait: 3
   cut_top: 150
@@ -48,7 +48,7 @@ shots:
   file: ../images/19-1-02-arrayed-windows.png
   kind: ui
   status: recipe
-  checkpoint: 22-custom-elements
+  checkpoint: 19-custom-elements
   crop:
   - 1100
   - 500
@@ -92,7 +92,7 @@ shots:
   file: ../images/19-1-03-array-layer.png
   kind: ui
   status: recipe
-  checkpoint: 22-custom-elements
+  checkpoint: 19-custom-elements
   crop: properties
   wait: 3
   cut_top: 150

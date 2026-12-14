@@ -4,7 +4,7 @@ shots:
   file: ../images/19-2-01-add-item-for-a-wall.png
   kind: ui
   status: recipe
-  checkpoint: 22-custom-elements
+  checkpoint: 19-custom-elements
   crop:
   - 990
   - 288
@@ -58,7 +58,7 @@ shots:
   file: ../images/19-2-02-half-space-added.png
   kind: ui
   status: recipe
-  checkpoint: 22-custom-elements
+  checkpoint: 19-custom-elements
   crop: &id001
   - 1100
   - 300
@@ -116,7 +116,7 @@ shots:
   file: ../images/19-2-03-sloped-wall-top.png
   kind: ui
   status: recipe
-  checkpoint: 22-custom-elements
+  checkpoint: 19-custom-elements
   crop: *id001
   wait: 3
   setup: |
@@ -177,7 +177,7 @@ shots:
   file: ../images/19-2-04-booleans-panel.png
   kind: ui
   status: recipe
-  checkpoint: 22-custom-elements
+  checkpoint: 19-custom-elements
   crop: properties
   wait: 3
   cut_top: 150

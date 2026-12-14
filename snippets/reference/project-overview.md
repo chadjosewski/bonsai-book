@@ -409,7 +409,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:project-overview-project-setup-links-about]
 *Project Overview › Project Setup › Links* · starts closed
 
-Described in [Chapter 37: Federating models › The Links panel in full](../part-7-coordination/37-federation.md#the-links-panel-in-full); [Chapter 37: Federating models › Link the model](../part-7-coordination/37-federation.md#link-the-model); [41.1 CityJSON › Link the neighbours](../part-7-coordination/41-interoperability/1-cityjson.md#link-the-neighbours).
+Described in [Chapter 37: Federating models › The Links panel in full](../part-7-coordination/37-federation.md#the-links-panel-in-full); [Chapter 37: Federating models › Link the model](../part-7-coordination/37-federation.md#link-the-model); [Chapter 38: Merging and patching › Merge the services model](../part-7-coordination/38-merging-and-patching.md#merge-the-services-model).
 --8<-- [end:project-overview-project-setup-links-about]
 
 --8<-- [start:project-overview-project-setup-links]

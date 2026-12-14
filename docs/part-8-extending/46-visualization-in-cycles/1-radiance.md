@@ -4,7 +4,7 @@ shots:
   file: ../images/46-1-01-radiance-exporter.png
   kind: ui
   status: recipe
-  checkpoint: 42-render
+  checkpoint: 46-render
   crop: properties
   wait: 4
   cut_top: 150

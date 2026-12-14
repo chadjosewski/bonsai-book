@@ -4,7 +4,7 @@ shots:
   file: ../images/12-1-01-joined-corner.png
   kind: ui
   status: recipe
-  checkpoint: 14-walls
+  checkpoint: 12-walls
   crop: &id001
   - 683
   - 77
@@ -58,7 +58,7 @@ shots:
   file: ../images/12-1-02-unjoined-corner.png
   kind: ui
   status: recipe
-  checkpoint: 14-walls
+  checkpoint: 12-walls
   crop: *id001
   wait: 3
   setup: |
@@ -109,7 +109,7 @@ shots:
   file: ../images/12-1-03-tee-before.png
   kind: ui
   status: recipe
-  checkpoint: 14-walls
+  checkpoint: 12-walls
   crop: *id001
   wait: 3
   setup: |
@@ -170,7 +170,7 @@ shots:
   file: ../images/12-1-04-tee-after.png
   kind: ui
   status: recipe
-  checkpoint: 14-walls
+  checkpoint: 12-walls
   crop: *id001
   wait: 3
   setup: |
@@ -233,7 +233,7 @@ shots:
   file: ../images/12-1-05-connections-panel.png
   kind: ui
   status: recipe
-  checkpoint: 14-walls
+  checkpoint: 12-walls
   crop: properties
   wait: 3
   cut_top: 150
@@ -304,7 +304,7 @@ shots:
   file: ../images/12-1-06-link-toggles.png
   kind: ui
   status: recipe
-  checkpoint: 14-walls
+  checkpoint: 12-walls
   crop: *id001
   wait: 3
   setup: |
@@ -368,7 +368,7 @@ shots:
   file: ../images/12-1-07-fillet-preview.png
   kind: ui
   status: recipe
-  checkpoint: 14-walls
+  checkpoint: 12-walls
   crop: *id001
   wait: 3
   setup: |
@@ -423,7 +423,7 @@ shots:
   file: ../images/12-1-08-fillet.png
   kind: ui
   status: recipe
-  checkpoint: 14-walls
+  checkpoint: 12-walls
   crop: *id001
   wait: 3
   setup: |

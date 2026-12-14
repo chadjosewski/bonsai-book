@@ -4,7 +4,7 @@ shots:
   file: ../images/07-1-01-organisations.png
   kind: ui
   status: recipe
-  checkpoint: 09-project-setup
+  checkpoint: 07-project-setup
   crop: properties
   wait: 4
   cut_top: 150
@@ -48,7 +48,7 @@ shots:
   file: ../images/07-1-02-people.png
   kind: ui
   status: recipe
-  checkpoint: 09-project-setup
+  checkpoint: 07-project-setup
   crop: properties
   wait: 4
   cut_top: 150
@@ -92,7 +92,7 @@ shots:
   file: ../images/07-1-03-person-editing.png
   kind: ui
   status: recipe
-  checkpoint: 09-project-setup
+  checkpoint: 07-project-setup
   crop: properties
   wait: 4
   cut_top: 150
@@ -141,7 +141,7 @@ shots:
   file: ../images/07-1-04-users.png
   kind: ui
   status: recipe
-  checkpoint: 09-project-setup
+  checkpoint: 07-project-setup
   crop: properties
   wait: 4
   cut_top: 150
@@ -185,7 +185,7 @@ shots:
   file: ../images/07-1-05-actors.png
   kind: ui
   status: recipe
-  checkpoint: 09-project-setup
+  checkpoint: 07-project-setup
   crop: properties
   wait: 4
   cut_top: 150

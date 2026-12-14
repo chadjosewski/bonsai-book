@@ -16,7 +16,7 @@ Every panel, button, setting and tool Bonsai 0.9.0post1 has, in the order you me
 | [Toolbar tools](toolbar-tools.md) | Bonsai's tools in the Viewport's toolbar, each with nothing selected and with elements selected: the element tools for walls, slabs, beams, doors and ducts, profile and axis editing, coverings and their header commands, annotation, Explore, spaces and structure |
 | [Viewport panels and menus](viewport-panels-and-menus.md) | What Bonsai adds to Blender's File, Import, Add and Object menus; the IFC mode drop-down and Add Item; Bonsai Decorators and Bonsai Snap Target; the Type Manager and type menu; and the version in the status bar |
 | [Preferences](preferences.md) | Bonsai's add-on preferences: the interface, command paths, model, colour, folder and drawing settings, autosave and bSDD, and the extras |
-| [Operator index](operator-index.md) | Every command Bonsai has, grouped by module, with the identifier scripts use, such as `bim.add_wall` |
+| [Operator index](operator-index.md) | Every command Bonsai has, grouped by module, with the identifier scripts use, such as `bim.validate_ifc_file` |
 
 ## Reading an entry
 
@@ -26,7 +26,7 @@ Each panel has its own heading, in Bonsai's order: tab, sub-tab, panel, then any
 2. **What it does.** A screenshot of the panel, taken from the KMU reference building, with numbered callouts and a table saying what each numbered control does. A panel that changes with what's selected or open gets a screenshot for each state.
 3. **Buttons and settings.** A folded box at the end of the entry. Open it for every command the panel can show, with Bonsai's tooltip and the operator behind it; every field, tick box and drop-down, with its choices or default; and the labels and messages the panel shows in different states. A … stands for a value filled in at run time.
 
-A panel shows only the controls that apply at the moment, so the folded lists hold more than any one screenshot shows.
+A panel shows only the controls that apply at the moment, so the folded lists hold more than any one screenshot shows. The screenshots show each panel in one typical state, usually with the reference model open; they don't show every state a panel can be in. Some states that need a live connection or a particular selection, such as a loaded bSDD dictionary or the Clip Box's settings, are described in the lists and the chapters rather than pictured.
 
 The toolbar tools, Bonsai's additions to the Viewport and Blender's menus, and Bonsai's preferences have pages of their own, in the same form.
 

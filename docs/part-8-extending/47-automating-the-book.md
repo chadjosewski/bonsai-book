@@ -2,7 +2,7 @@
 
 --8<-- "tested-on.md"
 
-This book promises that every step was tested on the pinned versions, and it has to keep that promise every two months, when Bonsai releases again. That's only possible because most of the checking is scripted. This chapter shows how, using the tools from this part; the same approach works for an office's own standards and training material.
+This book pins its steps to one Bonsai and Blender release, and it has to keep them right every two months, when Bonsai releases again. That's only possible because much of the checking is scripted. What "tested" means for a given chapter is set out in [This edition](../about/edition.md#what-tested-means): most steps were carried out in Bonsai, some were checked against Bonsai's source code only, a few are previews, and none has yet been reproduced independently on all three systems. This chapter shows how, using the tools from this part; the same approach works for an office's own standards and training material.
 
 ## What's in the repository
 
@@ -17,20 +17,29 @@ The [repository](https://github.com/cjosewski/bonsai-book) holds the book and ev
 | `snippets/` | Text shared by every chapter, such as the *Tested on* banner |
 | `mkdocs.yml` | Site settings, navigation, and the pinned versions |
 
-Everything is text except the IFC files' geometry, the images and one `.blend` library. As [Chapter 45](45-git-and-revisions.md) showed, IFC files saved by Bonsai diff well, so a change to a checkpoint shows up in review like a change to a chapter.
+Everything is text except the images, a few binary files (the `.blend` render library, the COBie workbook, the BCF archive) and the generated outputs, which aren't kept at all: drawing SVGs, sheets and schedules are made from the inputs in `project/` ([Chapter 29](../part-5-documentation/29-sheets-and-titleblocks.md#checkpoint) shows the order). IFC files are text too, geometry included. As [Chapter 45](45-git-and-revisions.md) showed, IFC files saved by Bonsai diff well, so a change to a checkpoint shows up in review like a change to a chapter.
 
 ## Building the site
 
-The site is built with [MkDocs](https://www.mkdocs.org/) and the Material theme:
+There are three separate jobs, each with its own requirements. Python 3.12 or 3.13 works for all of them.
 
-```
-pip install -r requirements.txt
-mkdocs build --strict
-```
+| Job | Needs | Run |
+| --- | --- | --- |
+| Build the site | `pip install -r requirements.txt` (MkDocs 1.6.1, Material 9.7.7, mkdocs-redirects 1.2.3) | `mkdocs build --strict` |
+| Check the checkpoints | IfcOpenShell 0.9.0.post1 and NumPy (`pip install ifcopenshell==0.9.0.post1 numpy`), the version Bonsai bundles | `python scripts/check_checkpoints.py` |
+| Take screenshots | The capture Blender below, with Bonsai 0.9.0post1 and a remote-control add-on that runs Python sent over a local connection | See [Screenshots](#screenshots) |
 
-`--strict` turns warnings into errors: a link to a page or heading that doesn't exist stops the build. Every commit to `main` is built and published by Cloudflare Workers Builds, using the same two commands, so a broken link never reaches the site.
+The site build is the one Cloudflare Workers Builds runs on every commit to `main`; the other two are run by hand. `--strict` turns warnings into errors, so these stop the build:
 
-The pinned versions live once, in `mkdocs.yml` under `extra.edition`, and the *Tested on* banner at the top of every chapter is a snippet. Changing the version is one edit.
+- a link to a page or heading that doesn't exist;
+- a link to a file in the repository's `project/` folder that isn't there (a hook, `hooks/assets.py`, checks every one);
+- a *Tested on* banner naming a Bonsai or Blender version other than the pinned one.
+
+It can't check anything else: that a step works, or that a screenshot is current. Those are what the checkpoints and the release procedure below are for.
+
+The same hook pins the links. Chapters link to the reference files on the `main` branch; when the site is built, each of those links is rewritten to the exact commit being built. So a page always fetches the files that were in the repository when that page was published, never newer ones, and an older copy of the book keeps working. Links to the repository's own scripts and notes stay on `main`.
+
+The pinned versions live once, in `mkdocs.yml` under `extra.edition`. The *Tested on* banner is written on each chapter, with the date that chapter was last checked, so a new release of the book doesn't claim a new test; the build checks that every banner names the pinned versions.
 
 ## Checkpoints
 
@@ -40,15 +49,16 @@ A few checkpoints are made by script, where a step needs code anyway or the resu
 
 ### Testing the checkpoints
 
-[`scripts/check_checkpoints.py`](https://github.com/cjosewski/bonsai-book/blob/main/scripts/check_checkpoints.py) opens every checkpoint, validates it, and checks a list of facts each chapter promises:
+[`scripts/check_checkpoints.py`](https://github.com/cjosewski/bonsai-book/blob/main/scripts/check_checkpoints.py) first checks that every checkpoint the chapters link to exists: a missing file is a failure, not something to skip. Then it opens each one, validates it, and checks a list of facts each chapter promises, including some geometry and relationships, such as where the stair stands and that the duct ports meet:
 
 ```python
 EXPECT = {
     12: [("twelve walls", lambda m: count(m, "IfcWall") == 12)],
-    43: [("KMU_Daylight on every space", lambda m: pset_on_all(m, "IfcSpace", "KMU_Daylight"))],
+    35: [("two duct segments and a bend whose ports meet", lambda m: count(m, "IfcDuctSegment") == 2 and ports_meet(m))],
+    43: [("KMU_Daylight on all three spaces", lambda m: pset_on_all(m, "IfcSpace", "KMU_Daylight", 3))],
     46: [
         ("three external styles", lambda m: count(m, "IfcExternallyDefinedSurfaceStyle") == 3),
-        ("every window has a material", lambda m: all(E.get_material(w) for w in m.by_type("IfcWindow"))),
+        ("eight windows, all with a material", lambda m: all_of(m, "IfcWindow", 8, E.get_material)),
     ],
     # ...
 }
@@ -56,7 +66,10 @@ EXPECT = {
 
 ```
 python scripts/check_checkpoints.py
+python scripts/check_checkpoints.py --self-test
 ```
+
+The counts in `pset_on_all` and `all_of` matter: Python's `all()` of an empty list is `True`, so without them a checkpoint with no windows would pass "every window has a material". The self-test runs the check with one extra, deliberately missing checkpoint, and passes only if that's reported.
 
 ```
 ok     12-walls.ifc                 IFC4    12 elements
@@ -67,9 +80,9 @@ ok     46-render.ifc                IFC4    46 elements
 0 checkpoint(s) failed
 ```
 
-The 34 checkpoints take about three seconds; `--rules` adds IFC's where-rules and takes about a minute. The script exits with an error if anything fails, so it can run on every commit.
+The 35 checkpoints take a few seconds; `--rules` adds IFC's where-rules and takes about a minute. The script exits with an error if anything fails, so it can run on every commit.
 
-Writing it taught something. Checkpoints 13 to 16 aren't schema-valid: in those chapters, types exist before their materials are complete, and Bonsai writes an empty layer set and profiles without a profile in the meantime. With rules, checkpoints 16 to 37 carry the issues that [Chapter 38](../part-7-coordination/38-merging-and-patching.md#check-your-own-model-first) cleans up. These are recorded in the script as **known**, by count. If a new Bonsai release changes a count, up or down, the checkpoint fails and the chapter gets a second look.
+Writing it taught something. Checkpoints 13 to 16 aren't schema-valid: in those chapters, types exist before their materials are complete, and Bonsai writes an empty layer set and profiles without a profile in the meantime. With rules, checkpoints 16 to 37 carry the issues that [Chapter 38](../part-7-coordination/38-merging-and-patching.md#check-your-own-model-first) cleans up. These are recorded in the script as **known**, by signature: which rule or attribute, on which class of entity, how many times. A total isn't enough, since one defect fixed and another introduced would leave it unchanged. If a new Bonsai release changes a signature, the checkpoint fails and the chapter gets a second look.
 
 ## Screenshots
 
@@ -80,7 +93,7 @@ Screenshots are the most fragile part of a software book: a renamed button or a 
 - A **portable Blender 5.2.5** and **Bonsai 0.9.0post1**, both checked against their published SHA-256 checksums.
 - A **separate user profile**: the `BLENDER_USER_CONFIG`, `BLENDER_USER_SCRIPTS`, `BLENDER_USER_EXTENSIONS` and `BLENDER_USER_DATAFILES` environment variables point at a folder of its own, so personal add-ons, themes and preferences never appear. [`launch-capture-blender.ps1`](https://github.com/cjosewski/bonsai-book/blob/main/scripts/capture/launch-capture-blender.ps1) sets them and starts Blender.
 - **Event simulation** (`--enable-event-simulate`): Blender then ignores the real mouse and keyboard, so someone using the computer can't disturb a capture.
-- A **remote-control add-on** that runs Python sent to it over a local connection, so a script outside Blender can drive it.
+- A **remote-control add-on** that runs Python sent to it over a local connection, so a script outside Blender can drive it. Any add-on that does this will work (an MCP server for Blender is one); it's a prerequisite, installed in the capture profile, and the launcher expects it to be enabled there.
 - A **4K screen**, so captures are sharp at twice the usual resolution.
 
 ### Driving the interface
@@ -108,13 +121,13 @@ When a new stable release ships:
 4. **Run the tests again** on the new checkpoints. Update `EXPECT` and the known issues for anything that changed on purpose.
 5. **Retake the affected screenshots**, then check every image against its chapter.
 6. **Check the errata.** Retest each [upstream erratum](../appendices/upstream-errata.md): remove the fixed ones, and update the chapters that worked around them.
-7. **Change the pinned version** in `mkdocs.yml`, add a changelog entry to [This edition](../about/edition.md), and build with `--strict`.
+7. **Change the pinned version** in `mkdocs.yml`, then the *Tested on* banner of each chapter as it's re-tested, with the date of that test; the strict build fails on any banner still naming the old version. Add a changelog entry to [This edition](../about/edition.md), and build with `--strict`.
 
 Steps 3 and 5 are still mostly manual. Scripting each chapter's steps end to end, so that a release can be tested by running them, is the next stage of automating the book: see [`scripts/README.md`](https://github.com/cjosewski/bonsai-book/blob/main/scripts/README.md).
 
 ## Errata
 
-Testing every step finds problems in Bonsai and its documentation. Each one goes in the [upstream errata](../appendices/upstream-errata.md) with what happens, where, and the workaround the chapter uses, and the chapter links to it. Writing this edition found 23. Where they're bugs, reporting them upstream, to [IfcOpenShell's issue tracker](https://github.com/IfcOpenShell/IfcOpenShell/issues), is how the next release gets better.
+Testing every step finds problems in Bonsai and its documentation. Each one goes in the [upstream errata](../appendices/upstream-errata.md) with what happens, where, and the workaround the chapter uses, and the chapter links to it. Writing this edition found {{ errata_count }}. Where they're bugs, reporting them upstream, to [IfcOpenShell's issue tracker](https://github.com/IfcOpenShell/IfcOpenShell/issues), is how the next release gets better.
 
 ## Checkpoint
 

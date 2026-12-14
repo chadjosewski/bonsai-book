@@ -135,7 +135,7 @@ Described in [Chapter 38: Merging and patching › The Debug panel in full](../p
 | **Select IFC File** (icon) | Select a different IFC file. … | `bim.select_ifc_file` |
 | **Parse Express** (icon) | — | `bim.parse_express` |
 | **Select Express File** (icon) | Select an IFC EXPRESS definition | `bim.select_express_file` |
-| **Validate IFC Assets** | Run Bonsai validation for IFC assets. There's an internal Bonsai convention to treat some IFC assets as unique based on their name (e.g. profiles, materials, styles). Though it's not required by IFC, it is a generally good practice to keep asset names unique and it also helps with various issues. If it's not conformed, it could lead to duplicated assets or the opposite - different assets of the same name treated as … | `bim.validate_ifc_assets` |
+| **Validate IFC Assets** | Run Bonsai validation for IFC assets. There's an internal Bonsai convention to treat some IFC assets as unique based on their name (e.g. profiles, materials, styles). Though it's not required by IFC, it is a generally good practice to keep asset names unique and it also helps with various issues. If it's not conformed, it could lead to duplicated assets or the opposite - different assets of the same name treated as one. | `bim.validate_ifc_assets` |
 | **Incrementally Reload Changes** | Reload an updated IFC file | `bim.reload_ifc_file` |
 | **Print IFC File** | Prints the file contents in the system console. Access it with Window > Toggle System Console | `bim.print_ifc_file` |
 | **Copy Debug Information** | Copies debugging information to your clipboard for use in bug reports | `bim.copy_debug_information` |

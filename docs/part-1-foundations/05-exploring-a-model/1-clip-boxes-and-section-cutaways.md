@@ -4,7 +4,7 @@ shots:
   file: ../images/05-1-01-clip-box-ground-floor.png
   kind: ui
   status: recipe
-  checkpoint: 21-spaces
+  checkpoint: 18-spaces
   crop:
   - 1200
   - 580
@@ -52,7 +52,7 @@ shots:
   file: ../images/05-1-02-clip-box-panel.png
   kind: ui
   status: recipe
-  checkpoint: 21-spaces
+  checkpoint: 18-spaces
   crop: properties
   wait: 10
   cut_top: 150
@@ -102,7 +102,7 @@ shots:
   file: ../images/05-1-03-clipping-plane.png
   kind: ui
   status: recipe
-  checkpoint: 21-spaces
+  checkpoint: 18-spaces
   crop:
   - 1400
   - 540

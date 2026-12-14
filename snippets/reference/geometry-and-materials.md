@@ -45,7 +45,7 @@ Described in [Chapter 4: Blender essentials for CAD users › Measuring](../part
 --8<-- [start:geometry-and-materials-representations-representations-about]
 *Geometry and Materials › Representations › Representations* · no header
 
-Described in [Chapter 19: Custom and freeform elements › Representations](../part-3-building-elements/19-custom-elements/index.md#representations); [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 19: Custom and freeform elements › Add the shop counter](../part-3-building-elements/19-custom-elements/index.md#add-the-shop-counter).
+Described in [Chapter 19: Custom and freeform elements › Representations](../part-3-building-elements/19-custom-elements/index.md#representations); [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 19: Custom and freeform elements › Looking at and changing an element's shape](../part-3-building-elements/19-custom-elements/index.md#looking-at-and-changing-an-elements-shape).
 --8<-- [end:geometry-and-materials-representations-representations-about]
 
 --8<-- [start:geometry-and-materials-representations-representations]
@@ -112,7 +112,7 @@ Described in [Chapter 19: Custom and freeform elements › Representation Items]
 --8<-- [start:geometry-and-materials-representations-representation-utilities-about]
 *Geometry and Materials › Representations › Representation Utilities* · starts closed
 
-Described in [Chapter 19: Custom and freeform elements › Representation Utilities](../part-3-building-elements/19-custom-elements/index.md#representation-utilities); [19.2 Booleans and representation items](../part-3-building-elements/19-custom-elements/2-booleans-and-representation-items.md).
+Described in [Chapter 19: Custom and freeform elements › Representation Utilities](../part-3-building-elements/19-custom-elements/index.md#representation-utilities); [19.2 Booleans and representation items](../part-3-building-elements/19-custom-elements/2-booleans-and-representation-items.md); [Chapter 19: Custom and freeform elements › Add the shop counter](../part-3-building-elements/19-custom-elements/index.md#add-the-shop-counter).
 --8<-- [end:geometry-and-materials-representations-representation-utilities-about]
 
 --8<-- [start:geometry-and-materials-representations-representation-utilities]
@@ -248,7 +248,7 @@ Described in [19.2 Booleans and representation items › The Booleans panel](../
 --8<-- [start:geometry-and-materials-geometric-relationships-connections-about]
 *Geometry and Materials › Geometric Relationships › Connections* · starts closed
 
-Described in [12.1 Wall connections › See and remove a wall's connections](../part-3-building-elements/12-walls/1-wall-connections.md#see-and-remove-a-walls-connections).
+Described in [12.1 Wall connections › The icons on two selected walls](../part-3-building-elements/12-walls/1-wall-connections.md#the-icons-on-two-selected-walls).
 --8<-- [end:geometry-and-materials-geometric-relationships-connections-about]
 
 --8<-- [start:geometry-and-materials-geometric-relationships-connections]

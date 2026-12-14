@@ -294,7 +294,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:object-information-object-quantity-sets-about]
 *Object Information › Object › Quantity Sets*
 
-Described in [Chapter 22: Property sets and templates › Quantity sets](../part-4-data/22-property-sets/index.md#quantity-sets); [Chapter 31: Quantity take-off › Run the take-off](../part-6-analysis/31-quantity-takeoff.md#run-the-take-off); [Chapter 18: Spaces and zones › Measure the spaces](../part-3-building-elements/18-spaces-and-zones/index.md#measure-the-spaces).
+Described in [Chapter 22: Property sets and templates › Quantity sets](../part-4-data/22-property-sets/index.md#quantity-sets); [Chapter 31: Quantity take-off › Run the take-off](../part-6-analysis/31-quantity-takeoff.md#run-the-take-off); [Chapter 32: Cost schedules › Add rates and the total](../part-6-analysis/32-cost-schedules.md#add-rates-and-the-total).
 --8<-- [end:object-information-object-quantity-sets-about]
 
 --8<-- [start:object-information-object-quantity-sets]

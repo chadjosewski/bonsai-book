@@ -4,7 +4,7 @@ shots:
   file: ../images/08-1-01-stair-aggregate.png
   kind: ui
   status: recipe
-  checkpoint: 21-spaces
+  checkpoint: 18-spaces
   crop: properties
   wait: 3
   cut_top: 150
@@ -41,7 +41,7 @@ shots:
   file: ../images/08-1-02-aggregate-mode.png
   kind: ui
   status: recipe
-  checkpoint: 21-spaces
+  checkpoint: 18-spaces
   crop:
   - 1100
   - 400

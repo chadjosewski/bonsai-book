@@ -10,7 +10,7 @@
 --8<-- [start:the-3d-viewport-sidebar-bonsai-architectural]
 | Button | Tooltip | Operator |
 | --- | --- | --- |
-| **Generate Space from Cursor** | Create a space from the cursor position. Move the cursor position into the desired position, set RL value in Spatial Tool (it's a height of the cutting plane to generate space footprint), select the right default space container and run the operator. Note that if object is active, it will be used as a reference point instead of cursor. If the active object is IfcSpace, it will be reused instead of creating a new … | `bim.generate_space` |
+| **Generate Space from Cursor** | Create a space from the cursor position. Move the cursor position into the desired position, set RL value in Spatial Tool (it's a height of the cutting plane to generate space footprint), select the right default space container and run the operator. Note that if object is active, it will be used as a reference point instead of cursor. If the active object is IfcSpace, it will be reused instead of creating a new IfcSpace | `bim.generate_space` |
 | **Generate Spaces From Walls** | Generate spaces from selected walls. The active object must be a wall | `bim.generate_spaces_from_walls` |
 | **Toggle Space Visibility** | Toggle spaces visilibility types between WIRED and TEXTURED. | `bim.toggle_space_visibility` |
 --8<-- [end:the-3d-viewport-sidebar-bonsai-architectural]
