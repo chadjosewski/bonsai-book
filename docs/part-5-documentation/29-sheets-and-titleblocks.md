@@ -93,7 +93,7 @@ To make an office title block:
 ![Screenshot 29-04 · The KMU-A3 title panel: office name, status, sheet name, number and revision](images/29-04-titleblock.png){ width="700" }
 
 !!! tip "Install the title block font"
-    Bonsai's title blocks and default stylesheet use the *OpenGost Type B TT* font, falling back to DejaVu, Liberation or Arial if it's missing. The fallback fonts are wider, so labels such as *DRAWING TITLE* can run over the panel lines, as they do in these screenshots. Install OpenGost, a free font, for the intended look, or change the font in your title block and `kmu.css`. With OpenGost the standard labels fit; *KMU ARCHITEKTEN* still touches its line, because it's longer than the *COMPANY* it replaced, so shorten it or move it left in `KMU-A3.svg`.
+    Bonsai's title blocks and default stylesheet use the *OpenGost Type B TT* font, falling back to DejaVu, Liberation or Arial if it's missing. The fallback fonts are wider, so labels such as *DRAWING TITLE* can run over the panel lines, as in the first half of Screenshot 29-05. The book's other drawings and sheets are rendered with OpenGost. Install OpenGost, a free font, for the intended look, or change the font in your title block and `kmu.css`. With OpenGost the standard labels fit; *KMU ARCHITEKTEN* still touches its line, because it's longer than the *COMPANY* it replaced, so shorten it or move it left in `KMU-A3.svg`.
 
     ![Screenshot 29-05 · The same title panel with the fallback font and with OpenGost](images/29-05-titleblock-opengost.png){ width="840" }
 

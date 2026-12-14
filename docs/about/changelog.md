@@ -7,9 +7,10 @@ hide:
 
 What changed in each update of this edition, newest first.
 
-## 2026-12-14: Screenshots in page order, and two stair settings
+## 2026-12-14: Screenshots in page order, OpenGost, and two stair settings
 
 - **Screenshots and figures run in page order.** In 15 chapters, shots added or moved in the release 1.4 review had left the numbers out of order. They're renumbered, and their image files renamed to match.
+- **Drawings, sheets and schedules in OpenGost.** The fifteen rendered drawings, sheets and schedules were rendered with a fallback font, because the capture machine didn't have the title blocks' font. They're rendered again with *OpenGost Type B TT*, as you'll see them with the font installed; the title block tip still shows the fallback beside it.
 - **The stair settings** in [Chapter 16](../part-3-building-elements/16-stairs-and-railings.md#the-stair-panel-in-full) add **Total Length Target**, with its padlock, and the calculated **Pitch**.
 
 ## 2026-12-14: The rest of the release 1.4 review
