@@ -88,6 +88,8 @@ Give the BCF project a name first: in *BCF Project*, set **Name** to *KMU coordi
 
 Reloaded, it has the project name *KMU coordination* and both topics, with their title, description, status, priority, assignee, due date, the comment and one viewpoint each. To check the viewpoints, start a new session, open the IFC with the services link, load the BCF and activate each topic's viewpoint: the camera should move and the beam, or the slab, should be selected. The comment's viewpoint should do the same. (In release 1.4 of the book, the sample file's comment pointed at its viewpoint wrongly and wouldn't open it; use the topic's viewpoint if you have that copy.)
 
+![Screenshot 40-02 · In a new session, the topic's viewpoint and the comment's viewpoint restore the same camera and selection](images/40-02-two-viewpoint-routes.png){ width="900" }
+
 ### Round trips
 
 The consultant opens the BCF in their tool: BIMcollab Zoom, Solibri, Navisworks or a Revit add-in all read BCF 2.1. They reply with a comment, change the status, and send the BCF back, or push it to a shared issue server that speaks the BCF API. Load their file in Bonsai to see the replies. Topics keep their GUIDs throughout, so the same issue stays the same issue.

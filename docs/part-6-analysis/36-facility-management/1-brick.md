@@ -161,7 +161,7 @@ Everything is in *Facility Management › Operations › Brickschema Project*.
 1. Click **Create Project**. Bonsai starts an empty Brick model, with the Brick schema loaded and the namespace `digitaltwin` for new entities.
 2. In *Project Info*, click **Save As** and save it beside the IFC model as `kmu-brick.ttl`.
 3. In *Brickschema References*, click **+** (**Convert Brick Project**). Bonsai adds an IFC library to the model pointing at `kmu-brick.ttl`. Choose it under **Libraries** if it isn't already.
-4. Click **Convert IFC To Brick**. Bonsai makes an entity for the site, building, storeys and spaces, with `hasPart` from site down to rooms, and one for each system: here SA-01. Because a library is chosen, each entity is linked to its IFC element as a library reference.
+4. Click **Convert IFC To Brick**. Bonsai makes an entity for the site, building, storeys and spaces, with `hasPart` from site down to rooms, and one for each system: here SA-01, labelled with its full name, *SA-01 Supply air*. Because a library is chosen, each entity is linked to its IFC element as a library reference.
 
 The entities are named by their elements' GlobalIds and labelled with their names. Select a space and *Brickschema References* lists its Brick reference, with an arrow to show it in *Viewport*.
 
@@ -190,7 +190,7 @@ def find(label):
         raise ValueError(f"{len(found)} entities labelled {label!r}, expected 1")
     return found.pop()
 
-ahu, system, room, sensor = find("AHU-01"), find("SA-01"), find("1.01"), find("TS-1.01")
+ahu, system, room, sensor = find("AHU-01"), find("SA-01 Supply air"), find("1.01"), find("TS-1.01")
 
 with BrickStore.new_changeset() as cs:  # a PROJECT changeset, as Bonsai uses
     cs.add((ahu, BRICK.isPartOf, system))
@@ -202,7 +202,9 @@ Two details matter. `find` matches the whole label and insists on exactly one ma
 
 Then click **Refresh Brick Viewer** in *Viewport*, and **Save** in *Project Info*. Save the IFC model too, under its own name, so its library reference to `kmu-brick.ttl` is kept.
 
-To check, close both and open them again. In *Viewport*, highlight *AHU-01*: it should list `isPartOf` SA-01 and `feeds` 1.01, and *TS-1.01* should list `isPointOf` 1.01. The room links back to IFC space 1.01; the AHU and the sensor exist only in the Brick model, since the IFC model has no air handler or sensor.
+To check, close both and open them again. In *Viewport*, highlight *AHU-01*: it should list `isPartOf` SA-01 Supply air and `feeds` 1.01, and *TS-1.01* should list `isPointOf` 1.01. The room links back to IFC space 1.01; the AHU and the sensor exist only in the Brick model, since the IFC model has no air handler or sensor.
+
+![Screenshot 36-1-03 · After reopening both files: the three relations, and space 1.01 linked to its Brick entity](../images/36-1-03-reopened-graph.png){ width="900" }
 
 ## Browse the model
 

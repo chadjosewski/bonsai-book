@@ -63,6 +63,8 @@ The SA-02 branch runs straight through the beam on grid line B. That's the clash
 - **In your IFC**, the link is a document reference: an `IfcDocumentInformation` whose **Scope** is `LINKED_MODEL`, and an `IfcDocumentReference` under it whose **Location** holds the path, `disciplines/kmu-mep.ifc`. If you look in the file for the path, look at the reference, not the document information. Anyone opening your file in Bonsai gets the link too, if the linked file is where the path says. The path is relative to your IFC, so if you move or copy your IFC without its `disciplines/` folder, the link breaks.
 - **Next to the linked file**, Bonsai writes a cache: `kmu-mep.ifc.cache.blend` with the geometry, plus `.json` and `.sqlite` files with its placement and data. The next load is fast. Don't commit the cache to version control; the reference project's `.gitignore` excludes it.
 
+![Screenshot 37-03 · The model and its disciplines folder copied to a new place, and the link loading from there](images/37-03-portable-link-folder.png){ width="900" }
+
 ## Work with the link
 
 The links list has a row per model, with toggles for selectability, wireframe and visibility. Above it, for the highlighted link:
