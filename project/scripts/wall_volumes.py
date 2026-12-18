@@ -1,5 +1,5 @@
-# Chapter 43: compute wall volumes from geometry and compare them with the stored quantities.
-# Run outside Blender:  python wall_volumes.py 38-validated.ifc
+# Chapter 81: compute wall volumes from geometry and compare them with the stored quantities.
+# Run outside Blender:  python wall_volumes.py 58-validated.ifc
 
 import sys
 

@@ -6,7 +6,7 @@
 --8<-- [start:costing-and-scheduling-status-status-about]
 *Costing and Scheduling › Status › Status* · no header
 
-Described in [2.2 Bonsai Web › Status](../part-1-foundations/02-installation/2-bonsai-web.md#status); [Chapter 33: Work schedules and 4D › Status](../part-6-analysis/33-work-schedules-4d/index.md#status).
+Described in [Chapter 4: Bonsai Web › Status](../part-1-foundations/04-bonsai-web.md#status); [Chapter 36: Work schedules and 4D › Status](../part-6-model-to-site/36-work-schedules-4d/index.md#status).
 --8<-- [end:costing-and-scheduling-status-status-about]
 
 --8<-- [start:costing-and-scheduling-status-status]
@@ -30,7 +30,7 @@ Described in [2.2 Bonsai Web › Status](../part-1-foundations/02-installation/2
 --8<-- [start:costing-and-scheduling-quantity-take-off-quantity-take-off-about]
 *Costing and Scheduling › Quantity Take-off › Quantity Take-off* · no header
 
-Described in [Chapter 31: Quantity take-off › Quantity Take-off](../part-6-analysis/31-quantity-takeoff.md#quantity-take-off); [Chapter 12: Walls › Wall Edit Tools in full](../part-3-building-elements/12-walls/index.md#wall-edit-tools-in-full); [Chapter 31: Quantity take-off › Run the take-off](../part-6-analysis/31-quantity-takeoff.md#run-the-take-off).
+Described in [Chapter 34: Quantity take-off › Quantity Take-off](../part-6-model-to-site/34-quantity-takeoff.md#quantity-take-off); [Chapter 14: Walls › Wall Edit Tools in full](../part-3-building-elements/14-walls/index.md#wall-edit-tools-in-full); [Chapter 34: Quantity take-off › Run the take-off](../part-6-model-to-site/34-quantity-takeoff.md#run-the-take-off).
 --8<-- [end:costing-and-scheduling-quantity-take-off-quantity-take-off-about]
 
 --8<-- [start:costing-and-scheduling-quantity-take-off-quantity-take-off]
@@ -51,7 +51,7 @@ Described in [Chapter 31: Quantity take-off › Quantity Take-off](../part-6-ana
 --8<-- [start:costing-and-scheduling-quantity-take-off-manual-quantification-about]
 *Costing and Scheduling › Quantity Take-off › Manual Quantification* · starts closed
 
-Described in [Chapter 31: Quantity take-off › Manual Quantification](../part-6-analysis/31-quantity-takeoff.md#manual-quantification).
+Described in [Chapter 34: Quantity take-off › Manual Quantification](../part-6-model-to-site/34-quantity-takeoff.md#manual-quantification).
 --8<-- [end:costing-and-scheduling-quantity-take-off-manual-quantification-about]
 
 --8<-- [start:costing-and-scheduling-quantity-take-off-manual-quantification]
@@ -74,7 +74,7 @@ Described in [Chapter 31: Quantity take-off › Manual Quantification](../part-6
 --8<-- [start:costing-and-scheduling-quantity-take-off-simple-quantity-calculator-about]
 *Costing and Scheduling › Quantity Take-off › Simple Quantity Calculator* · starts closed
 
-Described in [Chapter 31: Quantity take-off › Simple Quantity Calculator](../part-6-analysis/31-quantity-takeoff.md#simple-quantity-calculator).
+Described in [Chapter 34: Quantity take-off › Simple Quantity Calculator](../part-6-model-to-site/34-quantity-takeoff.md#simple-quantity-calculator).
 --8<-- [end:costing-and-scheduling-quantity-take-off-simple-quantity-calculator-about]
 
 --8<-- [start:costing-and-scheduling-quantity-take-off-simple-quantity-calculator]
@@ -96,7 +96,7 @@ Described in [Chapter 31: Quantity take-off › Simple Quantity Calculator](../p
 --8<-- [start:costing-and-scheduling-quantity-take-off-parametric-cost-relationships-about]
 *Costing and Scheduling › Quantity Take-off › Parametric Cost Relationships* · starts closed
 
-Described in [Chapter 31: Quantity take-off › Parametric Cost Relationships](../part-6-analysis/31-quantity-takeoff.md#parametric-cost-relationships).
+Described in [Chapter 34: Quantity take-off › Parametric Cost Relationships](../part-6-model-to-site/34-quantity-takeoff.md#parametric-cost-relationships).
 --8<-- [end:costing-and-scheduling-quantity-take-off-parametric-cost-relationships-about]
 
 --8<-- [start:costing-and-scheduling-quantity-take-off-parametric-cost-relationships]
@@ -106,7 +106,7 @@ Described in [Chapter 31: Quantity take-off › Parametric Cost Relationships](.
 --8<-- [start:costing-and-scheduling-resources-resources-about]
 *Costing and Scheduling › Resources › Resources* · no header
 
-Described in [33.1 Resources and crews › Build the crew](../part-6-analysis/33-work-schedules-4d/1-resources-and-crews.md#build-the-crew).
+Described in [36.1 Resources and crews › Build the crew](../part-6-model-to-site/36-work-schedules-4d/1-resources-and-crews.md#build-the-crew).
 --8<-- [end:costing-and-scheduling-resources-resources-about]
 
 --8<-- [start:costing-and-scheduling-resources-resources]
@@ -244,7 +244,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:costing-and-scheduling-cost-cost-schedules-about]
 *Costing and Scheduling › Cost › Cost Schedules* · no header
 
-Described in [Chapter 32: Cost schedules › Cost Schedules](../part-6-analysis/32-cost-schedules.md#cost-schedules); [Chapter 32: Cost schedules › Import a schedule from CSV](../part-6-analysis/32-cost-schedules.md#import-a-schedule-from-csv).
+Described in [Chapter 35: Cost schedules › Cost Schedules](../part-6-model-to-site/35-cost-schedules.md#cost-schedules); [Chapter 35: Cost schedules › Import a schedule from CSV](../part-6-model-to-site/35-cost-schedules.md#import-a-schedule-from-csv).
 --8<-- [end:costing-and-scheduling-cost-cost-schedules-about]
 
 --8<-- [start:costing-and-scheduling-cost-cost-schedules]
@@ -319,7 +319,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:costing-and-scheduling-cost-cost-schedules-cost-item-quantities-about]
 *Costing and Scheduling › Cost › Cost Schedules › Cost Item Quantities* · starts closed
 
-Described in [Chapter 32: Cost schedules › Cost Item Quantities](../part-6-analysis/32-cost-schedules.md#cost-item-quantities); [Chapter 32: Cost schedules › Assign quantities from the model](../part-6-analysis/32-cost-schedules.md#assign-quantities-from-the-model).
+Described in [Chapter 35: Cost schedules › Cost Item Quantities](../part-6-model-to-site/35-cost-schedules.md#cost-item-quantities); [Chapter 35: Cost schedules › Assign quantities from the model](../part-6-model-to-site/35-cost-schedules.md#assign-quantities-from-the-model).
 --8<-- [end:costing-and-scheduling-cost-cost-schedules-cost-item-quantities-about]
 
 --8<-- [start:costing-and-scheduling-cost-cost-schedules-cost-item-quantities]
@@ -343,7 +343,7 @@ Described in [Chapter 32: Cost schedules › Cost Item Quantities](../part-6-ana
 --8<-- [start:costing-and-scheduling-cost-cost-schedules-cost-item-types-about]
 *Costing and Scheduling › Cost › Cost Schedules › Cost Item Types* · starts closed
 
-Described in [Chapter 32: Cost schedules › Cost Item Types](../part-6-analysis/32-cost-schedules.md#cost-item-types).
+Described in [Chapter 35: Cost schedules › Cost Item Types](../part-6-model-to-site/35-cost-schedules.md#cost-item-types).
 --8<-- [end:costing-and-scheduling-cost-cost-schedules-cost-item-types-about]
 
 --8<-- [start:costing-and-scheduling-cost-cost-schedules-cost-item-types]
@@ -362,7 +362,7 @@ Described in [Chapter 32: Cost schedules › Cost Item Types](../part-6-analysis
 --8<-- [start:costing-and-scheduling-cost-cost-schedules-cost-item-rates-about]
 *Costing and Scheduling › Cost › Cost Schedules › Cost Item Rates* · starts closed
 
-Described in [Chapter 32: Cost schedules › Cost Item Rates](../part-6-analysis/32-cost-schedules.md#cost-item-rates).
+Described in [Chapter 35: Cost schedules › Cost Item Rates](../part-6-model-to-site/35-cost-schedules.md#cost-item-rates).
 --8<-- [end:costing-and-scheduling-cost-cost-schedules-cost-item-rates-about]
 
 --8<-- [start:costing-and-scheduling-cost-cost-schedules-cost-item-rates]
@@ -387,7 +387,7 @@ Draws its content from other panels or from data only; it has no buttons of its 
 --8<-- [start:costing-and-scheduling-cost-5d-tools-about]
 *Costing and Scheduling › Cost › 5D Tools* · starts closed
 
-Described in [Chapter 32: Cost schedules › 5D Tools](../part-6-analysis/32-cost-schedules.md#5d-tools).
+Described in [Chapter 35: Cost schedules › 5D Tools](../part-6-model-to-site/35-cost-schedules.md#5d-tools).
 --8<-- [end:costing-and-scheduling-cost-5d-tools-about]
 
 --8<-- [start:costing-and-scheduling-cost-5d-tools]
@@ -399,7 +399,7 @@ Described in [Chapter 32: Cost schedules › 5D Tools](../part-6-analysis/32-cos
 --8<-- [start:costing-and-scheduling-construction-scheduling-work-plans-about]
 *Costing and Scheduling › Construction Scheduling › Work Plans* · starts closed
 
-Described in [Chapter 33: Work schedules and 4D › Work Plans](../part-6-analysis/33-work-schedules-4d/index.md#work-plans).
+Described in [Chapter 36: Work schedules and 4D › Work Plans](../part-6-model-to-site/36-work-schedules-4d/index.md#work-plans).
 --8<-- [end:costing-and-scheduling-construction-scheduling-work-plans-about]
 
 --8<-- [start:costing-and-scheduling-construction-scheduling-work-plans]
@@ -428,7 +428,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:costing-and-scheduling-construction-scheduling-work-schedules-about]
 *Costing and Scheduling › Construction Scheduling › Work Schedules*
 
-Described in [Chapter 33: Work schedules and 4D › Work Schedules](../part-6-analysis/33-work-schedules-4d/index.md#work-schedules); [Chapter 33: Work schedules and 4D › Create the schedule](../part-6-analysis/33-work-schedules-4d/index.md#create-the-schedule).
+Described in [Chapter 36: Work schedules and 4D › Work Schedules](../part-6-model-to-site/36-work-schedules-4d/index.md#work-schedules); [Chapter 36: Work schedules and 4D › Create the schedule](../part-6-model-to-site/36-work-schedules-4d/index.md#create-the-schedule).
 --8<-- [end:costing-and-scheduling-construction-scheduling-work-schedules-about]
 
 --8<-- [start:costing-and-scheduling-construction-scheduling-work-schedules]
@@ -505,7 +505,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:costing-and-scheduling-construction-scheduling-work-schedules-task-icom-about]
 *Costing and Scheduling › Construction Scheduling › Work Schedules › Task ICOM* · starts closed
 
-Described in [Chapter 33: Work schedules and 4D › Task ICOM](../part-6-analysis/33-work-schedules-4d/index.md#task-icom); [Chapter 33: Work schedules and 4D › Assign the outputs](../part-6-analysis/33-work-schedules-4d/index.md#assign-the-outputs).
+Described in [Chapter 36: Work schedules and 4D › Task ICOM](../part-6-model-to-site/36-work-schedules-4d/index.md#task-icom); [Chapter 36: Work schedules and 4D › Assign the outputs](../part-6-model-to-site/36-work-schedules-4d/index.md#assign-the-outputs).
 --8<-- [end:costing-and-scheduling-construction-scheduling-work-schedules-task-icom-about]
 
 --8<-- [start:costing-and-scheduling-construction-scheduling-work-schedules-task-icom]
@@ -599,7 +599,7 @@ Described in [Chapter 33: Work schedules and 4D › Task ICOM](../part-6-analysi
 --8<-- [start:costing-and-scheduling-construction-scheduling-work-schedules-animation-tools-about]
 *Costing and Scheduling › Construction Scheduling › Work Schedules › Animation Tools* · starts closed
 
-Described in [Chapter 33: Work schedules and 4D › Animation Tools](../part-6-analysis/33-work-schedules-4d/index.md#animation-tools); [Chapter 33: Work schedules and 4D › Snapshot](../part-6-analysis/33-work-schedules-4d/index.md#snapshot).
+Described in [Chapter 36: Work schedules and 4D › Animation Tools](../part-6-model-to-site/36-work-schedules-4d/index.md#animation-tools); [Chapter 36: Work schedules and 4D › Snapshot](../part-6-model-to-site/36-work-schedules-4d/index.md#snapshot).
 --8<-- [end:costing-and-scheduling-construction-scheduling-work-schedules-animation-tools-about]
 
 --8<-- [start:costing-and-scheduling-construction-scheduling-work-schedules-animation-tools]
@@ -636,7 +636,7 @@ Described in [Chapter 33: Work schedules and 4D › Animation Tools](../part-6-a
 --8<-- [start:costing-and-scheduling-construction-scheduling-work-calendars-about]
 *Costing and Scheduling › Construction Scheduling › Work Calendars* · starts closed
 
-Described in [Chapter 33: Work schedules and 4D › Work Calendars](../part-6-analysis/33-work-schedules-4d/index.md#work-calendars); [Chapter 33: Work schedules and 4D › Set up the calendar](../part-6-analysis/33-work-schedules-4d/index.md#set-up-the-calendar).
+Described in [Chapter 36: Work schedules and 4D › Work Calendars](../part-6-model-to-site/36-work-schedules-4d/index.md#work-calendars); [Chapter 36: Work schedules and 4D › Set up the calendar](../part-6-model-to-site/36-work-schedules-4d/index.md#set-up-the-calendar).
 --8<-- [end:costing-and-scheduling-construction-scheduling-work-calendars-about]
 
 --8<-- [start:costing-and-scheduling-construction-scheduling-work-calendars]
@@ -679,7 +679,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:costing-and-scheduling-construction-scheduling-animation-color-scheme-about]
 *Costing and Scheduling › Construction Scheduling › Animation Color Scheme* · starts closed
 
-Described in [Chapter 33: Work schedules and 4D › Animation Color Scheme](../part-6-analysis/33-work-schedules-4d/index.md#animation-color-scheme).
+Described in [Chapter 36: Work schedules and 4D › Animation Color Scheme](../part-6-model-to-site/36-work-schedules-4d/index.md#animation-color-scheme).
 --8<-- [end:costing-and-scheduling-construction-scheduling-animation-color-scheme-about]
 
 --8<-- [start:costing-and-scheduling-construction-scheduling-animation-color-scheme]
@@ -696,7 +696,7 @@ Described in [Chapter 33: Work schedules and 4D › Animation Color Scheme](../p
 --8<-- [start:costing-and-scheduling-construction-scheduling-4d-tools-about]
 *Costing and Scheduling › Construction Scheduling › 4D Tools* · starts closed
 
-Described in [Chapter 33: Work schedules and 4D › 4D Tools](../part-6-analysis/33-work-schedules-4d/index.md#4d-tools).
+Described in [Chapter 36: Work schedules and 4D › 4D Tools](../part-6-model-to-site/36-work-schedules-4d/index.md#4d-tools).
 --8<-- [end:costing-and-scheduling-construction-scheduling-4d-tools-about]
 
 --8<-- [start:costing-and-scheduling-construction-scheduling-4d-tools]

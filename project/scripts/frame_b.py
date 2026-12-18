@@ -1,4 +1,4 @@
-"""Chapter 34: analytical frame on grid line B of the reference building.
+"""Chapter 37: analytical frame on grid line B of the reference building.
 
 Run in Blender's Text Editor with the model open in Bonsai.
 Adds force units, creates five curve members and six point connections,

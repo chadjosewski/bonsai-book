@@ -2,12 +2,12 @@
 
 Run with IfcOpenShell (bundled with Bonsai) from the project folder:
 
-    python scripts/make_mep.py 36-handover.ifc disciplines/kmu-mep.ifc
+    python scripts/make_mep.py 39-handover.ifc disciplines/kmu-mep.ifc
 
 It extracts the duct work from the architectural model (system SA-01 on
 Level 1), then adds a second supply air system, SA-02, in the ground floor
 ceiling: a run along the north of the shop and a branch that crosses the
-beam on grid line B. That branch is the clash found in Chapter 39.
+beam on grid line B. That branch is the clash found in Chapter 40.
 """
 import sys
 import numpy as np

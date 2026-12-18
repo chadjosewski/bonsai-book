@@ -1,3 +1,688 @@
+---
+shots:
+- id: st-01
+  file: images/st-01-structural-analysis-tab.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.tab("STRUCTURE")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_structural'], ['BIM_PT_tab_structural'], [])
+    o = C.obj("IfcStructuralCurveMember", "B-B1-2"); C.select(o)
+    C.pscroll(-3000)
+- id: st-02
+  file: images/st-02-analysis-models.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("STRUCTURE")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_structural'], ['BIM_PT_structural_analysis_models', 'BIM_PT_tab_structural'], [])
+    o = C.obj("IfcStructuralCurveMember", "B-B1-2"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_structural_analysis_models'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: st-03
+  file: images/st-03-analysis-models-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("STRUCTURE")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_structural'], ['BIM_PT_structural_analysis_models', 'BIM_PT_tab_structural'], [])
+    o = C.obj("IfcStructuralCurveMember", "B-B1-2"); C.select(o)
+    C.op("load_structural_analysis_models")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_structural_analysis_models'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_structural_analysis_model_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1078
+      - 164
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 993
+      - 336
+      r: 20
+    - badge: '4'
+      at:
+      - 1050
+      - 336
+      r: 20
+    - badge: '5'
+      at:
+      - 1110
+      - 336
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 294
+      r: 20
+- id: st-04
+  file: images/st-04-analysis-models-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("STRUCTURE")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_structural'], ['BIM_PT_structural_analysis_models', 'BIM_PT_tab_structural'], [])
+    o = C.obj("IfcStructuralCurveMember", "B-B1-2"); C.select(o)
+    m = tool.Ifc.get().by_type("IfcStructuralAnalysisModel")[0]
+    C.op("load_structural_analysis_models")
+    C.op("enable_editing_structural_analysis_model", structural_analysis_model=m.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_structural_analysis_models'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_structural_analysis_model")
+    C.op("disable_structural_analysis_model_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 639
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 928
+      r: 20
+    - badge: '3'
+      at:
+      - 1055
+      - 336
+      r: 20
+    - badge: '4'
+      at:
+      - 1112
+      - 336
+      r: 20
+- id: st-05
+  file: images/st-05-show-loads.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("STRUCTURE")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_structural'], ['BIM_PT_show_structural_activities', 'BIM_PT_tab_structural'], [])
+    o = C.obj("IfcStructuralCurveMember", "B-B1-2"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_show_structural_activities'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 424
+      r: 20
+- id: st-06
+  file: images/st-06-load-cases.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("STRUCTURE")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_structural'], ['BIM_PT_structural_load_cases', 'BIM_PT_tab_structural'], [])
+    o = C.obj("IfcStructuralCurveMember", "B-B1-2"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_structural_load_cases'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 1022
+      - 322
+      r: 20
+    - badge: '4'
+      at:
+      - 1078
+      - 322
+      r: 20
+    - badge: '5'
+      at:
+      - 1137
+      - 322
+      r: 20
+- id: st-07
+  file: images/st-07-load-cases-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("STRUCTURE")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_structural'], ['BIM_PT_structural_load_cases', 'BIM_PT_tab_structural'], [])
+    o = C.obj("IfcStructuralCurveMember", "B-B1-2"); C.select(o)
+    lc = next(x for x in tool.Ifc.get().by_type("IfcStructuralLoadCase") if x.Name == "G - Dead load")
+    C.op("enable_editing_structural_load_case", load_case=lc.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_structural_load_cases'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_structural_load_case")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1076
+      - 244
+      r: 20
+    - badge: '2'
+      at:
+      - 1136
+      - 244
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 640
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 712
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 784
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 856
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 928
+      r: 20
+- id: st-08
+  file: images/st-08-load-cases-groups.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("STRUCTURE")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_structural'], ['BIM_PT_structural_load_cases', 'BIM_PT_tab_structural'], [])
+    def _find(lc):
+        if lc.collection.name == "IfcStructuralItem":
+            return lc
+        return next((r for ch in lc.children if (r := _find(ch))), None)
+    _find(bpy.context.view_layer.layer_collection).hide_viewport = False
+    o = C.obj("IfcStructuralCurveMember", "B-B1-2"); C.select(o)
+    lc = next(x for x in tool.Ifc.get().by_type("IfcStructuralLoadCase") if x.Name == "G - Dead load")
+    lg = next(x for x in tool.Ifc.get().by_type("IfcStructuralLoadGroup") if x.Name == "G - Beam line load")
+    C.op("enable_editing_structural_load_case_groups", load_case=lc.id())
+    try:
+        C.op("enable_editing_structural_load_group_activities", load_group=lg.id())
+    except RuntimeError:
+        pass  # E-12: listing existing activities fails; the group is open regardless
+    from bonsai.bim.module.structural.data import StructuralLoadCasesData
+    StructuralLoadCasesData.load()
+    tool.Structural.get_structural_props().applicable_structural_load_types = "IfcStructuralLoadLinearForce"
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_structural_load_cases'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_structural_load_case")
+    def _find(lc):
+        if lc.collection.name == "IfcStructuralItem":
+            return lc
+        return next((r for ch in lc.children if (r := _find(ch))), None)
+    _find(bpy.context.view_layer.layer_collection).hide_viewport = True
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1083
+      - 236
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 366
+      r: 20
+    - badge: '4'
+      at:
+      - 1071
+      - 322
+      r: 20
+    - badge: '5'
+      at:
+      - 1128
+      - 322
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 450
+      r: 20
+    - badge: '7'
+      at:
+      - 840
+      - 408
+      r: 20
+    - badge: '8'
+      at:
+      - 1200
+      - 450
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 560
+      r: 20
+- id: st-09
+  file: images/st-09-loads.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("STRUCTURE")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_structural'], ['BIM_PT_structural_loads', 'BIM_PT_tab_structural'], [])
+    o = C.obj("IfcStructuralCurveMember", "B-B1-2"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_structural_loads'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: st-10
+  file: images/st-10-loads-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("STRUCTURE")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_structural'], ['BIM_PT_structural_loads', 'BIM_PT_tab_structural'], [])
+    o = C.obj("IfcStructuralCurveMember", "B-B1-2"); C.select(o)
+    C.op("load_structural_loads")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_structural_loads'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_structural_load_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 868
+      - 164
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 366
+      r: 20
+    - badge: '6'
+      at:
+      - 1050
+      - 408
+      r: 20
+    - badge: '7'
+      at:
+      - 1110
+      - 408
+      r: 20
+- id: st-11
+  file: images/st-11-loads-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("STRUCTURE")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_structural'], ['BIM_PT_structural_loads', 'BIM_PT_tab_structural'], [])
+    o = C.obj("IfcStructuralCurveMember", "B-B1-2"); C.select(o)
+    ld = tool.Ifc.get().by_type("IfcStructuralLoadLinearForce")[0]
+    C.op("load_structural_loads")
+    C.op("enable_editing_structural_load", structural_load=ld.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_structural_loads'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_structural_load")
+    C.op("disable_structural_load_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1050
+      - 408
+      r: 20
+    - badge: '2'
+      at:
+      - 1109
+      - 408
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 712
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 856
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 1072
+      r: 20
+- id: st-12
+  file: images/st-12-boundary-conditions.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("STRUCTURE")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_structural'], ['BIM_PT_boundary_conditions', 'BIM_PT_tab_structural'], [])
+    o = C.obj("IfcStructuralCurveMember", "B-B1-2"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_boundary_conditions'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: st-13
+  file: images/st-13-boundary-conditions-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("STRUCTURE")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_structural'], ['BIM_PT_boundary_conditions', 'BIM_PT_tab_structural'], [])
+    o = C.obj("IfcStructuralCurveMember", "B-B1-2"); C.select(o)
+    C.op("load_boundary_conditions")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_boundary_conditions'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_boundary_condition_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 868
+      - 164
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 425
+      r: 20
+    - badge: '6'
+      at:
+      - 1050
+      - 322
+      r: 20
+    - badge: '7'
+      at:
+      - 1110
+      - 322
+      r: 20
+- id: st-14
+  file: images/st-14-boundary-conditions-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("STRUCTURE")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_structural'], ['BIM_PT_boundary_conditions', 'BIM_PT_tab_structural'], [])
+    o = C.obj("IfcStructuralCurveMember", "B-B1-2"); C.select(o)
+    bc = next(x for x in tool.Ifc.get().by_type("IfcBoundaryCondition") if x.Name == "Fixed")
+    C.op("load_boundary_conditions")
+    C.op("enable_editing_boundary_condition", boundary_condition=bc.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_boundary_conditions'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_boundary_condition")
+    C.op("disable_boundary_condition_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1050
+      - 322
+      r: 20
+    - badge: '2'
+      at:
+      - 1109
+      - 322
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 712
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 856
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 1072
+      r: 20
+    - badge: '6'
+      at:
+      - 1072
+      - 748
+      r: 20
+    - badge: '7'
+      at:
+      - 1137
+      - 748
+      r: 20
+---
+
 <div class="tested-on" markdown>
 **Tested on** Bonsai 0.9.0post1 · Blender 5.2 · checked against the `bonsai-0.9.0post1` source, 2026-12-09.
 Using a newer release? Panels move between versions; see [This edition](../about/edition.md).
@@ -11,7 +696,7 @@ To open the tab, click its icon (a beam with a load, sixth in the row) at the to
 
 ![Screenshot st-01 · The tab, with a beam member selected](images/st-01-structural-analysis-tab.png){ width="610" }
 
-The tab has one group, **Structural**, with five panels: analysis models, **Show Loads**, load cases, loads and boundary conditions. None of them appears in an IFC2X3 project. [Chapter 34](../part-6-analysis/34-structural-analysis.md) builds the frame, loads and supports shown on this page.
+The tab has one group, **Structural**, with five panels: analysis models, **Show Loads**, load cases, loads and boundary conditions. None of them appears in an IFC2X3 project. [Chapter 37](../part-6-model-to-site/37-structural-analysis.md) builds the frame, loads and supports shown on this page.
 
 ## Structural Analysis Models
 
@@ -37,7 +722,7 @@ An analysis model groups the members, connections and loads that are analysed to
 | 5 | **Remove Structural Analysis Model** (X) | Deletes the model. Its members and connections stay |
 | 6 | Model list | The analysis models |
 
-Here the diamond is filled: the selected beam member is in the analysis model. These pages are illustrated from the model as the second edition builds it, where all eleven structural items are in the analysis model; at the end of [Chapter 34](../part-6-analysis/34-structural-analysis.md#add-members-and-connections-with-a-script) in this edition, only S-B3 is.
+Here the diamond is filled: the selected beam member is one of the eleven structural items [Chapter 37](../part-6-model-to-site/37-structural-analysis.md#add-members-and-connections-with-a-script) puts in the model.
 
 ![Screenshot st-04 · Editing the model](images/st-04-analysis-models-editing.png){ width="610" }
 

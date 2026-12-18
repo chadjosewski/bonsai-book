@@ -103,7 +103,7 @@ text.GRID, tspan.GRID { /* 5mm */ font-size: 8.25px; }
 .PredefinedType-PLASTERBOARD { fill: url(#sand); stroke: black; stroke-width: 0.25; }
 
 /* ------------------------------------------------------------------
- * KMU office drawing standard (Bonsai for Blender, Chapter 28)
+ * KMU office drawing standard (Bonsai for Blender, Chapter 29)
  * Appended to Bonsai's default.css. Later rules win.
  * ------------------------------------------------------------------ */
 

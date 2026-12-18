@@ -1,4 +1,4 @@
-"""A synthetic office tower for Chapter 42: large enough to feel, small enough to share.
+"""A synthetic office tower for Chapter 93: large enough to feel, small enough to share.
 
     python scripts/make_tower.py large/kmu-tower.ifc [storeys]
 

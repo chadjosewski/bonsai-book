@@ -7,14 +7,16 @@ Don't skip the first chapter, even if you already use Revit or Archicad. Almost 
 ## Chapters
 
 1. [BIM and IFC: what Bonsai works with](01-bim-and-ifc.md)
-2. [Installing and maintaining Bonsai](02-installation/index.md), with [2.1 Bonsai Viewer](02-installation/1-bonsai-viewer.md) and [2.2 Bonsai Web](02-installation/2-bonsai-web.md)
-3. [The Bonsai interface](03-interface/index.md)
-4. [Blender essentials for CAD users](04-blender-for-cad-users.md)
-5. [Exploring an IFC model](05-exploring-a-model/index.md)
-6. [Your first native IFC project](06-first-project.md)
+2. [Installing and maintaining Bonsai](02-installation.md)
+3. [Bonsai Viewer](03-bonsai-viewer.md)
+4. [Bonsai Web](04-bonsai-web.md)
+5. [The Bonsai interface](05-interface/index.md)
+6. [Blender essentials for CAD users](06-blender-for-cad-users.md)
+7. [Exploring an IFC model](07-exploring-a-model/index.md)
+8. [Your first native IFC project](08-first-project.md)
 
 ## What you need
 
 - A 64-bit Windows, macOS or Linux computer that runs Blender. Bonsai needs nothing beyond Blender's own [requirements](https://www.blender.org/download/requirements/). A dedicated graphics card helps with large models and rendering, but you don't need one to learn.
 - A mouse with a scroll wheel that clicks. Blender can be driven from a trackpad, but this book assumes a three-button mouse.
-- About three hours for this whole section.
+- About three hours for the whole part.

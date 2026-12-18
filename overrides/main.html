@@ -4,36 +4,11 @@
   Cloudflare Web Analytics: anonymous, no cookies. Added only when
   extra.cloudflare_web_analytics in mkdocs.yml holds the site's token.
   It follows Material's instant navigation on its own.
-
-  Opt-out for the author's own visits: open any page with ?analytics=off once
-  per browser, and the beacon is never loaded there again; ?analytics=on undoes
-  it. The flag is kept in localStorage, so it lasts until the site data is cleared.
 #}
 {% block analytics %}
   {{ super() }}
   {% if config.extra.cloudflare_web_analytics %}
-    <script>
-      (function () {
-        var key = "bonsai-book-analytics-off", store = null;
-        try { store = window.localStorage; } catch (e) {}
-        var choice = new URLSearchParams(window.location.search).get("analytics");
-        if (store) {
-          try {
-            if (choice === "off") store.setItem(key, "1");
-            if (choice === "on") store.removeItem(key);
-          } catch (e) {}
-        }
-        var off = choice === "off";
-        if (!off && store) {
-          try { off = store.getItem(key) === "1"; } catch (e) {}
-        }
-        if (off) return;
-        var s = document.createElement("script");
-        s.defer = true;
-        s.src = "https://static.cloudflareinsights.com/beacon.min.js";
-        s.setAttribute("data-cf-beacon", '{"token": "{{ config.extra.cloudflare_web_analytics }}"}');
-        document.head.appendChild(s);
-      })();
-    </script>
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "{{ config.extra.cloudflare_web_analytics }}"}'></script>
   {% endif %}
 {% endblock %}

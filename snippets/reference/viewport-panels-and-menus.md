@@ -18,7 +18,7 @@
 --8<-- [start:the-3d-viewport-header-bonsai-decorators-about]
 *3D Viewport › Header › Bonsai Decorators*
 
-Described in [3.1 Snapping and viewport aids › Wall axis](../part-1-foundations/03-interface/1-snapping-and-viewport-aids.md#wall-axis); [8.1 Assemblies and nesting › Work inside an aggregate](../part-2-project-setup/08-spatial-structure/1-assemblies-and-nesting.md#work-inside-an-aggregate).
+Described in [5.1 Snapping and viewport aids › Wall axis](../part-1-foundations/05-interface/1-snapping-and-viewport-aids.md#wall-axis); [10.1 Assemblies and nesting › Work inside an aggregate](../part-2-project-setup/10-spatial-structure/1-assemblies-and-nesting.md#work-inside-an-aggregate).
 --8<-- [end:the-3d-viewport-header-bonsai-decorators-about]
 
 --8<-- [start:the-3d-viewport-header-bonsai-decorators]

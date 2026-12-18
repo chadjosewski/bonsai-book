@@ -11,7 +11,7 @@ These rules keep a long book written by several people consistent and trustworth
 
 ## Licensing
 
-- Text is CC BY-SA 4.0. **Don't paste text from the Bonsai documentation**, which is GPL-3.0-or-later. Write in your own words and link to it.
+- Text is CC BY-NC-SA 4.0. **Don't paste text from the Bonsai documentation**, which is GPL-3.0-or-later. Write in your own words and link to it.
 - Short quotations from other sources need quotation marks and a credit.
 - Screenshots of Bonsai and Blender are fine. Don't include third-party logos, or models you don't have the rights to share.
 
@@ -43,8 +43,8 @@ These rules keep a long book written by several people consistent and trustworth
 Mark every place a screenshot belongs while you write, before capturing anything:
 
 ```markdown
-!!! screenshot "Screenshot 05-03 · Spatial Decomposition with a storey active"
-    **File:** `images/05-03-spatial-decomposition-with-a-storey-active.png`
+!!! screenshot "Screenshot 07-03 · Spatial Decomposition with a storey active"
+    **File:** `images/07-03-spatial-decomposition-with-a-storey-active.png`
     **Setup:** Ground floor active and isolated; element list showing classes and types with counts.
     **Frame:** Spatial Decomposition panel. Viewport inset optional.
 ```
@@ -63,7 +63,7 @@ Mark every place a screenshot belongs while you write, before capturing anything
 3. Replace the whole placeholder with the image, keeping the ID in the alt text so it stays traceable:
 
     ```markdown
-    ![Screenshot 05-03 · Spatial Decomposition with the ground floor active](images/05-03-spatial-decomposition-with-a-storey-active.png)
+    ![Screenshot 07-03 · Spatial Decomposition with the ground floor active](images/07-03-spatial-decomposition-with-a-storey-active.png)
     ```
 
 ### Capture rules

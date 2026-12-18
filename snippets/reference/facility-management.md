@@ -6,7 +6,7 @@
 --8<-- [start:facility-management-handover-facility-management-about]
 *Facility Management › Handover › Facility Management*
 
-Described in [Chapter 3: The Bonsai interface › Facility Management](../part-1-foundations/03-interface/index.md#facility-management); [Chapter 36: Facility management › The Facility Management panel in full](../part-6-analysis/36-facility-management/index.md#the-facility-management-panel-in-full); [Chapter 36: Facility management › Export COBie](../part-6-analysis/36-facility-management/index.md#export-cobie).
+Described in [Chapter 5: The Bonsai interface › Facility Management](../part-1-foundations/05-interface/index.md#facility-management); [Chapter 39: Facility management › The Facility Management panel in full](../part-6-model-to-site/39-facility-management/index.md#the-facility-management-panel-in-full); [Chapter 39: Facility management › Export COBie](../part-6-model-to-site/39-facility-management/index.md#export-cobie).
 --8<-- [end:facility-management-handover-facility-management-about]
 
 --8<-- [start:facility-management-handover-facility-management]
@@ -30,7 +30,7 @@ Described in [Chapter 3: The Bonsai interface › Facility Management](../part-1
 --8<-- [start:facility-management-operations-brickschema-project-about]
 *Facility Management › Operations › Brickschema Project*
 
-Described in [36.1 Brick › Start the Brick model from the IFC model](../part-6-analysis/36-facility-management/1-brick.md#start-the-brick-model-from-the-ifc-model).
+Described in [39.1 Brick › Start the Brick model from the IFC model](../part-6-model-to-site/39-facility-management/1-brick.md#start-the-brick-model-from-the-ifc-model).
 --8<-- [end:facility-management-operations-brickschema-project-about]
 
 --8<-- [start:facility-management-operations-brickschema-project]
@@ -40,7 +40,7 @@ Draws its content from other panels or from data only; it has no buttons of its 
 --8<-- [start:facility-management-operations-brickschema-project-project-info-about]
 *Facility Management › Operations › Brickschema Project › Project Info*
 
-Described in [Chapter 45: Git and revision tracking › Start a repository](../part-8-extending/45-git-and-revisions.md#start-a-repository); [Chapter 5: Exploring an IFC model › Advanced load settings](../part-1-foundations/05-exploring-a-model/index.md#advanced-load-settings); [Chapter 7: Schemas, units and templates › Fill in the file header](../part-2-project-setup/07-schemas-units-templates/index.md#fill-in-the-file-header).
+Described in Chapter 71: Git and revision tracking › Start a repository; [Chapter 7: Exploring an IFC model › Advanced load settings](../part-1-foundations/07-exploring-a-model/index.md#advanced-load-settings); [Chapter 9: Schemas, units and templates › Fill in the file header](../part-2-project-setup/09-schemas-units-templates/index.md#fill-in-the-file-header).
 --8<-- [end:facility-management-operations-brickschema-project-project-info-about]
 
 --8<-- [start:facility-management-operations-brickschema-project-project-info]
@@ -95,7 +95,7 @@ Described in [Chapter 45: Git and revision tracking › Start a repository](../p
 --8<-- [start:facility-management-operations-brickschema-project-viewport-about]
 *Facility Management › Operations › Brickschema Project › Viewport*
 
-Described in [36.1 Brick › Relate them, with a script](../part-6-analysis/36-facility-management/1-brick.md#relate-them-with-a-script).
+Described in [39.1 Brick › Relate them, with a script](../part-6-model-to-site/39-facility-management/1-brick.md#relate-them-with-a-script).
 --8<-- [end:facility-management-operations-brickschema-project-viewport-about]
 
 --8<-- [start:facility-management-operations-brickschema-project-viewport]

@@ -9,26 +9,26 @@ Each chapter starts from the previous chapter's checkpoint and ends with its own
 
 ## Chapters
 
-- [20. Types and occurrences](20-types-and-occurrences.md)
-- [21. Materials, layers and profiles](21-materials-layers-profiles.md)
-- [22. Property sets and templates](22-property-sets/index.md)
-- [23. Classification and the bSDD](23-classification-and-bsdd.md)
-- [24. Editing data in bulk](24-bulk-editing.md)
-- [25. Validating with IDS](25-ids-validation.md)
+- [23. Types and occurrences](23-types-and-occurrences.md)
+- [24. Materials, layers and profiles](24-materials-layers-profiles.md)
+- [25. Property sets and templates](25-property-sets/index.md)
+- [26. Classification and the bSDD](26-classification-and-bsdd.md)
+- [27. Editing data in bulk](27-bulk-editing.md)
+- [28. Validating with IDS](28-ids-validation.md)
 
 ## Checkpoints
 
 | After chapter | Checkpoint |
 | --- | --- |
-| 20 | [`20-types.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/20-types.ifc) |
-| 21 | [`21-materials.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/21-materials.ifc) |
-| 22 | [`22-psets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/22-psets.ifc), with the template [`templates/kmu-psets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/templates/kmu-psets.ifc) |
-| 23 | [`23-classification.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/23-classification.ifc) |
-| 24 | [`24-bulk.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/24-bulk.ifc) |
-| 25 | [`25-validated.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/25-validated.ifc), checked with [`ids/kmu-requirements.ids`](https://github.com/cjosewski/bonsai-book/raw/main/project/ids/kmu-requirements.ids) |
+| 23 | [`23-types.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/23-types.ifc) |
+| 24 | [`24-materials.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/24-materials.ifc) |
+| 25 | [`25-psets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/25-psets.ifc), with the template [`templates/kmu-psets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/templates/kmu-psets.ifc) |
+| 26 | [`26-classification.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/26-classification.ifc) |
+| 27 | [`27-bulk.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/27-bulk.ifc) |
+| 28 | [`28-validated.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/28-validated.ifc), checked with [`ids/kmu-requirements.ids`](https://github.com/cjosewski/bonsai-book/raw/main/project/ids/kmu-requirements.ids) |
 
 ## What you need
 
-- Part 3 finished, or [`19-custom-elements.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/19-custom-elements.ifc).
-- An internet connection for the bSDD section of Chapter 23.
+- Part 3 finished, or [`22-custom-elements.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/22-custom-elements.ifc).
+- An internet connection for the bSDD section of Chapter 26.
 - About four hours for the whole part.

@@ -6,7 +6,7 @@
 --8<-- [start:structural-analysis-structural-structural-analysis-models-about]
 *Structural Analysis › Structural › Structural Analysis Models*
 
-Described in [Chapter 34: Structural analysis models › In the Structural Analysis tab](../part-6-analysis/34-structural-analysis.md#in-the-structural-analysis-tab); [Chapter 34: Structural analysis models › Add members and connections with a script](../part-6-analysis/34-structural-analysis.md#add-members-and-connections-with-a-script).
+Described in [Chapter 37: Structural analysis models › In the Structural Analysis tab](../part-6-model-to-site/37-structural-analysis.md#in-the-structural-analysis-tab); [Chapter 37: Structural analysis models › Add members and connections with a script](../part-6-model-to-site/37-structural-analysis.md#add-members-and-connections-with-a-script).
 --8<-- [end:structural-analysis-structural-structural-analysis-models-about]
 
 --8<-- [start:structural-analysis-structural-structural-analysis-models]
@@ -25,7 +25,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:structural-analysis-structural-show-loads-about]
 *Structural Analysis › Structural › Show Loads*
 
-Described in [Chapter 34: Structural analysis models › In the Structural Analysis tab](../part-6-analysis/34-structural-analysis.md#in-the-structural-analysis-tab); [Chapter 34: Structural analysis models › Show the loads](../part-6-analysis/34-structural-analysis.md#show-the-loads).
+Described in [Chapter 37: Structural analysis models › In the Structural Analysis tab](../part-6-model-to-site/37-structural-analysis.md#in-the-structural-analysis-tab); [Chapter 37: Structural analysis models › Show the loads](../part-6-model-to-site/37-structural-analysis.md#show-the-loads).
 --8<-- [end:structural-analysis-structural-show-loads-about]
 
 --8<-- [start:structural-analysis-structural-show-loads]
@@ -44,7 +44,7 @@ Described in [Chapter 34: Structural analysis models › In the Structural Analy
 --8<-- [start:structural-analysis-structural-structural-load-cases-about]
 *Structural Analysis › Structural › Structural Load Cases*
 
-Described in [Chapter 34: Structural analysis models › In the Structural Analysis tab](../part-6-analysis/34-structural-analysis.md#in-the-structural-analysis-tab); [Chapter 34: Structural analysis models › Loads](../part-6-analysis/34-structural-analysis.md#loads).
+Described in [Chapter 37: Structural analysis models › In the Structural Analysis tab](../part-6-model-to-site/37-structural-analysis.md#in-the-structural-analysis-tab); [Chapter 37: Structural analysis models › Loads](../part-6-model-to-site/37-structural-analysis.md#loads).
 --8<-- [end:structural-analysis-structural-structural-load-cases-about]
 
 --8<-- [start:structural-analysis-structural-structural-load-cases]
@@ -76,7 +76,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:structural-analysis-structural-structural-loads-about]
 *Structural Analysis › Structural › Structural Loads*
 
-Described in [Chapter 34: Structural analysis models › In the Structural Analysis tab](../part-6-analysis/34-structural-analysis.md#in-the-structural-analysis-tab); [Chapter 34: Structural analysis models › Loads](../part-6-analysis/34-structural-analysis.md#loads).
+Described in [Chapter 37: Structural analysis models › In the Structural Analysis tab](../part-6-model-to-site/37-structural-analysis.md#in-the-structural-analysis-tab); [Chapter 37: Structural analysis models › Loads](../part-6-model-to-site/37-structural-analysis.md#loads).
 --8<-- [end:structural-analysis-structural-structural-loads-about]
 
 --8<-- [start:structural-analysis-structural-structural-loads]
@@ -101,7 +101,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:structural-analysis-structural-boundary-conditions-about]
 *Structural Analysis › Structural › Boundary Conditions*
 
-Described in [Chapter 34: Structural analysis models › In the Structural Analysis tab](../part-6-analysis/34-structural-analysis.md#in-the-structural-analysis-tab).
+Described in [Chapter 37: Structural analysis models › In the Structural Analysis tab](../part-6-model-to-site/37-structural-analysis.md#in-the-structural-analysis-tab).
 --8<-- [end:structural-analysis-structural-boundary-conditions-about]
 
 --8<-- [start:structural-analysis-structural-boundary-conditions]

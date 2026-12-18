@@ -1,3 +1,375 @@
+---
+shots:
+- id: pr-01
+  file: images/pr-01-bonsai-add-on.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 3227
+  - 140
+  - 3837
+  - 2015
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.properties_width(760)
+    import addon_utils
+    win, screen = C._ws()
+    area = max((a for a in screen.areas if a.type == "PROPERTIES"), key=lambda a: a.x)
+    area.type = "PREFERENCES"
+    bpy.context.preferences.active_section = "ADDONS"
+    bpy.context.window_manager.addon_search = "Bonsai"
+    addon_utils.modules(refresh=False)
+    _pkg = tool.Blender.get_blender_addon_package_name()
+    addon_utils.module_bl_info(addon_utils.addons_fake_modules[_pkg])["show_expanded"] = True
+    import bonsai.bim.helper as H
+    H._book_original = getattr(H, "_book_original", H.draw_expandable_panel)
+    _n = bpy.app.driver_namespace.get("prefs_count", 0) + 1
+    bpy.app.driver_namespace["prefs_count"] = _n
+    def _panel(layout, context, label, ui_func, default_closed=True, *, panel_id="", _n=_n):
+        H._book_original(layout, context, label, ui_func, default_closed=label != '',
+                         panel_id=f"{panel_id or label}_book{_n}")
+    H.draw_expandable_panel = _panel
+  teardown: |
+    import bonsai.bim.helper as H
+    H.draw_expandable_panel = getattr(H, "_book_original", H.draw_expandable_panel)
+    win, screen = C._ws()
+    area = next(a for a in screen.areas if a.type == "PREFERENCES")
+    area.type = "PROPERTIES"
+    area.spaces[0].context = "SCENE"
+    bpy.context.window_manager.addon_search = ""
+- id: pr-02
+  file: images/pr-02-interface.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 3227
+  - 430
+  - 3837
+  - 2015
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.properties_width(760)
+    import addon_utils
+    win, screen = C._ws()
+    area = max((a for a in screen.areas if a.type == "PROPERTIES"), key=lambda a: a.x)
+    area.type = "PREFERENCES"
+    bpy.context.preferences.active_section = "ADDONS"
+    bpy.context.window_manager.addon_search = "Bonsai"
+    addon_utils.modules(refresh=False)
+    _pkg = tool.Blender.get_blender_addon_package_name()
+    addon_utils.module_bl_info(addon_utils.addons_fake_modules[_pkg])["show_expanded"] = True
+    import bonsai.bim.helper as H
+    H._book_original = getattr(H, "_book_original", H.draw_expandable_panel)
+    _n = bpy.app.driver_namespace.get("prefs_count", 0) + 1
+    bpy.app.driver_namespace["prefs_count"] = _n
+    def _panel(layout, context, label, ui_func, default_closed=True, *, panel_id="", _n=_n):
+        H._book_original(layout, context, label, ui_func, default_closed=label != 'Interface',
+                         panel_id=f"{panel_id or label}_book{_n}")
+    H.draw_expandable_panel = _panel
+  teardown: |
+    import bonsai.bim.helper as H
+    H.draw_expandable_panel = getattr(H, "_book_original", H.draw_expandable_panel)
+    win, screen = C._ws()
+    area = next(a for a in screen.areas if a.type == "PREFERENCES")
+    area.type = "PROPERTIES"
+    area.spaces[0].context = "SCENE"
+    bpy.context.window_manager.addon_search = ""
+- id: pr-03
+  file: images/pr-03-command-paths.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 3227
+  - 430
+  - 3837
+  - 2015
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.properties_width(760)
+    import addon_utils
+    win, screen = C._ws()
+    area = max((a for a in screen.areas if a.type == "PROPERTIES"), key=lambda a: a.x)
+    area.type = "PREFERENCES"
+    bpy.context.preferences.active_section = "ADDONS"
+    bpy.context.window_manager.addon_search = "Bonsai"
+    addon_utils.modules(refresh=False)
+    _pkg = tool.Blender.get_blender_addon_package_name()
+    addon_utils.module_bl_info(addon_utils.addons_fake_modules[_pkg])["show_expanded"] = True
+    import bonsai.bim.helper as H
+    H._book_original = getattr(H, "_book_original", H.draw_expandable_panel)
+    _n = bpy.app.driver_namespace.get("prefs_count", 0) + 1
+    bpy.app.driver_namespace["prefs_count"] = _n
+    def _panel(layout, context, label, ui_func, default_closed=True, *, panel_id="", _n=_n):
+        H._book_original(layout, context, label, ui_func, default_closed=label != 'Command Paths',
+                         panel_id=f"{panel_id or label}_book{_n}")
+    H.draw_expandable_panel = _panel
+  teardown: |
+    import bonsai.bim.helper as H
+    H.draw_expandable_panel = getattr(H, "_book_original", H.draw_expandable_panel)
+    win, screen = C._ws()
+    area = next(a for a in screen.areas if a.type == "PREFERENCES")
+    area.type = "PROPERTIES"
+    area.spaces[0].context = "SCENE"
+    bpy.context.window_manager.addon_search = ""
+- id: pr-04
+  file: images/pr-04-model.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 3227
+  - 430
+  - 3837
+  - 2015
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.properties_width(760)
+    import addon_utils
+    win, screen = C._ws()
+    area = max((a for a in screen.areas if a.type == "PROPERTIES"), key=lambda a: a.x)
+    area.type = "PREFERENCES"
+    bpy.context.preferences.active_section = "ADDONS"
+    bpy.context.window_manager.addon_search = "Bonsai"
+    addon_utils.modules(refresh=False)
+    _pkg = tool.Blender.get_blender_addon_package_name()
+    addon_utils.module_bl_info(addon_utils.addons_fake_modules[_pkg])["show_expanded"] = True
+    import bonsai.bim.helper as H
+    H._book_original = getattr(H, "_book_original", H.draw_expandable_panel)
+    _n = bpy.app.driver_namespace.get("prefs_count", 0) + 1
+    bpy.app.driver_namespace["prefs_count"] = _n
+    def _panel(layout, context, label, ui_func, default_closed=True, *, panel_id="", _n=_n):
+        H._book_original(layout, context, label, ui_func, default_closed=label != 'Model',
+                         panel_id=f"{panel_id or label}_book{_n}")
+    H.draw_expandable_panel = _panel
+  teardown: |
+    import bonsai.bim.helper as H
+    H.draw_expandable_panel = getattr(H, "_book_original", H.draw_expandable_panel)
+    win, screen = C._ws()
+    area = next(a for a in screen.areas if a.type == "PREFERENCES")
+    area.type = "PROPERTIES"
+    area.spaces[0].context = "SCENE"
+    bpy.context.window_manager.addon_search = ""
+- id: pr-05
+  file: images/pr-05-colors.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 3227
+  - 430
+  - 3837
+  - 2015
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.properties_width(760)
+    import addon_utils
+    win, screen = C._ws()
+    area = max((a for a in screen.areas if a.type == "PROPERTIES"), key=lambda a: a.x)
+    area.type = "PREFERENCES"
+    bpy.context.preferences.active_section = "ADDONS"
+    bpy.context.window_manager.addon_search = "Bonsai"
+    addon_utils.modules(refresh=False)
+    _pkg = tool.Blender.get_blender_addon_package_name()
+    addon_utils.module_bl_info(addon_utils.addons_fake_modules[_pkg])["show_expanded"] = True
+    import bonsai.bim.helper as H
+    H._book_original = getattr(H, "_book_original", H.draw_expandable_panel)
+    _n = bpy.app.driver_namespace.get("prefs_count", 0) + 1
+    bpy.app.driver_namespace["prefs_count"] = _n
+    def _panel(layout, context, label, ui_func, default_closed=True, *, panel_id="", _n=_n):
+        H._book_original(layout, context, label, ui_func, default_closed=label != 'Colors',
+                         panel_id=f"{panel_id or label}_book{_n}")
+    H.draw_expandable_panel = _panel
+  teardown: |
+    import bonsai.bim.helper as H
+    H.draw_expandable_panel = getattr(H, "_book_original", H.draw_expandable_panel)
+    win, screen = C._ws()
+    area = next(a for a in screen.areas if a.type == "PREFERENCES")
+    area.type = "PROPERTIES"
+    area.spaces[0].context = "SCENE"
+    bpy.context.window_manager.addon_search = ""
+- id: pr-06
+  file: images/pr-06-directories.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 3227
+  - 430
+  - 3837
+  - 2015
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.properties_width(760)
+    import addon_utils
+    win, screen = C._ws()
+    area = max((a for a in screen.areas if a.type == "PROPERTIES"), key=lambda a: a.x)
+    area.type = "PREFERENCES"
+    bpy.context.preferences.active_section = "ADDONS"
+    bpy.context.window_manager.addon_search = "Bonsai"
+    addon_utils.modules(refresh=False)
+    _pkg = tool.Blender.get_blender_addon_package_name()
+    addon_utils.module_bl_info(addon_utils.addons_fake_modules[_pkg])["show_expanded"] = True
+    import bonsai.bim.helper as H
+    H._book_original = getattr(H, "_book_original", H.draw_expandable_panel)
+    _n = bpy.app.driver_namespace.get("prefs_count", 0) + 1
+    bpy.app.driver_namespace["prefs_count"] = _n
+    def _panel(layout, context, label, ui_func, default_closed=True, *, panel_id="", _n=_n):
+        H._book_original(layout, context, label, ui_func, default_closed=label != 'Directories',
+                         panel_id=f"{panel_id or label}_book{_n}")
+    H.draw_expandable_panel = _panel
+    import re
+    _p = tool.Blender.get_addon_preferences()
+    bpy.app.driver_namespace["prefs_dirs"] = {k: getattr(_p, k) for k in ("data_dir", "cache_dir")}
+    for _k in ("data_dir", "cache_dir"):
+        setattr(_p, _k, re.sub(r"(?i)^([a-z]:\\Users\\)[^\\]+", lambda m: m.group(1) + "you", getattr(_p, _k)))
+  teardown: |
+    _p = tool.Blender.get_addon_preferences()
+    for _k, _v in bpy.app.driver_namespace.pop("prefs_dirs", {}).items():
+        setattr(_p, _k, _v)
+    import bonsai.bim.helper as H
+    H.draw_expandable_panel = getattr(H, "_book_original", H.draw_expandable_panel)
+    win, screen = C._ws()
+    area = next(a for a in screen.areas if a.type == "PREFERENCES")
+    area.type = "PROPERTIES"
+    area.spaces[0].context = "SCENE"
+    bpy.context.window_manager.addon_search = ""
+- id: pr-07
+  file: images/pr-07-drawing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 3227
+  - 430
+  - 3837
+  - 2015
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.properties_width(760)
+    import addon_utils
+    win, screen = C._ws()
+    area = max((a for a in screen.areas if a.type == "PROPERTIES"), key=lambda a: a.x)
+    area.type = "PREFERENCES"
+    bpy.context.preferences.active_section = "ADDONS"
+    bpy.context.window_manager.addon_search = "Bonsai"
+    addon_utils.modules(refresh=False)
+    _pkg = tool.Blender.get_blender_addon_package_name()
+    addon_utils.module_bl_info(addon_utils.addons_fake_modules[_pkg])["show_expanded"] = True
+    import bonsai.bim.helper as H
+    H._book_original = getattr(H, "_book_original", H.draw_expandable_panel)
+    _n = bpy.app.driver_namespace.get("prefs_count", 0) + 1
+    bpy.app.driver_namespace["prefs_count"] = _n
+    def _panel(layout, context, label, ui_func, default_closed=True, *, panel_id="", _n=_n):
+        H._book_original(layout, context, label, ui_func, default_closed=label != 'Drawing',
+                         panel_id=f"{panel_id or label}_book{_n}")
+    H.draw_expandable_panel = _panel
+  teardown: |
+    import bonsai.bim.helper as H
+    H.draw_expandable_panel = getattr(H, "_book_original", H.draw_expandable_panel)
+    win, screen = C._ws()
+    area = next(a for a in screen.areas if a.type == "PREFERENCES")
+    area.type = "PROPERTIES"
+    area.spaces[0].context = "SCENE"
+    bpy.context.window_manager.addon_search = ""
+- id: pr-08
+  file: images/pr-08-other.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 3227
+  - 430
+  - 3837
+  - 2015
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.properties_width(760)
+    import addon_utils
+    win, screen = C._ws()
+    area = max((a for a in screen.areas if a.type == "PROPERTIES"), key=lambda a: a.x)
+    area.type = "PREFERENCES"
+    bpy.context.preferences.active_section = "ADDONS"
+    bpy.context.window_manager.addon_search = "Bonsai"
+    addon_utils.modules(refresh=False)
+    _pkg = tool.Blender.get_blender_addon_package_name()
+    addon_utils.module_bl_info(addon_utils.addons_fake_modules[_pkg])["show_expanded"] = True
+    import bonsai.bim.helper as H
+    H._book_original = getattr(H, "_book_original", H.draw_expandable_panel)
+    _n = bpy.app.driver_namespace.get("prefs_count", 0) + 1
+    bpy.app.driver_namespace["prefs_count"] = _n
+    def _panel(layout, context, label, ui_func, default_closed=True, *, panel_id="", _n=_n):
+        H._book_original(layout, context, label, ui_func, default_closed=label != 'Other',
+                         panel_id=f"{panel_id or label}_book{_n}")
+    H.draw_expandable_panel = _panel
+  teardown: |
+    import bonsai.bim.helper as H
+    H.draw_expandable_panel = getattr(H, "_book_original", H.draw_expandable_panel)
+    win, screen = C._ws()
+    area = next(a for a in screen.areas if a.type == "PREFERENCES")
+    area.type = "PROPERTIES"
+    area.spaces[0].context = "SCENE"
+    bpy.context.window_manager.addon_search = ""
+- id: pr-09
+  file: images/pr-09-extras.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 3227
+  - 430
+  - 3837
+  - 2015
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.properties_width(760)
+    import addon_utils
+    win, screen = C._ws()
+    area = max((a for a in screen.areas if a.type == "PROPERTIES"), key=lambda a: a.x)
+    area.type = "PREFERENCES"
+    bpy.context.preferences.active_section = "ADDONS"
+    bpy.context.window_manager.addon_search = "Bonsai"
+    addon_utils.modules(refresh=False)
+    _pkg = tool.Blender.get_blender_addon_package_name()
+    addon_utils.module_bl_info(addon_utils.addons_fake_modules[_pkg])["show_expanded"] = True
+    import bonsai.bim.helper as H
+    H._book_original = getattr(H, "_book_original", H.draw_expandable_panel)
+    _n = bpy.app.driver_namespace.get("prefs_count", 0) + 1
+    bpy.app.driver_namespace["prefs_count"] = _n
+    def _panel(layout, context, label, ui_func, default_closed=True, *, panel_id="", _n=_n):
+        H._book_original(layout, context, label, ui_func, default_closed=label != 'Extras',
+                         panel_id=f"{panel_id or label}_book{_n}")
+    H.draw_expandable_panel = _panel
+  teardown: |
+    import bonsai.bim.helper as H
+    H.draw_expandable_panel = getattr(H, "_book_original", H.draw_expandable_panel)
+    win, screen = C._ws()
+    area = next(a for a in screen.areas if a.type == "PREFERENCES")
+    area.type = "PROPERTIES"
+    area.spaces[0].context = "SCENE"
+    bpy.context.window_manager.addon_search = ""
+---
+
 # Preferences
 
 Bonsai's own settings are in Blender's Preferences (**Edit › Preferences**), under **Add-ons**: search for *Bonsai* and open its entry. They're saved with Blender's preferences, so they apply to every project, unlike the settings in the Properties editor, which are saved with a project or a session. Below the links, the settings come in eight sections that open one at a time; each is shown open here.
@@ -27,7 +399,7 @@ Bonsai's own settings are in Blender's Preferences (**Edit › Preferences**), u
 
 ## Command Paths
 
-The programs Bonsai runs for drawings, sheets and spreadsheets ([Chapter 29](../part-5-documentation/29-sheets-and-titleblocks.md)). Leave a field blank to use your system's default program for the file type.
+The programs Bonsai runs for drawings, sheets and spreadsheets ([Chapter 32](../part-5-documentation/32-sheets-and-titleblocks.md)). Leave a field blank to use your system's default program for the file type.
 
 ![Screenshot pr-03 · Command Paths](images/pr-03-command-paths.png){ width="610" }
 
@@ -78,13 +450,13 @@ The colours of Bonsai's decorations in the Viewport: the lines and points drawn 
 
 ## Drawing
 
-Where drawing files go and how drawings look, for projects that don't set their own ([Chapter 26](../part-5-documentation/26-drawings-and-views/index.md)). The folders and files are relative to the IFC file's folder.
+Where drawing files go and how drawings look, for projects that don't set their own ([Chapter 29](../part-5-documentation/29-drawings-and-views/index.md)). The folders and files are relative to the IFC file's folder.
 
 ![Screenshot pr-07 · Drawing](images/pr-07-drawing.png){ width="610" }
 
 | Setting | What it does |
 | --- | --- |
-| **Default Psets Directory** | Property set templates ([Chapter 22](../part-4-data/22-property-sets/index.md)) |
+| **Default Psets Directory** | Property set templates ([Chapter 25](../part-4-data/25-property-sets/index.md)) |
 | **Default Sheets Directory**, **Layouts**, **Titleblocks**, **Drawings** | Where sheets, their layouts, title blocks and drawings are saved |
 | **Default Stylesheet**, **Default Stylesheet for Schedules** | The CSS files that style drawings and schedules |
 | **Default Markers**, **Symbols**, **Patterns** | The SVG files of arrowheads, symbols and hatch patterns |
@@ -105,7 +477,7 @@ Where drawing files go and how drawings look, for projects that don't set their 
 | **Disable Undo When Saving** | Faster saving, at the cost of the undo history |
 | **Enable IFC Autosave Timer** | Every so many minutes either asks you to save or saves a backup copy, `filename_autosaved.ifc`. Turned on, it shows **Autosave Interval (Minutes)**, 10 by default, and **Autosave Mode** |
 | **Stream Data From IFC-SPF** | Reads large files without loading them all into memory. For advanced users |
-| **Load Preview / Inactive / Test Dictionaries** | Which bSDD dictionaries besides the active ones to offer ([Chapter 23](../part-4-data/23-classification-and-bsdd.md)) |
+| **Load Preview / Inactive / Test Dictionaries** | Which bSDD dictionaries besides the active ones to offer ([Chapter 26](../part-4-data/26-classification-and-bsdd.md)) |
 | **bSDD API Base URL** | The bSDD service to use |
 
 ## Extras

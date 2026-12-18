@@ -6,7 +6,7 @@
 --8<-- [start:drawings-and-documents-sheets-sheets-about]
 *Drawings and Documents › Sheets › Sheets* · no header
 
-Described in [Chapter 29: Sheets and title blocks › The Sheets panel in full](../part-5-documentation/29-sheets-and-titleblocks.md#the-sheets-panel-in-full).
+Described in [Chapter 32: Sheets and title blocks › The Sheets panel in full](../part-5-documentation/32-sheets-and-titleblocks.md#the-sheets-panel-in-full).
 --8<-- [end:drawings-and-documents-sheets-sheets-about]
 
 --8<-- [start:drawings-and-documents-sheets-sheets]
@@ -41,7 +41,7 @@ Described in [Chapter 29: Sheets and title blocks › The Sheets panel in full](
 --8<-- [start:drawings-and-documents-drawings-drawings-about]
 *Drawings and Documents › Drawings › Drawings* · no header
 
-Described in [Chapter 26: Drawings and views › Drawings](../part-5-documentation/26-drawings-and-views/index.md#drawings).
+Described in [Chapter 29: Drawings and views › Drawings](../part-5-documentation/29-drawings-and-views/index.md#drawings).
 --8<-- [end:drawings-and-documents-drawings-drawings-about]
 
 --8<-- [start:drawings-and-documents-drawings-drawings]
@@ -73,7 +73,7 @@ Described in [Chapter 26: Drawings and views › Drawings](../part-5-documentati
 --8<-- [start:drawings-and-documents-drawings-active-drawing-about]
 *Drawings and Documents › Drawings › Active Drawing*
 
-Described in [Chapter 26: Drawings and views › Active Drawing](../part-5-documentation/26-drawings-and-views/index.md#active-drawing); [Chapter 28: Drawing styles › EPset_Drawing in full](../part-5-documentation/28-drawing-styles.md#epset_drawing-in-full).
+Described in [Chapter 29: Drawings and views › Active Drawing](../part-5-documentation/29-drawings-and-views/index.md#active-drawing); [Chapter 31: Drawing styles › EPset_Drawing in full](../part-5-documentation/31-drawing-styles.md#epset_drawing-in-full).
 --8<-- [end:drawings-and-documents-drawings-active-drawing-about]
 
 --8<-- [start:drawings-and-documents-drawings-active-drawing]
@@ -117,7 +117,7 @@ Described in [Chapter 26: Drawings and views › Active Drawing](../part-5-docum
 --8<-- [start:drawings-and-documents-drawings-active-drawing-element-filters-about]
 *Drawings and Documents › Drawings › Active Drawing › Element Filters* · starts closed
 
-Described in [Chapter 26: Drawings and views › Element Filters](../part-5-documentation/26-drawings-and-views/index.md#element-filters); [Chapter 26: Drawings and views › Create the drawing](../part-5-documentation/26-drawings-and-views/index.md#create-the-drawing).
+Described in [Chapter 29: Drawings and views › Element Filters](../part-5-documentation/29-drawings-and-views/index.md#element-filters); [Chapter 29: Drawings and views › Create the drawing](../part-5-documentation/29-drawings-and-views/index.md#create-the-drawing).
 --8<-- [end:drawings-and-documents-drawings-active-drawing-element-filters-about]
 
 --8<-- [start:drawings-and-documents-drawings-active-drawing-element-filters]
@@ -132,7 +132,7 @@ Described in [Chapter 26: Drawings and views › Element Filters](../part-5-docu
 --8<-- [start:drawings-and-documents-drawings-active-drawing-drawing-underlay-about]
 *Drawings and Documents › Drawings › Active Drawing › Drawing Underlay* · starts closed
 
-Described in [Chapter 26: Drawings and views › Drawing Underlay](../part-5-documentation/26-drawings-and-views/index.md#drawing-underlay).
+Described in [Chapter 29: Drawings and views › Drawing Underlay](../part-5-documentation/29-drawings-and-views/index.md#drawing-underlay).
 --8<-- [end:drawings-and-documents-drawings-active-drawing-drawing-underlay-about]
 
 --8<-- [start:drawings-and-documents-drawings-active-drawing-drawing-underlay]
@@ -157,7 +157,7 @@ Described in [Chapter 26: Drawings and views › Drawing Underlay](../part-5-doc
 --8<-- [start:drawings-and-documents-schedules-schedules-about]
 *Drawings and Documents › Schedules › Schedules* · no header
 
-Described in [Chapter 30: Schedules › Schedules](../part-5-documentation/30-schedules.md#schedules); [Chapter 30: Schedules › From model to sheet in three steps](../part-5-documentation/30-schedules.md#from-model-to-sheet-in-three-steps).
+Described in [Chapter 33: Schedules › Schedules](../part-5-documentation/33-schedules.md#schedules); [Chapter 33: Schedules › From model to sheet in three steps](../part-5-documentation/33-schedules.md#from-model-to-sheet-in-three-steps).
 --8<-- [end:drawings-and-documents-schedules-schedules-about]
 
 --8<-- [start:drawings-and-documents-schedules-schedules]
@@ -177,7 +177,7 @@ Described in [Chapter 30: Schedules › Schedules](../part-5-documentation/30-sc
 --8<-- [start:drawings-and-documents-references-references-about]
 *Drawings and Documents › References › References* · no header
 
-Described in [Chapter 29: Sheets and title blocks › The Sheets panel in full](../part-5-documentation/29-sheets-and-titleblocks.md#the-sheets-panel-in-full).
+Described in [Chapter 32: Sheets and title blocks › The Sheets panel in full](../part-5-documentation/32-sheets-and-titleblocks.md#the-sheets-panel-in-full).
 --8<-- [end:drawings-and-documents-references-references-about]
 
 --8<-- [start:drawings-and-documents-references-references]

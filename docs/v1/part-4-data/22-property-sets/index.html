@@ -1,0 +1,5074 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A comprehensive, versioned, openly licensed book on native IFC authoring with Bonsai for Blender.">
+      
+      
+        <meta name="author" content="Chad Josewski">
+      
+      
+      
+        <link rel="prev" href="../21-materials-layers-profiles/">
+      
+      
+        <link rel="next" href="1-groups/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>22. Property sets and templates - Bonsai BIM: The Living Book</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+  
+      
+
+    
+  
+    <script>
+      (function () {
+        var key = "bonsai-book-analytics-off", store = null;
+        try { store = window.localStorage; } catch (e) {}
+        var choice = new URLSearchParams(window.location.search).get("analytics");
+        if (store) {
+          try {
+            if (choice === "off") store.setItem(key, "1");
+            if (choice === "on") store.removeItem(key);
+          } catch (e) {}
+        }
+        var off = choice === "off";
+        if (!off && store) {
+          try { off = store.getItem(key) === "1"; } catch (e) {}
+        }
+        if (off) return;
+        var s = document.createElement("script");
+        s.defer = true;
+        s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        s.setAttribute("data-cf-beacon", '{"token": "5f2ca1381ed5420c970b0c54998bc32a"}');
+        document.head.appendChild(s);
+      })();
+    </script>
+  
+
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#22-property-sets-and-templates" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  This is the first edition, kept as it was published. The second edition, <em>Bonsai for Blender: In Practice</em>, is at <a href="/">the book's home</a>.
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Bonsai BIM: The Living Book" class="md-header__button md-logo" aria-label="Bonsai BIM: The Living Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Bonsai BIM: The Living Book
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              22. Property sets and templates
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/cjosewski/bonsai-book" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cjosewski/bonsai-book
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-1-foundations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  1 · Foundations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-2-project-setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  2 · Setup
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-3-building-elements/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  3 · Elements
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  4 · Data
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-5-documentation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  5 · Drawings
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-6-analysis/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  6 · Analysis
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-7-coordination/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  7 · Coordination
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-8-extending/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  8 · Extending
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../appendices/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Appendices
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Bonsai BIM: The Living Book" class="md-nav__button md-logo" aria-label="Bonsai BIM: The Living Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Bonsai BIM: The Living Book
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/cjosewski/bonsai-book" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cjosewski/bonsai-book
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/how-to-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to read this book
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/edition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    This edition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sources and acknowledgements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-1-foundations/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1 · Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/01-bim-and-ifc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. BIM and IFC: what Bonsai works with
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/02-installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Installing and maintaining Bonsai
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/02-installation/1-bonsai-viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Bonsai Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/02-installation/2-bonsai-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Bonsai Web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/03-interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The Bonsai interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/03-interface/1-snapping-and-viewport-aids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Snapping and viewport aids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/04-blender-for-cad-users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Blender essentials for CAD users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/05-exploring-a-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Exploring an IFC model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/05-exploring-a-model/1-clip-boxes-and-section-cutaways/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.1 Clip boxes and section cutaways
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/06-first-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Your first native IFC project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-2-project-setup/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · Setup
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2 · Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/07-schemas-units-templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Schemas, units and templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/07-schemas-units-templates/1-project-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7.1 Project metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/08-spatial-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. The spatial structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/08-spatial-structure/1-assemblies-and-nesting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.1 Assemblies and nesting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/09-grids-and-levels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Grids and levels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/10-georeferencing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Georeferencing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/11-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Libraries and reusable types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-3-building-elements/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · Elements
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3 · Elements
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/12-walls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Walls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/12-walls/1-wall-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12.1 Wall connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/13-slabs-and-roofs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Slabs and roofs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/14-columns-and-beams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Columns and beams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/15-openings-doors-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Openings, doors and windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/16-stairs-and-railings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Stairs, ramps and railings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/17-coverings-and-finishes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Coverings and finishes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/18-spaces-and-zones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Spaces and zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/18-spaces-and-zones/1-space-boundaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18.1 Space boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/19-custom-elements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Custom and freeform elements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/19-custom-elements/1-arrays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19.1 Arrays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/19-custom-elements/2-booleans-and-representation-items/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19.2 Booleans and representation items
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Data
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4 · Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20-types-and-occurrences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Types and occurrences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../21-materials-layers-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Materials, layers and profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Property sets and templates
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Property sets and templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#standard-and-custom-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standard and custom sets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type-properties-and-occurrence-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type properties and occurrence properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#templates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Templates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-standard-set-to-a-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a standard set to a type
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Add a standard set to a type">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-an-occurrence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check an occurrence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fill-in-the-other-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fill in the other types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#override-a-value-on-one-occurrence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Override a value on one occurrence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-custom-property-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a custom property set
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#turn-the-custom-set-into-a-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turn the custom set into a template
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Turn the custom set into a template">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#use-the-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use the template
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-property-set-templates-panel-in-full" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Property Set Templates panel in full
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-property-sets-panel-in-full" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Property Sets panel in full
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-ways-to-fill-in-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other ways to fill in properties
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quantity-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantity sets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checkpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkpoint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22.1 Groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../23-classification-and-bsdd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Classification and the bSDD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../24-bulk-editing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Editing data in bulk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../25-ids-validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Validating with IDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-5-documentation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · Drawings
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    5 · Drawings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/26-drawings-and-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Drawings and views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/26-drawings-and-views/1-presentation-layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.1 Presentation layers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/27-annotation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Annotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/28-drawing-styles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Drawing styles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/29-sheets-and-titleblocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. Sheets and title blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/30-schedules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Schedules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-6-analysis/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 · Analysis
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    6 · Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/31-quantity-takeoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Quantity take-off
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/32-cost-schedules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Cost schedules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/33-work-schedules-4d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Work schedules and 4D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/33-work-schedules-4d/1-resources-and-crews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33.1 Resources and crews
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/34-structural-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Structural analysis models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/35-services-and-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Services and systems (MEP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/35-services-and-systems/1-solar-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35.1 Solar access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/36-facility-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Facility management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/36-facility-management/1-brick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36.1 Brick
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-7-coordination/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 · Coordination
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    7 · Coordination
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/37-federation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. Federating models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/38-merging-and-patching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. Merging and patching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/39-clash-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Clash detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/39-clash-detection/1-smart-clash-grouping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39.1 Smart clash grouping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/40-bcf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. BCF issue management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/41-interoperability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    41. Interoperability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/41-interoperability/1-cityjson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    41.1 CityJSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/42-large-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    42. Working with large models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-8-extending/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8 · Extending
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    8 · Extending
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-8-extending/43-ifcopenshell-python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    43. IfcOpenShell in Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-8-extending/44-ifcpatch-recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    44. IfcPatch recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-8-extending/45-git-and-revisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    45. Git and revision tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-8-extending/46-visualization-in-cycles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    46. Visualisation in Cycles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-8-extending/46-visualization-in-cycles/1-radiance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    46.1 Radiance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/project-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/object-information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/geometry-and-materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry and materials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/drawings-and-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawings and documents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/services-and-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services and systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/structural-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structural analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/costing-and-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Costing and scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/facility-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Facility management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/quality-and-coordination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality and coordination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/toolbar-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Toolbar tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/viewport-panels-and-menus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewport panels and menus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/operator-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operator index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../appendices/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/hotkeys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hotkeys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/bonsai-safe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bonsai Safe: a Blender layout for IFC work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/upstream-errata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upstream errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/further-resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Further resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#standard-and-custom-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standard and custom sets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type-properties-and-occurrence-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type properties and occurrence properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#templates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Templates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-standard-set-to-a-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a standard set to a type
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Add a standard set to a type">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-an-occurrence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check an occurrence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fill-in-the-other-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fill in the other types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#override-a-value-on-one-occurrence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Override a value on one occurrence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-custom-property-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a custom property set
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#turn-the-custom-set-into-a-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turn the custom set into a template
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Turn the custom set into a template">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#use-the-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use the template
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-property-set-templates-panel-in-full" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Property Set Templates panel in full
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-property-sets-panel-in-full" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Property Sets panel in full
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-ways-to-fill-in-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other ways to fill in properties
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quantity-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantity sets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checkpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkpoint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/cjosewski/bonsai-book/edit/main/docs/part-4-data/22-property-sets/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="22-property-sets-and-templates">22. Property sets and templates<a class="headerlink" href="#22-property-sets-and-templates" title="Permanent link">&para;</a></h1>
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on">
+<p><strong>Tested on</strong> Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see <a href="../../about/edition/">This edition</a>.</p>
+</div>
+<p>The reference building now has types, materials and colours, but ask it whether a wall is external or what fire rating it needs and it has no answer. Those facts live in property sets. In this chapter you'll fill in the standard sets on every type, override one value on a single wall, add a custom set for the office's own data, and turn that custom set into a template so it's entered the same way every time.</p>
+<h2 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h2>
+<p><a href="../../part-1-foundations/01-bim-and-ifc/">Chapter 1</a> introduced property sets: named groups of name–value pairs attached to an element. Three ideas matter when you start writing them yourself.</p>
+<h3 id="standard-and-custom-sets">Standard and custom sets<a class="headerlink" href="#standard-and-custom-sets" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Standard</th>
+<th>Custom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name starts with</td>
+<td><code>Pset_</code> (properties) or <code>Qto_</code> (quantities)</td>
+<td>Anything else, for example <code>KMU_Handover</code></td>
+</tr>
+<tr>
+<td>Defined by</td>
+<td>buildingSMART, as part of IFC</td>
+<td>You, your office or your client</td>
+</tr>
+<tr>
+<td>Bonsai knows the properties</td>
+<td>Yes: it offers the right fields with the right data types</td>
+<td>Only if you give it a template</td>
+</tr>
+</tbody>
+</table>
+<p>Always look for a standard property first. A receiving program knows to look for <code>Pset_WallCommon.FireRating</code>. Your own <code>KMU_Handover.FireRating</code> is invisible to it.</p>
+<h3 id="type-properties-and-occurrence-properties">Type properties and occurrence properties<a class="headerlink" href="#type-properties-and-occurrence-properties" title="Permanent link">&para;</a></h3>
+<p>A property set can belong to a type or to a single occurrence.</p>
+<ul>
+<li><strong>On the type</strong>, it applies to every occurrence of that type. You enter it once and all twelve EW-340 walls have it.</li>
+<li><strong>On the occurrence</strong>, it applies to that element only.</li>
+</ul>
+<p>If both carry a set with the same name, the occurrence wins, property by property. A wall can inherit four properties from its type and override the fifth.</p>
+<p>Put shared facts on types. Use occurrences for what's genuinely different about one element.</p>
+<h3 id="templates">Templates<a class="headerlink" href="#templates" title="Permanent link">&para;</a></h3>
+<p>A property set template (<code>IfcPropertySetTemplate</code>) describes a set: its name, the classes it applies to, and each property's name, description and data type. Bonsai ships templates for every standard <code>Pset_</code> and <code>Qto_</code> set. That's why choosing <code>Pset_WallCommon</code> gives you a tick box for <strong>IsExternal</strong> and a text box for <strong>FireRating</strong>. For a custom set you can write your own template, and Bonsai treats it just like a standard one.</p>
+<h2 id="add-a-standard-set-to-a-type">Add a standard set to a type<a class="headerlink" href="#add-a-standard-set-to-a-type" title="Permanent link">&para;</a></h2>
+<p>If you're starting here, open <a href="https://github.com/cjosewski/bonsai-book/raw/56b43249ef3ac272408921e5d29bfcb31dbd1fb6/project/21-materials.ifc"><code>21-materials.ifc</code></a>.</p>
+<ol>
+<li>Select any external wall and click <strong>Select Type</strong> in its <strong>Type</strong> sub-panel. The Properties editor now shows <code>IfcWallType/EW-340</code>.</li>
+<li>Scroll down to <strong>Property Sets</strong>. In the drop-down choose <code>Pset_WallCommon</code> and click <strong>+</strong>.</li>
+<li>
+<p>The set opens for editing with every property the standard defines. Fill in:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FireRating</strong></td>
+<td>REI 90</td>
+</tr>
+<tr>
+<td><strong>IsExternal</strong></td>
+<td>ticked</td>
+</tr>
+<tr>
+<td><strong>LoadBearing</strong></td>
+<td>ticked</td>
+</tr>
+<tr>
+<td><strong>Reference</strong></td>
+<td>EW-340</td>
+</tr>
+<tr>
+<td><strong>ThermalTransmittance</strong></td>
+<td>0.21</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Click the <strong>tick</strong> at the top of the set to save it.</p>
+</li>
+</ol>
+<p><img alt="Screenshot 22-01 · Pset_WallCommon on the EW-340 type, being edited" src="../images/22-01-pset-on-type.png" width="610" /></p>
+<p>The round button at the right of each property controls whether it has a value. Properties you leave untouched stay empty (null) and aren't written to the file, so the saved set only holds the five you filled in. Leave a property empty rather than guess. An empty value says "not known yet"; a wrong value says something false.</p>
+<div class="admonition note">
+<p class="admonition-title">FireRating is text</p>
+<p>IFC doesn't define fire rating codes, so <strong>FireRating</strong> is free text. The reference project uses the European classification (REI 90 means 90 minutes of load-bearing capacity, integrity and insulation). Use whatever your local code uses, and write it the same way every time.</p>
+</div>
+<h3 id="check-an-occurrence">Check an occurrence<a class="headerlink" href="#check-an-occurrence" title="Permanent link">&para;</a></h3>
+<p>Select one of the external walls. In its <strong>Property Sets</strong> sub-panel, <code>Pset_WallCommon</code> appears under <strong>Inherited Type Properties</strong>. Its <strong>cross</strong> is disabled: the set belongs to the type, so you can't remove it from one wall. To change it, change the type.</p>
+<p><img alt="Screenshot 22-02 · A wall occurrence: its own sets, then the set inherited from EW-340" src="../images/22-02-inherited-pset.png" width="610" /></p>
+<p>The sets above it, under <strong>Occurrence Properties</strong>, belong to the wall. <code>BBIM_Boolean</code> and <code>EPset_Parametric</code> are Bonsai's own bookkeeping, recording the wall's openings and how its geometry is generated. Leave them alone.</p>
+<h2 id="fill-in-the-other-types">Fill in the other types<a class="headerlink" href="#fill-in-the-other-types" title="Permanent link">&para;</a></h2>
+<p>Repeat for the other types. The reference project uses these values:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Property set</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SL-220</td>
+<td><code>Pset_SlabCommon</code></td>
+<td>Reference SL-220, LoadBearing ticked, IsExternal unticked, FireRating REI 90</td>
+</tr>
+<tr>
+<td>CO-300</td>
+<td><code>Pset_ColumnCommon</code></td>
+<td>Reference CO-300, LoadBearing ticked, IsExternal unticked, FireRating R 90</td>
+</tr>
+<tr>
+<td>BE-300x500</td>
+<td><code>Pset_BeamCommon</code></td>
+<td>Reference BE-300x500, LoadBearing ticked, IsExternal unticked, FireRating R 90</td>
+</tr>
+<tr>
+<td>D01</td>
+<td><code>Pset_DoorCommon</code></td>
+<td>Reference D01, IsExternal ticked, FireRating EI 30, ThermalTransmittance 1.3</td>
+</tr>
+<tr>
+<td>W01, W02</td>
+<td><code>Pset_WindowCommon</code></td>
+<td>Reference (W01 or W02), IsExternal ticked, ThermalTransmittance 1.1</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Unticked isn't the same as false</p>
+<p>For SL-220, CO-300 and BE-300x500, <strong>IsExternal</strong> must be stored as <em>false</em>, not left empty. An unticked box on its own may just be an empty property, which isn't written to the file at all. A receiving program, or an IDS check (<a href="../25-ids-validation/">Chapter 25</a>), treats those differently: <em>false</em> says "internal", empty says "not known".</p>
+<p>So click the round button at the right of <strong>IsExternal</strong> to give it a value (it fills in), and leave the box unticked. Save the set, then check one: save the IFC, reopen it, select the type and look at <code>Pset_SlabCommon</code>. <strong>IsExternal</strong> should be listed, unticked, with its round button filled. A property that was left empty isn't listed in the saved set at all.</p>
+<p><img alt="Screenshot 22-03 · Both boxes unticked after reopening: IsExternal holds False, Combustible holds nothing" src="../images/22-03-false-versus-unset.png" width="752" /></p>
+</div>
+<p>The stair and railing types already have <code>Pset_StairFlightCommon</code> and <code>Pset_RailingCommon</code>, which Bonsai's tools created with them. Look at what they hold before adding values.</p>
+<div class="admonition tip">
+<p class="admonition-title">Units</p>
+<p><strong>ThermalTransmittance</strong> is the U-value, in W/(m²·K) in an SI project. Bonsai shows the number only. The unit comes from the project's units (<a href="../../part-2-project-setup/07-schemas-units-templates/">Chapter 7</a>), so a receiving program reads it correctly.</p>
+</div>
+<h2 id="override-a-value-on-one-occurrence">Override a value on one occurrence<a class="headerlink" href="#override-a-value-on-one-occurrence" title="Permanent link">&para;</a></h2>
+<p>Say the fire engineer asks for REI 120 on one external wall, the one nearest the neighbouring building, instead of the type's REI 90. For this exercise the reference project uses the south wall of the ground floor, along grid A at Y = 0 (in the supplied files its GlobalId is <code>0KeXedU8rBXxmHtMKfZM9v</code>). The Outliner may show it as <code>EW-340.003</code>: the <code>.003</code> is the suffix Blender adds to tell objects of the same name apart, and it changes between sessions. In the IFC, all twelve external walls are named <code>EW-340</code>, so select the wall by where it is, not by that suffix.</p>
+<ol>
+<li>Select that wall. In its <strong>Property Sets</strong> sub-panel, choose <code>Pset_WallCommon</code> and click <strong>+</strong>.</li>
+<li>Fill in <strong>FireRating</strong> only: REI 120. Leave everything else empty.</li>
+<li>Save.</li>
+</ol>
+<p>The wall now shows <code>Pset_WallCommon</code> twice: its own copy under <strong>Occurrence Properties</strong>, with one value, and the type's under <strong>Inherited Type Properties</strong>, with five. Any program reading the wall gets REI 120 for <strong>FireRating</strong> and the type's values for the rest.</p>
+<p><img alt="Screenshot 22-04 · The south wall overrides FireRating and keeps the type's other values" src="../images/22-04-occurrence-override.png" width="610" /></p>
+<div class="admonition warning">
+<p class="admonition-title">Only fill in what's different</p>
+<p>If you fill in all five properties on the occurrence, they'll stay fixed even when someone later updates the type. Copy only the values that genuinely differ.</p>
+</div>
+<h2 id="add-a-custom-property-set">Add a custom property set<a class="headerlink" href="#add-a-custom-property-set" title="Permanent link">&para;</a></h2>
+<p>The office wants handover data that no standard set covers: a cost group, a supplier and a warranty period. That's a custom set.</p>
+<ol>
+<li>Select the same wall again. In the <strong>Property Sets</strong> drop-down choose <strong>Custom Pset</strong> and click <strong>+</strong>.</li>
+<li>An empty set called <code>My_Data</code> opens for editing. Rename it <code>KMU_Handover</code> in the box in its header.</li>
+<li>At the bottom of the set are a name box and a value box. Type <strong>CostGroup</strong> and <strong>331</strong>, then click <strong>+</strong> to add the property. Add <strong>Supplier</strong> with <strong>TBC</strong> and <strong>Warranty</strong> with <strong>5</strong> the same way.</li>
+<li>Save.</li>
+</ol>
+<p><img alt="Screenshot 22-05 · Building KMU_Handover by hand: two properties added, Warranty about to be" src="../images/22-05-custom-pset.png" width="610" /></p>
+<p>Bonsai guesses each property's data type from what you type: whole numbers become integers, decimals become real numbers, <code>true</code> and <code>false</code> become booleans, and everything else becomes text. So <strong>Warranty</strong> is saved as an integer, which is reasonable, but so is <strong>CostGroup</strong>, though <code>331</code> is a code, not a quantity. The next wall someone does by hand may get <code>0331</code> as text, or <code>WarrantyYears</code> instead of <code>Warranty</code>. A template prevents both.</p>
+<div class="admonition tip">
+<p class="admonition-title">Name custom sets with a prefix</p>
+<p>Start custom sets with a prefix that says who owns them, like the office's initials. Never start them with <code>Pset_</code>: that prefix is reserved for buildingSMART, and a validator will flag a <code>Pset_</code> set it doesn't recognise.</p>
+</div>
+<h2 id="turn-the-custom-set-into-a-template">Turn the custom set into a template<a class="headerlink" href="#turn-the-custom-set-into-a-template" title="Permanent link">&para;</a></h2>
+<p>Typing property names by hand on every element invites <code>Warranty</code>, <code>warranty</code> and <code>WarrantyYears</code> in the same model. A template fixes the names and data types once.</p>
+<ol>
+<li>Open <em>Project Overview › Project Setup › Property Set Templates</em>.</li>
+<li>Click <strong>+</strong> next to the file drop-down to create a template file, and call it <code>kmu-psets</code>. Bonsai saves it in your user data folder: the <strong>folder</strong> icon opens it. Files there are available in every project you open on this computer.</li>
+<li>The new file holds one template, <code>New_Pset</code>, already open for editing. Set:<ul>
+<li><strong>Name</strong>: <code>KMU_Handover</code></li>
+<li><strong>Description</strong>: Handover data required by the KMU office</li>
+<li><strong>Template Type</strong>: leave it at <em>Pset - IfcTypeObject - Override</em></li>
+<li><strong>Applicable Entity</strong>: <code>IfcElement</code></li>
+</ul>
+</li>
+<li>
+<p>Under <strong>Property Templates</strong> there's one property, <code>NewProperty</code>. Click its <strong>pencil</strong>, set its name, description and measure type, and click its <strong>tick</strong>. Click <strong>+</strong> for each further property:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+<th>Measure type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CostGroup</td>
+<td>DIN 276 cost group</td>
+<td><code>IfcLabel</code></td>
+</tr>
+<tr>
+<td>Supplier</td>
+<td>Supplier or manufacturer</td>
+<td><code>IfcLabel</code></td>
+</tr>
+<tr>
+<td>Warranty</td>
+<td>Warranty period in years</td>
+<td><code>IfcCountMeasure</code></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Click the <strong>tick</strong> next to the template's name to save it.</p>
+</li>
+</ol>
+<p><strong>Template Type</strong> records where the set is meant to go: only on types (<em>Pset - IfcTypeObject</em>), on types but overridable on occurrences (<em>… - Override</em>, the default), only on occurrences (<em>Pset - IfcObject</em>), on performance history, or the matching <em>Qto</em> choices for a quantity set. <strong>Applicable Entity</strong> decides where the set is offered. <code>IfcElement</code> covers walls, slabs, doors and every other physical element, but not spaces. The template type matters too: with the default <em>… - Override</em>, a set is meant to be given to a type and overridden on occurrences, so Bonsai offers it on the elements' types as well. With the reference template, the drop-down offers <code>KMU_Handover</code> like this:</p>
+<table>
+<thead>
+<tr>
+<th>Selected</th>
+<th>Offered?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A wall (<code>IfcWall</code>)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>A wall type (<code>IfcWallType</code>)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>A space (<code>IfcSpace</code>)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>A space type (<code>IfcSpaceType</code>)</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>In this chapter you add the set to occurrences, the walls themselves, because that's where this project records them.</p>
+<p>The reference template is in the repository as <a href="https://github.com/cjosewski/bonsai-book/raw/56b43249ef3ac272408921e5d29bfcb31dbd1fb6/project/templates/kmu-psets.ifc"><code>project/templates/kmu-psets.ifc</code></a>. Copy it into the folder the <strong>folder</strong> icon opens to skip the steps above.</p>
+<h3 id="use-the-template">Use the template<a class="headerlink" href="#use-the-template" title="Permanent link">&para;</a></h3>
+<p>Select another external wall. Its <strong>Property Sets</strong> drop-down now lists <code>KMU_Handover</code> alongside the standard sets. Choose it, click <strong>+</strong>, and the set opens with its three properties already there, each with the right kind of field.</p>
+<p><img alt="Screenshot 22-06 · KMU_Handover added from the template: named fields, Warranty as a number" src="../images/22-06-pset-from-template.png" width="610" /></p>
+<p>Fill in 331, TBC and 5, and save. <strong>CostGroup</strong> is now text, whatever you type.</p>
+<p>Now fix the first wall. Select it, note its three values, remove its hand-built <code>KMU_Handover</code> with the <strong>cross</strong> in the set's header, add it again from the template and fill in the same three values: 331, TBC and 5. Removing a set removes every value in it, so this is only safe on a set you've just made and can retype. Every <code>KMU_Handover</code> in the model now has the same names and data types, which is what <a href="../25-ids-validation/">Chapter 25</a> will check automatically.</p>
+<div class="admonition tip">
+<p class="admonition-title">Save an existing set as a template</p>
+<p>A set with no template shows a <strong>Save Pset As Template</strong> icon in its header. Once a template file exists, that's a quicker way to start: it copies the set's properties into the file, and you only have to correct the data types.</p>
+</div>
+<h3 id="the-property-set-templates-panel-in-full">The Property Set Templates panel in full<a class="headerlink" href="#the-property-set-templates-panel-in-full" title="Permanent link">&para;</a></h3>
+<p><em>Project Overview › Project Setup › Property Set Templates</em> edits template files, not the open project. Its rows are:</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File drop-down</td>
+<td>Chooses the template file. Reads <strong>No Pset Template Files</strong> until you make one</td>
+</tr>
+<tr>
+<td><strong>+</strong> / <strong>X</strong></td>
+<td>Creates a new template file, or removes the chosen one</td>
+</tr>
+<tr>
+<td>Folder</td>
+<td>Opens the folder where your template files are kept</td>
+</tr>
+<tr>
+<td>Template drop-down</td>
+<td>Chooses a template in the file. Reads <strong>No Pset Templates</strong> when the file is empty</td>
+</tr>
+<tr>
+<td><strong>+</strong></td>
+<td>Adds a template, called <code>New_Pset</code>, with one property</td>
+</tr>
+<tr>
+<td>Pencil</td>
+<td>Edits the template's <strong>Name</strong>, <strong>Description</strong>, <strong>Template Type</strong> and <strong>Applicable Entity</strong></td>
+</tr>
+<tr>
+<td><strong>X</strong></td>
+<td>Removes the template</td>
+</tr>
+<tr>
+<td>Tick and cross (while editing)</td>
+<td>Save or discard</td>
+</tr>
+</tbody>
+</table>
+<p>Below, each property template shows its name, description, measure type and kind. <strong>+</strong> beside <strong>Property Templates</strong> adds one; each row has a <strong>pencil</strong> to edit it and an <strong>X</strong> to remove it. While editing, the last drop-down sets the kind of property: <em>P_SINGLEVALUE</em> for one value, or <em>P_ENUMERATEDVALUE</em> for a choice from a list. A list gets <strong>Add Enum</strong> for each choice. Quantity templates offer the <em>Q_</em> kinds, such as <em>Q_LENGTH</em> and <em>Q_AREA</em>, and have no measure type.</p>
+<p>Every change is written straight to the template file.</p>
+<h2 id="the-property-sets-panel-in-full">The Property Sets panel in full<a class="headerlink" href="#the-property-sets-panel-in-full" title="Permanent link">&para;</a></h2>
+<p><em>Properties › Object Metadata › Property Sets</em> appears for every IFC object and type. Here is everything on it.</p>
+<p><strong>The header.</strong> The search box in the panel's header filters what's shown. Type part of a property name or value, and only matching properties are listed. <em>Quantity Sets</em> has its own box.</p>
+<p><strong>The add row.</strong> The drop-down lists, in this order:</p>
+<ul>
+<li><strong>Custom Pset</strong>, for a set with no template.</li>
+<li>Once you've ticked dictionaries in the bSDD panel, <strong>All Data Dictionaries</strong> and one <em>bSDD:</em> entry for each ticked dictionary. Choosing one swaps the <strong>+</strong> for a bSDD property search, described in <a href="../23-classification-and-bsdd/#add-properties-from-the-bsdd">Chapter 23</a>.</li>
+<li>Every standard set and template whose applicable classes include the selected element. Sets the element already has are left out.</li>
+</ul>
+<p><strong>+</strong> (<strong>Add Pset</strong>) opens the chosen set for editing. Nothing is written to the file until you save it.</p>
+<p><strong>The sets.</strong> They're listed under <strong>Occurrence Properties</strong> (or <strong>Type Properties</strong> when a type is selected), then <strong>Inherited Type Properties</strong> with a chain icon. Each set is a box whose header holds:</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Triangle</td>
+<td>Folds or unfolds the set</td>
+</tr>
+<tr>
+<td>Set name</td>
+<td>The name. While editing, it's a text box, so you can rename the set</td>
+</tr>
+<tr>
+<td>Number (shared sets only)</td>
+<td>Shows how many elements share this set. Click it (<strong>Unshare Pset</strong>) to give the selected elements their own copies</td>
+</tr>
+<tr>
+<td>Pencil</td>
+<td>Starts editing the set</td>
+</tr>
+<tr>
+<td>Template icon and magnifier</td>
+<td>Shown when the set has a template. The magnifier opens that template in <em>Property Set Templates</em></td>
+</tr>
+<tr>
+<td><strong>Save Pset As Template</strong></td>
+<td>Shown instead when the set has no template. Copies the set into the active template file</td>
+</tr>
+<tr>
+<td><strong>X</strong></td>
+<td>Removes the set. Greyed out for inherited sets</td>
+</tr>
+<tr>
+<td>Tick and cross (while editing)</td>
+<td>Save or discard the changes</td>
+</tr>
+</tbody>
+</table>
+<p>When a set isn't being edited, each row shows a property and its value, with its unit if it has one. Empty properties are hidden; untick <strong>Hide Empty Properties</strong> in Bonsai's add-on preferences to show them. Click a value to select every element with the same value, or <span class="keys"><kbd class="key-shift">Shift</kbd></span>-click it to remove them from the selection. <span class="keys"><kbd class="key-control">Ctrl</kbd></span>-click a number to also show the <strong>Sum</strong> of that property over the selection. A set with nothing to show reads <strong>No Properties</strong>.</p>
+<p>While a set is being edited, each property row has:</p>
+<ul>
+<li>the value field: a tick box, number, text box or drop-down, depending on its data type,</li>
+<li>for a measured value such as a length or a U-value, a small unit drop-down,</li>
+<li>for a file link (URI), a <strong>folder</strong> button to pick the file,</li>
+<li>the round <strong>null</strong> button. Filled means the property has a value; empty means it's left out of the file,</li>
+<li>the <strong>copy</strong> button (<strong>Copy Property To Selection</strong>), which writes this value to every other selected element.</li>
+</ul>
+<p>An enumerated property, one whose value comes from a fixed list, shows a grid of tick boxes instead of a field.</p>
+<p>For a set without a template, a name box, a value box and <strong>+</strong> (<strong>Add Proposed Prop</strong>) at the bottom add new properties. The data type is guessed from the value: a whole number becomes an integer, a decimal a real number, <code>true</code> or <code>false</code> a boolean, <code>null</code> or nothing an empty property, and anything else text.</p>
+<p><code>EPset_Parametric</code> and Bonsai's other parametric sets show a red warning when you edit them. Change those values in the tool that made the element instead, such as the stair or railing settings.</p>
+<p><strong>Property sets elsewhere.</strong> The same set boxes appear wherever IFC allows property sets:</p>
+<table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Where</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Material Property Sets</strong></td>
+<td>Under <em>Materials</em>, while a material is being edited</td>
+<td>A material (<a href="../21-materials-layers-profiles/">Chapter 21</a>)</td>
+</tr>
+<tr>
+<td><strong>Material Set Item Property Sets</strong></td>
+<td>Under <em>Object Materials</em></td>
+<td>One layer, profile or constituent while it's being edited. Otherwise it reads <strong>No Material Set Item Edited.</strong></td>
+</tr>
+<tr>
+<td><strong>Profile Property Sets</strong></td>
+<td>Under <em>Profiles</em></td>
+<td>A profile</td>
+</tr>
+<tr>
+<td><strong>Group Property Sets</strong> and <strong>Group Quantity Sets</strong></td>
+<td>Under <em>Groups</em></td>
+<td>A group</td>
+</tr>
+<tr>
+<td><strong>Zone Property Sets</strong></td>
+<td>Under <em>Zones</em></td>
+<td>A zone (<a href="../../part-3-building-elements/18-spaces-and-zones/">Chapter 18</a>)</td>
+</tr>
+<tr>
+<td><strong>Resource Property Sets</strong> and <strong>Resource Quantity Sets</strong></td>
+<td>Under <em>Resources</em></td>
+<td>A construction resource</td>
+</tr>
+<tr>
+<td><strong>Work Schedule Property Sets</strong> and <strong>Task Quantity Sets</strong></td>
+<td>Under <em>Work Schedules</em></td>
+<td>A schedule or a task</td>
+</tr>
+</tbody>
+</table>
+<p>The two material panels don't appear in IFC2X3 projects. The quantity panels in that list don't offer standard <code>Qto_</code> sets. Type a name for the new set and click <strong>+</strong>.</p>
+<h2 id="other-ways-to-fill-in-properties">Other ways to fill in properties<a class="headerlink" href="#other-ways-to-fill-in-properties" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Copy to selected.</strong> While editing a set, the <strong>copy</strong> icon at the right of a property copies that property's value to every other selected element. Select several walls, make the active one editable, and click it.</li>
+<li><strong>Shared sets.</strong> When one set is reused by several elements, a number appears in its header. Click it to give the active element its own copy before you edit it.</li>
+<li><strong>Bulk editing.</strong> For more than a handful of elements, use the <strong>Bulk Property Editor</strong>, covered in <a href="../24-bulk-editing/">Chapter 24</a>.</li>
+</ul>
+<h2 id="quantity-sets">Quantity sets<a class="headerlink" href="#quantity-sets" title="Permanent link">&para;</a></h2>
+<p><code>Qto_</code> sets work the same way, but you'll rarely type into them. They hold measured quantities, such as a wall's length, side area and volume, and <a href="../../part-3-building-elements/18-spaces-and-zones/">Chapter 18</a> showed how <strong>Perform Quantity Take-off</strong> fills them from the geometry. Re-run it after geometry changes, because quantities don't update themselves.</p>
+<p>The <em>Quantity Sets</em> panel sits just below <em>Property Sets</em>. It has the same search box, add row and set boxes, with sets listed under <strong>Occurrence Quantities</strong>, <strong>Type Quantities</strong> and <strong>Inherited Type Quantities</strong>. At its foot are three controls:</p>
+<ul>
+<li>a drop-down for the rule set, such as <em>IFC4 Base Quantities - Blender</em> (measured from the Blender mesh) or <em>IFC4 Base Quantities - IfcOpenShell</em> (measured from the IFC geometry),</li>
+<li>a round toggle, <strong>Fallback To Other Calculators</strong>, which tries the other calculator when the chosen one can't measure something,</li>
+<li><strong>Perform Quantity Take-off</strong>, which measures the selected elements.</li>
+</ul>
+<p><a href="../../part-6-analysis/31-quantity-takeoff/">Chapter 31</a> covers these in depth.</p>
+<h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
+<dl>
+<dt><strong>The property set I want isn't in the drop-down.</strong></dt>
+<dd>Bonsai only lists the standard sets whose applicable classes include the selected element. <code>Pset_WallCommon</code> won't appear for a slab. Check you've selected the right element, or the type rather than the occurrence.</dd>
+<dt><strong>My custom template doesn't appear.</strong></dt>
+<dd>Check that the template was saved and that its <strong>Applicable Entity</strong> covers the selected element. <code>IfcElement</code> covers occurrences, not types; to offer a set on types as well, use a type class such as <code>IfcWallType</code>.</dd>
+<dt><strong>I edited a value but it reverted.</strong></dt>
+<dd>Edits only reach the file when you click the <strong>tick</strong>. Clicking the <strong>cross</strong> throws them away.</dd>
+<dt><strong>An inherited set can't be removed from a wall.</strong></dt>
+<dd>That's by design: it belongs to the type. Click <strong>Select Type</strong> and edit or remove it there, or add the same set to the wall to override individual values.</dd>
+</dl>
+<h2 id="checkpoint">Checkpoint<a class="headerlink" href="#checkpoint" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/cjosewski/bonsai-book/raw/56b43249ef3ac272408921e5d29bfcb31dbd1fb6/project/22-psets.ifc"><code>22-psets.ifc</code></a>: everything from Chapter 21 plus standard property sets on every wall, slab, column, beam, door and window type; the REI 120 override on the south ground-floor wall; and <code>KMU_Handover</code>, from the template, on two walls. The template file is <a href="https://github.com/cjosewski/bonsai-book/raw/56b43249ef3ac272408921e5d29bfcb31dbd1fb6/project/templates/kmu-psets.ifc"><code>project/templates/kmu-psets.ifc</code></a>.</p>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<p><a href="1-groups/">22.1 Groups</a> gathers elements into named sets of your own. Then <a href="../23-classification-and-bsdd/">Chapter 23</a> adds classification codes, and shows how the buildingSMART Data Dictionary can supply property definitions for you.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../21-materials-layers-profiles/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 21. Materials, layers and profiles">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                21. Materials, layers and profiles
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="1-groups/" class="md-footer__link md-footer__link--next" aria-label="Next: 22.1 Groups">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                22.1 Groups
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Text © 2026 Chad Josewski and contributors, CC BY-SA 4.0 · Code samples GPL-3.0-or-later · Not affiliated with the IfcOpenShell project or the Blender Foundation.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.instant", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

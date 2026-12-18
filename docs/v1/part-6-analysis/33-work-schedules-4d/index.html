@@ -1,0 +1,5203 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A comprehensive, versioned, openly licensed book on native IFC authoring with Bonsai for Blender.">
+      
+      
+        <meta name="author" content="Chad Josewski">
+      
+      
+      
+        <link rel="prev" href="../32-cost-schedules/">
+      
+      
+        <link rel="next" href="1-resources-and-crews/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>33. Work schedules and 4D - Bonsai BIM: The Living Book</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+  
+      
+
+    
+  
+    <script>
+      (function () {
+        var key = "bonsai-book-analytics-off", store = null;
+        try { store = window.localStorage; } catch (e) {}
+        var choice = new URLSearchParams(window.location.search).get("analytics");
+        if (store) {
+          try {
+            if (choice === "off") store.setItem(key, "1");
+            if (choice === "on") store.removeItem(key);
+          } catch (e) {}
+        }
+        var off = choice === "off";
+        if (!off && store) {
+          try { off = store.getItem(key) === "1"; } catch (e) {}
+        }
+        if (off) return;
+        var s = document.createElement("script");
+        s.defer = true;
+        s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        s.setAttribute("data-cf-beacon", '{"token": "5f2ca1381ed5420c970b0c54998bc32a"}');
+        document.head.appendChild(s);
+      })();
+    </script>
+  
+
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#33-work-schedules-and-4d" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  This is the first edition, kept as it was published. The second edition, <em>Bonsai for Blender: In Practice</em>, is at <a href="/">the book's home</a>.
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Bonsai BIM: The Living Book" class="md-header__button md-logo" aria-label="Bonsai BIM: The Living Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Bonsai BIM: The Living Book
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              33. Work schedules and 4D
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/cjosewski/bonsai-book" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cjosewski/bonsai-book
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-1-foundations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  1 · Foundations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-2-project-setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  2 · Setup
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-3-building-elements/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  3 · Elements
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-4-data/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  4 · Data
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-5-documentation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  5 · Drawings
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  6 · Analysis
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-7-coordination/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  7 · Coordination
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-8-extending/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  8 · Extending
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../appendices/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Appendices
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Bonsai BIM: The Living Book" class="md-nav__button md-logo" aria-label="Bonsai BIM: The Living Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Bonsai BIM: The Living Book
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/cjosewski/bonsai-book" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cjosewski/bonsai-book
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/how-to-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to read this book
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/edition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    This edition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sources and acknowledgements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-1-foundations/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1 · Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/01-bim-and-ifc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. BIM and IFC: what Bonsai works with
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/02-installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Installing and maintaining Bonsai
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/02-installation/1-bonsai-viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Bonsai Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/02-installation/2-bonsai-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Bonsai Web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/03-interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The Bonsai interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/03-interface/1-snapping-and-viewport-aids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Snapping and viewport aids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/04-blender-for-cad-users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Blender essentials for CAD users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/05-exploring-a-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Exploring an IFC model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/05-exploring-a-model/1-clip-boxes-and-section-cutaways/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.1 Clip boxes and section cutaways
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/06-first-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Your first native IFC project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-2-project-setup/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · Setup
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2 · Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/07-schemas-units-templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Schemas, units and templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/07-schemas-units-templates/1-project-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7.1 Project metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/08-spatial-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. The spatial structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/08-spatial-structure/1-assemblies-and-nesting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.1 Assemblies and nesting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/09-grids-and-levels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Grids and levels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/10-georeferencing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Georeferencing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/11-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Libraries and reusable types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-3-building-elements/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · Elements
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3 · Elements
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/12-walls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Walls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/12-walls/1-wall-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12.1 Wall connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/13-slabs-and-roofs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Slabs and roofs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/14-columns-and-beams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Columns and beams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/15-openings-doors-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Openings, doors and windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/16-stairs-and-railings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Stairs, ramps and railings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/17-coverings-and-finishes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Coverings and finishes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/18-spaces-and-zones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Spaces and zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/18-spaces-and-zones/1-space-boundaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18.1 Space boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/19-custom-elements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Custom and freeform elements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/19-custom-elements/1-arrays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19.1 Arrays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/19-custom-elements/2-booleans-and-representation-items/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19.2 Booleans and representation items
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-4-data/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Data
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4 · Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-4-data/20-types-and-occurrences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Types and occurrences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-4-data/21-materials-layers-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Materials, layers and profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-4-data/22-property-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Property sets and templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-4-data/22-property-sets/1-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22.1 Groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-4-data/23-classification-and-bsdd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Classification and the bSDD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-4-data/24-bulk-editing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Editing data in bulk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-4-data/25-ids-validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Validating with IDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-5-documentation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · Drawings
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    5 · Drawings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/26-drawings-and-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Drawings and views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/26-drawings-and-views/1-presentation-layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.1 Presentation layers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/27-annotation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Annotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/28-drawing-styles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Drawing styles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/29-sheets-and-titleblocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. Sheets and title blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/30-schedules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Schedules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 · Analysis
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    6 · Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../31-quantity-takeoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Quantity take-off
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../32-cost-schedules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Cost schedules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Work schedules and 4D
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Work schedules and 4D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-the-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create the schedule
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Create the schedule">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#set-up-the-calendar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up the calendar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-the-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add the tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Add the tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assign-the-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assign the outputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link-the-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Link the tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calculate-the-dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calculate the dates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#view-the-gantt-chart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View the Gantt chart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4d-see-the-model-on-a-date" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4D: see the model on a date
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4D: see the model on a date">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#animation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Animation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exchange-with-scheduling-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exchange with scheduling software
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-scheduling-panels-in-full" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The scheduling panels in full
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The scheduling panels in full">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#work-plans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Work Plans
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#work-schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Work Schedules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-icom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task ICOM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#work-calendars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Work Calendars
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#animation-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Animation Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#animation-color-scheme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Animation Color Scheme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4d-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4D Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checkpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkpoint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1-resources-and-crews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33.1 Resources and crews
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../34-structural-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Structural analysis models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../35-services-and-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Services and systems (MEP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../35-services-and-systems/1-solar-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35.1 Solar access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-facility-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Facility management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-facility-management/1-brick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36.1 Brick
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-7-coordination/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 · Coordination
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    7 · Coordination
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/37-federation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. Federating models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/38-merging-and-patching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. Merging and patching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/39-clash-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Clash detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/39-clash-detection/1-smart-clash-grouping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39.1 Smart clash grouping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/40-bcf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. BCF issue management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/41-interoperability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    41. Interoperability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/41-interoperability/1-cityjson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    41.1 CityJSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/42-large-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    42. Working with large models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-8-extending/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8 · Extending
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    8 · Extending
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-8-extending/43-ifcopenshell-python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    43. IfcOpenShell in Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-8-extending/44-ifcpatch-recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    44. IfcPatch recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-8-extending/45-git-and-revisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    45. Git and revision tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-8-extending/46-visualization-in-cycles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    46. Visualisation in Cycles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-8-extending/46-visualization-in-cycles/1-radiance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    46.1 Radiance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/project-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/object-information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/geometry-and-materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry and materials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/drawings-and-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawings and documents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/services-and-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services and systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/structural-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structural analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/costing-and-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Costing and scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/facility-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Facility management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/quality-and-coordination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality and coordination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/toolbar-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Toolbar tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/viewport-panels-and-menus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewport panels and menus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/operator-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operator index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../appendices/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/hotkeys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hotkeys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/bonsai-safe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bonsai Safe: a Blender layout for IFC work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/upstream-errata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upstream errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/further-resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Further resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-the-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create the schedule
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Create the schedule">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#set-up-the-calendar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up the calendar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-the-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add the tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Add the tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assign-the-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assign the outputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link-the-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Link the tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calculate-the-dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calculate the dates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#view-the-gantt-chart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View the Gantt chart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4d-see-the-model-on-a-date" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4D: see the model on a date
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4D: see the model on a date">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#animation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Animation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exchange-with-scheduling-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exchange with scheduling software
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-scheduling-panels-in-full" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The scheduling panels in full
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The scheduling panels in full">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#work-plans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Work Plans
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#work-schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Work Schedules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-icom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task ICOM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#work-calendars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Work Calendars
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#animation-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Animation Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#animation-color-scheme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Animation Color Scheme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4d-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4D Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checkpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkpoint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/cjosewski/bonsai-book/edit/main/docs/part-6-analysis/33-work-schedules-4d/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="33-work-schedules-and-4d">33. Work schedules and 4D<a class="headerlink" href="#33-work-schedules-and-4d" title="Permanent link">&para;</a></h1>
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on">
+<p><strong>Tested on</strong> Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see <a href="../../about/edition/">This edition</a>.</p>
+</div>
+<p>A construction programme says <em>when</em>; the model says <em>what</em>. Link the two and every task knows which elements it builds, every element knows when it appears, and you can watch the building go up. In this chapter you'll write a shell-and-core programme for the reference building, calculate its dates and critical path, view it as a Gantt chart and as a 4D snapshot and animation, and export it for Microsoft Project.</p>
+<h2 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>IFC entity</th>
+<th>What it is</th>
+<th>In this chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IfcWorkSchedule</code></td>
+<td>One programme. Its predefined type says which kind: <code>PLANNED</code>, <code>BASELINE</code> or <code>ACTUAL</code></td>
+<td>"Construction programme", <code>PLANNED</code></td>
+</tr>
+<tr>
+<td><code>IfcTask</code></td>
+<td>One activity. Tasks nest: a summary task with children</td>
+<td>"Shell and core" with ten tasks</td>
+</tr>
+<tr>
+<td><code>IfcTaskTime</code></td>
+<td>A task's duration and its start and finish dates</td>
+<td>5 days, 1 March to 5 March 2027</td>
+</tr>
+<tr>
+<td><code>IfcRelSequence</code></td>
+<td>A dependency between two tasks, usually finish-to-start</td>
+<td>The Level 1 slab can't start until the ground floor walls finish</td>
+</tr>
+<tr>
+<td><code>IfcWorkCalendar</code></td>
+<td>Working days and hours</td>
+<td>Monday to Friday</td>
+</tr>
+<tr>
+<td>Outputs</td>
+<td>The elements a task produces</td>
+<td>The ground floor slab task outputs the ground floor slab</td>
+</tr>
+</tbody>
+</table>
+<p>A task's <strong>outputs</strong> are what makes this 4D: they link the programme to the model. <strong>Inputs</strong> are the opposite, the elements a task uses up or removes, for demolition and temporary works.</p>
+<h2 id="create-the-schedule">Create the schedule<a class="headerlink" href="#create-the-schedule" title="Permanent link">&para;</a></h2>
+<p>If you're starting here, open <a href="https://github.com/cjosewski/bonsai-book/raw/56b43249ef3ac272408921e5d29bfcb31dbd1fb6/project/32-costs.ifc"><code>32-costs.ifc</code></a>.</p>
+<ol>
+<li>Open the <strong>Costing and Scheduling</strong> tab and scroll to <strong>Construction Scheduling › Work Schedules</strong>.</li>
+<li>Click the <strong>+</strong>. Name the schedule <code>Construction programme</code>, choose <strong>PLANNED</strong> as the type, and click <strong>OK</strong>.</li>
+<li>Click the schedule's pencil icon and set <strong>StartTime</strong> to <code>2027-03-01</code>. Confirm with the tick.</li>
+<li>Click the tasks icon (the first icon) next to the schedule to edit its tasks.</li>
+</ol>
+<h3 id="set-up-the-calendar">Set up the calendar<a class="headerlink" href="#set-up-the-calendar" title="Permanent link">&para;</a></h3>
+<p>Without a calendar, a five-day task runs over the weekend.</p>
+<ol>
+<li>In <strong>Work Calendars</strong>, click the <strong>+</strong> and name the calendar <code>5-day week</code>.</li>
+<li>Click the calendar's grid icon to edit its times, then <strong>Add Work Time</strong>.</li>
+<li>On the new work time, choose <strong>WEEKLY</strong> as the recurrence type and click the <strong>+</strong>. Tick Monday to Friday, and save the work time with its tick.</li>
+</ol>
+<p>Bonsai uses 09:00 to 17:00 as the working day unless you add time periods.</p>
+<h2 id="add-the-tasks">Add the tasks<a class="headerlink" href="#add-the-tasks" title="Permanent link">&para;</a></h2>
+<p>The programme is one summary task, <em>A Shell and core</em>, with ten tasks under it:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Duration (working days)</th>
+<th>Outputs</th>
+<th>Follows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A10</td>
+<td>Ground floor slab</td>
+<td>5</td>
+<td>Ground floor slab</td>
+<td></td>
+</tr>
+<tr>
+<td>A20</td>
+<td>Ground floor walls and frame</td>
+<td>15</td>
+<td>Ground floor walls, columns, beam, stair flight</td>
+<td>A10</td>
+</tr>
+<tr>
+<td>A30</td>
+<td>Level 1 slab</td>
+<td>5</td>
+<td>Level 1 slab</td>
+<td>A20</td>
+</tr>
+<tr>
+<td>A40</td>
+<td>Level 1 walls</td>
+<td>10</td>
+<td>Level 1 walls</td>
+<td>A30</td>
+</tr>
+<tr>
+<td>A50</td>
+<td>Level 2 slab</td>
+<td>5</td>
+<td>Level 2 slab</td>
+<td>A40</td>
+</tr>
+<tr>
+<td>A60</td>
+<td>Level 2 walls</td>
+<td>10</td>
+<td>Level 2 walls</td>
+<td>A50</td>
+</tr>
+<tr>
+<td>A70</td>
+<td>Roof slab</td>
+<td>5</td>
+<td>Roof slab</td>
+<td>A60</td>
+</tr>
+<tr>
+<td>A80</td>
+<td>Roof covering</td>
+<td>5</td>
+<td>Roof covering RF-260</td>
+<td>A70</td>
+</tr>
+<tr>
+<td>A90</td>
+<td>Windows and doors</td>
+<td>10</td>
+<td>All windows and the door</td>
+<td>A60</td>
+</tr>
+<tr>
+<td>A100</td>
+<td>Floor finishes and railing</td>
+<td>10</td>
+<td>FL-80 coverings, railing</td>
+<td>A80, A90</td>
+</tr>
+</tbody>
+</table>
+<p>The durations are illustrative.</p>
+<ol>
+<li>In <strong>Task Tools</strong>, click <strong>Add Summary Task</strong>.</li>
+<li>Select it and click <strong>Edit</strong>. A row of icons appears for the selected task.</li>
+<li>Click the pencil. Set <strong>Identification</strong> to <code>A</code> and <strong>Name</strong> to <code>Shell and core</code>, and confirm.</li>
+<li>Click the calendar icon (the square, <em>Task Calendar</em>), choose <code>5-day week</code> and confirm. Child tasks use their parent's calendar.</li>
+<li>With A selected, click <strong>Add</strong> ten times. For each new task, set <strong>Identification</strong>, <strong>Name</strong> and <strong>PredefinedType</strong> <code>CONSTRUCTION</code> with the pencil.</li>
+<li>Click the clock icon (<em>Task Time</em>) for each task and set <strong>ScheduleDuration</strong> to its duration, for example <code>5</code> days. For A10, also set <strong>ScheduleStart</strong> to <code>2027-03-01</code>.</li>
+</ol>
+<h3 id="assign-the-outputs">Assign the outputs<a class="headerlink" href="#assign-the-outputs" title="Permanent link">&para;</a></h3>
+<p>For each task:</p>
+<ol>
+<li>Select the task in the list.</li>
+<li>Select its elements in the viewport. Searches from <a href="../../part-4-data/24-bulk-editing/">Chapter 24</a> help: <code>IfcWall</code> on the <em>Ground Floor</em> storey, or <code>IfcWindow + IfcDoor</code>.</li>
+<li>Open <strong>Task ICOM</strong> below the task list and click the <strong>+</strong> next to <strong>Outputs</strong>.</li>
+</ol>
+<p><img alt="Screenshot 33-01 · Task ICOM: the outputs of the ground floor walls and frame task" src="../images/33-01-task-outputs.png" width="610" /></p>
+<p>The furniture, spaces and grid aren't built by any task: the counter is fit-out, and spaces and grids aren't physical. Use <strong>Schedule tools › Select Unassigned</strong> to find elements that no task outputs, and decide for each whether it should be.</p>
+<h3 id="link-the-tasks">Link the tasks<a class="headerlink" href="#link-the-tasks" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Select A20 and click the tracking icon (<em>Task Sequence</em>) in the <strong>Edit</strong> row. Arrows appear on the other rows.</li>
+<li>On A10's row, click the left arrow: A10 becomes a <strong>predecessor</strong> of A20.</li>
+<li>Repeat for every dependency in the <em>Follows</em> column.</li>
+</ol>
+<p>The default relationship is <strong>finish-to-start</strong> with no lag: the second task starts when the first finishes. Start-to-start, finish-to-finish and lags, such as curing time after a slab pour, are set on the relationship itself.</p>
+<h3 id="calculate-the-dates">Calculate the dates<a class="headerlink" href="#calculate-the-dates" title="Permanent link">&para;</a></h3>
+<p>Click <strong>Schedule tools › Re-calculate Schedule</strong>. Bonsai works forward from A10's start through the dependencies, skipping weekends with the calendar, and marks the critical path:</p>
+<p><img alt="Screenshot 33-02 · The task list with calculated dates" src="../images/33-02-task-list.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Start</th>
+<th>Finish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A10</td>
+<td>Mon 1 Mar 2027</td>
+<td>Fri 5 Mar</td>
+</tr>
+<tr>
+<td>A20</td>
+<td>Mon 8 Mar</td>
+<td>Fri 26 Mar</td>
+</tr>
+<tr>
+<td>A30</td>
+<td>Mon 29 Mar</td>
+<td>Fri 2 Apr</td>
+</tr>
+<tr>
+<td>A40</td>
+<td>Mon 5 Apr</td>
+<td>Fri 16 Apr</td>
+</tr>
+<tr>
+<td>A50</td>
+<td>Mon 19 Apr</td>
+<td>Fri 23 Apr</td>
+</tr>
+<tr>
+<td>A60</td>
+<td>Mon 26 Apr</td>
+<td>Fri 7 May</td>
+</tr>
+<tr>
+<td>A70</td>
+<td>Mon 10 May</td>
+<td>Fri 14 May</td>
+</tr>
+<tr>
+<td>A80</td>
+<td>Mon 17 May</td>
+<td>Fri 21 May</td>
+</tr>
+<tr>
+<td>A90</td>
+<td>Mon 10 May</td>
+<td>Fri 21 May</td>
+</tr>
+<tr>
+<td>A100</td>
+<td>Mon 24 May</td>
+<td>Fri 4 Jun</td>
+</tr>
+</tbody>
+</table>
+<p>The summary task spans 70 working days, 1 March to 4 June. Every task is <strong>critical</strong>, with zero float: A90's ten days run alongside A70 and A80's ten, so both paths into A100 are equally long. Lengthen A90 by a day and it alone sets the finish date.</p>
+<div class="admonition note">
+<p class="admonition-title">Re-calculate after every change</p>
+<p>Dates aren't recalculated automatically. Change a duration or a dependency, then click <strong>Re-calculate Schedule</strong>.</p>
+</div>
+<h2 id="view-the-gantt-chart">View the Gantt chart<a class="headerlink" href="#view-the-gantt-chart" title="Permanent link">&para;</a></h2>
+<p>Click <strong>Schedule tools › Generate Gantt</strong>. Bonsai starts its local web interface and opens the chart in your browser:</p>
+<p><img alt="Screenshot 33-03 · The programme as a Gantt chart in Bonsai's web interface" src="../images/33-03-gantt.png" /></p>
+<p>Bars of critical tasks are red; in this programme, all of them. Switch between day, week and month views at the top, and use <strong>Print</strong> at the bottom for a PDF. The chart is a view of the IFC data: edit the programme in Blender and generate it again.</p>
+<h2 id="4d-see-the-model-on-a-date">4D: see the model on a date<a class="headerlink" href="#4d-see-the-model-on-a-date" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">4D changes your Blender scene</p>
+<p>The snapshot, the animation and <strong>Reset Animation</strong> all work on the Blender objects of the IFC elements: they hide and show them, colour them, and add and clear keyframes. Reset doesn't put back what was there before: it clears the animation and colours and shows the elements again. If any object in this file has animation, colours or visibility of its own that you care about, do 4D in a separate session on a copy, not in the file you model in. The IFC data itself isn't changed.</p>
+</div>
+<h3 id="snapshot">Snapshot<a class="headerlink" href="#snapshot" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Open <strong>Animation Tools</strong> and expand <strong>Snapshot Settings</strong>.</li>
+<li>Set the date of the snapshot to <code>2027-04-21</code>, and click <strong>Create SnapShot</strong>.</li>
+</ol>
+<p><img alt="Screenshot 33-04 · The model on 21 April 2027: the Level 2 slab under construction" src="../images/33-04-snapshot.png" width="560" /></p>
+<p>Elements of tasks that haven't started are hidden, elements under construction are orange, and completed ones green. On 21 April the ground floor and Level 1 are done, and the Level 2 slab (A50) is being built. Elements outside the schedule stay white; the snapshot above hides the spaces and grid for clarity.</p>
+<h3 id="animation">Animation<a class="headerlink" href="#animation" title="Permanent link">&para;</a></h3>
+<ol>
+<li>In <strong>Animation Settings</strong>, click <strong>Guess</strong> to take the date range from the schedule: 1 March to 4 June 2027.</li>
+<li>Leave the speed at its default, <strong>24 frames per week</strong> of programme.</li>
+<li>Click <strong>Create Animation</strong>.</li>
+</ol>
+<p>Bonsai keyframes every element's visibility and colour: 327 frames, about 14 seconds at 24 fps. Press <span class="keys"><kbd class="key-space">Space</kbd></span> in the viewport to play it. Each element appears in green when its task starts and fades to its normal colour as the task finishes. <strong>Add Camera</strong> adds a camera for rendering the animation to a video with Blender's usual render settings.</p>
+<div class="admonition warning">
+<p class="admonition-title">Reset before you carry on modelling</p>
+<p>The snapshot and the animation hide elements and colour them with keyframes. Click <strong>Reset Animation</strong> when you're done, or elements stay hidden and the viewport stays in object colours. Reset clears every keyframe on the elements, the animation's and any you set yourself, and sets their colours and visibility back to plain. Reset Animation leaves behind the date counter, a text object named <code>Timeline</code>: delete it in the Outliner. It's a Blender object only, not part of the IFC.</p>
+</div>
+<h2 id="exchange-with-scheduling-software">Exchange with scheduling software<a class="headerlink" href="#exchange-with-scheduling-software" title="Permanent link">&para;</a></h2>
+<p>Planners rarely build programmes in Blender. Bonsai reads and writes their formats:</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Import</th>
+<th>Export</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primavera P6 (XML and XER)</td>
+<td>Yes</td>
+<td>P6 XML</td>
+</tr>
+<tr>
+<td>Microsoft Project XML</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Asta Powerproject (PP)</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>They're in Blender's <strong>File</strong> menu: <strong>File › Import</strong> has <em>Work Schedule (.csv)</em>, <em>P6 (.xml)</em>, <em>P6 (.xer)</em>, <em>Powerproject (.pp)</em> and <em>Microsoft Project (.xml)</em>; <strong>File › Export</strong> has <em>P6 (.xml)</em> and <em>Microsoft Project (.xml)</em>. The CSV import is also the icon next to the <strong>+</strong> in <em>Work Schedules</em>.</p>
+<p>The programme exported with <strong>File › Export › Microsoft Project (.xml)</strong> is in the repository as <a href="https://github.com/cjosewski/bonsai-book/blob/56b43249ef3ac272408921e5d29bfcb31dbd1fb6/project/schedules/construction-programme.xml"><code>construction-programme.xml</code></a>. It carries the tasks, durations, dates, dependencies, critical flags and the 5-day calendar. It doesn't carry the outputs: the link to the model lives only in the IFC. The export takes the file's first work schedule, whichever one is being edited.</p>
+<p>An imported programme has no outputs. The workflow is: import the planner's programme once, and assign outputs in Bonsai.</p>
+<div class="admonition danger">
+<p class="admonition-title">Importing again adds a second schedule</p>
+<p>Importing an updated programme doesn't update the schedule you have. It adds a new one beside it. Importing <code>construction-programme.xml</code> into this chapter's checkpoint leaves two schedules and 22 tasks: the old one with all 34 outputs, the new one with none. And the 4D tools then show whichever schedule you pick, perhaps the one with no outputs.</p>
+<p>So when the planner sends new dates, work on a copy. Either update the dates of the existing tasks from the planner's programme, matching each task by its identification (A10, A20 and so on, which must be unique), or import the new programme and move the outputs to it deliberately, then delete the old schedule. Afterwards check that there's one schedule, with its 11 tasks and 34 outputs: A20 should have eight and A90 nine.</p>
+</div>
+<h2 id="the-scheduling-panels-in-full">The scheduling panels in full<a class="headerlink" href="#the-scheduling-panels-in-full" title="Permanent link">&para;</a></h2>
+<h3 id="work-plans">Work Plans<a class="headerlink" href="#work-plans" title="Permanent link">&para;</a></h3>
+<p>A work plan groups several work schedules, for example a main contractor's programme with its subcontractors'. <em>N Work Plans Found</em> (or <em>No Work Plans found.</em>) with <strong>+</strong> adds one. Each plan has a <strong>pencil</strong> for its attributes, a schedules icon to assign work schedules to it from a drop-down (or <em>No schedules found. See Work Schedule Panel</em>), and <strong>X</strong>.</p>
+<h3 id="work-schedules">Work Schedules<a class="headerlink" href="#work-schedules" title="Permanent link">&para;</a></h3>
+<p><strong>Schedule rows.</strong> <em>N Work Schedules Found</em> (or <em>No Work Schedules found.</em>), <strong>+</strong> and the CSV <strong>import</strong> icon. Each schedule shows <em>name[type]</em> with:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tasks icon</td>
+<td>Opens the schedule's tasks</td>
+</tr>
+<tr>
+<td>Pencil</td>
+<td>Edits its attributes, such as <strong>Name</strong>, <strong>PredefinedType</strong> and <strong>StartTime</strong></td>
+</tr>
+<tr>
+<td>Duplicate (<strong>Copy Work Schedule</strong>)</td>
+<td>Copies the schedule with its tasks</td>
+</tr>
+<tr>
+<td><strong>X</strong></td>
+<td>Deletes it</td>
+</tr>
+</tbody>
+</table>
+<p><strong>While the tasks are open</strong>, the schedule row has <strong>Cancel</strong>, and below it:</p>
+<ul>
+<li><strong>Schedule tools</strong>: <strong>Generate Gantt</strong>, <strong>Re-calculate Schedule</strong>, <strong>Select Assigned</strong> (every element the schedule's tasks output) and <strong>Select Unassigned</strong>. For a <code>PLANNED</code> schedule there is also a <strong>Baselines</strong> toggle. <strong>Add Baseline</strong> saves a named copy of the current dates; each baseline has <strong>Compare</strong> (a Gantt chart of the baseline against the current programme), <strong>Display Schedule</strong> and <strong>X</strong>.</li>
+<li><strong>Settings › Schedule Columns</strong>: adds columns to the task list. <strong>Setup Default Columns</strong> adds start, finish and duration. Otherwise choose a kind (task, task time or other), an attribute, and <strong>+</strong>. Each column has a sort icon; the arrows beside <strong>+</strong> reverse the sort.</li>
+</ul>
+<p><strong>Task Tools.</strong> <strong>Add Summary Task</strong>, <strong>Expand All</strong> and <strong>Contract All</strong>. For the highlighted task: <strong>Add</strong> (a child), <strong>Copy</strong> and <strong>Delete</strong>, and <strong>Edit</strong>, which shows:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Select Elements</strong></td>
+<td>Selects the task's outputs. The eye icon beside it, <strong>Auto Select</strong>, does this whenever you click a task</td>
+</tr>
+<tr>
+<td>Sort (<strong>Enable Reorder</strong>)</td>
+<td>Shows up and down arrows on the rows</td>
+</tr>
+<tr>
+<td>Tracking (<strong>Task Sequence</strong>)</td>
+<td>Shows the task's <strong>Predecessors</strong> and <strong>Successors</strong>, and arrows on the other rows to add them (below)</td>
+</tr>
+<tr>
+<td>Clock (<strong>Task Time</strong>)</td>
+<td>Edits <strong>ScheduleStart</strong>, <strong>ScheduleDuration</strong>, <strong>ScheduleFinish</strong> and the other time attributes</td>
+</tr>
+<tr>
+<td>Square (<strong>Task Calendar</strong>)</td>
+<td>Assigns a calendar from a drop-down, or shows the assigned one with <strong>X</strong>. With no calendars: <em>Must Create a Calendar First</em></td>
+</tr>
+<tr>
+<td>Pencil</td>
+<td>Edits the task's attributes, such as <strong>Identification</strong>, <strong>Name</strong> and <strong>PredefinedType</strong>. Tick boxes appear on the other rows; the <strong>copy</strong> icon beside an attribute copies its value to the ticked tasks</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The task list.</strong> <strong>ID</strong>, <strong>Name</strong> and your columns. A value with an asterisk, such as <code>2027-03-08*</code>, is derived: worked out from the children or the dependencies rather than stored on the task.</p>
+<p><strong>Sequences.</strong> In sequence mode, each predecessor and successor is listed with its ID, name and <strong>SequenceType</strong> (finish-to-start and so on). For each: <strong>Edit Sequence</strong> (the type), <strong>Add Time Lag</strong> or <strong>Edit Time Lag</strong> (a lag such as <code>P2D</code>, two days), <strong>X</strong> to remove the lag, and <strong>X</strong> to remove the link. On the other rows, the left arrow makes that task a predecessor and the right arrow a successor; click again to remove it.</p>
+<h3 id="task-icom">Task ICOM<a class="headerlink" href="#task-icom" title="Permanent link">&para;</a></h3>
+<p>For the highlighted task, three columns:</p>
+<ul>
+<li><strong>Inputs (n)</strong>: elements the task uses up or removes. <strong>+</strong> assigns the selected elements, minus removes them, the arrow selects them, and the list icon includes nested tasks' inputs.</li>
+<li><strong>Resources (n)</strong>: the resource highlighted in <em>Resources</em> is assigned with <strong>+</strong>. The thermometer icon (<strong>Calculate Task Duration</strong>) sets the task's duration from its resources' work. The pen on each row jumps to the resource.</li>
+<li><strong>Outputs (n)</strong>: elements the task builds, with the same buttons as inputs.</li>
+</ul>
+<h3 id="work-calendars">Work Calendars<a class="headerlink" href="#work-calendars" title="Permanent link">&para;</a></h3>
+<p><em>N Work Calendars Found</em> (or <em>No Work Calendars found.</em>) and <strong>+</strong>. Each calendar has a <strong>pencil</strong> for its name, a <strong>grid</strong> icon for its times, and <strong>X</strong>. In the times:</p>
+<ul>
+<li><strong>Add Work Time</strong> and <strong>Add Exception Time</strong> (holidays, shutdowns). Each time has a name, optional start and finish dates, a pencil and an <strong>X</strong>.</li>
+<li>Editing a time, a recurrence drop-down and <strong>+</strong>: <em>Daily</em>, <em>Weekly</em>, <em>Monthly on Specified Date</em>, <em>Monthly on Specified Weekday</em>, <em>Yearly on Specified Date</em> or <em>Yearly on Specified Weekday</em>. Each shows the boxes it needs: day numbers, weekdays, months, a <strong>Position</strong> (such as the 1st), an <strong>Interval</strong> (every <em>n</em>) and <strong>Occurrences</strong> (how many times).</li>
+<li>Time periods: a start and end time and <strong>+</strong>, for working hours other than 09:00 to 17:00.</li>
+</ul>
+<h3 id="animation-tools">Animation Tools<a class="headerlink" href="#animation-tools" title="Permanent link">&para;</a></h3>
+<p>Two toggles show <strong>Animation Settings</strong> and <strong>Snapshot Settings</strong>. At the top, <strong>Add Camera</strong> and <strong>Reset Animation</strong>.</p>
+<p><strong>Animation Settings</strong>:</p>
+<ul>
+<li><strong>Start Date</strong> and <strong>Finish Date</strong> buttons open a date picker; <strong>Guess</strong> takes them from the schedule.</li>
+<li><strong>Speed Settings</strong>: <em>Frame-based</em> (frames per period of real time), <em>Duration-based</em> (video seconds per period of real time) or <em>Multiplier</em> (times real speed).</li>
+<li><strong>Task Bars</strong>: <strong>Enable Selection</strong> adds a tick box to each task row; <strong>Generate bars</strong> draws a 3D bar in the Viewport for each ticked task, coloured by <strong>color_progress</strong> and <strong>color_full</strong>.</li>
+<li><strong>Color Scheme</strong>: one saved in <em>Animation Color Scheme</em>, or <em>No Color Scheme Saved</em>.</li>
+<li><strong>Create Animation</strong>.</li>
+</ul>
+<p><strong>Snapshot Settings</strong>: a <strong>Date</strong> button for the date picker, and <strong>Create SnapShot</strong>.</p>
+<h3 id="animation-color-scheme">Animation Color Scheme<a class="headerlink" href="#animation-color-scheme" title="Permanent link">&para;</a></h3>
+<p>How elements look in the animation, by task type. <strong>Load default</strong> fills in Bonsai's scheme; <strong>Save Scheme</strong> stores your edits in the IFC file and <strong>Load Scheme</strong> brings a saved one back. <strong>INPUT COLORS</strong> and <strong>OUTPUT COLORS</strong> list a colour per task type (<em>CONSTRUCTION</em>, <em>DEMOLITION</em>, <em>MOVE</em> and so on). Not shown in IFC2X3 projects.</p>
+<h3 id="4d-tools">4D Tools<a class="headerlink" href="#4d-tools" title="Permanent link">&para;</a></h3>
+<p><strong>Load Tasks</strong> lists the tasks that use the selected element: <strong>Product Input Tasks</strong> and <strong>Product Output Tasks</strong>, with a pen on each to highlight the task. Tick <strong>Filter by Active Schedule</strong> to list only the open schedule's tasks.</p>
+<h3 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h3>
+<p>The <strong>Status</strong> panel, in the same tab, filters the Viewport by construction status, for renovation work. Click <strong>Enable Status Filters</strong>, and it lists <em>No Status</em>, <strong>NEW</strong>, <strong>EXISTING</strong>, <strong>DEMOLISH</strong>, <strong>TEMPORARY</strong>, <strong>OTHER</strong>, <strong>NOTKNOWN</strong> and <strong>UNSET</strong>, with icons showing which statuses the active element and the model use. Each status has an <strong>eye</strong> to show or hide its elements, an <strong>arrow</strong> to select them, and a <strong>brush</strong> to give the selected elements that status (<span class="keys"><kbd class="key-alt">Alt</kbd></span>-click removes it). The status is written to the element's <code>Pset_…Common.Status</code>, or to <code>EPset_Status</code> if its class has no common set. The refresh icon re-reads the statuses and the cross turns the filter off.</p>
+<h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
+<dl>
+<dt><strong>Dates don't change after editing a task.</strong></dt>
+<dd>Click <strong>Re-calculate Schedule</strong>.</dd>
+<dt><strong>Tasks run over weekends.</strong></dt>
+<dd>The task, or its summary task, has no calendar.</dd>
+<dt><strong>An element never appears in the animation, or is always there.</strong></dt>
+<dd>It isn't an output of any task. Use <strong>Select Unassigned</strong>.</dd>
+<dt><strong>Elements are missing after a snapshot.</strong></dt>
+<dd>Click <strong>Reset Animation</strong>.</dd>
+</dl>
+<h2 id="checkpoint">Checkpoint<a class="headerlink" href="#checkpoint" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/cjosewski/bonsai-book/raw/56b43249ef3ac272408921e5d29bfcb31dbd1fb6/project/33-work-schedule.ifc"><code>33-work-schedule.ifc</code></a>: everything from Chapter 32, with the "Construction programme" work schedule, its eleven tasks, dependencies, outputs and the 5-day calendar.</p>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<p><a href="1-resources-and-crews/">33.1 Resources and crews</a> works out a task's duration from a crew's productivity instead of typing it. Then <a href="../34-structural-analysis/">Chapter 34</a> derives a structural analysis model from the building's columns, beams, walls and slabs.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../32-cost-schedules/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 32. Cost schedules">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                32. Cost schedules
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="1-resources-and-crews/" class="md-footer__link md-footer__link--next" aria-label="Next: 33.1 Resources and crews">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                33.1 Resources and crews
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Text © 2026 Chad Josewski and contributors, CC BY-SA 4.0 · Code samples GPL-3.0-or-later · Not affiliated with the IfcOpenShell project or the Blender Foundation.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.instant", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

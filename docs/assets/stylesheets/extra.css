@@ -90,3 +90,26 @@ body, .md-typeset {
   border: 1px solid #2a3038;
   border-radius: 2px;
 }
+
+/* Tier badge under each chapter title (hooks/tiers.py). The label is text, so it reads in
+   print and without colour. */
+.md-typeset .tier-badge {
+  margin: -0.6em 0 1.2em;
+}
+.md-typeset .tier-badge span {
+  display: inline-block;
+  padding: 0.1em 0.7em;
+  border-radius: 1em;
+  border: 1px solid currentColor;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.md-typeset .tier-core span { color: #2e7d32; background: #2e7d3214; }
+.md-typeset .tier-intermediate span { color: #b26a00; background: #b26a0014; }
+.md-typeset .tier-advanced span { color: #6a1b9a; background: #6a1b9a14; }
+.md-typeset .tier-specialty span { color: #00695c; background: #00695c14; }
+@media print {
+  .md-typeset .tier-badge span { background: none; }
+}

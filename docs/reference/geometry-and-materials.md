@@ -1,3 +1,2108 @@
+---
+shots:
+- id: gm-01
+  file: images/gm-01-geometry-and-materials-tab.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_placement', 'BIM_PT_tab_representations', 'BIM_PT_tab_geometric_relationships', 'BIM_PT_tab_parametric_geometry', 'BIM_PT_tab_object_materials', 'BIM_PT_tab_materials', 'BIM_PT_tab_styles', 'BIM_PT_tab_profiles'], ['BIM_PT_tab_geometric_relationships', 'BIM_PT_tab_materials', 'BIM_PT_tab_object_materials', 'BIM_PT_tab_parametric_geometry', 'BIM_PT_tab_placement', 'BIM_PT_tab_profiles', 'BIM_PT_tab_representations', 'BIM_PT_tab_styles'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.pscroll(-3000)
+- id: gm-02
+  file: images/gm-02-placement.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_placement'], ['BIM_PT_placement', 'BIM_PT_tab_placement'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_placement'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 423
+      r: 20
+- id: gm-03
+  file: images/gm-03-derived-coordinates.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_placement'], ['BIM_PT_derived_coordinates', 'BIM_PT_tab_placement'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_derived_coordinates'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 460
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 603
+      r: 20
+- id: gm-04
+  file: images/gm-04-representations.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_representations'], ['BIM_PT_representations', 'BIM_PT_tab_representations'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import ifcopenshell.api, ifcopenshell.util.representation as R
+    f = tool.Ifc.get()
+    if not f.by_type("IfcPresentationLayerAssignment"):
+        layer = ifcopenshell.api.run("layer.add_layer", f, name="A-WALL")
+        body = R.get_representation(tool.Ifc.get_entity(o), "Model", "Body", "MODEL_VIEW")
+        ifcopenshell.api.run("layer.assign_layer", f, items=[body], layer=layer)
+        ifcopenshell.api.run("layer.add_layer", f, name="A-GLAZ")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_representations'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 135
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 244
+      r: 20
+    - badge: '4'
+      at:
+      - 1077
+      - 323
+      r: 20
+    - badge: '5'
+      at:
+      - 1137
+      - 323
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 384
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 456
+      r: 20
+- id: gm-05
+  file: images/gm-05-representation-items.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_representations'], ['BIM_PT_representation_items', 'BIM_PT_tab_representations'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_representation_items'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: gm-06
+  file: images/gm-06-representation-items-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_representations'], ['BIM_PT_representation_items', 'BIM_PT_tab_representations'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_editing_representation_items")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_representation_items'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_representation_items")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1000
+      - 279
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 366
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 712
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 784
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 856
+      r: 20
+- id: gm-07
+  file: images/gm-07-representation-utilities.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_representations'], ['BIM_PT_mesh', 'BIM_PT_tab_representations'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_mesh'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 603
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 784
+      r: 20
+- id: gm-08
+  file: images/gm-08-vendor-workarounds.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometric_relationships'], ['BIM_PT_tab_geometric_relationships', 'BIM_PT_workarounds'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_workarounds'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+- id: gm-09
+  file: images/gm-09-presentation-layers.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometric_relationships'], ['BIM_PT_layers', 'BIM_PT_tab_geometric_relationships'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import ifcopenshell.api, ifcopenshell.util.representation as R
+    f = tool.Ifc.get()
+    if not f.by_type("IfcPresentationLayerAssignment"):
+        layer = ifcopenshell.api.run("layer.add_layer", f, name="A-WALL")
+        body = R.get_representation(tool.Ifc.get_entity(o), "Model", "Body", "MODEL_VIEW")
+        ifcopenshell.api.run("layer.assign_layer", f, items=[body], layer=layer)
+        ifcopenshell.api.run("layer.add_layer", f, name="A-GLAZ")
+    C.op("load_layers")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_layers'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_layer_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 279
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 366
+      r: 20
+    - badge: '6'
+      at:
+      - 991
+      - 467
+      r: 20
+    - badge: '7'
+      at:
+      - 1050
+      - 467
+      r: 20
+    - badge: '8'
+      at:
+      - 1110
+      - 467
+      r: 20
+- id: gm-10
+  file: images/gm-10-presentation-layers-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometric_relationships'], ['BIM_PT_layers', 'BIM_PT_tab_geometric_relationships'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import ifcopenshell.api, ifcopenshell.util.representation as R
+    f = tool.Ifc.get()
+    if not f.by_type("IfcPresentationLayerAssignment"):
+        layer = ifcopenshell.api.run("layer.add_layer", f, name="A-WALL")
+        body = R.get_representation(tool.Ifc.get_entity(o), "Model", "Body", "MODEL_VIEW")
+        ifcopenshell.api.run("layer.assign_layer", f, items=[body], layer=layer)
+        ifcopenshell.api.run("layer.add_layer", f, name="A-GLAZ")
+    C.op("load_layers")
+    C.op("enable_editing_layer", layer=f.by_type("IfcPresentationLayerAssignment")[0].id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_layers'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_layer")
+    C.op("disable_layer_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1051
+      - 322
+      r: 20
+    - badge: '2'
+      at:
+      - 1110
+      - 322
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 712
+      r: 20
+- id: gm-11
+  file: images/gm-11-voids.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometric_relationships'], ['BIM_PT_tab_geometric_relationships', 'BIM_PT_voids'], [])
+    o = next(bpy.data.objects[n] for n in sorted(x.name for x in bpy.data.objects) if (e := tool.Ifc.get_entity(bpy.data.objects[n])) and e.is_a("IfcWall") and e.HasOpenings); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_voids'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '3'
+      at:
+      - 578
+      - 235
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 279
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 495
+      r: 20
+- id: gm-12
+  file: images/gm-12-voids-window.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometric_relationships'], ['BIM_PT_tab_geometric_relationships', 'BIM_PT_voids'], [])
+    o = C.obj("IfcWindow", "W01-01"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_voids'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 351
+      r: 20
+- id: gm-13
+  file: images/gm-13-booleans.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometric_relationships'], ['BIM_PT_booleans', 'BIM_PT_tab_geometric_relationships'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_booleans'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1078
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: gm-14
+  file: images/gm-14-connections.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometric_relationships'], ['BIM_PT_connections', 'BIM_PT_tab_geometric_relationships'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_connections'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 607
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1083
+      - 164
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: gm-15
+  file: images/gm-15-space-boundaries.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometric_relationships'], ['BIM_PT_SpaceBoundaries', 'BIM_PT_tab_geometric_relationships'], [])
+    o = C.obj("IfcSpace", "0.01"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_SpaceBoundaries'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: gm-16
+  file: images/gm-16-array.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_parametric_geometry'], ['BIM_PT_array', 'BIM_PT_tab_parametric_geometry'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_array'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: gm-17
+  file: images/gm-17-stair.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_parametric_geometry'], ['BIM_PT_stair', 'BIM_PT_tab_parametric_geometry'], [])
+    o = C.obj("IfcStairFlight"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_stair'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1081
+      - 164
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 567
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 1300
+      r: 20
+- id: gm-18
+  file: images/gm-18-stair-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_parametric_geometry'], ['BIM_PT_stair', 'BIM_PT_tab_parametric_geometry'], [])
+    o = C.obj("IfcStairFlight"); C.select(o)
+    C.op("enable_editing_stair")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_stair'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("cancel_editing_stair")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 279
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 366
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 474
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 582
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 690
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 834
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 1050
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 1230
+      r: 20
+- id: gm-19
+  file: images/gm-19-wall.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_parametric_geometry'], ['BIM_PT_tab_parametric_geometry', 'BIM_PT_wall'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_wall'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+- id: gm-20
+  file: images/gm-20-wall-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_parametric_geometry'], ['BIM_PT_tab_parametric_geometry', 'BIM_PT_wall'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_editing_wall")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_wall'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("cancel_editing_wall")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: gm-21
+  file: images/gm-21-sverchok.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_parametric_geometry'], ['BIM_PT_sverchok', 'BIM_PT_tab_parametric_geometry'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_sverchok'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+- id: gm-22
+  file: images/gm-22-window.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_parametric_geometry'], ['BIM_PT_tab_parametric_geometry', 'BIM_PT_window'], [])
+    o = C.obj("IfcWindow", "W01-01"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_window'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1078
+      - 164
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 375
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 543
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 1207
+      r: 20
+- id: gm-23
+  file: images/gm-23-window-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_parametric_geometry'], ['BIM_PT_tab_parametric_geometry', 'BIM_PT_window'], [])
+    o = C.obj("IfcWindow", "W01-01"); C.select(o)
+    C.op("enable_editing_window")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_window'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("cancel_editing_window")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 351
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 459
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 711
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 891
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 1035
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 1316
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 1575
+      r: 20
+- id: gm-24
+  file: images/gm-24-door.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_parametric_geometry'], ['BIM_PT_door', 'BIM_PT_tab_parametric_geometry'], [])
+    o = C.obj("IfcDoor"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_door'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1078
+      - 164
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 375
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 543
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 1534
+      r: 20
+- id: gm-25
+  file: images/gm-25-door-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_parametric_geometry'], ['BIM_PT_door', 'BIM_PT_tab_parametric_geometry'], [])
+    o = C.obj("IfcDoor"); C.select(o)
+    C.op("enable_editing_door")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_door'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("cancel_editing_door")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 351
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 459
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 783
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 999
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 1107
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 1287
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 1539
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 1755
+      r: 20
+- id: gm-26
+  file: images/gm-26-railing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_parametric_geometry'], ['BIM_PT_railing', 'BIM_PT_tab_parametric_geometry'], [])
+    o = C.obj("IfcRailing"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_railing'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 907
+      - 164
+      r: 20
+    - badge: '2'
+      at:
+      - 967
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1026
+      - 164
+      r: 20
+    - badge: '4'
+      at:
+      - 1083
+      - 164
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 375
+      r: 20
+- id: gm-27
+  file: images/gm-27-railing-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_parametric_geometry'], ['BIM_PT_railing', 'BIM_PT_tab_parametric_geometry'], [])
+    o = C.obj("IfcRailing"); C.select(o)
+    C.op("enable_editing_railing")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_railing'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("cancel_editing_railing")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 351
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 495
+      r: 20
+- id: gm-28
+  file: images/gm-28-roof.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_parametric_geometry'], ['BIM_PT_roof', 'BIM_PT_tab_parametric_geometry'], [])
+    import ifcopenshell.util.element as U
+    roofs = [x for x in bpy.data.objects if (e := tool.Ifc.get_entity(x)) and e.is_a("IfcRoof")]
+    if not roofs:
+        mesh = bpy.data.meshes.new("Roof")
+        o = bpy.data.objects.new("Roof", mesh)
+        bpy.context.scene.collection.objects.link(o)
+        o.location = (0, 0, 10.4)
+        C.select(o)
+        bpy.ops.bim.assign_class(ifc_class="IfcRoof", predefined_type="GABLE_ROOF", userdefined_type="")
+    o = next(x for x in bpy.data.objects if (e := tool.Ifc.get_entity(x)) and e.is_a("IfcRoof")); C.select(o)
+    if not U.get_pset(tool.Ifc.get_entity(o), "BBIM_Roof"):
+        bpy.ops.bim.add_roof()
+    o = next(x for x in bpy.data.objects if (e := tool.Ifc.get_entity(x)) and e.is_a("IfcRoof")); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_roof'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 961
+      - 164
+      r: 20
+    - badge: '2'
+      at:
+      - 1021
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1077
+      - 164
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 375
+      r: 20
+- id: gm-29
+  file: images/gm-29-roof-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_parametric_geometry'], ['BIM_PT_roof', 'BIM_PT_tab_parametric_geometry'], [])
+    import ifcopenshell.util.element as U
+    roofs = [x for x in bpy.data.objects if (e := tool.Ifc.get_entity(x)) and e.is_a("IfcRoof")]
+    if not roofs:
+        mesh = bpy.data.meshes.new("Roof")
+        o = bpy.data.objects.new("Roof", mesh)
+        bpy.context.scene.collection.objects.link(o)
+        o.location = (0, 0, 10.4)
+        C.select(o)
+        bpy.ops.bim.assign_class(ifc_class="IfcRoof", predefined_type="GABLE_ROOF", userdefined_type="")
+    o = next(x for x in bpy.data.objects if (e := tool.Ifc.get_entity(x)) and e.is_a("IfcRoof")); C.select(o)
+    if not U.get_pset(tool.Ifc.get_entity(o), "BBIM_Roof"):
+        bpy.ops.bim.add_roof()
+    o = next(x for x in bpy.data.objects if (e := tool.Ifc.get_entity(x)) and e.is_a("IfcRoof")); C.select(o)
+    C.op("enable_editing_roof")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_roof'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("cancel_editing_roof")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 351
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 423
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 531
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 675
+      r: 20
+- id: gm-30
+  file: images/gm-30-external-parametric-geometry.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_parametric_geometry'], ['BIM_PT_external_parametric_geometry', 'BIM_PT_tab_parametric_geometry'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_external_parametric_geometry'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: gm-31
+  file: images/gm-31-object-material.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_object_materials'], ['BIM_PT_object_material', 'BIM_PT_tab_object_materials'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_object_material'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 1018
+      - 164
+      r: 20
+    - badge: '4'
+      at:
+      - 1077
+      - 164
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 375
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 543
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 1146
+      r: 20
+- id: gm-32
+  file: images/gm-32-object-material-type.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_object_materials'], ['BIM_PT_material_set_item_psets', 'BIM_PT_object_material', 'BIM_PT_tab_object_materials'], [])
+    o = C.obj("IfcWallType"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_object_material'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 1083
+      - 91
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 262
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 388
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 826
+      r: 20
+- id: gm-33
+  file: images/gm-33-object-material-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_object_materials'], ['BIM_PT_object_material', 'BIM_PT_tab_object_materials'], [])
+    o = C.obj("IfcWallType"); C.select(o)
+    C.op("enable_editing_assigned_material", obj=o.name)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_object_material'])
+    C.pscroll(-3000)
+  teardown: |
+    o = C.obj("IfcWallType")
+    C.op("disable_editing_assigned_material", obj=o.name)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1078
+      - 91
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 135
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 262
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 475
+      r: 20
+    - badge: '5'
+      at:
+      - 920
+      - 848
+      r: 20
+    - badge: '6'
+      at:
+      - 1007
+      - 848
+      r: 20
+    - badge: '7'
+      at:
+      - 1065
+      - 848
+      r: 20
+    - badge: '8'
+      at:
+      - 1124
+      - 848
+      r: 20
+- id: gm-34
+  file: images/gm-34-object-material-profile-set.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_object_materials'], ['BIM_PT_object_material', 'BIM_PT_tab_object_materials'], [])
+    o = C.obj("IfcColumn"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_object_material'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 376
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 548
+      r: 20
+- id: gm-35
+  file: images/gm-35-object-material-none.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_object_materials'], ['BIM_PT_object_material', 'BIM_PT_tab_object_materials'], [])
+    o = C.obj("IfcFurniture"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_object_material'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 773
+      - 91
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 135
+      r: 20
+- id: gm-36
+  file: images/gm-36-materials.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_materials'], ['BIM_PT_materials', 'BIM_PT_tab_materials'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_materials'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 681
+      - 91
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 135
+      r: 20
+- id: gm-37
+  file: images/gm-37-materials-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_materials'], ['BIM_PT_materials', 'BIM_PT_tab_materials'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_materials")
+    C.op("expand_material_category", category="Uncategorised", expand_all=True)
+    mp = tool.Material.get_material_props()
+    mp.active_material_index = next(i for i, x in enumerate(mp.materials) if not x.is_category and x.name == "Render")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_materials'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_materials")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1200
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 789
+      - 250
+      r: 20
+    - badge: '3'
+      at:
+      - 847
+      - 250
+      r: 20
+    - badge: '4'
+      at:
+      - 906
+      - 250
+      r: 20
+    - badge: '5'
+      at:
+      - 962
+      - 250
+      r: 20
+    - badge: '6'
+      at:
+      - 1021
+      - 250
+      r: 20
+    - badge: '7'
+      at:
+      - 1077
+      - 250
+      r: 20
+    - badge: '8'
+      at:
+      - 1137
+      - 250
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 410
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 639
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 732
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 1250
+      r: 20
+- id: gm-38
+  file: images/gm-38-materials-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_materials'], ['BIM_PT_material_classifications', 'BIM_PT_material_psets', 'BIM_PT_materials', 'BIM_PT_tab_materials'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_materials")
+    C.op("expand_material_category", category="Uncategorised", expand_all=True)
+    mp = tool.Material.get_material_props()
+    mp.active_material_index = next(i for i, x in enumerate(mp.materials) if not x.is_category and x.name == "Render")
+    m = next(x for x in tool.Ifc.get().by_type("IfcMaterial") if x.Name == "Render")
+    C.op("enable_editing_material", material=m.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_materials'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_material")
+    C.op("disable_editing_materials")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 495
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 495
+      r: 20
+- id: gm-39
+  file: images/gm-39-styles.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_styles'], ['BIM_PT_styles', 'BIM_PT_tab_styles'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_styles'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 718
+      - 91
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 135
+      r: 20
+- id: gm-40
+  file: images/gm-40-styles-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_styles'], ['BIM_PT_styles', 'BIM_PT_tab_styles'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_styles", style_type="IfcSurfaceStyle")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_styles'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_styles")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1200
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 789
+      - 250
+      r: 20
+    - badge: '3'
+      at:
+      - 847
+      - 250
+      r: 20
+    - badge: '4'
+      at:
+      - 906
+      - 250
+      r: 20
+    - badge: '5'
+      at:
+      - 962
+      - 250
+      r: 20
+    - badge: '6'
+      at:
+      - 1021
+      - 250
+      r: 20
+    - badge: '7'
+      at:
+      - 1077
+      - 250
+      r: 20
+    - badge: '8'
+      at:
+      - 1137
+      - 250
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 410
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 639
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 725
+      r: 20
+    - badge: '12'
+      at:
+      - 1200
+      - 888
+      r: 20
+    - badge: '13'
+      at:
+      - 20
+      - 1076
+      r: 20
+- id: gm-41
+  file: images/gm-41-styles-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_styles'], ['BIM_PT_styles', 'BIM_PT_tab_styles'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_styles", style_type="IfcSurfaceStyle")
+    C.op("enable_editing_style", style=next(x for x in tool.Ifc.get().by_type("IfcSurfaceStyle") if x.Name == "Concrete").id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_styles'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_style")
+    C.op("disable_editing_styles")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 1177
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 1250
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 1321
+      r: 20
+- id: gm-42
+  file: images/gm-42-profiles.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_profiles'], ['BIM_PT_profiles', 'BIM_PT_tab_profiles'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_profiles'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 135
+      r: 20
+- id: gm-43
+  file: images/gm-43-profiles-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_profiles'], ['BIM_PT_profiles', 'BIM_PT_tab_profiles'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_profiles")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_profiles'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_profile_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 270
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 468
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 540
+      r: 20
+    - badge: '4'
+      at:
+      - 711
+      - 496
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 540
+      r: 20
+    - badge: '6'
+      at:
+      - 990
+      - 655
+      r: 20
+    - badge: '7'
+      at:
+      - 1077
+      - 655
+      r: 20
+    - badge: '8'
+      at:
+      - 1137
+      - 655
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 800
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 1043
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 1116
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 1207
+      r: 20
+- id: gm-44
+  file: images/gm-44-profiles-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_profiles'], ['BIM_PT_profile_psets', 'BIM_PT_profiles', 'BIM_PT_tab_profiles'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_profiles")
+    pp = tool.Profile.get_profile_props()
+    pp.active_profile_index = next(i for i, x in enumerate(pp.profiles) if x.name == "RC 300x500")
+    C.op("enable_editing_profile", profile=next(p for p in tool.Ifc.get().by_type("IfcProfileDef") if p.ProfileName == "RC 300x500").id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_profiles'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_profile")
+    C.op("disable_profile_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1200
+      - 613
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 1188
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 1260
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 1368
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 1495
+      r: 20
+- id: gm-45
+  file: images/gm-45-styles-shading.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("GEOMETRY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_styles'], ['BIM_PT_styles', 'BIM_PT_tab_styles'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_styles", style_type="IfcSurfaceStyle")
+    s = next(x for x in tool.Ifc.get().by_type("IfcSurfaceStyle") if x.Name == "Concrete")
+    C.op("enable_editing_surface_style", style=s.id(), ifc_class="IfcSurfaceStyleShading")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_styles'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_style")
+    C.op("disable_editing_styles")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 1177
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 1250
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 1321
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 1321
+      r: 20
+---
+
 <div class="tested-on" markdown>
 **Tested on** Bonsai 0.9.0post1 · Blender 5.2 · checked against the `bonsai-0.9.0post1` source, 2026-12-09.
 Using a newer release? Panels move between versions; see [This edition](../about/edition.md).
@@ -323,7 +2428,7 @@ For an arrayed element, the panel shows the original (with **Regenerate Array**,
 
 --8<-- "reference/geometry-and-materials.md:geometry-and-materials-parametric-geometry-stair-about"
 
-For stair flights. [Chapter 16](../part-3-building-elements/16-stairs-and-railings.md) builds one.
+For stair flights. [Chapter 19](../part-3-building-elements/19-stairs-and-railings.md) builds one.
 
 ![Screenshot gm-17 · A concrete stair flight's parameters](images/gm-17-stair.png){ width="610" }
 
@@ -399,7 +2504,7 @@ With Sverchok installed, the panel offers **Create New Sverchok Graph** for the 
 
 --8<-- "reference/geometry-and-materials.md:geometry-and-materials-parametric-geometry-window-about"
 
-For windows and window types. [Chapter 15](../part-3-building-elements/15-openings-doors-windows.md) builds them.
+For windows and window types. [Chapter 18](../part-3-building-elements/18-openings-doors-windows.md) builds them.
 
 ![Screenshot gm-22 · A window's parameters](images/gm-22-window.png){ width="610" }
 
@@ -497,7 +2602,7 @@ A wall-mounted handrail has other fields: **Railing Diameter**; **Clear Width** 
 
 --8<-- "reference/geometry-and-materials.md:geometry-and-materials-parametric-geometry-roof-about"
 
-For roofs and roof types. A roof is generated from a footprint path, with every edge sloping. [Chapter 13](../part-3-building-elements/13-slabs-and-roofs.md) builds one.
+For roofs and roof types. A roof is generated from a footprint path, with every edge sloping. [Chapter 16](../part-3-building-elements/16-roofs.md) builds one.
 
 ![Screenshot gm-28 · A roof's parameters](images/gm-28-roof.png){ width="610" }
 
@@ -514,7 +2619,7 @@ For roofs and roof types. A roof is generated from a footprint path, with every 
 | # | Control | What it does |
 | --- | --- | --- |
 | 1 | **Finish Editing** (tick), Cancel (X) | Keep or discard the changes |
-| 2 | **Roof Type** | `HIP/GABLE ROOF`, the only type so far. Every edge of the footprint slopes, making hips; [Chapter 13](../part-3-building-elements/13-slabs-and-roofs.md#gables) shows how to turn an edge into a gable |
+| 2 | **Roof Type** | `HIP/GABLE ROOF`, the only type so far. Every edge of the footprint slopes, making hips; [Chapter 16](../part-3-building-elements/16-roofs.md#gables) shows how to turn an edge into a gable |
 | 3 | **Roof Generation Method** | **ANGLE**: the slope is set and the height follows. **HEIGHT**: the height is set (a **Height** field replaces the angle) and the slope follows |
 | 4 | **Roof Thickness**, **Rafter Edge Angle** | The roof's thickness, and the angle of its edges at the eaves (90° cuts them vertical) |
 | 5 | **Slope Angle**, **Slope %** | The slope, in degrees or as a percentage; change either |

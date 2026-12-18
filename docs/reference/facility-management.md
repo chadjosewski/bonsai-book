@@ -1,3 +1,756 @@
+---
+shots:
+- id: fm-01
+  file: images/fm-01-facility-management-tab.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.tab("FM")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_handover', 'BIM_PT_tab_operations'], ['BIM_PT_brickschema', 'BIM_PT_tab_handover', 'BIM_PT_tab_operations'], [])
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.pscroll(-3000)
+- id: fm-02
+  file: images/fm-02-facility-management.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("FM")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_handover'], ['BIM_PT_fm', 'BIM_PT_tab_handover'], [])
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    fm = tool.Blender.get_fm_props()
+    fm.should_load_from_memory = False
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_fm'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 470
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 260
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 1120
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 315
+      - 352
+      r: 20
+    - badge: '5'
+      at:
+      - 315
+      - 424
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 496
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 568
+      r: 20
+    - badge: '8'
+      at:
+      - 1200
+      - 568
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 640
+      r: 20
+- id: fm-03
+  file: images/fm-03-facility-management-memory.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("FM")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_handover'], ['BIM_PT_fm', 'BIM_PT_tab_handover'], [])
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    fm = tool.Blender.get_fm_props()
+    fm.should_load_from_memory = True
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_fm'])
+    C.pscroll(-3000)
+  teardown: |
+    fm = tool.Blender.get_fm_props()
+    fm.should_load_from_memory = False
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 455
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 424
+      r: 20
+- id: fm-04
+  file: images/fm-04-brickschema.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("FM")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_operations'], ['BIM_PT_brickschema', 'BIM_PT_brickschema_create_entity', 'BIM_PT_brickschema_namespaces', 'BIM_PT_brickschema_project_info', 'BIM_PT_brickschema_viewport', 'BIM_PT_ifc_brickschema_references', 'BIM_PT_tab_operations'], [])
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_brickschema'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 610
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 458
+      r: 20
+- id: fm-05
+  file: images/fm-05-project-info.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("FM")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_operations'], ['BIM_PT_brickschema', 'BIM_PT_brickschema_project_info', 'BIM_PT_tab_operations'], [])
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+    C.op("new_brick_file")
+    bp = tool.Brick.get_brick_props()
+    bp.namespace = "https://example.org/digitaltwin#"
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_brickschema_project_info'])
+    C.pscroll(-3000)
+  teardown: |
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '4'
+      at:
+      - 600
+      - 424
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 424
+      r: 20
+- id: fm-06
+  file: images/fm-06-namespaces.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("FM")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_operations'], ['BIM_PT_brickschema', 'BIM_PT_brickschema_namespaces', 'BIM_PT_tab_operations'], [])
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+    C.op("new_brick_file")
+    bp = tool.Brick.get_brick_props()
+    bp.namespace = "https://example.org/digitaltwin#"
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_brickschema_namespaces'])
+    C.pscroll(-3000)
+  teardown: |
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 496
+      r: 20
+    - badge: '3'
+      at:
+      - 600
+      - 496
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 496
+      r: 20
+- id: fm-07
+  file: images/fm-07-create-entity.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("FM")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_operations'], ['BIM_PT_brickschema', 'BIM_PT_brickschema_create_entity', 'BIM_PT_tab_operations'], [])
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+    C.op("new_brick_file")
+    bp = tool.Brick.get_brick_props()
+    bp.namespace = "https://example.org/digitaltwin#"
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_brickschema_create_entity'])
+    C.pscroll(-3000)
+  teardown: |
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 496
+      r: 20
+- id: fm-08
+  file: images/fm-08-create-entity-element.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("FM")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_operations'], ['BIM_PT_brickschema', 'BIM_PT_brickschema_create_entity', 'BIM_PT_tab_operations'], [])
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+    C.op("new_brick_file")
+    bp = tool.Brick.get_brick_props()
+    bp.namespace = "https://example.org/digitaltwin#"
+    o = tool.Ifc.get_object(tool.Ifc.get().by_type("IfcSpace")[0])
+    o.hide_viewport = False
+    o.hide_set(False)
+    C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_brickschema_create_entity'])
+    C.pscroll(-3000)
+  teardown: |
+    tool.Ifc.get_object(tool.Ifc.get().by_type("IfcSpace")[0]).hide_viewport = True
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 424
+      r: 20
+- id: fm-09
+  file: images/fm-09-viewport.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("FM")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_operations'], ['BIM_PT_brickschema', 'BIM_PT_brickschema_viewport', 'BIM_PT_tab_operations'], [])
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+    C.op("new_brick_file")
+    bp = tool.Brick.get_brick_props()
+    bp.namespace = "https://example.org/digitaltwin#"
+    C.op("convert_ifc_to_brick")
+    bp.brick_list_root = "Location"
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_brickschema_viewport'])
+    C.pscroll(-3000)
+  teardown: |
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1022
+      - 240
+      r: 20
+    - badge: '2'
+      at:
+      - 1080
+      - 240
+      r: 20
+    - badge: '3'
+      at:
+      - 1137
+      - 240
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '6'
+      at:
+      - 1020
+      - 726
+      r: 20
+    - badge: '7'
+      at:
+      - 1078
+      - 726
+      r: 20
+    - badge: '8'
+      at:
+      - 1137
+      - 726
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 840
+      r: 20
+    - badge: '10'
+      at:
+      - 1200
+      - 984
+      r: 20
+- id: fm-10
+  file: images/fm-10-viewport-item.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("FM")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_operations'], ['BIM_PT_brickschema', 'BIM_PT_brickschema_viewport', 'BIM_PT_tab_operations'], [])
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+    C.op("new_brick_file")
+    bp = tool.Brick.get_brick_props()
+    bp.namespace = "https://example.org/digitaltwin#"
+    C.op("convert_ifc_to_brick")
+    bp.brick_list_root = "Location"
+    bp.brick_create_relations_toggled = True
+    bp.brick_edit_relations_toggled = True
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_brickschema_viewport'])
+    C.pscroll(-3000)
+  teardown: |
+    bp = tool.Brick.get_brick_props()
+    bp.brick_create_relations_toggled = False
+    bp.brick_edit_relations_toggled = False
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 840
+      r: 20
+    - badge: '2'
+      at:
+      - 600
+      - 840
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 840
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 912
+      r: 20
+- id: fm-11
+  file: images/fm-11-viewport-split.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("FM")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_operations'], ['BIM_PT_brickschema', 'BIM_PT_brickschema_viewport', 'BIM_PT_tab_operations'], [])
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+    C.op("new_brick_file")
+    bp = tool.Brick.get_brick_props()
+    bp.namespace = "https://example.org/digitaltwin#"
+    C.op("convert_ifc_to_brick")
+    bp.brick_list_root = "Location"
+    bp.set_list_root_toggled = True
+    bp.split_screen_toggled = True
+    bp.brick_create_relations_toggled = True
+    bp.split_screen_brick_list_root = "System"
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_brickschema_viewport'])
+    C.pscroll(-3000)
+  teardown: |
+    bp = tool.Brick.get_brick_props()
+    bp.set_list_root_toggled = False
+    bp.split_screen_toggled = False
+    bp.brick_create_relations_toggled = False
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1022
+      - 240
+      r: 20
+    - badge: '2'
+      at:
+      - 1080
+      - 240
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 410
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 878
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 950
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 1368
+      r: 20
+- id: fm-12
+  file: images/fm-12-references-unsaved.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("FM")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_operations'], ['BIM_PT_brickschema', 'BIM_PT_ifc_brickschema_references', 'BIM_PT_tab_operations'], [])
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+    C.op("new_brick_file")
+    bp = tool.Brick.get_brick_props()
+    bp.namespace = "https://example.org/digitaltwin#"
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_ifc_brickschema_references'])
+    C.pscroll(-3000)
+  teardown: |
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 352
+      r: 20
+- id: fm-13
+  file: images/fm-13-project-info-saved.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("FM")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_operations'], ['BIM_PT_brickschema', 'BIM_PT_brickschema_project_info', 'BIM_PT_tab_operations'], [])
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+    C.op("new_brick_file")
+    bp = tool.Brick.get_brick_props()
+    bp.namespace = "https://example.org/digitaltwin#"
+    import os
+    C.op("serialize_brick", filepath=os.path.join(C._project_dir(), "kmu-brick.ttl"), should_save_as=True)
+    C.op("convert_brick_project")
+    lib = tool.Ifc.get().by_type("IfcLibraryInformation")[-1]
+    bp.libraries = str(lib.id())
+    C.op("convert_ifc_to_brick")
+    bp.brick_list_root = "Location"
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_brickschema_project_info'])
+    C.pscroll(-3000)
+  teardown: |
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+    for lib in [l for l in tool.Ifc.get().by_type("IfcLibraryInformation") if (l.Name or "").endswith(".ttl")]:
+        tool.Ifc.run("library.remove_library", library=lib)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 352
+      r: 20
+- id: fm-14
+  file: images/fm-14-references.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("FM")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_operations'], ['BIM_PT_brickschema', 'BIM_PT_ifc_brickschema_references', 'BIM_PT_tab_operations'], [])
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+    C.op("new_brick_file")
+    bp = tool.Brick.get_brick_props()
+    bp.namespace = "https://example.org/digitaltwin#"
+    import os
+    C.op("serialize_brick", filepath=os.path.join(C._project_dir(), "kmu-brick.ttl"), should_save_as=True)
+    C.op("convert_brick_project")
+    lib = tool.Ifc.get().by_type("IfcLibraryInformation")[-1]
+    bp.libraries = str(lib.id())
+    C.op("convert_ifc_to_brick")
+    bp.brick_list_root = "Location"
+    o = tool.Ifc.get_object(tool.Ifc.get().by_type("IfcSpace")[0])
+    o.hide_viewport = False
+    o.hide_set(False)
+    C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_ifc_brickschema_references'])
+    C.pscroll(-3000)
+  teardown: |
+    tool.Ifc.get_object(tool.Ifc.get().by_type("IfcSpace")[0]).hide_viewport = True
+    from bonsai.tool.brick import BrickStore
+    if BrickStore.graph is not None:
+        C.op("close_brick_project")
+    for lib in [l for l in tool.Ifc.get().by_type("IfcLibraryInformation") if (l.Name or "").endswith(".ttl")]:
+        tool.Ifc.run("library.remove_library", library=lib)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 620
+      - 352
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '6'
+      at:
+      - 1077
+      - 380
+      r: 20
+    - badge: '7'
+      at:
+      - 1137
+      - 380
+      r: 20
+---
+
 <div class="tested-on" markdown>
 **Tested on** Bonsai 0.9.0post1 · Blender 5.2 · checked against the `bonsai-0.9.0post1` source, 2026-12-10.
 Using a newer release? Panels move between versions; see [This edition](../about/edition.md).
@@ -11,7 +764,7 @@ To open the tab, click its icon (a stack of boxes, eighth in the row) at the top
 
 ![Screenshot fm-01 · The tab, with no Brick project open](images/fm-01-facility-management-tab.png){ width="610" }
 
-The tab has two groups. **Handover** has one panel, for the spreadsheets. **Operations** has the **Brickschema Project** panel, with five panels inside it. [Chapter 36](../part-6-analysis/36-facility-management/index.md) prepares the KMU building's data and exports COBie with the first panel.
+The tab has two groups. **Handover** has one panel, for the spreadsheets. **Operations** has the **Brickschema Project** panel, with five panels inside it. [Chapter 39](../part-6-model-to-site/39-facility-management/index.md) prepares the KMU building's data and exports COBie with the first panel.
 
 ## Handover
 

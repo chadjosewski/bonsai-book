@@ -1,0 +1,5533 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A comprehensive, versioned, openly licensed book on native IFC authoring with Bonsai for Blender.">
+      
+      
+        <meta name="author" content="Chad Josewski">
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../2-bonsai-web/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>2.1 Bonsai Viewer - Bonsai BIM: The Living Book</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+  
+      
+
+    
+  
+    <script>
+      (function () {
+        var key = "bonsai-book-analytics-off", store = null;
+        try { store = window.localStorage; } catch (e) {}
+        var choice = new URLSearchParams(window.location.search).get("analytics");
+        if (store) {
+          try {
+            if (choice === "off") store.setItem(key, "1");
+            if (choice === "on") store.removeItem(key);
+          } catch (e) {}
+        }
+        var off = choice === "off";
+        if (!off && store) {
+          try { off = store.getItem(key) === "1"; } catch (e) {}
+        }
+        if (off) return;
+        var s = document.createElement("script");
+        s.defer = true;
+        s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        s.setAttribute("data-cf-beacon", '{"token": "5f2ca1381ed5420c970b0c54998bc32a"}');
+        document.head.appendChild(s);
+      })();
+    </script>
+  
+
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#21-bonsai-viewer" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  This is the first edition, kept as it was published. The second edition, <em>Bonsai for Blender: In Practice</em>, is at <a href="/">the book's home</a>.
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Bonsai BIM: The Living Book" class="md-header__button md-logo" aria-label="Bonsai BIM: The Living Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Bonsai BIM: The Living Book
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.1 Bonsai Viewer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/cjosewski/bonsai-book" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cjosewski/bonsai-book
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../contents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  1 · Foundations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../part-2-project-setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  2 · Setup
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../part-3-building-elements/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  3 · Elements
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../part-4-data/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  4 · Data
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../part-5-documentation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  5 · Drawings
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../part-6-analysis/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  6 · Analysis
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../part-7-coordination/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  7 · Coordination
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../part-8-extending/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  8 · Extending
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../appendices/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Appendices
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Bonsai BIM: The Living Book" class="md-nav__button md-logo" aria-label="Bonsai BIM: The Living Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Bonsai BIM: The Living Book
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/cjosewski/bonsai-book" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cjosewski/bonsai-book
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/how-to-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to read this book
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/edition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    This edition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sources and acknowledgements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1 · Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-bim-and-ifc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. BIM and IFC: what Bonsai works with
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Installing and maintaining Bonsai
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Bonsai Viewer
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Bonsai Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#three-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three applications
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-a-separate-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why a separate viewer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The window
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The window">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-ribbon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The ribbon
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#projects-and-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Projects and models
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Projects and models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#start-a-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start a project
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-add-model-dialog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Add Model dialog
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#save-and-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save and open
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-models-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Models panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#model-settings-units-origin-and-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model Settings: units, origin and position
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#find-your-way-around" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Find your way around
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Find your way around">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#navigate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Navigate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fly
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#select" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Select
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hide-and-isolate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hide and isolate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-spatial-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Spatial panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-properties-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Properties panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cut-and-measure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cut and measure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cut and measure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#section-planes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section planes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#distance-angle-and-area" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distance, angle and area
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#surface-area" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Surface area
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Volume
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#large-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Large models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cloud-connectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud connectors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-viewer-in-coordination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Viewer in coordination
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2-bonsai-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Bonsai Web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The Bonsai interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-interface/1-snapping-and-viewport-aids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Snapping and viewport aids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-blender-for-cad-users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Blender essentials for CAD users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-exploring-a-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Exploring an IFC model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-exploring-a-model/1-clip-boxes-and-section-cutaways/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.1 Clip boxes and section cutaways
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-first-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Your first native IFC project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../part-2-project-setup/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · Setup
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2 · Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-2-project-setup/07-schemas-units-templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Schemas, units and templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-2-project-setup/07-schemas-units-templates/1-project-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7.1 Project metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-2-project-setup/08-spatial-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. The spatial structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-2-project-setup/08-spatial-structure/1-assemblies-and-nesting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.1 Assemblies and nesting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-2-project-setup/09-grids-and-levels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Grids and levels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-2-project-setup/10-georeferencing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Georeferencing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-2-project-setup/11-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Libraries and reusable types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../part-3-building-elements/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · Elements
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3 · Elements
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-building-elements/12-walls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Walls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-building-elements/12-walls/1-wall-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12.1 Wall connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-building-elements/13-slabs-and-roofs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Slabs and roofs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-building-elements/14-columns-and-beams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Columns and beams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-building-elements/15-openings-doors-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Openings, doors and windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-building-elements/16-stairs-and-railings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Stairs, ramps and railings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-building-elements/17-coverings-and-finishes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Coverings and finishes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-building-elements/18-spaces-and-zones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Spaces and zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-building-elements/18-spaces-and-zones/1-space-boundaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18.1 Space boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-building-elements/19-custom-elements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Custom and freeform elements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-building-elements/19-custom-elements/1-arrays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19.1 Arrays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-building-elements/19-custom-elements/2-booleans-and-representation-items/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19.2 Booleans and representation items
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../part-4-data/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Data
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4 · Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-4-data/20-types-and-occurrences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Types and occurrences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-4-data/21-materials-layers-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Materials, layers and profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-4-data/22-property-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Property sets and templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-4-data/22-property-sets/1-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22.1 Groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-4-data/23-classification-and-bsdd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Classification and the bSDD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-4-data/24-bulk-editing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Editing data in bulk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-4-data/25-ids-validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Validating with IDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../part-5-documentation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · Drawings
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    5 · Drawings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-5-documentation/26-drawings-and-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Drawings and views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-5-documentation/26-drawings-and-views/1-presentation-layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.1 Presentation layers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-5-documentation/27-annotation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Annotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-5-documentation/28-drawing-styles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Drawing styles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-5-documentation/29-sheets-and-titleblocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. Sheets and title blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-5-documentation/30-schedules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Schedules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../part-6-analysis/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 · Analysis
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    6 · Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-6-analysis/31-quantity-takeoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Quantity take-off
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-6-analysis/32-cost-schedules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Cost schedules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-6-analysis/33-work-schedules-4d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Work schedules and 4D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-6-analysis/33-work-schedules-4d/1-resources-and-crews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33.1 Resources and crews
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-6-analysis/34-structural-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Structural analysis models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-6-analysis/35-services-and-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Services and systems (MEP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-6-analysis/35-services-and-systems/1-solar-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35.1 Solar access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-6-analysis/36-facility-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Facility management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-6-analysis/36-facility-management/1-brick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36.1 Brick
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../part-7-coordination/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 · Coordination
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    7 · Coordination
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-7-coordination/37-federation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. Federating models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-7-coordination/38-merging-and-patching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. Merging and patching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-7-coordination/39-clash-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Clash detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-7-coordination/39-clash-detection/1-smart-clash-grouping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39.1 Smart clash grouping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-7-coordination/40-bcf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. BCF issue management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-7-coordination/41-interoperability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    41. Interoperability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-7-coordination/41-interoperability/1-cityjson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    41.1 CityJSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-7-coordination/42-large-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    42. Working with large models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../part-8-extending/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8 · Extending
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    8 · Extending
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-8-extending/43-ifcopenshell-python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    43. IfcOpenShell in Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-8-extending/44-ifcpatch-recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    44. IfcPatch recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-8-extending/45-git-and-revisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    45. Git and revision tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-8-extending/46-visualization-in-cycles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    46. Visualisation in Cycles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-8-extending/46-visualization-in-cycles/1-radiance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    46.1 Radiance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/project-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/object-information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/geometry-and-materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry and materials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/drawings-and-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawings and documents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/services-and-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services and systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/structural-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structural analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/costing-and-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Costing and scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/facility-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Facility management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/quality-and-coordination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality and coordination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/toolbar-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Toolbar tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/viewport-panels-and-menus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewport panels and menus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/operator-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operator index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../appendices/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../appendices/hotkeys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hotkeys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../appendices/bonsai-safe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bonsai Safe: a Blender layout for IFC work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../appendices/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../appendices/upstream-errata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upstream errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../appendices/further-resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Further resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#three-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three applications
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-a-separate-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why a separate viewer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The window
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The window">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-ribbon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The ribbon
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#projects-and-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Projects and models
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Projects and models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#start-a-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start a project
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-add-model-dialog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Add Model dialog
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#save-and-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save and open
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-models-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Models panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#model-settings-units-origin-and-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model Settings: units, origin and position
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#find-your-way-around" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Find your way around
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Find your way around">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#navigate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Navigate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fly
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#select" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Select
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hide-and-isolate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hide and isolate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-spatial-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Spatial panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-properties-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Properties panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cut-and-measure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cut and measure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cut and measure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#section-planes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section planes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#distance-angle-and-area" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distance, angle and area
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#surface-area" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Surface area
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Volume
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#large-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Large models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cloud-connectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud connectors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-viewer-in-coordination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Viewer in coordination
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/cjosewski/bonsai-book/edit/main/docs/part-1-foundations/02-installation/1-bonsai-viewer.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="21-bonsai-viewer">2.1 Bonsai Viewer<a class="headerlink" href="#21-bonsai-viewer" title="Permanent link">&para;</a></h1>
+<div class="tested-on">
+<p><strong>Tested on</strong> Bonsai Viewer 0.9.0post1 · Windows, macOS and Linux · checked against the <code>bonsaiviewer-0.9.0post1</code> source, 2026-12-09.
+Using a newer release? The Viewer is moving fast; see <a href="../../../about/edition/">This edition</a>.</p>
+</div>
+<p>Bonsai is three applications, not one. This chapter introduces all three and then covers the one most people meet second: <strong>Bonsai Viewer</strong>, a desktop program for opening, combining and reviewing IFC models without Blender. By the end you'll be able to install it, open several models as one project, find your way around them, and measure, section and inspect what you see.</p>
+<h2 id="three-applications">Three applications<a class="headerlink" href="#three-applications" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>What it is</th>
+<th>Runs on</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bonsai Studio</strong></td>
+<td>The Blender add-on this book is mostly about. Native IFC authoring</td>
+<td>Blender, on Windows, macOS and Linux</td>
+<td>Model, document, schedule and hand over</td>
+</tr>
+<tr>
+<td><strong>Bonsai Viewer</strong></td>
+<td>A standalone desktop viewer, built for large, federated models</td>
+<td>Windows, macOS and Linux, no Blender needed</td>
+<td>Open, combine and review models from everyone on a project</td>
+</tr>
+<tr>
+<td><strong>Bonsai Web</strong></td>
+<td>A viewer in the browser (<a href="../2-bonsai-web/">Chapter 2.2</a>)</td>
+<td>Desktop, tablet and phone browsers</td>
+<td>Look at a model and share it with a link. Not released yet</td>
+</tr>
+</tbody>
+</table>
+<p>All three are made by the IfcOpenShell project, are free and open source, and read the same IFC files with the same IfcOpenShell engine. The Viewer and Web share a viewport too, so a model looks and navigates the same in both.</p>
+<p>When the book says "Bonsai" on its own, it means <strong>Studio</strong>, because that's what most chapters are about. The website (<a href="https://bonsaibim.org">bonsaibim.org</a>) and the documentation (<a href="https://docs.bonsaibim.org">docs.bonsaibim.org</a>) now have a section for each application.</p>
+<h2 id="why-a-separate-viewer">Why a separate viewer<a class="headerlink" href="#why-a-separate-viewer" title="Permanent link">&para;</a></h2>
+<p>Studio is an authoring tool. To show you a model it turns every element into a Blender object, which is what lets you edit it, and that costs memory and time. On a typical project that's fine for your own model. It's not fine for opening the architect's, the structural engineer's and three services consultants' models together, every week, just to look at them.</p>
+<p>Coordination is mostly looking. A coordinator opens everyone's latest models, checks that they line up, walks through the problem areas, measures a gap, reads a property and raises an issue. Most of the people who do this never author anything in Bonsai, and plenty of them don't use Blender at all. The Viewer is for them, and for you on the days you're coordinating rather than modelling:</p>
+<ul>
+<li><strong>It opens models fast.</strong> The first time it opens an IFC file it writes a compact cache beside it (a <code>.ifcview</code> file). Every later open reads the cache instead, and geometry streams in as you look around.</li>
+<li><strong>It handles size.</strong> It draws from the GPU in chunks, keeps the visible parts loaded and streams the rest, and simplifies elements that are small on screen. Models too big for Studio are the point.</li>
+<li><strong>It federates.</strong> One Viewer project holds any number of models, grouped, positioned by their georeferencing, and saved as a small project file you can hand to someone else.</li>
+<li><strong>It's read-only.</strong> It never changes an IFC file. You can't break a consultant's model by looking at it.</li>
+</ul>
+<p>Use Studio to change a model and the Viewer to review the set. <a href="../../../part-7-coordination/37-federation/">Chapter 37</a> links models inside Studio, which you still need when you're modelling against someone else's work. The Viewer is where you look at the whole project.</p>
+<div class="admonition note">
+<p class="admonition-title">What 0.9.0post1 does, and what's coming</p>
+<p>The Viewer's own website lists saved views, search and filtering, colour coding by property, bulk editing in a spreadsheet, IDS auditing, clash detection and BCF issues. In 0.9.0post1 the panels for these exist but only say <em>Coming soon</em>: <strong>Layers</strong>, <strong>Views</strong>, <strong>Search</strong>, <strong>Sheets</strong>, <strong>Audit</strong>, <strong>Clash</strong> and <strong>Issues</strong>. What works today is everything in this chapter: projects, federation, cloud connectors, navigation, selection, visibility, sections, measuring and the property panels. Until the rest arrives, run IDS checks (<a href="../../../part-4-data/25-ids-validation/">Chapter 25</a>), clash detection (<a href="../../../part-7-coordination/39-clash-detection/">Chapter 39</a>) and BCF (<a href="../../../part-7-coordination/40-bcf/">Chapter 40</a>) in Studio. This chapter is updated as each panel ships.</p>
+</div>
+<h2 id="install-it">Install it<a class="headerlink" href="#install-it" title="Permanent link">&para;</a></h2>
+<p>The Viewer is a zip file, not an installer. Each release is on the IfcOpenShell releases page on GitHub under a tag named <code>bonsaiviewer-</code> and the version, and the <a href="https://docs.bonsaibim.org/viewer/installation.html">installation page</a> links the current one.</p>
+<ol>
+<li>
+<p>Download the zip for your computer:</p>
+<table>
+<thead>
+<tr>
+<th>Computer</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows, Intel or AMD</td>
+<td><code>bonsaiviewer-0.9.0post1-win64.zip</code></td>
+</tr>
+<tr>
+<td>Windows on Arm</td>
+<td><code>bonsaiviewer-0.9.0post1-win-arm64.zip</code></td>
+</tr>
+<tr>
+<td>Mac with Apple silicon</td>
+<td><code>bonsaiviewer-0.9.0post1-macosm164.zip</code></td>
+</tr>
+<tr>
+<td>Linux, Intel or AMD</td>
+<td><code>bonsaiviewer-0.9.0post1-linux64.zip</code></td>
+</tr>
+<tr>
+<td>Linux on Arm</td>
+<td><code>bonsaiviewer-0.9.0post1-linuxarm64.zip</code></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Extract the zip to any folder you like. Your own programs folder is fine; you don't need administrator rights.</p>
+</li>
+<li>Start <strong>BonsaiViewer.exe</strong> (Windows), <strong>BonsaiViewer.app</strong> (macOS) or <strong>BonsaiViewer</strong> (Linux) from that folder.</li>
+</ol>
+<p>To update, extract the new zip and use that folder instead. To remove the Viewer, delete the folder. Your projects and IFC files are elsewhere and aren't touched.</p>
+<p>The Viewer draws with your graphics card (through WebGPU's native library, <code>wgpu</code>: Direct3D 12 or Vulkan on Windows, Metal on macOS, Vulkan on Linux). A recent graphics driver matters more than a fast processor. If the window opens but the viewport stays black, update the driver first.</p>
+<div class="admonition tip">
+<p class="admonition-title">Daily builds</p>
+<p>Like Studio, the Viewer has unstable daily builds with their own documentation at <a href="https://docs.bonsaibim.org/viewer-unstable/">docs.bonsaibim.org/viewer-unstable</a>. Use them only to try a fix you're waiting for.</p>
+</div>
+<h2 id="the-window">The window<a class="headerlink" href="#the-window" title="Permanent link">&para;</a></h2>
+<p><img alt="Screenshot 2.1-01 · Bonsai Viewer with the reference building and the MEP model loaded and one wall selected: ribbon, Models and Spatial panels, Properties and status bar" src="../../images/02-1-01-bonsai-viewer-window.png" /></p>
+<p>The window has four parts:</p>
+<ul>
+<li><strong>The ribbon</strong> across the top, with four tabs: <strong>Home</strong>, <strong>Navigate</strong>, <strong>Inspect</strong> and <strong>Panels</strong>. Each tab is a row of buttons in labelled groups.</li>
+<li><strong>The viewport</strong> in the middle.</li>
+<li><strong>Panels</strong> docked at the sides. <strong>Models</strong> and <strong>Spatial</strong> start on the left, <strong>Properties</strong> on the right. Drag a panel's title bar to move it, float it or stack it with others as a tab. Close a panel with the button on its title bar; the <strong>Panels</strong> tab of the ribbon brings it back.</li>
+<li><strong>The status bar</strong> at the bottom: what the Viewer is doing on the left, what's selected next to it, and a progress bar while models load.</li>
+</ul>
+<p>The title bar shows the project's file name, with an asterisk when there are unsaved changes.</p>
+<h3 id="the-ribbon">The ribbon<a class="headerlink" href="#the-ribbon" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Group</th>
+<th>Buttons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Home</strong></td>
+<td>PROJECT</td>
+<td><strong>New Project</strong>, <strong>Open Project</strong>, <strong>Open Cloud</strong>, <strong>Open Recent</strong>, <strong>Save Project</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>MODELS</td>
+<td><strong>Add Model</strong>, <strong>Sync From Cloud</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>SETTINGS</td>
+<td><strong>Settings</strong></td>
+</tr>
+<tr>
+<td><strong>Navigate</strong></td>
+<td>CAMERA</td>
+<td><strong>Set Home</strong>, <strong>Go Home</strong>, <strong>View All</strong>, <strong>View Selected</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>ORIENTATION</td>
+<td><strong>Plan</strong>, <strong>Front</strong>, <strong>Side</strong>, <strong>Align Object</strong>, <strong>Perspective</strong> / <strong>Ortho</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>MODE</td>
+<td><strong>Fly</strong>, <strong>Section</strong></td>
+</tr>
+<tr>
+<td><strong>Inspect</strong></td>
+<td>SELECTION</td>
+<td><strong>Hide</strong>, <strong>Isolate</strong>, <strong>Show All</strong>, <strong>Invert</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>MEASURE</td>
+<td><strong>Distance</strong>, <strong>Area</strong>, <strong>Volume</strong></td>
+</tr>
+<tr>
+<td><strong>Panels</strong></td>
+<td>DATA</td>
+<td><strong>Models</strong>, <strong>Spatial</strong>, <strong>Layers</strong>, <strong>Properties</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>QUERY</td>
+<td><strong>Views</strong>, <strong>Search</strong>, <strong>Sheets</strong>, <strong>Audit</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>COLLABORATE</td>
+<td><strong>Clash</strong>, <strong>Issues</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Align Object</strong> isn't working yet in 0.9.0post1; it only shows a <em>coming soon</em> message. On the <strong>Panels</strong> tab each button shows or hides a panel; as the note above says, Layers and everything under QUERY and COLLABORATE are placeholders in this release.</p>
+<h2 id="projects-and-models">Projects and models<a class="headerlink" href="#projects-and-models" title="Permanent link">&para;</a></h2>
+<p>A Viewer <strong>project</strong> is a list of models and how to show them. It's saved as an <strong>IFC Federation</strong> file, <code>.ifcfed</code>: a small text file that records each model's location, the groups you've sorted them into, which are visible, any position corrections, the federation's units and origin, and the home view. It doesn't contain the models, so it stays small and you can send it to a colleague who has the same files. Models in the project file's folder, or below it, are stored by relative path, so keep the project file at the top of the job folder and the whole folder can move or be copied.</p>
+<h3 id="start-a-project">Start a project<a class="headerlink" href="#start-a-project" title="Permanent link">&para;</a></h3>
+<ol>
+<li>On the <strong>Home</strong> tab, click <strong>New Project</strong>. If the current project has unsaved changes, the Viewer asks whether to save them first.</li>
+<li>Click <strong>Add Model</strong>.</li>
+<li>In the <em>Add Model</em> dialog, click <strong>Add IFC File</strong> and choose one or more <code>.ifc</code> files.</li>
+</ol>
+<p><img alt="Screenshot 2.1-02 · The Add Model dialog with its LOCAL, CLOUD and TOOLS groups" src="../../images/02-1-02-add-model-dialog.png" width="520" /></p>
+<p>The models load one after another, with progress in the status bar. The first time a file opens, the Viewer processes its geometry and writes <code>name.ifcview</code> beside <code>name.ifc</code>. The next time, the cache is read instead and the model appears in a fraction of the time. The folder has to be writable for that; on a read-only network share the Viewer still opens the model, just slowly every time.</p>
+<div class="admonition tip">
+<p class="admonition-title">Don't commit the caches</p>
+<p><code>.ifcview</code> files are rebuilt whenever they're missing, so leave them out of Git (<a href="../../../part-8-extending/45-git-and-revisions/">Chapter 45</a>) and out of anything you send. Add <code>*.ifcview</code> to the project's <code>.gitignore</code>.</p>
+</div>
+<h3 id="the-add-model-dialog">The Add Model dialog<a class="headerlink" href="#the-add-model-dialog" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Button</th>
+<th>Adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LOCAL</td>
+<td><strong>Add IFC File</strong></td>
+<td><code>.ifc</code> files, with their geometry and all their data</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Add IFC Database</strong></td>
+<td>IFC databases (<code>.rdb</code> folders, made with the tool below), which load with less memory and faster access to the data</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Add Geometry</strong></td>
+<td>A cache (<code>.ifcview</code>) or a geometry database (<code>.rdbview</code>) on its own. Fastest of all, but there's little or no data behind the shapes</td>
+</tr>
+<tr>
+<td>CLOUD</td>
+<td><strong>Add From Cloud</strong></td>
+<td>Models from a cloud platform, through a connector (see <a href="#cloud-connectors">Cloud connectors</a>)</td>
+</tr>
+<tr>
+<td>TOOLS</td>
+<td><strong>Convert IFC File to Database</strong></td>
+<td>Converts an <code>.ifc</code> to an <code>.rdb</code> database. Nothing is lost; it's smaller and quicker to open</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Export Geometry Database</strong></td>
+<td>Converts an <code>.ifc</code> to a read-only <code>.rdbview</code> file: the database and the cache zipped together. Smaller and faster again, but the shapes can no longer be edited parametrically if you take them back to an authoring tool. Meant for read-only coordination, especially through the cloud</td>
+</tr>
+</tbody>
+</table>
+<p>For everyday work, <strong>Add IFC File</strong> is all you need. The databases pay off on very large models that are opened often by many people: convert once, and everyone opens the faster file.</p>
+<h3 id="save-and-open">Save and open<a class="headerlink" href="#save-and-open" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Save Project</strong> opens a small dialog. <strong>Save Local</strong> saves to the project's current file (asking for a name the first time), <strong>Save As Local</strong> to a new file. <strong>Save To Cloud</strong> and <strong>Save As To Cloud</strong> do the same through a connector.</li>
+<li><strong>Open Project</strong> opens an <code>.ifcfed</code> file. If a model can't be found where the project expects it, the project opens anyway, keeps the entry and lists what's missing.</li>
+<li><strong>Open Recent</strong> lists projects you've opened or saved. A project that no longer exists is dropped from the list when you click it. <strong>Clear Recent Projects</strong> empties the list.</li>
+</ul>
+<h3 id="the-models-panel">The Models panel<a class="headerlink" href="#the-models-panel" title="Permanent link">&para;</a></h3>
+<p>The <strong>Models</strong> panel lists every model in the project, in groups you make yourself, such as one group per discipline or per building.</p>
+<ul>
+<li><strong>Click</strong> a model to make it the <strong>active model</strong>. The Spatial and Properties panels show the active model's data.</li>
+<li><strong>Click the eye</strong> to hide or show a model or a whole group.</li>
+<li>The column beside the eye shows how much graphics memory each model is using.</li>
+<li><strong>Drag</strong> models and groups to reorder or regroup them.</li>
+</ul>
+<p>Right-click for everything else:</p>
+<table>
+<thead>
+<tr>
+<th>Right-click on</th>
+<th>Commands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empty space</td>
+<td><strong>Add Group</strong></td>
+</tr>
+<tr>
+<td>A group</td>
+<td><strong>Toggle Visibility</strong>, <strong>New Subgroup</strong>, <strong>Rename Group</strong>, <strong>Move to Parent</strong>, <strong>Remove Group</strong></td>
+</tr>
+<tr>
+<td>A model</td>
+<td><strong>Toggle Visibility</strong>, <strong>View Selected Model</strong> (or <strong>Models</strong>), <strong>Rename</strong>, <strong>New Group</strong>, <strong>Move to Group</strong>, <strong>Save To Cloud</strong>, <strong>Save As To Cloud</strong>, <strong>Load Model</strong> / <strong>Unload Model</strong>, <strong>Remove Model</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Unload Model</strong> frees the model's graphics memory but keeps it in the project, and <strong>Load Model</strong> streams it back. <strong>Rename</strong> changes the name shown in the project, not the file.</p>
+<h3 id="model-settings-units-origin-and-position">Model Settings: units, origin and position<a class="headerlink" href="#model-settings-units-origin-and-position" title="Permanent link">&para;</a></h3>
+<p>The gear button in the Models panel's header opens <strong>Model Settings</strong>, with two tabs.</p>
+<p><strong>Federation</strong> sets how the whole project is shown:</p>
+<ul>
+<li><strong>Unit</strong>: the unit every measurement, origin and transformation in the project is read and shown in, from millimetres to miles.</li>
+<li><strong>Federated False Origin</strong>: a point (<strong>XYZ</strong>) and a <strong>Z rotation (°)</strong> that become the origin and north of the view. Georeferenced models are placed in map coordinates, hundreds of kilometres from zero, and graphics cards lose precision that far out. So when you add the first model to an empty project, the Viewer fills this in for you: a point of that model, in map coordinates, and the rotation of grid north. Change it to the project's agreed origin if you have one.</li>
+</ul>
+<p><strong>Model</strong> describes the model selected in the Models panel:</p>
+<ul>
+<li><strong>Selected Model Georeferencing</strong> shows what the file says about its own position: whether it's georeferenced, the coordinate operation (an <code>IfcMapConversion</code> in IFC4), the project and map units, the <strong>Easting</strong>, <strong>Northing</strong> and <strong>OrthogonalHeight</strong>, the direction of the X axis (<strong>XAxisAbscissa</strong>, <strong>XAxisOrdinate</strong>, and the same as a rotation in decimal degrees and in degrees, minutes and seconds) and the scale factors. It's read-only: the Viewer reports the file; it doesn't change it.</li>
+<li><strong>Model Transformations</strong> is a table with a row per model, for correcting a model that's in the wrong place without touching its file. Give a <strong>From Point</strong> in the model (in its <strong>Local</strong> or <strong>Global</strong> coordinates, chosen in <strong>From</strong>), the <strong>To Point</strong> it should land on, and optionally a <strong>Rotate</strong> angle about a <strong>Pivot Point</strong>. The correction is saved in the project.</li>
+</ul>
+<p>Georeferenced models line up on their own, because the Viewer places each one by its map conversion. That's why the KMU models share coordinates (<a href="../../../part-2-project-setup/10-georeferencing/">Chapter 10</a>). Use a transformation only to work around a model that's wrong, and tell its author: the fix belongs in their file.</p>
+<h2 id="find-your-way-around">Find your way around<a class="headerlink" href="#find-your-way-around" title="Permanent link">&para;</a></h2>
+<h3 id="navigate">Navigate<a class="headerlink" href="#navigate" title="Permanent link">&para;</a></h3>
+<p>The mouse works the way you choose in <strong>Settings › Interface › Navigation › Preset</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Orbit</th>
+<th>Pan</th>
+<th>Select</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blender</strong> (the default)</td>
+<td>Middle button</td>
+<td><span class="keys"><kbd class="key-shift">Shift</kbd></span> + middle button</td>
+<td>Left button</td>
+</tr>
+<tr>
+<td><strong>Rhino</strong></td>
+<td>Right button</td>
+<td><span class="keys"><kbd class="key-shift">Shift</kbd></span> + right button</td>
+<td>Left button</td>
+</tr>
+<tr>
+<td><strong>Revit</strong></td>
+<td><span class="keys"><kbd class="key-shift">Shift</kbd></span> + middle button</td>
+<td>Middle button</td>
+<td>Left button</td>
+</tr>
+<tr>
+<td><strong>Web</strong></td>
+<td>Left button</td>
+<td>Middle button</td>
+<td>Right button</td>
+</tr>
+</tbody>
+</table>
+<p>The scroll wheel zooms in all of them. Pick the one your hands already know.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+<th>Ribbon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="keys"><kbd class="key-f">F</kbd></span></td>
+<td>Frame the selection</td>
+<td>Navigate › <strong>View Selected</strong></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-home">Home</kbd></span></td>
+<td>Frame everything</td>
+<td>Navigate › <strong>View All</strong></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-p">P</kbd></span></td>
+<td>Switch between perspective and orthographic</td>
+<td>Navigate › <strong>Perspective</strong> / <strong>Ortho</strong></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-z">Z</kbd></span> / <span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-z">Z</kbd></span></td>
+<td>Look from the top / bottom</td>
+<td>Navigate › <strong>Plan</strong> is the top view</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-x">X</kbd></span> / <span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-x">X</kbd></span></td>
+<td>Look from the front / back</td>
+<td>Navigate › <strong>Front</strong></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-y">Y</kbd></span> / <span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-y">Y</kbd></span></td>
+<td>Look from the right / left</td>
+<td>Navigate › <strong>Side</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Set Home</strong> stores the current view in the project, and <strong>Go Home</strong> returns to it. Set one that shows the whole site from a familiar corner, save the project, and everyone who opens it starts from the same view.</p>
+<h3 id="fly">Fly<a class="headerlink" href="#fly" title="Permanent link">&para;</a></h3>
+<p>To walk through a building rather than orbit around it, press <span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-f">F</kbd></span> or click Navigate › <strong>Fly</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Moves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="keys"><kbd class="key-w">W</kbd></span> / <span class="keys"><kbd class="key-s">S</kbd></span></td>
+<td>Forward / back</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-a">A</kbd></span> / <span class="keys"><kbd class="key-d">D</kbd></span></td>
+<td>Left / right</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-e">E</kbd></span> / <span class="keys"><kbd class="key-q">Q</kbd></span></td>
+<td>Up / down</td>
+</tr>
+<tr>
+<td>Hold <span class="keys"><kbd class="key-shift">Shift</kbd></span></td>
+<td>Faster</td>
+</tr>
+<tr>
+<td>Scroll wheel</td>
+<td>Changes the flying speed: up for faster, down for slower</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-escape">Esc</kbd></span></td>
+<td>Leaves fly mode</td>
+</tr>
+</tbody>
+</table>
+<p>Move the mouse to look around; the pointer disappears until you leave fly mode.</p>
+<h3 id="select">Select<a class="headerlink" href="#select" title="Permanent link">&para;</a></h3>
+<p>Selection follows the same rules as most design software:</p>
+<ul>
+<li><strong>Click</strong> an element to select it. Click empty space to clear the selection.</li>
+<li><span class="keys"><kbd class="key-shift">Shift</kbd></span>-click adds to the selection; <span class="keys"><kbd class="key-control">Ctrl</kbd></span>-click removes from it.</li>
+<li><strong>Drag</strong> a box over empty space to select everything in it. Hold <span class="keys"><kbd class="key-shift">Shift</kbd></span> to add the box to the selection, or <span class="keys"><kbd class="key-control">Ctrl</kbd></span> to remove it.</li>
+</ul>
+<p>The status bar shows what's selected.</p>
+<h3 id="hide-and-isolate">Hide and isolate<a class="headerlink" href="#hide-and-isolate" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+<th>Ribbon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="keys"><kbd class="key-h">H</kbd></span></td>
+<td>Hide the selection</td>
+<td>Inspect › <strong>Hide</strong></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-h">H</kbd></span></td>
+<td>Isolate the selection: hide everything else</td>
+<td>Inspect › <strong>Isolate</strong></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-h">H</kbd></span></td>
+<td>Show everything again</td>
+<td>Inspect › <strong>Show All</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>Swap what's hidden and what's shown</td>
+<td>Inspect › <strong>Invert</strong></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-x">X</kbd></span></td>
+<td>X-ray: see through everything to what's selected</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>To hide a whole model or group, use its eye in the Models panel instead.</p>
+<h3 id="the-spatial-panel">The Spatial panel<a class="headerlink" href="#the-spatial-panel" title="Permanent link">&para;</a></h3>
+<p>The <strong>Spatial</strong> panel shows the active model's spatial tree: site, buildings, storeys and spaces, sorted by name so <em>Level 2</em> comes before <em>Level 10</em>. It lists only the containers, not the elements in them. The second column shows each storey's elevation, or another container's long name. Right-click for <strong>Expand Subtree</strong>, <strong>Collapse Subtree</strong>, <strong>Expand All</strong> and <strong>Collapse All</strong>.</p>
+<p>It's a map of the model rather than a selection tool in this release: clicking a storey doesn't select or isolate its elements, and its eye column changes only the icon, not the viewport. To look at one storey, select its elements in the viewport and press <span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-h">H</kbd></span>. Click another model in the Models panel to see its tree.</p>
+<h3 id="the-properties-panel">The Properties panel<a class="headerlink" href="#the-properties-panel" title="Permanent link">&para;</a></h3>
+<p>Select an element and the <strong>Properties</strong> panel describes it: its IFC class at the top, then four sections you can fold away with the arrow on their headers:</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Attributes</strong></td>
+<td>The element's attributes: <code>GlobalId</code>, <code>Name</code> and the rest</td>
+</tr>
+<tr>
+<td><strong>Relationships</strong></td>
+<td>Its <strong>Type</strong> and its spatial <strong>Container</strong></td>
+</tr>
+<tr>
+<td><strong>Properties</strong></td>
+<td>Its property sets, each with its properties. The filter button on the header opens a box: type in it to show only matching sets or properties</td>
+</tr>
+<tr>
+<td><strong>Quantities</strong></td>
+<td>Its quantity sets, with the same filter</td>
+</tr>
+</tbody>
+</table>
+<p>This is the same data you read in Studio's <em>Object Information</em> tab (<a href="../../05-exploring-a-model/">Chapter 5</a>), in a quicker form. A model added with <strong>Add Geometry</strong> has no IFC data behind it, so the panel shows only its class, <code>GlobalId</code> and <code>Name</code>.</p>
+<h2 id="cut-and-measure">Cut and measure<a class="headerlink" href="#cut-and-measure" title="Permanent link">&para;</a></h2>
+<h3 id="section-planes">Section planes<a class="headerlink" href="#section-planes" title="Permanent link">&para;</a></h3>
+<p>Press <span class="keys"><kbd class="key-k">K</kbd></span>, or click Navigate › <strong>Section</strong>, to switch on the section tool. Then:</p>
+<ol>
+<li><strong>Click a surface</strong> in the model to add a section plane there, facing along the surface. Everything in front of it is cut away.</li>
+<li><strong>Drag the plane's handle</strong> to move it through the model.</li>
+<li>Add more planes the same way; together they cut out a box or a corner.</li>
+<li>Press <span class="keys"><kbd class="key-delete">Del</kbd></span> to remove the selected plane, or the last one added if none is selected. <span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-k">K</kbd></span> removes them all.</li>
+<li>Press <span class="keys"><kbd class="key-escape">Esc</kbd></span> or <span class="keys"><kbd class="key-k">K</kbd></span> to leave the tool. The planes stay until you clear them.</li>
+</ol>
+<p>Click a floor to cut a plan; click a wall to cut a section through the building.</p>
+<h3 id="distance-angle-and-area">Distance, angle and area<a class="headerlink" href="#distance-angle-and-area" title="Permanent link">&para;</a></h3>
+<p>Press <span class="keys"><kbd class="key-l">L</kbd></span> or click Inspect › <strong>Distance</strong>. Each click places a point on the surface under the mouse, and the readout changes with the number of points:</p>
+<table>
+<thead>
+<tr>
+<th>Points</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A <strong>laser measure</strong>: rays from the point along the surface and across it. Click a wall once to get its thickness, its height floor to ceiling and its length</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The straight distance, and its X, Y and Z components</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The angle at the middle point, and the area of the triangle</td>
+</tr>
+<tr>
+<td>4 or more</td>
+<td>The area of the outline, flat or not</td>
+</tr>
+</tbody>
+</table>
+<p><span class="keys"><kbd class="key-backspace">Backspace</kbd></span> removes the last point. <span class="keys"><kbd class="key-escape">Esc</kbd></span> ends the measurement. The one-click laser measure is the quickest way to check a wall build-up or a clear height in someone else's model.</p>
+<h3 id="surface-area">Surface area<a class="headerlink" href="#surface-area" title="Permanent link">&para;</a></h3>
+<p>Press <span class="keys"><kbd class="key-a">A</kbd></span> or click Inspect › <strong>Area</strong>, then click faces. Each click adds the whole flat face under the mouse (every connected triangle in the same plane), and clicking a face again takes it away. <span class="keys"><kbd class="key-alt">Alt</kbd></span>-click adds a single triangle instead. The total area shows as you go.</p>
+<h3 id="volume">Volume<a class="headerlink" href="#volume" title="Permanent link">&para;</a></h3>
+<p>Select one or more elements, then press <span class="keys"><kbd class="key-v">V</kbd></span> or click Inspect › <strong>Volume</strong>. The Viewer shows each element's volume and the total, worked out from the drawn geometry. It's exact for closed solids and meaningless for open surfaces, and it's the shape's volume, not a quantity from the file: for the model's own figures, read <strong>Quantities</strong> in the Properties panel.</p>
+<p><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-l">L</kbd></span>, <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-a">A</kbd></span> and <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-v">V</kbd></span> do the same as <span class="keys"><kbd class="key-l">L</kbd></span>, <span class="keys"><kbd class="key-a">A</kbd></span> and <span class="keys"><kbd class="key-v">V</kbd></span> from anywhere in the window, not just the viewport. Press the key again or <span class="keys"><kbd class="key-escape">Esc</kbd></span> to leave a measuring tool.</p>
+<h2 id="large-models">Large models<a class="headerlink" href="#large-models" title="Permanent link">&para;</a></h2>
+<p>The Viewer keeps as much of the visible model in graphics memory as fits and streams the rest as you move. If what's on screen needs more memory than the card has, a message in the status bar says how much isn't loaded, and parts of the model fill in late or not at all. To fix it:</p>
+<ol>
+<li>Hide or <strong>Unload</strong> models you're not looking at, from the Models panel. Unloading frees their memory for the rest.</li>
+<li>Lower the detail in <strong>Settings › Graphics</strong> (below).</li>
+<li>For models you open often, convert them to a database or a geometry database (see <a href="#the-add-model-dialog">The Add Model dialog</a>).</li>
+</ol>
+<p><strong>Settings › Graphics › General › Show Performance Stats</strong> adds a line to the status bar with the frame rate, objects and triangles drawn, draw calls and graphics memory used. It's the quickest way to see where the time goes.</p>
+<h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
+<p><strong>Home › Settings</strong> opens the Viewer's preferences. They apply to the Viewer, not to a project.</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Setting</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Interface</strong></td>
+<td>Navigation › <strong>Preset</strong></td>
+<td>Blender</td>
+<td>The mouse buttons for orbit, pan and select (see <a href="#navigate">Navigate</a>)</td>
+</tr>
+<tr>
+<td></td>
+<td>Theme › <strong>Preset</strong></td>
+<td>Dark</td>
+<td><strong>Dark</strong>, <strong>Light</strong> or <strong>Custom</strong>. Custom lets you set each interface colour by hex value or with <strong>Pick</strong></td>
+</tr>
+<tr>
+<td><strong>Keybindings</strong></td>
+<td></td>
+<td></td>
+<td>Not available yet; for now the keys are fixed</td>
+</tr>
+<tr>
+<td><strong>Graphics</strong></td>
+<td>General › <strong>Geometry Library</strong></td>
+<td><code>hybrid-cgal-simple-opencascade</code></td>
+<td>The geometry engine used to read IFC files, as in Studio (<a href="../../05-exploring-a-model/">Chapter 5</a>)</td>
+</tr>
+<tr>
+<td></td>
+<td>General › <strong>Show Performance Stats</strong></td>
+<td>Off</td>
+<td>The statistics line in the status bar</td>
+</tr>
+<tr>
+<td></td>
+<td>General › <strong>Backface Culling</strong></td>
+<td>On</td>
+<td>Skips the back faces of surfaces. Much faster on solid elements; turn it off if you see holes in open geometry such as a single-sided roof</td>
+</tr>
+<tr>
+<td></td>
+<td>Loading › <strong>Void Limit</strong></td>
+<td>30</td>
+<td>The most openings cut into one element before the Viewer stops cutting and shows it uncut. Keeps a wall with hundreds of openings from stalling the load</td>
+</tr>
+<tr>
+<td></td>
+<td>Loading › <strong>Deflection Tolerance</strong></td>
+<td>0.001</td>
+<td>How closely curves are followed when they're turned into triangles, as a distance. Smaller is smoother and heavier</td>
+</tr>
+<tr>
+<td></td>
+<td>Loading › <strong>Angular Tolerance</strong></td>
+<td>0.5</td>
+<td>The same, as an angle in radians</td>
+</tr>
+<tr>
+<td></td>
+<td>Loading › <strong>Min Pixel Radius</strong></td>
+<td>2.0</td>
+<td>Elements smaller than this on screen, in pixels, aren't drawn. Higher is faster, with more small detail popping in as you zoom</td>
+</tr>
+<tr>
+<td></td>
+<td>Loading › <strong>Motion Min Pixel Radius</strong></td>
+<td>10.0</td>
+<td>The same while the camera moves, so navigation stays smooth. 0 uses the still value</td>
+</tr>
+<tr>
+<td></td>
+<td>Loading › <strong>LOD1 Pixel Threshold</strong></td>
+<td>30.0</td>
+<td>Below this size on screen, elements switch to a simplified version. 0 turns simplification off</td>
+</tr>
+<tr>
+<td></td>
+<td>Loading › <strong>HiZ Occlusion</strong></td>
+<td>On</td>
+<td>Skips elements hidden behind others</td>
+</tr>
+<tr>
+<td></td>
+<td>Loading › <strong>HiZ Resolution</strong></td>
+<td>256</td>
+<td>The detail of that test. Takes effect the next time the viewport starts</td>
+</tr>
+<tr>
+<td><strong>Connectors</strong></td>
+<td><strong>Installed Connectors</strong></td>
+<td></td>
+<td>The cloud connectors the Viewer found, each with a button to open its own settings</td>
+</tr>
+<tr>
+<td><strong>About</strong></td>
+<td></td>
+<td></td>
+<td>The version, the licence (GPL-3.0-or-later) and third-party licences</td>
+</tr>
+</tbody>
+</table>
+<p>The tolerances only apply to models processed after you change them. To reprocess a model, delete its <code>.ifcview</code> file and open it again.</p>
+<h2 id="cloud-connectors">Cloud connectors<a class="headerlink" href="#cloud-connectors" title="Permanent link">&para;</a></h2>
+<p>A <strong>connector</strong> is a small separate program that lets the Viewer open and save projects and models on a cloud platform. The Viewer only ever works with local files, so a connector downloads what you pick into a local cache and remembers where each file came from. <strong>Open Cloud</strong>, <strong>Add From Cloud</strong> and <strong>Sync From Cloud</strong> use connectors, as do the cloud saves.</p>
+<p>0.9.0post1 comes with one: the <strong>Autodesk connector</strong>, for Autodesk Docs, Forma and Autodesk Platform Services. It's already in the <code>connectors</code> folder beside the Viewer; there's nothing to install. To use it:</p>
+<ol>
+<li>Create an application on the Autodesk developer portal and note its <strong>Client ID</strong>. Your company's Autodesk administrator may need to do this, and to enable the Docs or Forma access the application needs.</li>
+<li>In the Viewer, open <strong>Settings › Connectors</strong> and click <strong>Settings…</strong> beside the Autodesk connector. Enter the <strong>Client ID</strong>. The <strong>OAuth callback port</strong> is 8080 unless that port is taken on your computer.</li>
+<li>Click <strong>Open Cloud</strong> on the Home tab and pick the connector. It opens your browser to sign in to Autodesk. Approve, and pick a project or model.</li>
+</ol>
+<p>Downloaded files go into the connector's cache folder, one folder per file version, with the Viewer's caches beside them. Sign-in tokens are kept in the operating system's own password store. <strong>Sync From Cloud</strong> fetches the latest version of every cloud model in the project. The <a href="https://docs.bonsaibim.org/viewer/connectors/autodesk.html">connector documentation</a> has the folder locations, proxy settings and troubleshooting.</p>
+<p>Other platforms can be added by anyone: the connector protocol is published, so a connector for another common data environment is a separate program anyone can write.</p>
+<h2 id="the-viewer-in-coordination">The Viewer in coordination<a class="headerlink" href="#the-viewer-in-coordination" title="Permanent link">&para;</a></h2>
+<p>The Viewer is the coordinator's daily tool; Studio is where problems get fixed. In this book:</p>
+<ul>
+<li><a href="../../06-first-project/">Chapter 6</a> uses it to check that your first IFC file reads correctly outside Bonsai.</li>
+<li><a href="../../../part-7-coordination/37-federation/">Chapter 37</a> federates the reference building with the consultant's services model, and opens the same set in the Viewer to review it.</li>
+<li><a href="../../../part-7-coordination/39-clash-detection/">Chapters 39</a> and <a href="../../../part-7-coordination/40-bcf/">40</a> run the clash check and the BCF round trip in Studio, until the Viewer's own Clash and Issues panels arrive.</li>
+</ul>
+<p>A useful habit from the start: keep a Viewer project file for each job, in the job folder, holding every discipline's current model. Opening it should be the first thing you do in a coordination meeting.</p>
+<h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
+<p><strong>The viewport is black or the Viewer closes when it starts.</strong> The graphics driver is too old or the card doesn't support Vulkan, Metal or Direct3D 12. Update the driver. On a virtual machine or remote desktop without GPU acceleration, the Viewer may not run at all.</p>
+<p><strong>A model takes as long to open the second time as the first.</strong> The Viewer couldn't write its cache, usually because the folder is read-only. Copy the model somewhere writable, or convert it to a geometry database once and share that.</p>
+<p><strong>Models from different consultants don't line up.</strong> Check each one under <strong>Model Settings › Model › Selected Model Georeferencing</strong>. A model that says it isn't georeferenced, or has a different easting and northing, is the one that's out. Ask its author to fix it; meanwhile, a <strong>Model Transformation</strong> moves it into place in your project.</p>
+<p><strong>Everything shakes or flickers when you zoom in.</strong> The models are far from the origin. Set the <strong>Federated False Origin</strong> near the site.</p>
+<p><strong>Parts of the model never appear.</strong> Graphics memory is full; the status bar says so. Unload models you don't need, or lower the detail settings.</p>
+<p><strong>The Spatial panel shows the wrong building.</strong> It shows the active model. Click the model you want in the Models panel.</p>
+<p><strong>A panel says <em>Coming soon</em>.</strong> It's a placeholder in this release (see the note at the top). Use Studio for that task.</p>
+<p>Next: <a href="../2-bonsai-web/">Bonsai Web</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: 2. Installing and maintaining Bonsai">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                2. Installing and maintaining Bonsai
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../2-bonsai-web/" class="md-footer__link md-footer__link--next" aria-label="Next: 2.2 Bonsai Web">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                2.2 Bonsai Web
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Text © 2026 Chad Josewski and contributors, CC BY-SA 4.0 · Code samples GPL-3.0-or-later · Not affiliated with the IfcOpenShell project or the Blender Foundation.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.instant", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

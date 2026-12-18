@@ -1,5 +1,5 @@
-# Chapter 46: set up the render scene for the reference model.
-# Run in Blender's Text Editor with 46-render.ifc open in Bonsai.
+# Chapter 40: set up the render scene for the reference model.
+# Run in Blender's Text Editor with 42-render.ifc open in Bonsai.
 # Everything here is Blender-only: none of it is written to the IFC file.
 
 import math
@@ -73,7 +73,7 @@ for name in ("IfcSpace", "IfcTypeProduct", "IfcStructuralItem"):
 scene.render.engine = "CYCLES"
 scene.cycles.samples = 128
 scene.cycles.use_denoising = True
-scene.render.resolution_x, scene.render.resolution_y = 1600, 1000
+scene.render.resolution_x, scene.render.resolution_y = 1920, 1200
 scene.render.resolution_percentage = 100
 scene.view_settings.view_transform = "AgX"
 scene.view_settings.exposure = -0.5

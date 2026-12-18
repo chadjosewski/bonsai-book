@@ -2,7 +2,7 @@
 
 --8<-- "tested-on.md"
 
-[Chapter 4](../part-1-foundations/04-blender-for-cad-users.md#blender-features-to-avoid-in-a-bonsai-model) lists the Blender features that don't belong in a Bonsai model, and Bonsai replaces some of their hotkeys. Blender's menus and toolbar still offer the rest. **Bonsai Safe** is a Blender *application template*, written by the author of this book, that hides or guards those tools while you work on an IFC model.
+[Chapter 6](../part-1-foundations/06-blender-for-cad-users.md#blender-features-to-avoid-in-a-bonsai-model) lists the Blender features that don't belong in a Bonsai model, and Bonsai replaces some of their hotkeys. Blender's menus and toolbar still offer the rest. **Bonsai Safe** is a Blender *application template*, written by the author of this book, that hides or guards those tools while you work on an IFC model.
 
 An application template is a separate start-up setup for Blender. Your normal Blender setup isn't touched: you choose Bonsai Safe when you want it, and **File › New › General** takes you back to ordinary Blender.
 
@@ -113,7 +113,7 @@ Some things are too deep in Blender to remove, so Bonsai Safe warns about them i
 
 | Warning | What it means | What to do |
 | --- | --- | --- |
-| **Native Edit Mode on IFC: changes may be lost. Use Tab.** | You went into Edit Mode with Blender's mode drop-down rather than Bonsai's IFC mode | Leave Edit Mode, and use ++tab++ or the IFC mode drop-down instead ([Chapter 3](../part-1-foundations/03-interface/index.md)) |
+| **Native Edit Mode on IFC: changes may be lost. Use Tab.** | You went into Edit Mode with Blender's mode drop-down rather than Bonsai's IFC mode | Leave Edit Mode, and use ++tab++ or the IFC mode drop-down instead ([Chapter 5](../part-1-foundations/05-interface/index.md#the-viewport-header)) |
 | ***N* IFC object(s) with modifiers** | Some IFC elements have Blender modifiers, which aren't saved to IFC | Click the warning to select them, then remove the modifiers |
 
 ## Changing it

@@ -1,3 +1,880 @@
+---
+shots:
+- id: dd-01
+  file: images/dd-01-drawings-and-documents-tab.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.tab("DRAWINGS")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sheets', 'BIM_PT_tab_drawings', 'BIM_PT_tab_schedules', 'BIM_PT_tab_references'], ['BIM_PT_tab_drawings', 'BIM_PT_tab_references', 'BIM_PT_tab_schedules', 'BIM_PT_tab_sheets'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.pscroll(-3000)
+- id: dd-02
+  file: images/dd-02-sheets.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("DRAWINGS")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sheets'], ['BIM_PT_sheets', 'BIM_PT_tab_sheets'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_sheets'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 135
+      r: 20
+- id: dd-03
+  file: images/dd-03-sheets-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("DRAWINGS")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sheets'], ['BIM_PT_sheets', 'BIM_PT_tab_sheets'], [])
+    dp = tool.Drawing.get_document_props()
+    C.op("load_sheets")
+    s = next(x for x in tool.Ifc.get().by_type("IfcDocumentInformation") if x.Scope == "SHEET" and x.Identification == "A-201")
+    C.op("expand_sheet", sheet=s.id())
+    i = next(i for i, x in enumerate(dp.sheets) if x.ifc_definition_id == s.id())
+    dp.active_sheet_index = i
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_sheets'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_sheets")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 1078
+      - 91
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 135
+      r: 20
+    - badge: '4'
+      at:
+      - 70
+      - 250
+      r: 20
+    - badge: '5'
+      at:
+      - 134
+      - 250
+      r: 20
+    - badge: '6'
+      at:
+      - 194
+      - 250
+      r: 20
+    - badge: '7'
+      at:
+      - 658
+      - 250
+      r: 20
+    - badge: '8'
+      at:
+      - 722
+      - 250
+      r: 20
+    - badge: '9'
+      at:
+      - 779
+      - 250
+      r: 20
+    - badge: '10'
+      at:
+      - 838
+      - 250
+      r: 20
+    - badge: '11'
+      at:
+      - 896
+      - 250
+      r: 20
+    - badge: '12'
+      at:
+      - 954
+      - 250
+      r: 20
+    - badge: '13'
+      at:
+      - 1018
+      - 250
+      r: 20
+    - badge: '14'
+      at:
+      - 1078
+      - 250
+      r: 20
+    - badge: '15'
+      at:
+      - 1137
+      - 250
+      r: 20
+    - badge: '16'
+      at:
+      - 20
+      - 400
+      r: 20
+- id: dd-04
+  file: images/dd-04-sheets-drawing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("DRAWINGS")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sheets'], ['BIM_PT_sheets', 'BIM_PT_tab_sheets'], [])
+    dp = tool.Drawing.get_document_props()
+    C.op("load_sheets")
+    s = next(x for x in tool.Ifc.get().by_type("IfcDocumentInformation") if x.Scope == "SHEET" and x.Identification == "A-201")
+    C.op("expand_sheet", sheet=s.id())
+    i = next(i for i, x in enumerate(dp.sheets) if x.ifc_definition_id == s.id())
+    dp.active_sheet_index = next(j for j, x in enumerate(dp.sheets) if j > i and x.reference_type == "DRAWING")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_sheets'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_sheets")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 70
+      - 250
+      r: 20
+    - badge: '2'
+      at:
+      - 658
+      - 250
+      r: 20
+- id: dd-05
+  file: images/dd-05-drawings.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("DRAWINGS")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_drawings'], ['BIM_PT_drawings', 'BIM_PT_tab_drawings'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    bpy.context.scene.camera = None
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_drawings'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 135
+      r: 20
+- id: dd-06
+  file: images/dd-06-drawings-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("DRAWINGS")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_drawings'], ['BIM_PT_drawings', 'BIM_PT_tab_drawings'], [])
+    dp = tool.Drawing.get_document_props()
+    C.op("load_drawings")
+    C.op("toggle_target_view", target_view="PLAN_VIEW", toggle_all=True, option="EXPAND")
+    dp.active_drawing_index = next(i for i, x in enumerate(dp.drawings) if x.is_drawing and x.name == "GROUND FLOOR PLAN")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_drawings'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_drawings")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 614
+      - 91
+      r: 20
+    - badge: '3'
+      at:
+      - 1078
+      - 91
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 135
+      r: 20
+    - badge: '5'
+      at:
+      - 70
+      - 250
+      r: 20
+    - badge: '6'
+      at:
+      - 134
+      - 250
+      r: 20
+    - badge: '7'
+      at:
+      - 838
+      - 250
+      r: 20
+    - badge: '8'
+      at:
+      - 903
+      - 250
+      r: 20
+    - badge: '9'
+      at:
+      - 962
+      - 250
+      r: 20
+    - badge: '10'
+      at:
+      - 1018
+      - 250
+      r: 20
+    - badge: '11'
+      at:
+      - 1078
+      - 250
+      r: 20
+    - badge: '12'
+      at:
+      - 1137
+      - 250
+      r: 20
+    - badge: '13'
+      at:
+      - 20
+      - 395
+      r: 20
+    - badge: '14'
+      at:
+      - 20
+      - 465
+      r: 20
+    - badge: '15'
+      at:
+      - 1010
+      - 465
+      r: 20
+    - badge: '16'
+      at:
+      - 20
+      - 725
+      r: 20
+- id: dd-07
+  file: images/dd-07-active-drawing-none.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("DRAWINGS")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_drawings'], ['BIM_PT_camera', 'BIM_PT_tab_drawings'], ['BIM_PT_drawing_underlay', 'BIM_PT_element_filters'])
+    o = C.obj("IfcWall"); C.select(o)
+    bpy.context.scene.camera = None
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_camera'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+- id: dd-08
+  file: images/dd-08-active-drawing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("DRAWINGS")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_drawings'], ['BIM_PT_camera', 'BIM_PT_tab_drawings'], ['BIM_PT_drawing_underlay', 'BIM_PT_element_filters'])
+    d = next(a for a in tool.Ifc.get().by_type("IfcAnnotation") if a.ObjectType == "DRAWING" and a.Name == "GROUND FLOOR PLAN")
+    if not (bpy.context.scene.camera and tool.Ifc.get_entity(bpy.context.scene.camera) == d):
+        C.op("activate_drawing", drawing=d.id())
+    cam = bpy.context.scene.camera; cp = tool.Drawing.get_camera_props(cam)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_camera'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 267
+      r: 20
+    - badge: '2'
+      at:
+      - 1083
+      - 163
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 383
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 453
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 612
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 684
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 756
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 828
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 900
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 972
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 1080
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 1188
+      r: 20
+    - badge: '13'
+      at:
+      - 20
+      - 1260
+      r: 20
+    - badge: '14'
+      at:
+      - 1200
+      - 1260
+      r: 20
+- id: dd-09
+  file: images/dd-09-active-drawing-options.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("DRAWINGS")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_drawings'], ['BIM_PT_camera', 'BIM_PT_tab_drawings'], ['BIM_PT_drawing_underlay', 'BIM_PT_element_filters'])
+    d = next(a for a in tool.Ifc.get().by_type("IfcAnnotation") if a.ObjectType == "DRAWING" and a.Name == "GROUND FLOOR PLAN")
+    if not (bpy.context.scene.camera and tool.Ifc.get_entity(bpy.context.scene.camera) == d):
+        C.op("activate_drawing", drawing=d.id())
+    cam = bpy.context.scene.camera; cp = tool.Drawing.get_camera_props(cam)
+    cp.update_props = False
+    cp.has_underlay = True; cp.use_edge_classification = True
+    cp.update_props = True
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_camera'])
+    C.pscroll(-3000)
+  teardown: |
+    cp = tool.Drawing.get_camera_props(bpy.context.scene.camera)
+    cp.update_props = False
+    cp.has_underlay = False; cp.use_edge_classification = False
+    cp.update_props = True
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 1044
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 1116
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 1188
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 1546
+      r: 20
+- id: dd-10
+  file: images/dd-10-element-filters.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("DRAWINGS")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_drawings'], ['BIM_PT_element_filters', 'BIM_PT_tab_drawings'], ['BIM_PT_drawing_underlay'])
+    d = next(a for a in tool.Ifc.get().by_type("IfcAnnotation") if a.ObjectType == "DRAWING" and a.Name == "GROUND FLOOR PLAN")
+    if not (bpy.context.scene.camera and tool.Ifc.get_entity(bpy.context.scene.camera) == d):
+        C.op("activate_drawing", drawing=d.id())
+    cam = bpy.context.scene.camera; cp = tool.Drawing.get_camera_props(cam)
+    for c in C._registered_panels():
+        if C._idname(c).startswith("BIM_PT_camera_cap"):
+            c.draw = lambda self, context: None
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_element_filters'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 279
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 1083
+      - 308
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 352
+      r: 20
+- id: dd-11
+  file: images/dd-11-element-filters-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("DRAWINGS")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_drawings'], ['BIM_PT_element_filters', 'BIM_PT_tab_drawings'], ['BIM_PT_drawing_underlay'])
+    d = next(a for a in tool.Ifc.get().by_type("IfcAnnotation") if a.ObjectType == "DRAWING" and a.Name == "GROUND FLOOR PLAN")
+    if not (bpy.context.scene.camera and tool.Ifc.get_entity(bpy.context.scene.camera) == d):
+        C.op("activate_drawing", drawing=d.id())
+    cam = bpy.context.scene.camera; cp = tool.Drawing.get_camera_props(cam)
+    for c in C._registered_panels():
+        if C._idname(c).startswith("BIM_PT_camera_cap"):
+            c.draw = lambda self, context: None
+    C.op("enable_editing_element_filter", filter_mode="INCLUDE")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_element_filters'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("enable_editing_element_filter", filter_mode="NONE")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 281
+      r: 20
+    - badge: '2'
+      at:
+      - 963
+      - 237
+      r: 20
+    - badge: '3'
+      at:
+      - 1022
+      - 237
+      r: 20
+    - badge: '4'
+      at:
+      - 1078
+      - 237
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 281
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 353
+      r: 20
+    - badge: '7'
+      at:
+      - 1200
+      - 353
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 425
+      r: 20
+    - badge: '9'
+      at:
+      - 1200
+      - 425
+      r: 20
+- id: dd-12
+  file: images/dd-12-drawing-underlay.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("DRAWINGS")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_drawings'], ['BIM_PT_drawing_underlay', 'BIM_PT_tab_drawings'], ['BIM_PT_element_filters'])
+    d = next(a for a in tool.Ifc.get().by_type("IfcAnnotation") if a.ObjectType == "DRAWING" and a.Name == "GROUND FLOOR PLAN")
+    if not (bpy.context.scene.camera and tool.Ifc.get_entity(bpy.context.scene.camera) == d):
+        C.op("activate_drawing", drawing=d.id())
+    cam = bpy.context.scene.camera; cp = tool.Drawing.get_camera_props(cam)
+    for c in C._registered_panels():
+        if C._idname(c).startswith("BIM_PT_camera_cap"):
+            c.draw = lambda self, context: None
+    C.op("reload_drawing_styles")
+    cp.active_drawing_style_index = 0
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_drawing_underlay'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 281
+      r: 20
+    - badge: '2'
+      at:
+      - 1022
+      - 237
+      r: 20
+    - badge: '3'
+      at:
+      - 1078
+      - 237
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 281
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 420
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 713
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 785
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 857
+      r: 20
+    - badge: '9'
+      at:
+      - 1200
+      - 857
+      r: 20
+- id: dd-13
+  file: images/dd-13-schedules.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("DRAWINGS")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_schedules'], ['BIM_PT_schedules', 'BIM_PT_tab_schedules'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_schedules'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 135
+      r: 20
+- id: dd-14
+  file: images/dd-14-schedules-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("DRAWINGS")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_schedules'], ['BIM_PT_schedules', 'BIM_PT_tab_schedules'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_schedules")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_schedules'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_schedules")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 135
+      r: 20
+    - badge: '3'
+      at:
+      - 1023
+      - 250
+      r: 20
+    - badge: '4'
+      at:
+      - 1081
+      - 250
+      r: 20
+    - badge: '5'
+      at:
+      - 1140
+      - 250
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 330
+      r: 20
+- id: dd-15
+  file: images/dd-15-references.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("DRAWINGS")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_references'], ['BIM_PT_references', 'BIM_PT_tab_references'], [])
+    import bonsai.core.drawing as core
+    if not [d for d in tool.Ifc.get().by_type("IfcDocumentInformation") if d.Scope == "REFERENCE"]:
+        core.add_document(tool.Ifc, tool.Drawing, "REFERENCE", uri="references/site-survey.svg")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_references'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 135
+      r: 20
+- id: dd-16
+  file: images/dd-16-references-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("DRAWINGS")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_references'], ['BIM_PT_references', 'BIM_PT_tab_references'], [])
+    import bonsai.core.drawing as core
+    if not [d for d in tool.Ifc.get().by_type("IfcDocumentInformation") if d.Scope == "REFERENCE"]:
+        core.add_document(tool.Ifc, tool.Drawing, "REFERENCE", uri="references/site-survey.svg")
+    C.op("load_references")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_references'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_references")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 135
+      r: 20
+    - badge: '3'
+      at:
+      - 1083
+      - 250
+      r: 20
+    - badge: '4'
+      at:
+      - 1140
+      - 250
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 330
+      r: 20
+---
+
 <div class="tested-on" markdown>
 **Tested on** Bonsai 0.9.0post1 · Blender 5.2 · checked against the `bonsai-0.9.0post1` source, 2026-12-09.
 Using a newer release? Panels move between versions; see [This edition](../about/edition.md).
@@ -57,7 +934,7 @@ Unlike most of Bonsai, these panels don't depend on what's selected. They do dep
 | 1 | **Remove Drawing From Sheet** (X) | Takes the highlighted drawing off the sheet. The drawing itself stays in the project |
 | 2 | **Activate Drawing** (camera) | Makes the drawing active, ready to edit, without hunting for it in the Drawings list |
 
-[Chapter 29](../part-5-documentation/29-sheets-and-titleblocks.md) builds a set of sheets and explains the layout and finished files.
+[Chapter 32](../part-5-documentation/32-sheets-and-titleblocks.md) builds a set of sheets and explains the layout and finished files.
 
 ### Sheets
 
@@ -101,7 +978,7 @@ Unlike most of Bonsai, these panels don't depend on what's selected. They do dep
 | 15 | **Activate Drawing** (camera) | Makes this drawing active: the viewport looks through its camera, shows only what the drawing shows, and loads its annotations. A filled camera marks the one that's active. Hover for the ++alt++, ++shift++ and ++ctrl++ variations, such as keeping the viewport where it is |
 | 16 | **Show Only Drawings on Sheets** | Hides drawings that aren't on any sheet, and groups that would be empty |
 
-[Chapter 26](../part-5-documentation/26-drawings-and-views/index.md) makes each kind of drawing and generates it.
+[Chapter 29](../part-5-documentation/29-drawings-and-views/index.md) makes each kind of drawing and generates it.
 
 ??? info "Buttons and settings"
 
@@ -126,7 +1003,7 @@ The settings of the active drawing: the one the viewport is looking through. Mos
 | 1 | **Underlay**, **Linework**, **Annotation** | The three layers **Create Drawing** puts in the SVG. **Underlay** is a rendered image of the view, as a background; it's off by default and slow. **Linework** is the cut and projected lines of the model. **Annotation** is the drawing's dimensions, text, tags and other annotations |
 | 2 | Cache (circular arrows) | For each layer: reuse the file made last time, if it exists, instead of generating that layer again. Saves time when only another layer has changed. Applies to all drawings |
 | 3 | **Draw Linked Projects** | Includes linked IFC projects in the drawings. Applies to all drawings |
-| 4 | **Linked Projects to Draw** | Each loaded linked project, with a tick to leave it in or out. *No IFC projects linked and loaded* when there are none; [Chapter 37](../part-7-coordination/37-federation.md) links them |
+| 4 | **Linked Projects to Draw** | Each loaded linked project, with a tick to leave it in or out. *No IFC projects linked and loaded* when there are none; [Chapter 40](../part-6-model-to-site/40-linking-and-coordinating/index.md) links them |
 | 5 | **Target View** | The kind of drawing: plan, reflected plan, elevation, section or model view. For a model view, **Camera Type** appears below it: orthographic or perspective, and for perspective the camera's **Shift X/Y** |
 | 6 | **Linework Mode** | How the lines are made: **OpenCASCADE**, slower and more accurate, with fills; or **Freestyle**, Blender's line renderer, faster and less accurate, with no fills |
 | 7 | **Generate Material Layers** | Draws the lines between the layers of a layered wall or slab where it's cut |
@@ -147,7 +1024,7 @@ The settings of the active drawing: the one the viewport is looking through. Mos
 | 3 | **Render Flush** | Draws edges between faces that turn by less than either angle, such as the seams of a curved surface. Off by default |
 | 4 | **DPI** | With **Underlay** on: the resolution of the rendered image. When the image would be over 50 megapixels with the Eevee render engine, a warning box appears here: the render may crash if the graphics card runs out of memory |
 
-[Chapter 26](../part-5-documentation/26-drawings-and-views/index.md#active-drawing) sets these for a plan; [Chapter 28](../part-5-documentation/28-drawing-styles.md#epset_drawing-in-full) lists every `EPset_Drawing` property they write.
+[Chapter 29](../part-5-documentation/29-drawings-and-views/index.md#active-drawing) sets these for a plan; [Chapter 31](../part-5-documentation/31-drawing-styles.md#epset_drawing-in-full) lists every `EPset_Drawing` property they write.
 
 ??? info "Buttons and settings"
 
@@ -209,7 +1086,7 @@ The drawing styles: named sets of render settings for the underlay, such as a fl
 | 8 | **Save Drawing Style** | Saves Blender's current render and viewport settings into the highlighted style |
 | 9 | **Activate Drawing Style** | Applies the style's settings to Blender, ready to render the underlay, and makes it the drawing's current style |
 
-[Chapter 28](../part-5-documentation/28-drawing-styles.md) makes a style and uses it.
+[Chapter 31](../part-5-documentation/31-drawing-styles.md) makes a style and uses it.
 
 ??? info "Buttons and settings"
 
@@ -237,7 +1114,7 @@ Spreadsheets added to the project as documents, so they can go on sheets. Bonsai
 | 5 | **Remove Schedule** (X) | Takes the schedule out of the project. The file stays on disk |
 | 6 | Schedule list | The schedules. Highlight one to place it with **Add Schedule To Sheet** in the [Sheets](#sheets) panel |
 
-[Chapter 30](../part-5-documentation/30-schedules.md) makes the door, window and room schedules shown here.
+[Chapter 33](../part-5-documentation/33-schedules.md) makes the door, window and room schedules shown here.
 
 ### Schedules
 

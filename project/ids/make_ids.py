@@ -1,4 +1,4 @@
-"""Generate kmu-requirements.ids for the Bonsai book (Chapter 25).
+"""Generate kmu-requirements.ids for the Bonsai book (Chapter 28).
 
 Usage: python make_ids.py kmu-requirements.ids   (needs ifctester, tested with 0.9.0)
 """

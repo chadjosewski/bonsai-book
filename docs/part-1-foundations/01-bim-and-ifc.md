@@ -1,3 +1,11 @@
+---
+shots:
+- id: 01-00
+  file: images/01-00-wall-opening-door.svg
+  kind: diagram
+  status: manual
+---
+
 # 1. BIM and IFC: what Bonsai works with
 
 --8<-- "tested-on.md"
@@ -32,8 +40,8 @@ Most BIM tools store your work in their own private format and translate it to I
 
 - What you see in Bonsai is what everyone else receives. No export settings silently change your data.
 - You can open an IFC from any other tool and edit it properly, not just look at it.
-- Anything IFC can't express, Bonsai can't store. Blender features with no IFC equivalent, such as modifiers, sculpting and animation keyframes, don't belong in a Bonsai model (see [Chapter 4](04-blender-for-cad-users.md)).
-- The Blender `.blend` file is **not** your model. More on that in [Chapter 6](06-first-project.md).
+- Anything IFC can't express, Bonsai can't store. Blender features with no IFC equivalent, such as modifiers, sculpting and animation keyframes, don't belong in a Bonsai model (see [Chapter 6](06-blender-for-cad-users.md)).
+- The Blender `.blend` file is **not** your model. More on that in [Chapter 8](08-first-project.md).
 
 ## openBIM: IFC and the standards around it
 
@@ -42,9 +50,9 @@ Most BIM tools store your work in their own private format and translate it to I
 | Standard | What it carries | Where this book uses it |
 | --- | --- | --- |
 | **IFC** | The model itself: elements, types, properties, geometry, spatial structure | Every chapter |
-| **bSDD** (buildingSMART Data Dictionary) | Shared definitions of classes and properties, such as a national classification system | [Chapter 23](../part-4-data/23-classification-and-bsdd.md) |
-| **IDS** (Information Delivery Specification) | A checkable list of what a model must contain, such as "every door has a fire rating" | [Chapter 25](../part-4-data/25-ids-validation.md) |
-| **BCF** (BIM Collaboration Format) | Issues about a model: a comment, a camera view and the elements involved | [Chapter 40](../part-7-coordination/40-bcf.md) |
+| **bSDD** (buildingSMART Data Dictionary) | Shared definitions of classes and properties, such as a national classification system | [Chapter 26](../part-4-data/26-classification-and-bsdd.md) |
+| **IDS** (Information Delivery Specification) | A checkable list of what a model must contain, such as "every door has a fire rating" | [Chapter 28](../part-4-data/28-ids-validation.md) |
+| **BCF** (BIM Collaboration Format) | Issues about a model: a comment, a camera view and the elements involved | [Chapter 40](../part-6-model-to-site/40-linking-and-coordinating/index.md) |
 
 The value of these standards is that they work between tools. A consultant can write an IDS in one program, you can check your model against it in Bonsai, and the issues can go back to them as BCF for their own software to open.
 
@@ -91,7 +99,7 @@ Everything else about an element lives in **properties**: name–value pairs gro
 
 Most building elements come from a **type**, the thing an architect would put in a schedule: wall type WT-01, door type D-A, pump model X. The individual walls, doors and pumps in the building are **occurrences** of those types.
 
-Anything defined on the type is shared by every occurrence: properties, materials, and sometimes geometry. Change the fire rating on the type and every door of that type changes. The exception is an occurrence that sets its own value for a property: its own value wins, and changing the type doesn't touch it ([Chapter 22](../part-4-data/22-property-sets/index.md#override-a-value-on-one-occurrence) shows how and when to do that).
+Anything defined on the type is shared by every occurrence: properties, materials, and sometimes geometry. Change the fire rating on the type and every door of that type changes. The exception is an occurrence that sets its own value for a property: its own value wins, and changing the type doesn't touch it ([Chapter 25](../part-4-data/25-property-sets/index.md#override-a-value-on-one-occurrence) shows how and when to do that).
 
 There are two kinds of type geometry:
 
@@ -129,7 +137,7 @@ Bonsai creates walls, slabs, columns and beams as parametric solids. You'll see 
 
 ### Where each of these lives in Bonsai
 
-You'll meet every one of these ideas in Bonsai's Properties panel. [Chapter 3](03-interface/index.md) explains the panel, and [Chapter 5](05-exploring-a-model/index.md) uses each of these places on a real model.
+You'll meet every one of these ideas in Bonsai's Properties panel. [Chapter 5](05-interface/index.md) explains the panel, and [Chapter 7](07-exploring-a-model/index.md) uses each of these places on a real model.
 
 | Idea | Where Bonsai shows it |
 | --- | --- |
@@ -150,7 +158,7 @@ Three versions of the IFC schema are in common use:
 | **IFC4** | Buildings. This is the default for every new project in Bonsai and the best-supported choice for exchanging building models today. |
 | **IFC4X3** | Infrastructure (roads, rail, bridges, ports) and projects that need its new features. It's the latest published standard (ISO 16739-1:2024), but support in other software is still uneven. |
 
-**This book uses IFC4.** If you've read elsewhere that you should always choose IFC4X3 because it's newest, that's reasonable for infrastructure. For a building model you'll exchange with other tools, IFC4 is the safer choice today and is what Bonsai itself defaults to. [Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md) covers the trade-offs in depth. A further version, IFC5, is in development at buildingSMART, but it isn't a published standard yet.
+**This book uses IFC4.** If you've read elsewhere that you should always choose IFC4X3 because it's newest, that's reasonable for infrastructure. For a building model you'll exchange with other tools, IFC4 is the safer choice today and is what Bonsai itself defaults to. [Chapter 9](../part-2-project-setup/09-schemas-units-templates/index.md) covers the trade-offs in depth. A further version, IFC5, is in development at buildingSMART, but it isn't a published standard yet.
 
 ## Bonsai is three applications
 
@@ -159,8 +167,8 @@ Three versions of the IFC schema are in common use:
 | Application | What it does | Covered in |
 | --- | --- | --- |
 | **Bonsai Studio** | Authors native IFC models inside Blender: modelling, data, drawings, schedules and handover | Almost every chapter of this book |
-| **Bonsai Viewer** | A fast desktop viewer for opening, federating and reviewing large models, without Blender | [Chapter 2.1](02-installation/1-bonsai-viewer.md), and Part 7 on coordination |
-| **Bonsai Web** | A viewer in the browser, for sharing models by link. Announced, not yet released | [Chapter 2.2](02-installation/2-bonsai-web.md) |
+| **Bonsai Viewer** | A fast desktop viewer for opening, federating and reviewing large models, without Blender | [Chapter 3](03-bonsai-viewer.md), and the coordination chapters |
+| **Bonsai Web** | A viewer in the browser, for sharing models by link. Announced, not yet released | [Chapter 4](04-bonsai-web.md) |
 
 Studio is where models are made and changed. The Viewer exists for the other half of BIM work: coordination, where you open everyone's models together, check them against each other and raise issues, often on models far too big to edit. When this book says "Bonsai" on its own, it means Studio.
 
@@ -174,4 +182,4 @@ Studio is where models are made and changed. The Viewer exists for the other hal
 - Use IFC4 for buildings unless you have a reason not to.
 - Bonsai is three applications: **Studio** to author, **Viewer** to review and coordinate, **Web** (coming) to share in a browser.
 
-Next: [Installing and maintaining Bonsai](02-installation/index.md).
+Next: [Installing and maintaining Bonsai](02-installation.md).

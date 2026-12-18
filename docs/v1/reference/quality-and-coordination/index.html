@@ -1,0 +1,8695 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A comprehensive, versioned, openly licensed book on native IFC authoring with Bonsai for Blender.">
+      
+      
+        <meta name="author" content="Chad Josewski">
+      
+      
+      
+        <link rel="prev" href="../facility-management/">
+      
+      
+        <link rel="next" href="../toolbar-tools/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Quality and coordination - Bonsai BIM: The Living Book</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+  
+      
+
+    
+  
+    <script>
+      (function () {
+        var key = "bonsai-book-analytics-off", store = null;
+        try { store = window.localStorage; } catch (e) {}
+        var choice = new URLSearchParams(window.location.search).get("analytics");
+        if (store) {
+          try {
+            if (choice === "off") store.setItem(key, "1");
+            if (choice === "on") store.removeItem(key);
+          } catch (e) {}
+        }
+        var off = choice === "off";
+        if (!off && store) {
+          try { off = store.getItem(key) === "1"; } catch (e) {}
+        }
+        if (off) return;
+        var s = document.createElement("script");
+        s.defer = true;
+        s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        s.setAttribute("data-cf-beacon", '{"token": "5f2ca1381ed5420c970b0c54998bc32a"}');
+        document.head.appendChild(s);
+      })();
+    </script>
+  
+
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#quality-and-coordination" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  This is the first edition, kept as it was published. The second edition, <em>Bonsai for Blender: In Practice</em>, is at <a href="/">the book's home</a>.
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Bonsai BIM: The Living Book" class="md-header__button md-logo" aria-label="Bonsai BIM: The Living Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Bonsai BIM: The Living Book
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Quality and coordination
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/cjosewski/bonsai-book" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cjosewski/bonsai-book
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-1-foundations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  1 · Foundations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-2-project-setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  2 · Setup
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-3-building-elements/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  3 · Elements
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-4-data/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  4 · Data
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-5-documentation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  5 · Drawings
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-6-analysis/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  6 · Analysis
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-7-coordination/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  7 · Coordination
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../part-8-extending/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  8 · Extending
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../appendices/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Appendices
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Bonsai BIM: The Living Book" class="md-nav__button md-logo" aria-label="Bonsai BIM: The Living Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Bonsai BIM: The Living Book
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/cjosewski/bonsai-book" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cjosewski/bonsai-book
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/how-to-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to read this book
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/edition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    This edition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sources and acknowledgements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-1-foundations/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1 · Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/01-bim-and-ifc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. BIM and IFC: what Bonsai works with
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/02-installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Installing and maintaining Bonsai
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/02-installation/1-bonsai-viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Bonsai Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/02-installation/2-bonsai-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Bonsai Web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/03-interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The Bonsai interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/03-interface/1-snapping-and-viewport-aids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1 Snapping and viewport aids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/04-blender-for-cad-users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Blender essentials for CAD users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/05-exploring-a-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Exploring an IFC model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/05-exploring-a-model/1-clip-boxes-and-section-cutaways/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.1 Clip boxes and section cutaways
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-1-foundations/06-first-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Your first native IFC project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-2-project-setup/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · Setup
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2 · Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/07-schemas-units-templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Schemas, units and templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/07-schemas-units-templates/1-project-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7.1 Project metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/08-spatial-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. The spatial structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/08-spatial-structure/1-assemblies-and-nesting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.1 Assemblies and nesting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/09-grids-and-levels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Grids and levels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/10-georeferencing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Georeferencing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-2-project-setup/11-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Libraries and reusable types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-3-building-elements/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · Elements
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3 · Elements
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/12-walls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Walls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/12-walls/1-wall-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12.1 Wall connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/13-slabs-and-roofs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Slabs and roofs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/14-columns-and-beams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Columns and beams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/15-openings-doors-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Openings, doors and windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/16-stairs-and-railings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Stairs, ramps and railings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/17-coverings-and-finishes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Coverings and finishes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/18-spaces-and-zones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Spaces and zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/18-spaces-and-zones/1-space-boundaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18.1 Space boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/19-custom-elements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Custom and freeform elements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/19-custom-elements/1-arrays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19.1 Arrays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-3-building-elements/19-custom-elements/2-booleans-and-representation-items/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19.2 Booleans and representation items
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-4-data/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Data
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4 · Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-4-data/20-types-and-occurrences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Types and occurrences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-4-data/21-materials-layers-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Materials, layers and profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-4-data/22-property-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Property sets and templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-4-data/22-property-sets/1-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22.1 Groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-4-data/23-classification-and-bsdd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Classification and the bSDD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-4-data/24-bulk-editing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Editing data in bulk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-4-data/25-ids-validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Validating with IDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-5-documentation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · Drawings
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    5 · Drawings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/26-drawings-and-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Drawings and views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/26-drawings-and-views/1-presentation-layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.1 Presentation layers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/27-annotation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Annotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/28-drawing-styles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Drawing styles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/29-sheets-and-titleblocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. Sheets and title blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-5-documentation/30-schedules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Schedules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-6-analysis/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 · Analysis
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    6 · Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/31-quantity-takeoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Quantity take-off
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/32-cost-schedules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Cost schedules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/33-work-schedules-4d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Work schedules and 4D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/33-work-schedules-4d/1-resources-and-crews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33.1 Resources and crews
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/34-structural-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Structural analysis models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/35-services-and-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Services and systems (MEP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/35-services-and-systems/1-solar-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35.1 Solar access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/36-facility-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Facility management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-6-analysis/36-facility-management/1-brick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36.1 Brick
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-7-coordination/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 · Coordination
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    7 · Coordination
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/37-federation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. Federating models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/38-merging-and-patching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. Merging and patching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/39-clash-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Clash detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/39-clash-detection/1-smart-clash-grouping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39.1 Smart clash grouping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/40-bcf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. BCF issue management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/41-interoperability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    41. Interoperability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/41-interoperability/1-cityjson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    41.1 CityJSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-7-coordination/42-large-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    42. Working with large models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../part-8-extending/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8 · Extending
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    8 · Extending
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-8-extending/43-ifcopenshell-python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    43. IfcOpenShell in Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-8-extending/44-ifcpatch-recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    44. IfcPatch recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-8-extending/45-git-and-revisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    45. Git and revision tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-8-extending/46-visualization-in-cycles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    46. Visualisation in Cycles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../part-8-extending/46-visualization-in-cycles/1-radiance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    46.1 Radiance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../object-information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../geometry-and-materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry and materials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drawings-and-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawings and documents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services-and-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services and systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structural-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structural analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../costing-and-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Costing and scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../facility-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Facility management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality and coordination
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality and coordination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quality-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quality Control
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quality Control">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#purge-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purge Data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ifc-tester" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IFC Tester
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#patch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Patch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#debug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Debug
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clash-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clash Detection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Clash Detection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#clash-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clash Sets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clash-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clash Manager
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Clash Manager">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#smart-clash-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smart Clash Manager
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#collaboration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collaboration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Collaboration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bcf-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BCF Project
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BCF Project">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bcf-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BCF Metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bcf-comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BCF Comments
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spreadsheet-importexport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spreadsheet Import/Export
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cityjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CityJSON
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web UI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sandbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sandbox
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sandbox">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#temporary-section-cutaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temporary Section Cutaways
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-cutaways-with-cappings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section Cutaways With Cappings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#miscellaneous" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Miscellaneous
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quick-favorites-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Favorites Manager
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#covetool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cove.tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#augin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Augin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clip-box" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clip Box
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../toolbar-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Toolbar tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../viewport-panels-and-menus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewport panels and menus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operator-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operator index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../appendices/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/hotkeys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hotkeys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/bonsai-safe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bonsai Safe: a Blender layout for IFC work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/upstream-errata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upstream errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/further-resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Further resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quality-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quality Control
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quality Control">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#purge-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purge Data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ifc-tester" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IFC Tester
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#patch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Patch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#debug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Debug
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clash-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clash Detection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Clash Detection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#clash-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clash Sets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clash-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clash Manager
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Clash Manager">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#smart-clash-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smart Clash Manager
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#collaboration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collaboration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Collaboration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bcf-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BCF Project
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BCF Project">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bcf-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BCF Metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bcf-comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BCF Comments
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spreadsheet-importexport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spreadsheet Import/Export
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cityjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CityJSON
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web UI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sandbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sandbox
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sandbox">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#temporary-section-cutaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temporary Section Cutaways
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-cutaways-with-cappings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section Cutaways With Cappings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#miscellaneous" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Miscellaneous
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quick-favorites-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Favorites Manager
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#covetool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cove.tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#augin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Augin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clip-box" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clip Box
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/cjosewski/bonsai-book/edit/main/docs/reference/quality-and-coordination.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg>
+    </a>
+  
+  
+
+
+<div class="tested-on">
+<p><strong>Tested on</strong> Bonsai 0.9.0post1 · Blender 5.2 · checked against the <code>bonsai-0.9.0post1</code> source, 2026-12-10.
+Using a newer release? Panels move between versions; see <a href="../../about/edition/">This edition</a>.</p>
+</div>
+<h1 id="quality-and-coordination">Quality and Coordination<a class="headerlink" href="#quality-and-coordination" title="Permanent link">&para;</a></h1>
+<p>The <strong>Quality and Coordination</strong> tab holds the tools for checking a model and working with other people's: cleaning up unused data, validating against an IDS, comparing versions, patching, debugging, clash detection, BCF issues and spreadsheet exchange, plus a <strong>Sandbox</strong> of experimental tools. This page covers every panel on the tab, in every state each panel can be in, with every button, field and list.</p>
+<p>To open the tab, click its icon (two people, ninth in the row) at the top of the Properties editor, or pick <strong>Quality and Coordination</strong> from the drop-down under the icons. It's one of the tabs that shows with no project open.</p>
+<p><img alt="Screenshot qc-01 · The tab: every panel starts closed" src="../images/qc-01-quality-and-coordination-tab.png" width="610" /></p>
+<p>The tab has four groups: <strong>Quality Control</strong>, <strong>Clash Detection</strong>, <strong>Collaboration</strong> and <strong>Sandbox</strong>. Every panel starts closed. The Sandbox group opens with a warning, <em>More Experimental Than Usual</em>: its tools work, but change more between releases than the rest of Bonsai.</p>
+<h2 id="quality-control">Quality Control<a class="headerlink" href="#quality-control" title="Permanent link">&para;</a></h2>
+<h3 id="purge-data">Purge Data<a class="headerlink" href="#purge-data" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Quality Control › Purge Data</em> · starts closed</p>
+<p>Described in <a href="../../part-4-data/20-types-and-occurrences/#the-purge-data-panel">Chapter 20: Types and occurrences › The Purge Data panel</a>; <a href="../../part-7-coordination/37-federation/#remove-the-architects-duct">Chapter 37: Federating models › Remove the architect's duct</a>; <a href="../../part-7-coordination/38-merging-and-patching/#check-your-own-model-first">Chapter 38: Merging and patching › Check your own model first</a>.</p>
+<p>Removes data nothing uses, and merges duplicates.</p>
+<p><img alt="Screenshot qc-02 · The purge and merge buttons" src="../images/qc-02-purge-data.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Purge Unused Profiles</strong></td>
+<td>Deletes profiles no element or type uses</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Purge Unused Types</strong></td>
+<td>Deletes types with no occurrences</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Purge Unused Openings in Selected Objects</strong></td>
+<td>Deletes openings in the selected elements that no longer cut them. Greyed out with nothing selected</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Object kind</td>
+<td>One row each for materials, styles, organisations, applications, people, and people and organisations:</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Purge Unused</strong></td>
+<td>deletes the ones nothing uses,</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Merge Identical</strong></td>
+<td>and merges those whose attributes are all the same into one. Shift-click to merge by name alone, which also catches copies named <code>Concrete.001</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>The other rows</td>
+<td>The same two buttons, for each kind</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Purge Unused Representations</strong></td>
+<td>Deletes shape representations nothing uses</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Class</td>
+<td>An IFC class, for the next button. Empty means every class</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Purge Orphaned</strong></td>
+<td>Deletes elements of that class that nothing refers to. Use it with care: an element nothing refers to isn't always unwanted</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Print Unused Elements Stats</strong></td>
+<td>Lists every unused element, of all classes, in the system console, without deleting anything. Run it before <strong>Purge Orphaned</strong></td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Purge Unused Openings in Selected Objects</strong></td>
+<td>Purge Openings that do not intersect with their related building element</td>
+<td><code>bim.purge_unused_openings</code></td>
+</tr>
+<tr>
+<td><strong>Purge Unused Representations</strong></td>
+<td>—</td>
+<td><code>bim.purge_unused_representations</code></td>
+</tr>
+<tr>
+<td><strong>Purge Orphaned</strong></td>
+<td>Will find all elements of class that have no inverse references and will remove them, use very carefully. If IFC class is provided in neighbour field, will purge only elements of the provided class. Otherwise will purge all white-listed elements. ALT+CLICK to provide a path where to save the IFC file with the removed elements (note changes will be applied to the current IFC too)</td>
+<td><code>bim.purge_unused_elements_by_class</code></td>
+</tr>
+<tr>
+<td><strong>Print Unused Elements Stats</strong> (icon)</td>
+<td>Print all unused elements in current IFC project in system console, not limited to the selected class</td>
+<td><code>bim.print_unused_elements_stats</code></td>
+</tr>
+<tr>
+<td><strong>Purge Unused Profiles</strong></td>
+<td>—</td>
+<td><code>bim.purge_unused_objects</code></td>
+</tr>
+<tr>
+<td><strong>Purge Unused Types</strong></td>
+<td>—</td>
+<td><code>bim.purge_unused_objects</code></td>
+</tr>
+<tr>
+<td><strong>Merge Identical</strong></td>
+<td>Merge identical IFC objects (that match all attributes). SHIFT + CLICK to merge by name/identification attribute only. Merges names with number suffix, as well (ex: foo, foo.001, foo.002)</td>
+<td><code>bim.merge_identical_objects</code></td>
+</tr>
+<tr>
+<td><strong>Purge Unused</strong></td>
+<td>—</td>
+<td><code>bim.purge_unused_objects</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unused Elements IFC Class</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Labels and messages:</strong> <em>…:</em></p>
+</details>
+<h3 id="ifc-tester">IFC Tester<a class="headerlink" href="#ifc-tester" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Quality Control › IFC Tester</em> · starts closed</p>
+<p>Described in <a href="../../part-4-data/25-ids-validation/#the-ifc-tester-panel-in-full">Chapter 25: Validating with IDS › The IFC Tester panel in full</a>; <a href="../../part-4-data/25-ids-validation/#run-the-ids">Chapter 25: Validating with IDS › Run the IDS</a>.</p>
+<p>Checks a model against an IDS file, and reports what fails. <a href="../../part-4-data/25-ids-validation/">Chapter 25</a> runs the KMU building's IDS.</p>
+<p><img alt="Screenshot qc-03 · Set up to check the open model" src="../images/qc-03-ifc-tester.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Load from Memory</strong></td>
+<td>Checks the open model. Off, an <strong>IFC File(s)</strong> field appears for files on disk</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Generate HTML report</strong></td>
+<td>Also writes the report as a web page, and opens it</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Generate ODS report</strong></td>
+<td>Also writes it as a spreadsheet</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Flag Failed Entities</strong></td>
+<td>Adds a button to the report for colouring failed elements (6 below)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Hide skipped Specifications</strong></td>
+<td>Hides optional specifications nothing in the model applies to</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>IDS File(s)</strong></td>
+<td>The IDS to check against. Several can be chosen</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Folder</td>
+<td>Picks them</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Execute IfcTester</strong></td>
+<td>Runs the check</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Start IfcTester Webapp</strong></td>
+<td>Opens the IfcTester web app in your browser, connected to Bonsai. While it runs, the button becomes <strong>Stop IfcTester Webapp</strong>, with the ports it uses and a button to open the page again</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Screenshot qc-04 · The report, on the model before Chapter 25's fixes" src="../images/qc-04-ifc-tester-report.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Specifications</td>
+<td>Each specification in the IDS, with a tick or a cross</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Failed specification</td>
+<td>Highlight one to see it below</td>
+</tr>
+<tr>
+<td>3</td>
+<td><em>Passed</em></td>
+<td>How many of its checks passed</td>
+</tr>
+<tr>
+<td>4</td>
+<td><em>Instructions</em></td>
+<td>The IDS author's instructions for it, when there are any</td>
+</tr>
+<tr>
+<td>5</td>
+<td><em>Requirements (n)</em></td>
+<td>What it requires of each element it applies to:</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Color Failed Entities</strong></td>
+<td>Colours the elements that failed every requirement red, and those that failed some yellow. Shown with <strong>Flag Failed Entities</strong> on</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Requirements</td>
+<td>Each requirement, with a tick or a cross</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Failed requirement</td>
+<td>Here the walls lack their warranty data</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Select Requirement</strong> (list)</td>
+<td>Lists the elements that failed it, under the report, with why</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Select Failed Entities</strong> (arrow)</td>
+<td>Selects them in the viewport</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Export BCF</strong></td>
+<td>Saves the failures as BCF topics, one for each element and requirement that failed, each with a viewpoint on the element, for whoever has to fix them</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Execute IfcTester</strong></td>
+<td>—</td>
+<td><code>bim.execute_ifc_tester</code></td>
+</tr>
+<tr>
+<td><strong>Stop IfcTester Webapp</strong></td>
+<td>Stop the IfcTester webapp server</td>
+<td><code>bim.stop_ifc_tester_webapp</code></td>
+</tr>
+<tr>
+<td><strong>Open IfcTester Webapp</strong> (icon)</td>
+<td>Open the IfcTester webapp in the default browser</td>
+<td><code>bim.open_ifc_tester_webapp</code></td>
+</tr>
+<tr>
+<td><strong>Start IfcTester Webapp</strong></td>
+<td>Start the IfcTester webapp server and open it in the default browser</td>
+<td><code>bim.start_ifc_tester_webapp</code></td>
+</tr>
+<tr>
+<td><strong>Export BCF</strong></td>
+<td>Save ifctester BCF report by the provided filepath.</td>
+<td><code>bim.export_bcf</code></td>
+</tr>
+<tr>
+<td><strong>Color Failed Entities</strong> (icon)</td>
+<td>Colors all entities red that failed each test and color all entities yellow that failed some tests</td>
+<td><code>bim.color_specification</code></td>
+</tr>
+<tr>
+<td><strong>Select Specification</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.select_requirement</code></td>
+</tr>
+<tr>
+<td><strong>Select Failed Entities</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.select_failed_entities</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Generate HTML report</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Generate ODS report</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Flag Failed Entities</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Hide skipped Specifications</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Load from Memory</strong></td>
+<td>Use IFC file currently loaded in Bonsai</td>
+<td>Default <code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Labels and messages:</strong> <em>Webapp: … | Server: …</em> · <em>Passed: …/… (…%)</em> · <em>Requirements (…):</em> · <em>Instructions:</em> · <em>Failed entities […]:</em></p>
+</details>
+<h3 id="diff">Diff<a class="headerlink" href="#diff" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Quality Control › Diff</em> · starts closed</p>
+<p>Described in <a href="../../part-8-extending/45-git-and-revisions/#diff">Chapter 45: Git and revision tracking › Diff</a>; <a href="../../part-8-extending/45-git-and-revisions/#compare-any-two-files">Chapter 45: Git and revision tracking › Compare any two files</a>.</p>
+<p>Compares two versions of a model, element by element. <a href="../../part-8-extending/45-git-and-revisions/">Chapter 45</a> uses it with Git.</p>
+<p><img alt="Screenshot qc-05 · The open model against Chapter 35's" src="../images/qc-05-diff.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Active File</strong></td>
+<td>Which side the open model is: <strong>New</strong> (compare an older file with it), <strong>Old</strong>, or <strong>N/A</strong> (compare two files on disk)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Old IFC File</strong></td>
+<td>The other file. With <strong>Active File</strong> at <strong>Old</strong> this is <strong>New IFC File</strong> instead; with <strong>N/A</strong>, both show</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Folder</td>
+<td>Picks it</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Load Changed Elements</strong></td>
+<td>When comparing with the open model, also brings the other file's versions of the changed and deleted elements into the scene, in their own collections, to compare by eye</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Relationships</strong></td>
+<td>Also count changes to these relationships: type, properties, container, aggregate or classification. Without any, only attributes and geometry count</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Add</strong> (+)</td>
+<td>Adds a relationship row, each with a drop-down and a −</td>
+</tr>
+<tr>
+<td>7</td>
+<td><em>Saved Searches</em></td>
+<td>Limits the comparison to elements a search finds, as in <em>Project Overview › Search</em></td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Add Search Group</strong></td>
+<td>Adds a filter group, with the funnel to show the filter list</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Execute IFC Diff</strong></td>
+<td>Asks where to save the report, as JSON, then compares</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>JSON Output</strong></td>
+<td>The report to read. Shown when the open model is one side</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Folder</td>
+<td>Picks a report saved earlier</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Visualise Diff</strong> (eye)</td>
+<td>Colours the model: added elements green, deleted red, changed blue, the rest white</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Screenshot qc-06 · Eleven elements changed between Chapters 35 and 36" src="../images/qc-06-diff-results.png" width="610" /></p>
+<p>Once there's a report, the panel lists what changed.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Select n Added</strong></td>
+<td>Selects the elements added since the old file</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Select n Deleted</strong></td>
+<td>Selects those deleted. They aren't in the open model, so this needs <strong>Load Changed Elements</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Select n Changed</strong></td>
+<td>Selects those changed. Here eleven: the elements Chapter 36 gave handover data</td>
+</tr>
+<tr>
+<td>4</td>
+<td><em>Active Object Changes</em></td>
+<td>What changed on the active element:</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Change</td>
+<td>here its attributes. Property, geometry and relationship changes show the same way</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Add or Remove Blender Collection Item</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.edit_blender_collection</code></td>
+</tr>
+<tr>
+<td><strong>Execute IFC Diff</strong></td>
+<td>Compare two IFC files and save a json diff report by the provided filepath.</td>
+<td><code>bim.execute_ifc_diff</code></td>
+</tr>
+<tr>
+<td><strong>Select Diff JSON File</strong> (icon)</td>
+<td>Select filepath for IFC diff results.</td>
+<td><code>bim.select_diff_json_file</code></td>
+</tr>
+<tr>
+<td><strong>Visualise Diff</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.visualise_diff</code></td>
+</tr>
+<tr>
+<td><strong>Select Diff Old File</strong> (icon)</td>
+<td>Select filepath for an old IFC file to compare.</td>
+<td><code>bim.select_diff_old_file</code></td>
+</tr>
+<tr>
+<td><strong>Select Diff New File</strong> (icon)</td>
+<td>Select filepath for a new IFC file to compare.</td>
+<td><code>bim.select_diff_new_file</code></td>
+</tr>
+<tr>
+<td><strong>Select … Added</strong></td>
+<td>—</td>
+<td><code>bim.select_diff_objects</code></td>
+</tr>
+<tr>
+<td><strong>Select … Deleted</strong></td>
+<td>—</td>
+<td><code>bim.select_diff_objects</code></td>
+</tr>
+<tr>
+<td><strong>Select … Changed</strong></td>
+<td>—</td>
+<td><code>bim.select_diff_objects</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Relationships</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>JSON Output</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Active File</strong></td>
+<td>—</td>
+<td><em>N/A</em>, <em>Old</em>, <em>New</em> (default <code>NEW</code>)</td>
+</tr>
+<tr>
+<td><strong>Old IFC File</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>New IFC File</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Relationship</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Load Changed Elements</strong></td>
+<td>—</td>
+<td>Default <code>True</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Labels and messages:</strong> <em>IFC Diff Setup:</em> · <em>Active Object Changes:</em></p>
+</details>
+<h3 id="patch">Patch<a class="headerlink" href="#patch" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Quality Control › Patch</em> · starts closed</p>
+<p>Described in <a href="../../part-7-coordination/38-merging-and-patching/#the-patch-panel">Chapter 38: Merging and patching › The Patch panel</a>; <a href="../../part-8-extending/44-ifcpatch-recipes/#from-bonsai">Chapter 44: IfcPatch recipes › From Bonsai</a>; <a href="../../part-2-project-setup/07-schemas-units-templates/#changing-the-schema-or-units-later">Chapter 7: Schemas, units and templates › Changing the schema or units later</a>.</p>
+<p>Runs an IfcPatch recipe: a script that changes a whole file at once, such as extracting part of a model, merging projects or changing its schema. <a href="../../part-8-extending/44-ifcpatch-recipes/">Chapter 44</a> covers the recipes.</p>
+<p><img alt="Screenshot qc-07 · Extracting elements from the open model" src="../images/qc-07-patch.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Recipes</strong></td>
+<td>The recipe. <strong>ExtractElements</strong> saves the elements a query finds as a new file</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Search</td>
+<td>Finds a recipe by name</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Load from Memory</strong></td>
+<td>Runs on the open model. Off, an <strong>IFC Patch Input IFC</strong> field appears</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>IFC Patch Output IFC</strong></td>
+<td>Where the result goes, with a folder to pick it. <strong>Left empty, the result overwrites the input file</strong>: always give a new name</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Preset</strong></td>
+<td>Saved settings for this recipe</td>
+</tr>
+<tr>
+<td>6</td>
+<td>+ and −</td>
+<td>Save the current settings as a preset, or remove the active one</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Query</strong></td>
+<td>This recipe's own setting: which elements to keep, as a selector query such as <code>IfcWall</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Eyedropper</td>
+<td>Fills the query from the selected elements</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Assume Asset Uniqueness By Name</strong></td>
+<td>Another of its settings: treat materials, profiles and styles with the same name as the same</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Execute IFCPatch</strong></td>
+<td>Runs it</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Screenshot qc-08 · Merging a services model into a file on disk, as in Chapter 38" src="../images/qc-08-patch-merge.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Recipes</strong></td>
+<td>The recipe</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Search</td>
+<td>Finds one by name</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Load from Memory</strong></td>
+<td>Off: the recipe reads a file on disk,</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>IFC Patch Input IFC</strong></td>
+<td>this one</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>IFC Patch Output IFC</strong></td>
+<td>Where the result goes. Not shown for recipes that only report. <strong>Left empty, the result overwrites the input file</strong>: always give a new name</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Preset</strong></td>
+<td>Saved settings for this recipe</td>
+</tr>
+<tr>
+<td>7</td>
+<td>+ and −</td>
+<td>Save the current settings as a preset, or remove the active one</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Recipe settings</td>
+<td>The recipe's own arguments: here <strong>Filepaths</strong>, the files to merge in</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Execute IFCPatch</strong></td>
+<td>Runs it</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Execute IFCPatch</strong></td>
+<td>—</td>
+<td><code>bim.execute_ifc_patch</code></td>
+</tr>
+<tr>
+<td><strong>Select IFC Patch Input</strong> (icon)</td>
+<td>Select filepath for IFC patch input.</td>
+<td><code>bim.select_ifc_patch_input</code></td>
+</tr>
+<tr>
+<td><strong>Select IFC Patch Output</strong> (icon)</td>
+<td>Select filepath for IFC patch output.</td>
+<td><code>bim.select_ifc_patch_output</code></td>
+</tr>
+<tr>
+<td><strong>Add IFC Patch Preset</strong> (icon)</td>
+<td>Save / remove ifc-patch argument presets, scoped per recipe. Presets live in the standard Blender preset directory under <code>bonsai/ifc_patch/&lt;recipe&gt;/</code> so a preset created for <code>ExtractElements</code> does not pollute the preset list for <code>Migrate</code>. Persistence across files and sessions is inherited from Blender's preset system.</td>
+<td><code>bim.add_ifc_patch_preset</code></td>
+</tr>
+<tr>
+<td><strong>Fill patch query based on the selected elements</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.patch_query_from_selected</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Recipes</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Load from Memory</strong></td>
+<td>Use IFC file currently loaded in Bonsai</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>IFC Patch Input IFC</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>IFC Patch Output IFC</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>While editing, the panel also lists the IFC attributes of what you're editing, each with its own field.</p>
+</details>
+<h3 id="debug">Debug<a class="headerlink" href="#debug" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Quality Control › Debug</em> · starts closed</p>
+<p>Described in <a href="../../part-7-coordination/38-merging-and-patching/#the-debug-panel-in-full">Chapter 38: Merging and patching › The Debug panel in full</a>; <a href="../../part-7-coordination/38-merging-and-patching/#check-your-own-model-first">Chapter 38: Merging and patching › Check your own model first</a>.</p>
+<p>Tools for finding out why something's wrong, mostly for bug reports. Most of them write to the system console (<em>Window › Toggle System Console</em> on Windows).</p>
+<p><img alt="Screenshot qc-09 · The debug tools" src="../images/qc-09-debug.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>IFC file</td>
+<td>The file to work on: the open model's path</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Validate IFC File</strong> (tick)</td>
+<td>Checks it against the IFC schema and its rules, and reports problems in the console</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Folder</td>
+<td>Picks another file</td>
+</tr>
+<tr>
+<td>4</td>
+<td>EXPRESS file</td>
+<td>An IFC schema definition, as an <code>.exp</code> file</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Parse Express</strong> and folder</td>
+<td>Load the schema from it, for schemas Bonsai doesn't ship</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Package name</td>
+<td>A Python package,</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Pip Install</strong></td>
+<td>installed into Blender's Python from PyPI</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Validate IFC Assets</strong></td>
+<td>Checks that profiles, materials and styles have unique names, which Bonsai's libraries rely on</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Incrementally Reload Changes</strong></td>
+<td>Reloads the file from disk, updating only what changed</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Print IFC File</strong></td>
+<td>Prints the whole file in the console</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Copy Debug Information</strong></td>
+<td>Copies your Bonsai and Blender versions and the file's details to the clipboard, for a bug report</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Manually Save Representation</strong></td>
+<td>Writes the selected objects' current Blender meshes into IFC. Converting to a tessellation removes material layer and profile sets</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Convert To Blender File</strong></td>
+<td>Removes all IFC data, leaving plain Blender objects. It can't be undone</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Geometry library and <strong>Test All Shapes</strong></td>
+<td>Builds every shape in the file with the chosen geometry engine, and reports failures in the console</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Profile Import IFC</strong></td>
+<td>Reloads the project and saves timing statistics, for slow files</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Search Active Drawing For Failing Elements</strong></td>
+<td>Narrows down which element stops the active drawing from generating</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Toggle Detailed IfcOpenShell Logs</strong></td>
+<td>Detailed geometry logs in the console. Alt-click turns them off</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Log level and <strong>Change Log Level</strong></td>
+<td>How much Bonsai's Python code logs</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>Restart Blender</strong></td>
+<td>Restarts at once. Save first</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>Create Shape From STEP ID</strong></td>
+<td>Makes an object for the element with that number in the file</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>Select High Polygon Meshes</strong></td>
+<td>Selects objects with more faces than the number beside it</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>Select Highest Polygon Meshes</strong></td>
+<td>Selects the objects above that percentile of face counts</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Display type and <strong>Override Display Type</strong></td>
+<td>Shows the selected objects as <strong>Bounds</strong>, <strong>Wire</strong>, <strong>Solid</strong> or <strong>Textured</strong>, to lighten a heavy scene</td>
+</tr>
+<tr>
+<td>24</td>
+<td><em>Inspector</em></td>
+<td>A STEP ID, the number before each line of an IFC file,</td>
+</tr>
+<tr>
+<td>25</td>
+<td><strong>Inspect From STEP ID</strong></td>
+<td>to look at that entity (below)</td>
+</tr>
+<tr>
+<td>26</td>
+<td><strong>Inspect From Object</strong></td>
+<td>Or look at the active object's element. Greyed out with nothing selected</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Screenshot qc-10 · A ground-floor wall, inspected" src="../images/qc-10-debug-inspector.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>STEP ID</td>
+<td>The entity being looked at: here 204, the wall. Once you've gone from one entity to another, a back arrow appears before it</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Inspect From STEP ID</strong></td>
+<td>Looks up another</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Inspect From Object</strong></td>
+<td>Looks up the active object's</td>
+</tr>
+<tr>
+<td>4</td>
+<td><em>Direct attributes</em></td>
+<td>The entity's own attributes, as stored in the file:</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Attributes</td>
+<td>name and value</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Select GlobalId</strong> (arrow)</td>
+<td>Selects the element</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Print Object Placement</strong></td>
+<td>Prints where it is in the console. Alt-click adds an empty there</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Inspect</strong> (arrow)</td>
+<td>Goes to the entity an attribute points to</td>
+</tr>
+<tr>
+<td>9</td>
+<td><em>Inverse attributes</em></td>
+<td>Relationships that point to it: its type, container, openings, property sets and so on. Each has an arrow to go to it</td>
+</tr>
+<tr>
+<td>10</td>
+<td><em>Inverse references</em></td>
+<td>Every entity that refers to it, as its line in the file, each with an arrow</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Validate IFC File</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.validate_ifc_file</code></td>
+</tr>
+<tr>
+<td><strong>Select IFC File</strong> (icon)</td>
+<td>Select a different IFC file. …</td>
+<td><code>bim.select_ifc_file</code></td>
+</tr>
+<tr>
+<td><strong>Parse Express</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.parse_express</code></td>
+</tr>
+<tr>
+<td><strong>Select Express File</strong> (icon)</td>
+<td>Select an IFC EXPRESS definition</td>
+<td><code>bim.select_express_file</code></td>
+</tr>
+<tr>
+<td><strong>Validate IFC Assets</strong></td>
+<td>Run Bonsai validation for IFC assets. There's an internal Bonsai convention to treat some IFC assets as unique based on their name (e.g. profiles, materials, styles). Though it's not required by IFC, it is a generally good practice to keep asset names unique and it also helps with various issues. If it's not conformed, it could lead to duplicated assets or the opposite - different assets of the same name treated as one.</td>
+<td><code>bim.validate_ifc_assets</code></td>
+</tr>
+<tr>
+<td><strong>Incrementally Reload Changes</strong></td>
+<td>Reload an updated IFC file</td>
+<td><code>bim.reload_ifc_file</code></td>
+</tr>
+<tr>
+<td><strong>Print IFC File</strong></td>
+<td>Prints the file contents in the system console. Access it with Window &gt; Toggle System Console</td>
+<td><code>bim.print_ifc_file</code></td>
+</tr>
+<tr>
+<td><strong>Copy Debug Information</strong></td>
+<td>Copies debugging information to your clipboard for use in bug reports</td>
+<td><code>bim.copy_debug_information</code></td>
+</tr>
+<tr>
+<td><strong>Manually Save Representation</strong></td>
+<td>Write selected objects representations to IFC. Converting to tesellation will also unassign material layer/profile sets. A star in the operator name indicates that active object representation in IFC is not yet synced with Blender. ALT+CLICK to apply openings to the mesh</td>
+<td><code>bim.update_representation</code></td>
+</tr>
+<tr>
+<td><strong>Convert To Blender File</strong></td>
+<td>Removes all IFC data and revert to basic Blender objects. Warning : Cannot be undone.</td>
+<td><code>bim.convert_to_blender</code></td>
+</tr>
+<tr>
+<td><strong>Test All Shapes</strong></td>
+<td>Look for errors in all the shapes contained in the file. See system console for the detailed results.</td>
+<td><code>bim.create_all_shapes</code></td>
+</tr>
+<tr>
+<td><strong>Profile Import IFC</strong></td>
+<td>Reload currently loaded project and save cprofile stats for reloading to '…'</td>
+<td><code>bim.profile_import_ifc</code></td>
+</tr>
+<tr>
+<td><strong>Search Active Drawing For Failing Elements</strong></td>
+<td>Will iterate over all visible drawing's objects, trying to narrow down the list of possible failing objects</td>
+<td><code>bim.debug_active_drawing</code></td>
+</tr>
+<tr>
+<td><strong>Toggle Detailed IfcOpenShell Logs</strong></td>
+<td>Turn on detailed IfcOpenShell logs in the system console. Could be useful debugging issues loading IFC representations / serializing IFC geometry. ALT+CLICK to disable the logs</td>
+<td><code>bim.toggle_detailed_ios_logs</code></td>
+</tr>
+<tr>
+<td><strong>Change Log Level</strong></td>
+<td>Change general log level across all Python code in Blender</td>
+<td><code>bim.change_log_level</code></td>
+</tr>
+<tr>
+<td><strong>Restart Blender</strong></td>
+<td>Blender will be immediately restarted, save your data first before running this operator</td>
+<td><code>bim.restart_blender</code></td>
+</tr>
+<tr>
+<td><strong>Create Shape From STEP ID</strong></td>
+<td>Recreate a mesh object from a STEP ID</td>
+<td><code>bim.create_shape_from_step_id</code></td>
+</tr>
+<tr>
+<td><strong>Inspect From Object</strong></td>
+<td>Inspect the Active Object's attributes and references</td>
+<td><code>bim.inspect_from_object</code></td>
+</tr>
+<tr>
+<td><strong>Pip Install</strong></td>
+<td>Installs a package from PyPI</td>
+<td><code>bim.pip_install</code></td>
+</tr>
+<tr>
+<td><strong>Select High Polygon Meshes</strong></td>
+<td>Select objects containing more polygons than the specified number</td>
+<td><code>bim.select_high_polygon_meshes</code></td>
+</tr>
+<tr>
+<td><strong>Select Highest Polygon Meshes</strong></td>
+<td>Select objects with a number of polygons superior to the specified percentile</td>
+<td><code>bim.select_highest_polygon_meshes</code></td>
+</tr>
+<tr>
+<td><strong>Override Display Type</strong></td>
+<td>—</td>
+<td><code>bim.override_display_type</code></td>
+</tr>
+<tr>
+<td><strong>Rewind Inspector</strong> (icon)</td>
+<td>Rewind the Inspector to the previously inspected element</td>
+<td><code>bim.rewind_inspector</code></td>
+</tr>
+<tr>
+<td><strong>Inspect From STEP ID</strong></td>
+<td>Inspect the attributes and references by looking up the specified STEP ID</td>
+<td><code>bim.inspect_from_step_id</code></td>
+</tr>
+<tr>
+<td><strong>Select GlobalId</strong> (icon)</td>
+<td>Click to select the objects that match with the given Global ID</td>
+<td><code>bim.select_global_id</code></td>
+</tr>
+<tr>
+<td><strong>Print Object Placement</strong> (icon)</td>
+<td>Print object placement to the system console. ALT+CLICK create an empty object at that position</td>
+<td><code>bim.print_object_placement</code></td>
+</tr>
+<tr>
+<td><strong>Inspect From STEP ID</strong> (icon)</td>
+<td>Inspect the attributes and references by looking up the specified STEP ID</td>
+<td><code>bim.inspect_from_step_id</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ifc file</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Express File</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Package Name</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Geometry Library</strong></td>
+<td>—</td>
+<td><em>OpenCASCADE</em>, <em>CGAL</em>, <em>CGAL Simple</em>, <em>Hybrid CGAL-OCC</em> (default <code>hybrid-cgal-simple-opencascade</code>)</td>
+</tr>
+<tr>
+<td><strong>Custom geometry library</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Log level</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>STEP ID</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Number of Polygons</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Percentile of Polygons</strong></td>
+<td>—</td>
+<td>Default <code>90</code></td>
+</tr>
+<tr>
+<td><strong>Display Type</strong></td>
+<td>—</td>
+<td>Default <code>BOUNDS</code></td>
+</tr>
+<tr>
+<td><strong>STEP ID</strong></td>
+<td>—</td>
+<td>Default <code>1</code></td>
+</tr>
+<tr>
+<td><strong>Name</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>String value</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Labels and messages:</strong> <em>Inspector:</em> · <em>Direct attributes:</em> · <em>Inverse attributes:</em> · <em>Inverse references:</em></p>
+</details>
+<h2 id="clash-detection">Clash Detection<a class="headerlink" href="#clash-detection" title="Permanent link">&para;</a></h2>
+<h3 id="clash-sets">Clash Sets<a class="headerlink" href="#clash-sets" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Clash Detection › Clash Sets</em> · starts closed</p>
+<p>Described in <a href="../../part-7-coordination/39-clash-detection/#clash-sets">Chapter 39: Clash detection › Clash sets</a>; <a href="../../part-7-coordination/39-clash-detection/#clash-sets">Chapter 39: Clash detection › Clash Sets</a>; <a href="../../part-7-coordination/40-bcf/#clashes-to-topics">Chapter 40: BCF issue management › Clashes to topics</a>.</p>
+<p>Finds where elements clash: overlap, touch or come too close. A clash set compares two groups of elements, each read from an IFC file on disk, at the path its source names. It doesn't see unsaved changes in the model you have open, so save first, and check that each source path points at the file you mean. (<em>Debug › Validate IFC File</em> is the opposite: it checks only the model that's open.) <a href="../../part-7-coordination/39-clash-detection/">Chapter 39</a> checks the KMU services against its structure.</p>
+<p><img alt="Screenshot qc-11 · No clash sets" src="../images/qc-11-clash-sets.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Add Clash Set</strong></td>
+<td>Adds a set</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Import Clash Sets</strong></td>
+<td>Loads sets saved as JSON</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Export Clash Sets</strong></td>
+<td>Saves them, to reuse or share</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Screenshot qc-12 · Chapter 39's two sets, with the clearance check open" src="../images/qc-12-clash-sets-loaded.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Add Clash Set</strong></td>
+<td>Adds a set</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Import</td>
+<td>As above</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Export</td>
+<td>As above</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Clash sets</td>
+<td>The sets. The one highlighted is shown below</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Name</strong></td>
+<td>Its name</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Remove Clash Set</strong> (X)</td>
+<td>Removes it</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Mode</strong></td>
+<td><strong>Intersection</strong> (elements overlap by more than a tolerance), <strong>Collision</strong> (they touch or overlap) or <strong>Clearance</strong> (they come closer than a distance)</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Clearance</strong></td>
+<td>For <strong>Clearance</strong>, the distance. <strong>Intersection</strong> has <strong>Tolerance</strong> here instead, and <strong>Collision</strong> <strong>Allow Touching</strong></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Check All</strong></td>
+<td>Reports every clash between two elements, not just the first. Not shown for <strong>Collision</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Add Clash Source</strong> (+)</td>
+<td>Adds a file to group A. Group B works the same way; without a group B, group A is checked against itself</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Source</td>
+<td>The file. Here the federated KMU model</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Folder</td>
+<td>Picks it</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Source mode</td>
+<td><strong>All Elements</strong>, or <strong>Include</strong> or <strong>Exclude</strong> the elements a filter finds</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Remove Clash Source</strong> (X)</td>
+<td>Removes the file</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Filter</strong></td>
+<td>With <strong>Include</strong> or <strong>Exclude</strong>: the filter, as in <em>Project Overview › Search</em>. Here structural elements</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Create Snapshots</strong></td>
+<td>Saves a viewpoint image of each clash, for BCF</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Export Path</strong></td>
+<td>Where to save the results: <code>.json</code>, or <code>.bcf</code> to send them as issues</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Execute IFC Clash</strong></td>
+<td>Runs every set, and loads the results of the one highlighted. Alt-click runs without saving</td>
+</tr>
+<tr>
+<td>19</td>
+<td><em>Clashes Are Not Loaded</em></td>
+<td>Until it has run</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Screenshot qc-13 · Six clearance clashes" src="../images/qc-13-clash-results.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><em>n Clashes Found</em></td>
+<td>How many the set found</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Unload (bin)</td>
+<td>Clears the results from the panel. The saved file stays</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Columns</td>
+<td>Number, the two elements, and the type of clash</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Clashes</td>
+<td>Each clash. Highlighting one marks it in the viewport</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Type</td>
+<td>The kind of clash</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Status</td>
+<td>A tick to mark it dealt with. It isn't saved anywhere: it's only a reminder while you work</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Select Clash</strong></td>
+<td>Selects the two elements</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Hide Clash</strong></td>
+<td>Hides the clash marker</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Add Clash Set</strong></td>
+<td>Add a clash set</td>
+<td><code>bim.add_clash_set</code></td>
+</tr>
+<tr>
+<td><strong>Import Clash Sets</strong> (icon)</td>
+<td>Import clash sets from a selected file</td>
+<td><code>bim.import_clash_sets</code></td>
+</tr>
+<tr>
+<td><strong>Export Clash Sets</strong> (icon)</td>
+<td>Export clash sets to a selected file</td>
+<td><code>bim.export_clash_sets</code></td>
+</tr>
+<tr>
+<td><strong>Execute IFC Clash</strong></td>
+<td>Execute clash detection and save the information to a .bcf or .json file. ALT+click to run a quick clash without selecting a file to save.</td>
+<td><code>bim.execute_ifc_clash</code></td>
+</tr>
+<tr>
+<td><strong>Remove Clash Set</strong> (icon)</td>
+<td>Remove the selected clash set</td>
+<td><code>bim.remove_clash_set</code></td>
+</tr>
+<tr>
+<td><strong>Select Clash</strong></td>
+<td>Select the clashing IFC geometry stored in a file</td>
+<td><code>bim.select_clash</code></td>
+</tr>
+<tr>
+<td><strong>Hide Clash</strong> (icon)</td>
+<td>Hide the clash decorator</td>
+<td><code>bim.hide_clash</code></td>
+</tr>
+<tr>
+<td><strong>Add Clash Source</strong> (icon)</td>
+<td>Add a clash source to this group</td>
+<td><code>bim.add_clash_source</code></td>
+</tr>
+<tr>
+<td><strong>Select Clash Source</strong> (icon)</td>
+<td>Select an IFC file to add as a clash source</td>
+<td><code>bim.select_clash_source</code></td>
+</tr>
+<tr>
+<td><strong>Remove Clash Source</strong> (icon)</td>
+<td>Remove this clash source</td>
+<td><code>bim.remove_clash_source</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td>Absolute filepath to existing .ifc file to use as a clash source.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Mode</strong></td>
+<td>—</td>
+<td><em>All Elements</em>, <em>Include</em>, <em>Exclude</em></td>
+</tr>
+<tr>
+<td><strong>Create Snapshots</strong></td>
+<td>Create bcf snapshots</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Export Path</strong></td>
+<td>.bcf or .json file to export the clash results to</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Tolerance</strong></td>
+<td>—</td>
+<td>Default <code>0.002</code></td>
+</tr>
+<tr>
+<td><strong>Check All</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Clash Results Are Loaded</strong></td>
+<td>Click to unload clash results for the clash set.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Allow Touching</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Clearance</strong></td>
+<td>—</td>
+<td>Default <code>0.01</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Labels and messages:</strong> <em>Group …:</em> · <em>… Clashes Found</em> · <em>Group A Element</em> · <em>Group B Element</em> · <em>Type</em> · <em>Clashes Are Not Loaded</em></p>
+</details>
+<h3 id="clash-manager">Clash Manager<a class="headerlink" href="#clash-manager" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Clash Detection › Clash Manager</em> · starts closed</p>
+<p>Described in <a href="../../part-7-coordination/39-clash-detection/#clash-manager">Chapter 39: Clash detection › Clash Manager</a>; <a href="../../part-7-coordination/39-clash-detection/#grouping">Chapter 39: Clash detection › Grouping</a>.</p>
+<details class="info">
+<summary>Buttons and settings</summary>
+<p>Draws its content from other panels or from data only; it has no buttons of its own.</p>
+</details>
+<h4 id="smart-clash-manager">Smart Clash Manager<a class="headerlink" href="#smart-clash-manager" title="Permanent link">&para;</a></h4>
+<p><em>Quality and Coordination › Clash Detection › Clash Manager › Smart Clash Manager</em> · starts closed</p>
+<p>Described in <a href="../../part-7-coordination/39-clash-detection/1-smart-clash-grouping/#group-the-clearance-clashes">39.1 Smart clash grouping › Group the clearance clashes</a>.</p>
+<p>Groups clashes that are close together, so twenty clashes along one duct are one problem, not twenty. The <strong>Clash Manager</strong> panel itself is only a heading.</p>
+<p><img alt="Screenshot qc-14 · Paths set, before grouping" src="../images/qc-14-smart-clash-manager.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Clash results</td>
+<td>The <code>.json</code> results file to group,</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Folder</td>
+<td>picked here</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Output path</td>
+<td>Where to save the groups</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Folder</td>
+<td>Picks it</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Smart Clash Grouping Max Distance</strong></td>
+<td>How close, in metres, clashes must be to be grouped</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Smart Group Clashes</strong></td>
+<td>Groups them, and lists the groups for the clash set highlighted in <strong>Clash Sets</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Load Smart Groups for Active Clash Set</strong></td>
+<td>Loads groups saved earlier. Greyed out until a clash set is highlighted</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Groups</td>
+<td>Each group</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Select Smart Group</strong></td>
+<td>Selects every element in the highlighted group</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Select Clash Results</strong> (icon)</td>
+<td>Select filepath for clash results.</td>
+<td><code>bim.select_clash_results</code></td>
+</tr>
+<tr>
+<td><strong>Select Smart-Grouped Clashes Path</strong> (icon)</td>
+<td>Select filepath for smart-grouped clashes.</td>
+<td><code>bim.select_smart_grouped_clashes_path</code></td>
+</tr>
+<tr>
+<td><strong>Smart Group Clashes</strong></td>
+<td>—</td>
+<td><code>bim.smart_clash_group</code></td>
+</tr>
+<tr>
+<td><strong>Load Smart Groups for Active Clash Set</strong></td>
+<td>—</td>
+<td><code>bim.load_smart_groups_for_active_clash_set</code></td>
+</tr>
+<tr>
+<td><strong>Select Smart Group</strong></td>
+<td>—</td>
+<td><code>bim.select_smart_group</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Clash Results Path</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Smart Grouped Clashes Path</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Smart Clash Grouping Max Distance</strong></td>
+<td>—</td>
+<td>Default <code>3</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Labels and messages:</strong> <em>Select clash results to group:</em> · <em>Select output path for smart-grouped clashes:</em></p>
+</details>
+<h2 id="collaboration">Collaboration<a class="headerlink" href="#collaboration" title="Permanent link">&para;</a></h2>
+<h3 id="bcf-project">BCF Project<a class="headerlink" href="#bcf-project" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Collaboration › BCF Project</em> · starts closed</p>
+<p>Described in <a href="../../part-7-coordination/40-bcf/#bcf-project">Chapter 40: BCF issue management › BCF Project</a>; <a href="../../part-7-coordination/40-bcf/#load-and-edit-topics">Chapter 40: BCF issue management › Load and edit topics</a>.</p>
+<p>Reads and writes BCF, the standard format for issues about a model: each issue, a <em>topic</em>, has a title, a description, viewpoints that show it, and comments. <a href="../../part-7-coordination/40-bcf/">Chapter 40</a> raises the KMU building's first issues.</p>
+<p><img alt="Screenshot qc-15 · No BCF project open" src="../images/qc-15-bcf-project.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>New Project</strong></td>
+<td>Starts a BCF project</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Load Project</strong></td>
+<td>Opens a <code>.bcf</code> file</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>BCF Version</strong></td>
+<td>The version for a new project: <strong>v3.0</strong> or <strong>v2.1</strong>. Use the one the other side's software reads</td>
+</tr>
+<tr>
+<td>4</td>
+<td><em>BCF Metadata</em></td>
+<td>Its two inside panels wait for a project,</td>
+</tr>
+<tr>
+<td>5</td>
+<td><em>BCF Comments</em></td>
+<td>both closed at first</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Screenshot qc-16 · Chapter 40's coordination issues" src="../images/qc-16-bcf-project-loaded.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Save Current Project</strong></td>
+<td>Saves to the same file</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Save Project As...</strong></td>
+<td>Saves to a new one</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Unload BCF Project</strong> (X)</td>
+<td>Closes the project, without saving</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>BCF Version</strong></td>
+<td>The loaded project's version, for reading only</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Project Name</strong></td>
+<td>The project's name</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Author Email</strong></td>
+<td>Who you are, for topics and comments you add</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Topics</td>
+<td>Each topic, by title</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Add BCF Topic</strong> (+)</td>
+<td>Adds one</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Remove BCF Topic</strong> (−)</td>
+<td>Removes the highlighted one</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Edit (pencil)</td>
+<td>Makes its fields editable (below)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Description</td>
+<td>What the issue is</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>BCF Viewpoints</strong></td>
+<td>Its viewpoints: saved views of the model, with what was selected and hidden</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Activate BCF Viewpoint</strong></td>
+<td>Shows the model as in the viewpoint</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Add BCF Viewpoint</strong> (+)</td>
+<td>Saves the current view as a new one</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Remove BCF Viewpoint</strong> (X)</td>
+<td>Removes it</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Topic fields</td>
+<td><strong>Type</strong>, <strong>Status</strong>, <strong>Priority</strong>, <strong>Assigned To</strong> and <strong>Due Date</strong>, where set</td>
+</tr>
+<tr>
+<td>17</td>
+<td><em>Date</em>, <em>Author</em></td>
+<td>Who made it and when. After a change: who changed it and when</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Screenshot qc-17 · The topic, editable" src="../images/qc-17-bcf-topic-editing.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Done (tick)</td>
+<td>Stops editing</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Description</td>
+<td>Now editable</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Topic fields</td>
+<td>So are the fields, each with the values the project allows</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Clear (X)</td>
+<td>Empties a field</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Empty fields</td>
+<td>Fields not set yet, such as <strong>Stage</strong>, show too</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Save Current Project</strong></td>
+<td>Save active BCF project by the provided filepath.</td>
+<td><code>bim.save_bcf_project</code></td>
+</tr>
+<tr>
+<td><strong>Save Project As...</strong></td>
+<td>Save active BCF project by the provided filepath.</td>
+<td><code>bim.save_bcf_project</code></td>
+</tr>
+<tr>
+<td><strong>Unload BCF Project</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.unload_bcf_project</code></td>
+</tr>
+<tr>
+<td><strong>Add BCF Topic</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.add_bcf_topic</code></td>
+</tr>
+<tr>
+<td><strong>Remove BCF Topic</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.remove_bcf_topic</code></td>
+</tr>
+<tr>
+<td><strong>New Project</strong></td>
+<td>—</td>
+<td><code>bim.new_bcf_project</code></td>
+</tr>
+<tr>
+<td><strong>Load Project</strong></td>
+<td>Load the BCF file.</td>
+<td><code>bim.load_bcf_project</code></td>
+</tr>
+<tr>
+<td><strong>Activate BCF Viewpoint</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.activate_bcf_viewpoint</code></td>
+</tr>
+<tr>
+<td><strong>Add BCF Viewpoint</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.add_bcf_viewpoint</code></td>
+</tr>
+<tr>
+<td><strong>Remove BCF Viewpoint</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.remove_bcf_viewpoint</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BCF Version</strong></td>
+<td>Currently loaded BCF project version / BCF version to use for created projects</td>
+<td><em>v2.1</em>, <em>v3.0</em> (default <code>3</code>)</td>
+</tr>
+<tr>
+<td><strong>Name</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Author Email</strong></td>
+<td>Author name that will be used for added comments, topics</td>
+<td>Default <code>john@doe.com</code></td>
+</tr>
+<tr>
+<td><strong>Is Editable</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>BCF Viewpoints</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h4 id="bcf-metadata">BCF Metadata<a class="headerlink" href="#bcf-metadata" title="Permanent link">&para;</a></h4>
+<p><em>Quality and Coordination › Collaboration › BCF Project › BCF Metadata</em> · starts closed</p>
+<p>Described in <a href="../../part-7-coordination/40-bcf/#bcf-metadata">Chapter 40: BCF issue management › BCF Metadata</a>.</p>
+<p>The highlighted topic's links to files, websites, labels, documents and other topics. Starts closed.</p>
+<p><img alt="Screenshot qc-18 · The topic's metadata" src="../images/qc-18-bcf-metadata.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><em>Header Files</em></td>
+<td>The model files the topic is about. Each listed file can be loaded, extracted or removed</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Reference</strong></td>
+<td>A file to add, picked with the folder,</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>IFC Project</strong>, <strong>IFC Spatial Structure Element</strong></td>
+<td>with the GlobalIds of its project and of the storey or space concerned</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Add BCF Header File</strong></td>
+<td>Adds it</td>
+</tr>
+<tr>
+<td>5</td>
+<td><em>Reference Links</em></td>
+<td>Web links about the topic, each with a button to open it and one to remove it</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>New Reference Link</strong></td>
+<td>A link to add,</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Add BCF Reference Link</strong></td>
+<td>added here</td>
+</tr>
+<tr>
+<td>8</td>
+<td><em>Labels</em></td>
+<td>Labels, such as a discipline or a zone, each removable</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Label</strong></td>
+<td>A label to add,</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Add BCF Label</strong></td>
+<td>added here</td>
+</tr>
+<tr>
+<td>11</td>
+<td><em>BIM Snippet</em></td>
+<td>One piece of data attached to the topic, such as an IFC fragment or an IDS:</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Reference</strong>, <strong>Type</strong>, <strong>Schema</strong></td>
+<td>the file or link, what it is, and the schema it follows</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Add BCF BIM Snippet</strong></td>
+<td>Attaches it. Once attached, it shows with buttons to open or extract it, and to remove it</td>
+</tr>
+<tr>
+<td>14</td>
+<td><em>Document References</em></td>
+<td>Documents the topic refers to, such as a specification section:</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Referenced Document</strong></td>
+<td>the file or link,</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Document Description</strong></td>
+<td>what it is</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Add BCF Document Reference</strong></td>
+<td>Adds it</td>
+</tr>
+<tr>
+<td>18</td>
+<td><em>Related Topics</em></td>
+<td>Other topics in the project this one relates to, each with a button to go to it</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>Related Topic</strong></td>
+<td>The topic to relate,</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>Add BCF Related Topic</strong></td>
+<td>added here</td>
+</tr>
+</tbody>
+</table>
+<p>The add buttons stay greyed out until their fields are filled.</p>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Select BCF Header File</strong> (icon)</td>
+<td>Select filepath for BCF header reference.</td>
+<td><code>bim.select_bcf_header_file</code></td>
+</tr>
+<tr>
+<td><strong>Add BCF Header File</strong></td>
+<td>—</td>
+<td><code>bim.add_bcf_header_file</code></td>
+</tr>
+<tr>
+<td><strong>Add BCF Reference Link</strong></td>
+<td>—</td>
+<td><code>bim.add_bcf_reference_link</code></td>
+</tr>
+<tr>
+<td><strong>Add BCF Label</strong></td>
+<td>—</td>
+<td><code>bim.add_bcf_label</code></td>
+</tr>
+<tr>
+<td><strong>Select BCF Document Reference</strong> (icon)</td>
+<td>Select filepath for BCF document reference.</td>
+<td><code>bim.select_bcf_document_reference</code></td>
+</tr>
+<tr>
+<td><strong>Add BCF Document Reference</strong></td>
+<td>—</td>
+<td><code>bim.add_bcf_document_reference</code></td>
+</tr>
+<tr>
+<td><strong>Remove BCF BIM Snippet</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.remove_bcf_bim_snippet</code></td>
+</tr>
+<tr>
+<td><strong>Select BCF BIM Snippet Reference</strong> (icon)</td>
+<td>Select filepath for BCF snippet reference.</td>
+<td><code>bim.select_bcf_bim_snippet_reference</code></td>
+</tr>
+<tr>
+<td><strong>Add BCF BIM Snippet</strong></td>
+<td>—</td>
+<td><code>bim.add_bcf_bim_snippet</code></td>
+</tr>
+<tr>
+<td><strong>Add BCF Related Topic</strong></td>
+<td>—</td>
+<td><code>bim.add_bcf_related_topic</code></td>
+</tr>
+<tr>
+<td><strong>Open URI</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.open_uri</code></td>
+</tr>
+<tr>
+<td><strong>Remove BCF Reference Link</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.remove_bcf_reference_link</code></td>
+</tr>
+<tr>
+<td><strong>Remove BCF Label</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.remove_bcf_label</code></td>
+</tr>
+<tr>
+<td><strong>Extract BCF Header File</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.extract_bcf_file</code></td>
+</tr>
+<tr>
+<td><strong>Remove BCF Document Reference</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.remove_bcf_document_reference</code></td>
+</tr>
+<tr>
+<td><strong>Select …</strong></td>
+<td>—</td>
+<td><code>bim.view_bcf_topic</code></td>
+</tr>
+<tr>
+<td><strong>Load BCF Header IFC File</strong> (icon)</td>
+<td>Extract BCF Header IFC file and load it in current session. Warning. Current IFC and BCF sessions won't be saved, BCF file will be reloaded (if it's saved on disk)</td>
+<td><code>bim.load_bcf_header_ifc_file</code></td>
+</tr>
+<tr>
+<td><strong>Remove BCF File</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.remove_bcf_file</code></td>
+</tr>
+<tr>
+<td><strong>Remove BCF Related Topic</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.remove_bcf_related_topic</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reference</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>IFC Project</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>IFC Spatial Structure Element</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>New Reference Link:</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Label</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Referenced Document</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Name</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Type</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Reference</strong></td>
+<td>URI or filepath to BimSnippet</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Schema</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Document Description</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Related Topic</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Labels and messages:</strong> <em>Header Files:</em> · <em>Reference Links:</em> · <em>Labels:</em> · <em>BIM Snippet:</em> · <em>Document References:</em> · <em>Related Topics:</em> · <em>No BCF project is loaded</em> · <em>No topics to add as related.</em> · <em>Date</em> · <em>IFC Project</em> · <em>IFC Spatial Structure Element</em></p>
+</details>
+<h4 id="bcf-comments">BCF Comments<a class="headerlink" href="#bcf-comments" title="Permanent link">&para;</a></h4>
+<p><em>Quality and Coordination › Collaboration › BCF Project › BCF Comments</em> · starts closed</p>
+<p>Described in <a href="../../part-7-coordination/40-bcf/#bcf-comments">Chapter 40: BCF issue management › BCF Comments</a>; <a href="../../part-7-coordination/40-bcf/#comment">Chapter 40: BCF issue management › Comment</a>.</p>
+<p>The discussion on the highlighted topic. Starts closed.</p>
+<p><img alt="Screenshot qc-19 · The architect's question" src="../images/qc-19-bcf-comments.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Comment Text Width</strong></td>
+<td>How many characters to a line, for wrapping comments in the panel</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Comment</td>
+<td>Who wrote it, and when</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Activate BCF Viewpoint</strong></td>
+<td>Shows the viewpoint the comment refers to, when it has one</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Edit (pencil)</td>
+<td>Edits the comment</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Remove BCF Comment</strong> (X)</td>
+<td>Removes it</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Text</td>
+<td>The comment, wrapped to the width at 1</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Comment</strong></td>
+<td>A new comment,</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Has Related Viewpoint</strong></td>
+<td>tied to the topic's active viewpoint,</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Add BCF Comment</strong></td>
+<td>added as <strong>Author Email</strong>. Greyed out until there's text</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Add BCF Comment</strong></td>
+<td>—</td>
+<td><code>bim.add_bcf_comment</code></td>
+</tr>
+<tr>
+<td><strong>Activate BCF Viewpoint</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.activate_bcf_viewpoint</code></td>
+</tr>
+<tr>
+<td><strong>Remove BCF Comment</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.remove_bcf_comment</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Comment Text Width</strong></td>
+<td>—</td>
+<td>Default <code>40</code></td>
+</tr>
+<tr>
+<td><strong>Comment</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Has Related Viewpoint</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Is Editable</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Labels and messages:</strong> <em>No BCF project is loaded</em></p>
+</details>
+<h3 id="spreadsheet-importexport">Spreadsheet Import/Export<a class="headerlink" href="#spreadsheet-importexport" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Collaboration › Spreadsheet Import/Export</em> · starts closed</p>
+<p>Described in <a href="../../part-5-documentation/30-schedules/#spreadsheet-importexport">Chapter 30: Schedules › Spreadsheet Import/Export</a>; <a href="../../part-5-documentation/30-schedules/#from-model-to-sheet-in-three-steps">Chapter 30: Schedules › From model to sheet in three steps</a>; <a href="../../part-6-analysis/31-quantity-takeoff/#export-quantities-by-type">Chapter 31: Quantity take-off › Export quantities by type</a>.</p>
+<p>Exports element data as a spreadsheet, and imports changes made to it back into the model. <a href="../../part-5-documentation/30-schedules/">Chapter 30</a> uses it for schedules, and <a href="../../part-6-analysis/31-quantity-takeoff/">Chapter 31</a> for quantities.</p>
+<p><img alt="Screenshot qc-20 · Before choosing anything" src="../images/qc-20-spreadsheet.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Load from Memory</strong></td>
+<td>Uses the open model. Off, an <strong>IFC File</strong> field appears</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Load CSV Settings</strong></td>
+<td>Loads a set of columns and settings saved as JSON</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Save CSV Settings</strong></td>
+<td>Saves them, for reuse</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Settings (gear)</td>
+<td>Shows the output settings (below)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><em>Saved Searches</em></td>
+<td>Which elements to export: a saved search,</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Search buttons</td>
+<td>loaded, saved or cleared here,</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Add Search Group</strong></td>
+<td>or filters added here, as in <em>Project Overview › Search</em>. The funnel shows the filter list</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Filter list</td>
+<td>Shows the filters</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Select</strong></td>
+<td>Selects the elements the filters find, to check them</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Add CSV Attribute</strong></td>
+<td>Adds a column</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Column options</td>
+<td>Show sorting, grouping, a summary row and formatting for each column (below)</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Open Web UI</strong></td>
+<td>Exports, in the chosen format. With <strong>web</strong>, it opens the data in your browser, where you can edit it</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Import to IFC</strong></td>
+<td>Reads a spreadsheet back, and changes the model where its values differ. With <strong>Load from Memory</strong> off, it writes straight into the IFC file on disk, with no undo: work on a copy</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Screenshot qc-21 · The output settings" src="../images/qc-21-spreadsheet-settings.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Settings (gear)</td>
+<td>On</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Output format</strong></td>
+<td><strong>csv</strong>, <strong>xlsx</strong>, <strong>ods</strong> or <strong>web</strong>. With <strong>csv</strong>, a delimiter setting appears</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Generate SVG</strong></td>
+<td>Also writes the table as an SVG, to place on a sheet</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Preserve Existing</strong></td>
+<td>Updates an existing spreadsheet instead of replacing it, keeping its formatting. For <code>.xlsx</code>, rows beyond a shorter new export are left behind</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Include GlobalId</strong></td>
+<td>Adds each element's GlobalId as the first column. <strong>Import to IFC</strong> needs it to match rows to elements</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Null Value</strong></td>
+<td>What to write for a value that isn't set</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Empty String Value</strong></td>
+<td>For empty text</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>True Value</strong></td>
+<td>For true</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>False Value</strong></td>
+<td>For false</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Concat Value</strong></td>
+<td>What goes between values joined into one cell</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Screenshot qc-22 · Chapter 30's room schedule, loaded" src="../images/qc-22-spreadsheet-schedule.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Filter</td>
+<td>The settings' filter: the class,</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Value</td>
+<td>here <code>IfcSpace</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Column options</td>
+<td>All four on</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Column</td>
+<td>What to export, as a query: an attribute (<code>Name</code>), a property (<code>Qto_SpaceBaseQuantities.NetFloorArea</code>) or a relation (<code>storey.Name</code>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Header</td>
+<td>The column heading</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sort</td>
+<td><strong>Ascending</strong>, <strong>Descending</strong> or <strong>None</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Group</td>
+<td>Rows with the same value are grouped. With <strong>Sum</strong>, <strong>Average</strong>, <strong>Min</strong> or <strong>Max</strong> this column is worked out for the group; <strong>Concatenation</strong> joins the values, and <strong>Varies</strong> shows a word when they differ</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Summary</td>
+<td>A total row: <strong>Sum</strong>, <strong>Average</strong>, <strong>Min</strong> or <strong>Max</strong></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Formatting</td>
+<td>How to write the value: <code>{{value}}</code> as it is, or a formula such as <code>round({{value}}, 0.1)</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Arrows</td>
+<td>Move the column</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Remove (X)</td>
+<td>Removes it</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Export IFC to ODS</strong></td>
+<td>Writes the schedule, in the format chosen in the settings</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Import to IFC</strong></td>
+<td>As above</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Select</strong></td>
+<td>Search IFC elements by the provided query and add them to the current selection.</td>
+<td><code>bim.search</code></td>
+</tr>
+<tr>
+<td><strong>Add CSV Attribute</strong></td>
+<td>Add a new IFC Attribute to the CSV export</td>
+<td><code>bim.add_csv_attribute</code></td>
+</tr>
+<tr>
+<td><strong>Import to IFC</strong></td>
+<td>Import IFC data from a spreadsheet.</td>
+<td><code>bim.import_ifccsv</code></td>
+</tr>
+<tr>
+<td><strong>Load CSV Settings</strong> (icon)</td>
+<td>Import a json template for CSV export</td>
+<td><code>bim.import_csv_attributes</code></td>
+</tr>
+<tr>
+<td><strong>Save CSV Settings</strong> (icon)</td>
+<td>Save a json template for CSV export</td>
+<td><code>bim.export_csv_attributes</code></td>
+</tr>
+<tr>
+<td><strong>Select CSV IFC File</strong> (icon)</td>
+<td>Select IFC file for spreadsheet import/export.</td>
+<td><code>bim.select_csv_ifc_file</code></td>
+</tr>
+<tr>
+<td><strong>Open Web UI</strong></td>
+<td>Export IFC data as a spreadsheet.</td>
+<td><code>bim.export_ifccsv</code></td>
+</tr>
+<tr>
+<td><strong>Export IFC</strong></td>
+<td>Export IFC data as a spreadsheet.</td>
+<td><code>bim.export_ifccsv</code></td>
+</tr>
+<tr>
+<td><strong>Remove CSV Attribute</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.remove_csv_attribute</code></td>
+</tr>
+<tr>
+<td><strong>Reorder CSV Attribute</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.reorder_csv_attribute</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Show Settings</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Show Sorting</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Show Grouping</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Show Summary</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Show Formatting</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Load from Memory</strong></td>
+<td>Use IFC file currently loaded in Bonsai</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>IFC File</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Output format</strong></td>
+<td>—</td>
+<td><em>csv</em>, <em>xlsx</em>, <em>ods</em>, <em>web</em> (default <code>web</code>)</td>
+</tr>
+<tr>
+<td><strong>Generate SVG</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Preserve Existing</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Include GlobalId</strong></td>
+<td>—</td>
+<td>Default <code>True</code></td>
+</tr>
+<tr>
+<td><strong>Null Value</strong></td>
+<td>—</td>
+<td>Default <code>N/A</code></td>
+</tr>
+<tr>
+<td><strong>Empty String Value</strong></td>
+<td>—</td>
+<td>Default <code>-</code></td>
+</tr>
+<tr>
+<td><strong>True Value</strong></td>
+<td>—</td>
+<td>Default <code>YES</code></td>
+</tr>
+<tr>
+<td><strong>False Value</strong></td>
+<td>—</td>
+<td>Default <code>NO</code></td>
+</tr>
+<tr>
+<td><strong>Concat Value</strong></td>
+<td>—</td>
+<td>Default <code>,</code></td>
+</tr>
+<tr>
+<td><strong>Query</strong></td>
+<td>—</td>
+<td>Default <code>class</code></td>
+</tr>
+<tr>
+<td><strong>Header Value</strong></td>
+<td>—</td>
+<td>Default <code>IFC Class</code></td>
+</tr>
+<tr>
+<td><strong>IFC CSV Delimiter</strong></td>
+<td>—</td>
+<td><em>;</em>, <em>,</em>, <em>.</em>, <em>Custom</em> (default <code>,</code>)</td>
+</tr>
+<tr>
+<td><strong>Sort</strong></td>
+<td>—</td>
+<td><em>None</em>, <em>Ascending</em>, <em>Descending</em></td>
+</tr>
+<tr>
+<td><strong>Group</strong></td>
+<td>—</td>
+<td><em>None</em>, <em>Group</em>, <em>Concatenation</em>, <em>Varies</em>, <em>Sum</em>, <em>Average</em>, <em>Min</em>, <em>Max</em></td>
+</tr>
+<tr>
+<td><strong>Summary</strong></td>
+<td>—</td>
+<td><em>None</em>, <em>Sum</em>, <em>Average</em>, <em>Min</em>, <em>Max</em></td>
+</tr>
+<tr>
+<td><strong>Formatting</strong></td>
+<td>—</td>
+<td>Default <code>{{value}}</code></td>
+</tr>
+<tr>
+<td><strong>Custom Delimiter</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Varies Value</strong></td>
+<td>—</td>
+<td>Default <code>Varies</code></td>
+</tr>
+</tbody>
+</table>
+</details>
+<h3 id="cityjson">CityJSON<a class="headerlink" href="#cityjson" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Collaboration › CityJSON</em> · starts closed</p>
+<p>Described in <a href="../../part-7-coordination/41-interoperability/1-cityjson/#the-cityjson-panel">41.1 CityJSON › The CityJSON panel</a>.</p>
+<p>Converts a CityJSON file, a city model such as surrounding buildings, into IFC.</p>
+<p><img alt="Screenshot qc-23 · The converter" src="../images/qc-23-cityjson.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>CityJSON Input</strong></td>
+<td>The file to convert,</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Folder</td>
+<td>picked here</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Find LODs in CityJSON File</strong></td>
+<td>Reads which levels of detail it has</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>IFC Output</strong></td>
+<td>Where to save the IFC</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Folder</td>
+<td>Picks it</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Identifier</strong></td>
+<td>The CityJSON attribute to name the IFC elements by, such as <code>name</code>. Empty, each is named with its city object's ID</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Should Split LOD</strong></td>
+<td>Puts each level of detail in its own representation</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Load After Converting</strong></td>
+<td>Opens the IFC when it's done</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>LOD</strong></td>
+<td>Which level of detail to convert, once found. Greyed out until then</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Convert CityJSON to IFC</strong></td>
+<td>Converts</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Find LODs in CityJSON File</strong></td>
+<td>—</td>
+<td><code>bim.find_cityjson_lod</code></td>
+</tr>
+<tr>
+<td><strong>Convert CityJSON to IFC</strong></td>
+<td>—</td>
+<td><code>bim.convert_cityjson2ifc</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CityJSON Input</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>IFC Output</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Identifier</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Should Split LOD</strong></td>
+<td>—</td>
+<td>Default <code>True</code></td>
+</tr>
+<tr>
+<td><strong>Load After Converting</strong></td>
+<td>—</td>
+<td>Default <code>True</code></td>
+</tr>
+<tr>
+<td><strong>LOD</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h3 id="web-ui">Web UI<a class="headerlink" href="#web-ui" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Collaboration › Web UI</em> · starts closed</p>
+<p>Connects Bonsai to a web interface in your browser, through a local server.</p>
+<p><img alt="Screenshot qc-24 · Not running" src="../images/qc-24-web-ui.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Websocket server Port</strong></td>
+<td>The port to use</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Connect/Start websocket server</strong></td>
+<td>Starts the server, or connects to one already running. With port 0, a free port is picked. Then the panel shows the port, and buttons to stop the server or disconnect</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Open Web Browser</strong></td>
+<td>Opens the web interface</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Connect/Start websocket server</strong></td>
+<td>Start/Connect to a Websocket server</td>
+<td><code>bim.connect_websocket_server</code></td>
+</tr>
+<tr>
+<td><strong>Open Web Browser</strong> (icon)</td>
+<td>Open the web UI page URL in your Web Browser</td>
+<td><code>bim.open_web_browser</code></td>
+</tr>
+<tr>
+<td><strong>Kill websocket server</strong></td>
+<td>Kill running websocket server</td>
+<td><code>bim.kill_websocket_server</code></td>
+</tr>
+<tr>
+<td><strong>Disconnect from websocket server</strong></td>
+<td>disconnect from current websocket server</td>
+<td><code>bim.disconnect_websocket_server</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Websocket server Port</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Labels and messages:</strong> <em>Running on port: …</em> · <em>Connected on port: …</em></p>
+</details>
+<h2 id="sandbox">Sandbox<a class="headerlink" href="#sandbox" title="Permanent link">&para;</a></h2>
+<h3 id="temporary-section-cutaways">Temporary Section Cutaways<a class="headerlink" href="#temporary-section-cutaways" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Sandbox › Temporary Section Cutaways</em> · starts closed</p>
+<p>Described in <a href="../../part-1-foundations/05-exploring-a-model/1-clip-boxes-and-section-cutaways/#temporary-section-cutaways">5.1 Clip boxes and section cutaways › Temporary section cutaways</a>.</p>
+<p>Cuts the view, not the model: everything below a plane is hidden, for a quick look inside.</p>
+<p><img alt="Screenshot qc-25 · The settings" src="../images/qc-25-temporary-section-cutaways.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Section Selected Objects</strong></td>
+<td>Cuts only the selected objects, not everything</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Cutaway Colour</strong></td>
+<td>The colour of the cut faces</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Line Decorator Width</strong></td>
+<td>The width of the cut line</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Add Temporary Section Cutaway</strong></td>
+<td>Adds an empty as the plane: everything below its local Z axis is hidden. Move and rotate it to move the cut</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Remove Temporary Section Cutaway</strong></td>
+<td>Removes the selected cutaway. Greyed out unless one is selected</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Add Temporary Section Cutaway</strong></td>
+<td>Add a temporary empty object as a section cutaway. Cull all geometry rendering below the empty's local Z axis</td>
+<td><code>bim.add_section_plane</code></td>
+</tr>
+<tr>
+<td><strong>Remove Temporary Section Cutaway</strong></td>
+<td>Remove selected section plane. No effect if executed on a regular object</td>
+<td><code>bim.remove_section_plane</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Section Selected Objects</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Cutaway Colour</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Line Decorator Width</strong></td>
+<td>—</td>
+<td>Default <code>0.04</code></td>
+</tr>
+</tbody>
+</table>
+</details>
+<h3 id="section-cutaways-with-cappings">Section Cutaways With Cappings<a class="headerlink" href="#section-cutaways-with-cappings" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Sandbox › Section Cutaways With Cappings</em> · starts closed</p>
+<p>Described in <a href="../../part-1-foundations/05-exploring-a-model/1-clip-boxes-and-section-cutaways/#clipping-planes">5.1 Clip boxes and section cutaways › Clipping planes</a>.</p>
+<p>Cuts selected objects with clipping planes, closing the cut faces, for presentation views.</p>
+<p><img alt="Screenshot qc-26 · No clipping planes yet" src="../images/qc-26-section-cutaways-with-cappings.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Cut</strong></td>
+<td>Cuts the selected objects with the planes, and caps the cuts</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Revert Cut</strong></td>
+<td>Puts the objects back as they were</td>
+</tr>
+<tr>
+<td>3</td>
+<td><em>Clipping Planes</em></td>
+<td>The planes:</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Save Clipping Planes</strong></td>
+<td>Saves them to a file,</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Load Clipping Planes</strong></td>
+<td>loads them,</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Create Clipping Plane</strong> (+)</td>
+<td>or adds one, placed by clicking in the viewport</td>
+</tr>
+<tr>
+<td>7</td>
+<td>List</td>
+<td>Each plane. Highlighting one shows its location and rotation below</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cut</strong></td>
+<td>Cut selected objects with clipping planes and create cappings</td>
+<td><code>bim.clipping_plane_cut_with_cappings</code></td>
+</tr>
+<tr>
+<td><strong>Revert Cut</strong></td>
+<td>Revert clipping plane cut (switch back to the original mesh)</td>
+<td><code>bim.revert_clipping_plane_cut</code></td>
+</tr>
+<tr>
+<td><strong>Save Clipping Planes</strong> (icon)</td>
+<td>Save Clipping Planes to Disk</td>
+<td><code>bim.save_clipping_planes</code></td>
+</tr>
+<tr>
+<td><strong>Load Clipping Planes</strong> (icon)</td>
+<td>Load Clipping Planes from Disk</td>
+<td><code>bim.load_clipping_planes</code></td>
+</tr>
+<tr>
+<td><strong>Create Clipping Plane</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.create_clipping_plane</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Location</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Rotation euler</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Labels and messages:</strong> <em>Clipping Planes</em></p>
+</details>
+<h3 id="miscellaneous">Miscellaneous<a class="headerlink" href="#miscellaneous" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Sandbox › Miscellaneous</em> · starts closed</p>
+<p>Assorted tools that don't have a home yet. Most are greyed out until the right objects are selected.</p>
+<p><img alt="Screenshot qc-27 · Nothing selected" src="../images/qc-27-miscellaneous.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Colour</td>
+<td>A colour,</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Set Override Colour</strong></td>
+<td>shown on the selected objects in the viewport. It isn't saved to IFC</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Snap Spaces Together</strong></td>
+<td>Moves facing faces of the selected spaces to meet halfway, closing gaps up to 0.5 m</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Storeys</td>
+<td>How many storeys, for the next button</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Resize To Storey</strong></td>
+<td>Moves the selected objects to their storey's elevation and stretches them to the storey's height, or several storeys'</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Split Along Edge</strong></td>
+<td>Splits the selected objects where the active object cuts them. The cutter can be a plain Blender plane</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Bisect At Faces</strong></td>
+<td>The same, by bisecting the mesh</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Get Connected System Elements</strong></td>
+<td>Selects everything connected to the selected element in its system</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Draw System Arrows</strong></td>
+<td>Draws the flow direction of the selected system elements</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Clean Wireframes</strong></td>
+<td>Adds Blender's Edge Split modifier to the selected meshes (or all, with nothing selected), for cleaner edges in the viewport. It isn't saved to IFC</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Set MEP segment Material Profile</strong></td>
+<td>Gives a duct or pipe that's a plain mesh a material profile and an axis, so it becomes a parametric segment</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Start Sketching</strong></td>
+<td>Sketches a new outline for the selected extruded element, such as a slab,</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Apply</td>
+<td>applies the sketch,</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Cancel</td>
+<td>or cancels it</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Import Plot Coordinates</strong></td>
+<td>Draws a site boundary from a CSV of coordinates</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Set Override Colour</strong></td>
+<td>—</td>
+<td><code>bim.set_override_colour</code></td>
+</tr>
+<tr>
+<td><strong>Snap Spaces Together</strong></td>
+<td>—</td>
+<td><code>bim.snap_spaces_together</code></td>
+</tr>
+<tr>
+<td><strong>Get Connected System Elements</strong></td>
+<td>—</td>
+<td><code>bim.get_connected_system_elements</code></td>
+</tr>
+<tr>
+<td><strong>Draw System Arrows</strong></td>
+<td>—</td>
+<td><code>bim.draw_system_arrows</code></td>
+</tr>
+<tr>
+<td><strong>Clean Wireframes</strong></td>
+<td>—</td>
+<td><code>bim.clean_wireframes</code></td>
+</tr>
+<tr>
+<td><strong>Set MEP segment Material Profile</strong></td>
+<td>—</td>
+<td><code>bim.patch_non_parametric_mep_segment</code></td>
+</tr>
+<tr>
+<td><strong>Start Sketching</strong></td>
+<td>—</td>
+<td><code>bim.enable_editing_sketch_extrusion_profile</code></td>
+</tr>
+<tr>
+<td><strong>Edit Sketch Extrusion Profile</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.edit_sketch_extrusion_profile</code></td>
+</tr>
+<tr>
+<td><strong>Disable Editing Sketch Extrusion Profile</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.disable_editing_sketch_extrusion_profile</code></td>
+</tr>
+<tr>
+<td><strong>Import Plot Coordinates</strong></td>
+<td>Import plot from a csv file.</td>
+<td><code>bim.import_plot</code></td>
+</tr>
+<tr>
+<td><strong>Resize To Storey</strong></td>
+<td>Change object's origin to the bottom, move object to it's storey elevation and scale object to storey height. Storey height is based on the provided number of storeys above object's storey. If object's storey is the last storey, operator will have no effect</td>
+<td><code>bim.resize_to_storey</code></td>
+</tr>
+<tr>
+<td><strong>Split Along Edge</strong></td>
+<td>Split selected objects by the face of the cutter object. Active object is considered to be a cutting object. It can be a simple Blender object (e.g. a plane), not connected to IFC. Will unassign element from a type if type has a representation.</td>
+<td><code>bim.split_along_edge</code></td>
+</tr>
+<tr>
+<td><strong>Bisect At Faces</strong></td>
+<td>Split selected objects by the face of the cutter object. Active object is considered to be a cutting object. It can be a simple Blender object (e.g. a plane), not connected to IFC. Will unassign element from a type if type has a representation.</td>
+<td><code>bim.split_along_edge</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Override Colour</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Total Storeys</strong></td>
+<td>Number of storeys above object's storey to take into account for resizing</td>
+<td>Default <code>1</code></td>
+</tr>
+</tbody>
+</table>
+</details>
+<h3 id="quick-favorites-manager">Quick Favorites Manager<a class="headerlink" href="#quick-favorites-manager" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Sandbox › Quick Favorites Manager</em> · starts closed</p>
+<p>Blender can't edit its <strong>Quick Favorites</strong> menu (<span class="keys"><kbd class="key-q">Q</kbd></span>) itself. This panel lets you set up operators with the settings and labels you want, then add them to the menu.</p>
+<p><img alt="Screenshot qc-28 · One item, expanded" src="../images/qc-28-quick-favorites-manager.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><em>Quick Favorites</em></td>
+<td>The list,</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Add Quick Favorites Item</strong> (+)</td>
+<td>with a button to add an item,</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Import Quick Favorites</strong></td>
+<td>one to bring in what's already in Blender's Quick Favorites, with its settings,</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Description</td>
+<td>and one that explains how the manager works</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Item button</td>
+<td>Each item as a button, with its settings. Click to run it; right-click and choose <strong>Add to Quick Favorites</strong> to put it in the menu</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Item</td>
+<td>Expand it, and its label: the name it gets in the menu</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Remove (X)</td>
+<td>Removes it. Arrows to reorder appear with more than one item</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Operator</td>
+<td>Which operator it runs: type to search,</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Confirm Operator</strong></td>
+<td>then confirm</td>
+</tr>
+<tr>
+<td>10</td>
+<td><em>Properties</em></td>
+<td>The operator's settings:</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Setting</td>
+<td>each with a value,</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Active</td>
+<td>and a switch: only active settings are passed when the item runs</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Add Quick Favorites Item</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.add_quick_favorites_item</code></td>
+</tr>
+<tr>
+<td><strong>Import Quick Favorites</strong> (icon)</td>
+<td>Import operators from Blender's Quick Favorites menu, including their configured properties</td>
+<td><code>bim.import_quick_favorites</code></td>
+</tr>
+<tr>
+<td><strong>Description</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.show_description</code></td>
+</tr>
+<tr>
+<td><strong>Move Quick Favorites Item</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.move_quick_favorites_item</code></td>
+</tr>
+<tr>
+<td><strong>Remove Quick Favorites Item</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.remove_quick_favorites_item</code></td>
+</tr>
+<tr>
+<td><strong>Confirm Operator</strong> (icon)</td>
+<td>—</td>
+<td><code>bim.confirm_quick_favorite_operator</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Is Expanded</strong></td>
+<td>—</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Label</strong></td>
+<td>Label that will be used in Quick Favorites for this operator</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Search</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Is Active</strong></td>
+<td>Only active properties will be added to the operator when invoked from Quick Favorites</td>
+<td>Default <code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Labels and messages:</strong> <em>Quick Favorites:</em> · <em>Properties:</em> · <em>No Properties.</em></p>
+</details>
+<h3 id="covetool">cove.tool<a class="headerlink" href="#covetool" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Sandbox › cove.tool</em> · starts closed</p>
+<p>Sends the model to cove.tool, an online energy and daylight analysis service. You need a cove.tool account.</p>
+<p><img alt="Screenshot qc-29 · Signed out" src="../images/qc-29-cove-tool.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Username</strong></td>
+<td>Your cove.tool account,</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Password</strong></td>
+<td>and password</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Login to cove.tool</strong></td>
+<td>Signs in. Then the panel shows <strong>Run Analysis</strong>, and the settings for a quicker <strong>Run Simple Analysis</strong></td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Run Analysis</strong></td>
+<td>—</td>
+<td><code>bim.covetool_run_analysis</code></td>
+</tr>
+<tr>
+<td><strong>Run Simple Analysis</strong></td>
+<td>—</td>
+<td><code>bim.covetool_run_simple_analysis</code></td>
+</tr>
+<tr>
+<td><strong>Login to cove.tool</strong></td>
+<td>—</td>
+<td><code>bim.covetool_login</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Username</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Password</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h3 id="augin">Augin<a class="headerlink" href="#augin" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Sandbox › Augin</em> · starts closed</p>
+<p>Uploads the model to Augin, for viewing in augmented reality on a phone or tablet. You need an Augin account.</p>
+<p><img alt="Screenshot qc-30 · Signed out" src="../images/qc-30-augin.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Username</strong></td>
+<td>Your Augin account,</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Password</strong></td>
+<td>and password</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Login to Augin</strong></td>
+<td>Signs in. Then the panel asks for a project name and has <strong>Create New Augin Model</strong>, which uploads the saved IFC file</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Login to Augin</strong></td>
+<td>—</td>
+<td><code>bim.augin_login</code></td>
+</tr>
+<tr>
+<td><strong>Upload Another Project</strong></td>
+<td>—</td>
+<td><code>bim.augin_reset</code></td>
+</tr>
+<tr>
+<td><strong>Create New Augin Model</strong></td>
+<td>—</td>
+<td><code>bim.augin_create_new_model</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Username</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Password</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Project Name</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Labels and messages:</strong> <em>No IFC Found</em> · <em>Upload Successful</em></p>
+</details>
+<h3 id="clip-box">Clip Box<a class="headerlink" href="#clip-box" title="Permanent link">&para;</a></h3>
+<p><em>Quality and Coordination › Sandbox › Clip Box</em> · starts closed</p>
+<p>Described in <a href="../../part-1-foundations/05-exploring-a-model/1-clip-boxes-and-section-cutaways/#clip-boxes">5.1 Clip boxes and section cutaways › Clip boxes</a>.</p>
+<p>Hides everything outside a box in the viewport, with the cut faces filled: a quick way to look into one room or one floor.</p>
+<p><img alt="Screenshot qc-31 · No clip box yet" src="../images/qc-31-clip-box.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Enable Clipping</strong></td>
+<td>Turns clipping on, using the active box</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Show Caps</strong></td>
+<td>Fills the cut faces of IFC elements. On by default; turn it off for speed in a heavy model</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Settings (gear)</td>
+<td>Whether to clip only IFC elements, whether to clip linked models too, and whether to show handles for dragging the box's faces</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Info</td>
+<td>How the face handles work</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Add Clip Box</strong></td>
+<td>Adds a box at the 3D cursor</td>
+</tr>
+<tr>
+<td>6</td>
+<td>From source</td>
+<td>Adds one fitted to a spatial element, a class, type, material, profile, drawing, status, system, group or zone</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Clip boxes</td>
+<td>Each box</td>
+</tr>
+<tr>
+<td>8</td>
+<td><em>No active clip box</em></td>
+<td>Until there's one</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Screenshot qc-32 · A 20 m box at the origin, clipping on" src="../images/qc-32-clip-box-active.png" width="610" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Enable Clipping</strong></td>
+<td>On</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Box</td>
+<td>The active box. Clipping uses the one highlighted</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Duplicate</td>
+<td>Copies it</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Remove (X)</td>
+<td>Removes it</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Hint</td>
+<td>Move, rotate and resize the box like any object: <span class="keys"><kbd class="key-g">G</kbd></span>, <span class="keys"><kbd class="key-r">R</kbd></span>, <span class="keys"><kbd class="key-s">S</kbd></span></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Location</strong></td>
+<td>Or type its centre,</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Euler Rotation</strong></td>
+<td>its rotation,</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Scale</strong></td>
+<td>and its size: the scale is half the box's width, depth and height, so 10 makes a 20 m box</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Buttons and settings</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Tooltip</th>
+<th>Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Add Clip Box</strong></td>
+<td>Create a clip box empty at the 3D cursor. The empty's location, rotation, and scale drive the viewport clip planes; resize with S, move with G, rotate with R</td>
+<td><code>bim.add_clip_box</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Tooltip</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enable Clipping</strong></td>
+<td>When enabled, the active clip box hides all viewport geometry outside its 6 faces</td>
+<td>Default <code>False</code></td>
+</tr>
+<tr>
+<td><strong>Show Caps</strong></td>
+<td>Draw filled cross-section caps where IFC product geometry crosses the active clip planes. Disable for performance on very heavy scenes</td>
+<td>Default <code>True</code></td>
+</tr>
+<tr>
+<td><strong>Location</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Rotation euler</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Scale</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Labels and messages:</strong> <em>Edit the empty with G / R / S to move / rotate / resize</em> · <em>No active clip box</em></p>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../facility-management/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Facility management">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Facility management
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../toolbar-tools/" class="md-footer__link md-footer__link--next" aria-label="Next: Toolbar tools">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Toolbar tools
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Text © 2026 Chad Josewski and contributors, CC BY-SA 4.0 · Code samples GPL-3.0-or-later · Not affiliated with the IfcOpenShell project or the Blender Foundation.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.instant", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

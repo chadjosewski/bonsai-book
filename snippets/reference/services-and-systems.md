@@ -6,7 +6,7 @@
 --8<-- [start:services-and-systems-services-systems-about]
 *Services and Systems › Services › Systems* · starts closed
 
-Described in [Chapter 35: Services and systems (MEP) › Systems](../part-6-analysis/35-services-and-systems/index.md#systems); [Chapter 37: Federating models › Remove the architect's duct](../part-7-coordination/37-federation.md#remove-the-architects-duct); [Chapter 35: Services and systems (MEP) › Put the run in a system](../part-6-analysis/35-services-and-systems/index.md#put-the-run-in-a-system).
+Described in [Chapter 38: Services and systems (MEP) › Systems](../part-6-model-to-site/38-services-and-systems/index.md#systems); [Chapter 38: Services and systems (MEP) › Put the run in a system](../part-6-model-to-site/38-services-and-systems/index.md#put-the-run-in-a-system); [Chapter 40: Linking and coordinating models › Remove the architect's duct](../part-6-model-to-site/40-linking-and-coordinating/index.md#remove-the-architects-duct).
 --8<-- [end:services-and-systems-services-systems-about]
 
 --8<-- [start:services-and-systems-services-systems]
@@ -38,7 +38,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:services-and-systems-services-ports-about]
 *Services and Systems › Services › Ports* · starts closed
 
-Described in [Chapter 35: Services and systems (MEP) › Ports](../part-6-analysis/35-services-and-systems/index.md#ports); [Chapter 35: Services and systems (MEP) › Ports and flow direction](../part-6-analysis/35-services-and-systems/index.md#ports-and-flow-direction).
+Described in [Chapter 38: Services and systems (MEP) › Ports](../part-6-model-to-site/38-services-and-systems/index.md#ports); [Chapter 38: Services and systems (MEP) › Ports and flow direction](../part-6-model-to-site/38-services-and-systems/index.md#ports-and-flow-direction).
 --8<-- [end:services-and-systems-services-ports-about]
 
 --8<-- [start:services-and-systems-services-ports]
@@ -60,7 +60,7 @@ Described in [Chapter 35: Services and systems (MEP) › Ports](../part-6-analys
 --8<-- [start:services-and-systems-services-port-about]
 *Services and Systems › Services › Port* · starts closed
 
-Described in [Chapter 35: Services and systems (MEP) › Port](../part-6-analysis/35-services-and-systems/index.md#port); [Chapter 35: Services and systems (MEP) › Ports and flow direction](../part-6-analysis/35-services-and-systems/index.md#ports-and-flow-direction).
+Described in [Chapter 38: Services and systems (MEP) › Port](../part-6-model-to-site/38-services-and-systems/index.md#port); [Chapter 38: Services and systems (MEP) › Ports and flow direction](../part-6-model-to-site/38-services-and-systems/index.md#ports-and-flow-direction).
 --8<-- [end:services-and-systems-services-port-about]
 
 --8<-- [start:services-and-systems-services-port]
@@ -80,7 +80,7 @@ Described in [Chapter 35: Services and systems (MEP) › Port](../part-6-analysi
 --8<-- [start:services-and-systems-services-flow-controls-about]
 *Services and Systems › Services › Flow Controls* · starts closed
 
-Described in [Chapter 35: Services and systems (MEP) › Flow Controls](../part-6-analysis/35-services-and-systems/index.md#flow-controls).
+Described in [Chapter 38: Services and systems (MEP) › Flow Controls](../part-6-model-to-site/38-services-and-systems/index.md#flow-controls).
 --8<-- [end:services-and-systems-services-flow-controls-about]
 
 --8<-- [start:services-and-systems-services-flow-controls]
@@ -96,7 +96,7 @@ Described in [Chapter 35: Services and systems (MEP) › Flow Controls](../part-
 --8<-- [start:services-and-systems-zones-zones-about]
 *Services and Systems › Zones › Zones* · no header
 
-Described in [Chapter 18: Spaces and zones › The Zones panel in full](../part-3-building-elements/18-spaces-and-zones/index.md#the-zones-panel-in-full); [Chapter 18: Spaces and zones › Group the spaces into zones](../part-3-building-elements/18-spaces-and-zones/index.md#group-the-spaces-into-zones).
+Described in [Chapter 21: Spaces and zones › The Zones panel in full](../part-3-building-elements/21-spaces-and-zones/index.md#the-zones-panel-in-full); [Chapter 21: Spaces and zones › Group the spaces into zones](../part-3-building-elements/21-spaces-and-zones/index.md#group-the-spaces-into-zones).
 --8<-- [end:services-and-systems-zones-zones-about]
 
 --8<-- [start:services-and-systems-zones-zones]
@@ -120,7 +120,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:services-and-systems-zones-zones-zone-property-sets-about]
 *Services and Systems › Zones › Zones › Zone Property Sets* · starts closed
 
-Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets/index.md#the-property-sets-panel-in-full).
+Described in [Chapter 25: Property sets and templates › The Property Sets panel in full](../part-4-data/25-property-sets/index.md#the-property-sets-panel-in-full).
 --8<-- [end:services-and-systems-zones-zones-zone-property-sets-about]
 
 --8<-- [start:services-and-systems-zones-zones-zone-property-sets]
@@ -173,7 +173,7 @@ Draws its content from other panels or from data only; it has no buttons of its 
 --8<-- [start:services-and-systems-solar-analysis-solar-access-shadow-about]
 *Services and Systems › Solar Analysis › Solar Access / Shadow* · no header
 
-Described in [35.1 Solar access › Set the place and time](../part-6-analysis/35-services-and-systems/1-solar-access.md#set-the-place-and-time).
+Described in [38.1 Solar access › Set the place and time](../part-6-model-to-site/38-services-and-systems/1-solar-access.md#set-the-place-and-time).
 --8<-- [end:services-and-systems-solar-analysis-solar-access-shadow-about]
 
 --8<-- [start:services-and-systems-solar-analysis-solar-access-shadow]
@@ -212,7 +212,7 @@ Described in [35.1 Solar access › Set the place and time](../part-6-analysis/3
 --8<-- [start:services-and-systems-lighting-radiance-exporter-about]
 *Services and Systems › Lighting › Radiance Exporter* · starts closed
 
-Described in [46.1 Radiance › Map the materials](../part-8-extending/46-visualization-in-cycles/1-radiance.md#map-the-materials).
+Described in [42.1 Radiance › Map the materials](../part-6-model-to-site/42-visualization-in-cycles/1-radiance.md#map-the-materials).
 --8<-- [end:services-and-systems-lighting-radiance-exporter-about]
 
 --8<-- [start:services-and-systems-lighting-radiance-exporter]

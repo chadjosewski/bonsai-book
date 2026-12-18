@@ -4,7 +4,7 @@ See [`docs/about/contributing.md`](docs/about/contributing.md) for how to report
 
 ## Adding material
 
-Chapter numbers are fixed for the life of an edition. They appear in URLs, cross-links, checkpoint names (`22-psets.ifc`), screenshot names (`22-03-….png`) and readers' notes, so renumbering breaks all of them. Add material without renumbering:
+Chapter numbers are fixed for the life of an edition. They appear in URLs, cross-links, checkpoint names (`25-psets.ifc`), screenshot names (`22-03-….png`) and readers' notes, so renumbering breaks all of them. (The second edition was renumbered twice while still in preview, on 2026-12-06 and 2026-12-09, each time with a redirect for every old URL. Once an edition is published, its numbers don't change.) Add material without renumbering:
 
 ### Expanding a chapter: decimal sub-pages
 

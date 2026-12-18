@@ -4,14 +4,19 @@
 
 Copyright © 2026 Chad Josewski and contributors.
 
-The text, images and diagrams in this repository (everything under `docs/` and `snippets/`, except code samples) are licensed under the **Creative Commons Attribution-ShareAlike 4.0 International License** (CC BY-SA 4.0).
+The text, images and diagrams of *Bonsai for Blender: In Practice* (everything under `docs/` and `snippets/`, except code samples) are licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License** (CC BY-NC-SA 4.0).
 
-You may share and adapt the material for any purpose, including commercially, provided that you:
+You may share and adapt the material, provided that you:
 
-- **give appropriate credit** to "Bonsai BIM: The Living Book, by Chad Josewski and contributors", link to the licence, and indicate if changes were made; and
+- **give appropriate credit** to "Bonsai for Blender: In Practice, by Chad Josewski", link to the licence, and indicate if changes were made;
+- **don't use it for commercial purposes**; and
 - **share alike:** distribute your adaptations under the same licence.
 
-Full legal code: <https://creativecommons.org/licenses/by-sa/4.0/legalcode>
+Commercial rights, including printed copies and the paid PDF, are reserved to the author. For other commercial use, ask the author.
+
+Full legal code: <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode>
+
+The first edition, *Bonsai BIM: The Living Book* (<https://github.com/cjosewski/bonsai-book>), remains available under CC BY-SA 4.0 in its own repository.
 
 ## Code samples and scripts
 
@@ -19,7 +24,7 @@ Code samples in the book, and everything under `scripts/`, are licensed under th
 
 ## Reference-project IFC files
 
-The checkpoint models under `project/` are licensed CC BY-SA 4.0.
+The reference models under `project/` (KMU and the Rheinhafen Quarter: IFC checkpoints, drawings, sheets and schedules) are licensed **CC BY-NC-SA 4.0**, the same as the text. The scripts that build them are code, under GPL-3.0-or-later.
 
 ## Third-party material
 

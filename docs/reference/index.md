@@ -32,7 +32,7 @@ The toolbar tools, Bonsai's additions to the Viewport and Blender's menus, and B
 
 ## Where it comes from
 
-The text and screenshots are written for this book and checked against the Bonsai 0.9.0post1 source. Every screenshot is taken by script ([Chapter 47](../part-8-extending/47-automating-the-book.md)), so they can be retaken whenever Bonsai changes.
+The text and screenshots are written for this book and checked against the Bonsai 0.9.0post1 source. They're retaken whenever Bonsai changes.
 
 The paths, chapter links and folded lists are generated from Bonsai's source by `scripts/reference/inventory.py` and `scripts/reference/build_reference.py`, so they can't drift from the software, and they're rebuilt for each release. If a new release adds a panel, the build reports it until the panel has an entry here. Labels and tooltips in the lists are Bonsai's own, in Bonsai's spelling. Because they're quoted from Bonsai's source, the generated lists and the [Operator index](operator-index.md) are licensed GPL-3.0-or-later, like Bonsai; the rest of these pages is under the book's own licence.
 

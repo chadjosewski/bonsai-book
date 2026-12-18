@@ -1,3 +1,365 @@
+---
+shots:
+- id: vp-16
+  file: images/vp-16-clip-box-settings.png
+  kind: ui
+  status: manual
+- id: vp-01
+  file: images/vp-01-file-menu.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 270
+  - 285
+  - 845
+  - 544
+  wait: 2
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.properties_width(610)
+    C.popup("TOPBAR_MT_file", 500, 1700)
+  teardown: |
+    C.close_popups()
+- id: vp-02
+  file: images/vp-02-open-recent.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 255
+  - 288
+  - 564
+  - 525
+  wait: 2
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.properties_width(610)
+    import pathlib
+    _w = pathlib.Path(C._project_dir())
+    tool.Project._recent_backup = tool.Project.get_recent_ifc_projects
+    tool.Project.get_recent_ifc_projects = classmethod(lambda cls: sorted(_w.glob("*.ifc"), reverse=True)[:5])
+    C.popup("BIM_MT_recent_projects", 500, 1700)
+  teardown: |
+    C.close_popups()
+    tool.Project.get_recent_ifc_projects = tool.Project._recent_backup
+- id: vp-03
+  file: images/vp-03-file-import.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 195
+  - 288
+  - 582
+  - 888
+  wait: 2
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.properties_width(610)
+    C.popup("TOPBAR_MT_file_import", 500, 1700)
+  teardown: |
+    C.close_popups()
+- id: vp-04
+  file: images/vp-04-add-menu.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 988
+  - 288
+  - 1256
+  - 1012
+  wait: 2
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.properties_width(610)
+    C.popup("VIEW3D_MT_add", 1200, 1700)
+  teardown: |
+    C.close_popups()
+- id: vp-05
+  file: images/vp-05-add-image.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 995
+  - 288
+  - 1252
+  - 492
+  wait: 2
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.properties_width(610)
+    C.popup("VIEW3D_MT_image_add", 1200, 1700)
+  teardown: |
+    C.close_popups()
+- id: vp-06
+  file: images/vp-06-object-context-menu.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 915
+  - 288
+  - 1272
+  - 1092
+  wait: 2
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.properties_width(610)
+    o = C.obj("IfcWall"); C.select(o)
+    C.popup("VIEW3D_MT_object_context_menu", 1200, 1700)
+  teardown: |
+    C.close_popups()
+- id: vp-07
+  file: images/vp-07-set-origin.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 925
+  - 288
+  - 1272
+  - 527
+  wait: 2
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.properties_width(610)
+    o = C.obj("IfcWall"); C.select(o)
+    C.popup("BIM_MT_object_set_origin", 1200, 1700)
+  teardown: |
+    C.close_popups()
+- id: vp-08
+  file: images/vp-08-separate.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 990
+  - 288
+  - 1252
+  - 467
+  wait: 2
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.properties_width(610)
+    o = C.obj("IfcWall"); C.select(o)
+    C.popup("BIM_MT_separate", 1200, 1700)
+  teardown: |
+    C.close_popups()
+- id: vp-09
+  file: images/vp-09-overlays.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 2508
+  - 798
+  - 2947
+  - 1140
+  wait: 2
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.properties_width(610)
+    C.popup("VIEW3D_PT_overlay", 2600, 1900, panel=True)
+  teardown: |
+    C.close_popups()
+- id: vp-10
+  file: images/vp-10-snapping.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 2526
+  - 795
+  - 2847
+  - 1108
+  wait: 2
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.properties_width(610)
+    C.popup("VIEW3D_PT_snapping", 2600, 1900, panel=True)
+  teardown: |
+    C.close_popups()
+- id: vp-11
+  file: images/vp-11-header-mode.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 2850
+  - 36
+  - 3240
+  - 182
+  wait: 2
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.properties_width(610)
+    o = C.obj("IfcSlab"); C.select(o)
+    from bonsai.bim.module.geometry.data import ViewportData
+    ViewportData.is_loaded = False
+    bpy.context.preferences.view.show_tooltips = False
+    def _click():
+        win = bpy.context.window_manager.windows[0]
+        for kind, value in (("MOUSEMOVE", "NOTHING"), ("LEFTMOUSE", "PRESS"), ("LEFTMOUSE", "RELEASE")):
+            win.event_simulate(type=kind, value=value, x=3060, y=1997)
+    bpy.app.timers.register(_click, first_interval=0.3)
+  teardown: |
+    C.close_popups()
+- id: vp-12
+  file: images/vp-12-type-manager.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 1556
+  - 488
+  - 2404
+  - 1012
+  wait: 4
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.properties_width(610)
+    win, area, region = C.v3()
+    with bpy.context.temp_override(window=win, area=area, region=region):
+        bpy.ops.wm.tool_set_by_id(name="bim.wall_tool")
+    bpy.context.preferences.view.show_tooltips = False
+    def _open():
+        win, area, region = C.v3()
+        win.event_simulate(type="MOUSEMOVE", value="NOTHING", x=1900, y=1500)
+        with bpy.context.temp_override(window=win, area=area, region=region):
+            bpy.ops.bim.launch_type_manager("INVOKE_DEFAULT")
+    bpy.app.timers.register(_open, first_interval=0.3)
+  teardown: |
+    C.close_popups()
+    win, area, region = C.v3()
+    with bpy.context.temp_override(window=win, area=area, region=region):
+        bpy.ops.wm.tool_set_by_id(name="builtin.select_box")
+- id: vp-13
+  file: images/vp-13-type-menu.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 995
+  - 288
+  - 1252
+  - 460
+  wait: 2
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.properties_width(610)
+    props = tool.Model.get_model_props()
+    props.menu_relating_type_id = tool.Ifc.get().by_type("IfcWallType")[0].id()
+    C.popup("BIM_MT_type_menu", 1200, 1700)
+  teardown: |
+    C.close_popups()
+- id: vp-14
+  file: images/vp-14-add-item.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 995
+  - 288
+  - 1256
+  - 552
+  wait: 2
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.properties_width(610)
+    o = C.obj("IfcFurniture"); C.select(o)
+    from bonsai.bim.module.geometry.data import ViewportData
+    ViewportData.is_loaded = False
+    win, area, region = C.v3()
+    with bpy.context.temp_override(window=win, area=area, region=region, active_object=o, object=o, selected_objects=[o]):
+        bpy.ops.bim.import_representation_items()
+    C.popup("BIM_MT_add_representation_item", 1200, 1700)
+  teardown: |
+    C.close_popups()
+    win, area, region = C.v3()
+    with bpy.context.temp_override(window=win, area=area, region=region):
+        tool.Geometry.get_geometry_props().mode = "OBJECT"
+    ViewportData.is_loaded = False
+- id: vp-15
+  file: images/vp-15-status-bar.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 3500
+  - 2014
+  - 3840
+  - 2054
+  wait: 2
+  scale: 2
+  setup: |+
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.properties_width(610)
+
+...
+---
+
 # Viewport panels and menus
 
 Most of Bonsai lives in the Properties editor and the toolbar, but it also adds commands to Blender's own menus and pop-overs, puts a mode switch in the Viewport header and its version in the status bar, and opens a few menus and a dialog of its own from buttons elsewhere. This page shows each of them. Bonsai's items in Blender's menus come first or last, and those that replace a Blender command start with *IFC*.
@@ -10,14 +372,14 @@ Bonsai 0.9.0post1 adds no panel of its own to the Viewport's sidebar (++n++): it
 
 | Item | What it does |
 | --- | --- |
-| **New IFC Project** | Starts a new project from a template: metric in metres or millimetres, imperial in feet, a small demo building, or the **New Project Wizard**, which asks for the schema, the units and a template first. The demo project is a small sample model; the templates supply types, not walls or slabs ([Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md)) |
+| **New IFC Project** | Starts a new project from a template: metric in metres or millimetres, imperial in feet, a small demo building, or the **New Project Wizard**, which asks for the schema, the units and a template first. The demo project is a small sample model; the templates supply types, not walls or slabs ([Chapter 9](../part-2-project-setup/09-schemas-units-templates/index.md)) |
 | **Open IFC Project** | Opens an IFC file, starting a fresh session |
 | **Open Recent IFC Project** | The IFC files opened lately, below |
 | **Save IFC Project** | Saves the IFC file (++ctrl+s++ does the same while a project is open) |
 | **Save IFC Project As…** | Saves it under a new name |
 | **Revert IFC Project** | Reloads the file as last saved, throwing away unsaved changes |
 
-Blender's own **New**, **Open** and **Save** below them deal with `.blend` files, which hold none of the IFC data unless you save the IFC file too ([Chapter 3](../part-1-foundations/03-interface/index.md)).
+Blender's own **New**, **Open** and **Save** below them deal with `.blend` files, which hold none of the IFC data unless you save the IFC file too ([Chapter 5](../part-1-foundations/05-interface/index.md)).
 
 ![Screenshot vp-02 · Open Recent IFC Project](images/vp-02-open-recent.png){ width="309" }
 
@@ -31,8 +393,8 @@ Blender's own **New**, **Open** and **Save** below them deal with `.blend` files
 | Item | What it does |
 | --- | --- |
 | **IFC (Geometry Only)** | Brings an IFC file's shapes in as plain Blender objects, with no IFC data: for using a model as a backdrop or for rendering, not for editing as BIM |
-| **Cost Schedule (.csv)** | Imports a cost schedule from a spreadsheet ([Chapter 32](../part-6-analysis/32-cost-schedules.md)) |
-| **Work Schedule (.csv)**, **P6 (.xml)**, **P6 (.xer)**, **Powerproject (.pp)**, **Microsoft Project (.xml)** | Import a work schedule from those programs ([Chapter 33](../part-6-analysis/33-work-schedules-4d/index.md)). File › Export has **P6 (.xml)** and **Microsoft Project (.xml)** too |
+| **Cost Schedule (.csv)** | Imports a cost schedule from a spreadsheet ([Chapter 35](../part-6-model-to-site/35-cost-schedules.md)) |
+| **Work Schedule (.csv)**, **P6 (.xml)**, **P6 (.xer)**, **Powerproject (.pp)**, **Microsoft Project (.xml)** | Import a work schedule from those programs ([Chapter 36](../part-6-model-to-site/36-work-schedules-4d/index.md)). File › Export has **P6 (.xml)** and **Microsoft Project (.xml)** too |
 | **Alignment (.csv)** | Imports a road or rail alignment. Greyed out here: it needs an IFC4X3 project |
 
 ??? info "New IFC Project: buttons and settings"
@@ -59,7 +421,7 @@ Blender's own **New**, **Open** and **Save** below them deal with `.blend` files
 
 | Item | What it does |
 | --- | --- |
-| **IFC Element** | Opens Bonsai's **Add Element** dialog: any IFC element, type, spatial element and more, with its representation ([Chapter 19](../part-3-building-elements/19-custom-elements/index.md)) |
+| **IFC Element** | Opens Bonsai's **Add Element** dialog: any IFC element, type, spatial element and more, with its representation ([Chapter 22](../part-3-building-elements/22-custom-elements/index.md)) |
 
 ![Screenshot vp-05 · Add › Image](images/vp-05-add-image.png){ width="257" }
 
@@ -119,7 +481,7 @@ On the right of the header, next to the shading buttons, is a drop-down for how 
 | Mode | What it does |
 | --- | --- |
 | **IFC Object Mode** | The normal mode: select elements and move them by their placements |
-| **IFC Item Mode** | Shows the element's representation items as separate objects, to select, move, add or remove one at a time ([Chapter 19](../part-3-building-elements/19-custom-elements/index.md)). Offered for any IFC element |
+| **IFC Item Mode** | Shows the element's representation items as separate objects, to select, move, add or remove one at a time ([Chapter 22](../part-3-building-elements/22-custom-elements/index.md)). Offered for any IFC element |
 | **IFC Edit Mode** | Edits the mesh of a representation item, a profile or axis being edited, a grid axis, a space boundary, a roof or a railing. Appears in place of Item Mode for those |
 
 In Edit Mode a **Discard Changes** button appears to the left of the drop-down, to go back to Object Mode without keeping the edit.
@@ -151,13 +513,13 @@ At the bottom of the **Overlays** pop-over (the arrow beside the overlay button)
 
 | Item | What it does |
 | --- | --- |
-| **Georeference**, **Size** | Draws the project's coordinate axes and north directions at the origin, at the given size ([Chapter 10](../part-2-project-setup/10-georeferencing.md)) |
+| **Georeference**, **Size** | Draws the project's coordinate axes and north directions at the origin, at the given size ([Chapter 12](../part-2-project-setup/12-georeferencing.md)) |
 | **Aggregate** | Outlines the aggregate the selected element belongs to |
 | **Nest** | The same for the element a selected one is nested in |
 | **Wall Axis** | Draws the axis line of the selected walls, with their ends |
 | **Slab Direction** | Draws an arrow at the active slab or roof showing which way its local Y axis runs |
 | **Element Paths** | From the selected element, follows its connections, wall to wall or duct to fitting, and draws them |
-| **System Decorations** | Draws the flow direction and connections of distribution systems ([Chapter 35](../part-6-analysis/35-services-and-systems/index.md)) |
+| **System Decorations** | Draws the flow direction and connections of distribution systems ([Chapter 38](../part-6-model-to-site/38-services-and-systems/index.md)) |
 | **Bounding Box Dimensions** | Labels the width, depth and height of the selected elements |
 | **Cut Decorator**, **Fill Cut Decorator** | While a drawing is active, draws, and fills, where its cut plane passes through elements |
 | **Enable Clipping**, **Show Caps** | The [clip box](quality-and-coordination.md#clip-box) switches, greyed out until there's a clip box |
@@ -170,7 +532,7 @@ At the bottom of the **Overlays** pop-over (the arrow beside the overlay button)
 
 --8<-- "reference/viewport-panels-and-menus.md:the-3d-viewport-header-bonsai-snap-target-about"
 
-At the bottom of the **Snapping** pop-over (the arrow beside the magnet). These settings are for Bonsai's own tools, such as drawing walls and polylines, measuring and editing profiles; Blender's snapping above them is for moving objects ([Chapter 4](../part-1-foundations/04-blender-for-cad-users.md)).
+At the bottom of the **Snapping** pop-over (the arrow beside the magnet). These settings are for Bonsai's own tools, such as drawing walls and polylines, measuring and editing profiles; Blender's snapping above them is for moving objects ([Chapter 6](../part-1-foundations/06-blender-for-cad-users.md)).
 
 ![Screenshot vp-10 · Bonsai Snap Target in the Snapping pop-over](images/vp-10-snapping.png){ width="321" }
 
@@ -186,7 +548,7 @@ At the bottom of the **Snapping** pop-over (the arrow beside the magnet). These 
 
 ## The Type Manager
 
-**Launch Type Manager** on an element tool, or the grid button beside a type, opens a dialog listing the types of that tool's class ([Chapter 20](../part-4-data/20-types-and-occurrences.md)).
+**Launch Type Manager** on an element tool, or the grid button beside a type, opens a dialog listing the types of that tool's class ([Chapter 23](../part-4-data/23-types-and-occurrences.md)).
 
 ![Screenshot vp-12 · The Type Manager for the Wall Tool](images/vp-12-type-manager.png){ width="848" }
 

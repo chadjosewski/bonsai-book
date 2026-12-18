@@ -1,3 +1,934 @@
+---
+shots:
+- id: tt-01
+  file: images/tt-01-multi-object-tool.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+
+    C.properties_width(610)
+    C.tool_panel("bim.bim_tool")
+  teardown: |
+    C.tool_panel_off()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 145
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 145
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 224
+      r: 20
+    - badge: '4'
+      at:
+      - 1091
+      - 182
+      r: 20
+    - badge: '5'
+      at:
+      - 1150
+      - 182
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 306
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 473
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 744
+      r: 20
+    - badge: '9'
+      at:
+      - 851
+      - 700
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 852
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 1150
+      r: 20
+- id: tt-02
+  file: images/tt-02-wall-tool.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+
+    C.properties_width(610)
+    C.tool_panel("bim.wall_tool")
+  teardown: |
+    C.tool_panel_off()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 165
+      r: 20
+    - badge: '2'
+      at:
+      - 1087
+      - 122
+      r: 20
+    - badge: '3'
+      at:
+      - 1146
+      - 122
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 247
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 331
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 412
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 488
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 552
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 615
+      r: 20
+- id: tt-03
+  file: images/tt-03-wall-tool-wall.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    o = C.obj("IfcWall"); C.select(o)
+    C.properties_width(610)
+    C.tool_panel("bim.wall_tool")
+  teardown: |
+    C.tool_panel_off()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 291
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 355
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 420
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 482
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 291
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 611
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 675
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 739
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 803
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 866
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 930
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 994
+      r: 20
+    - badge: '13'
+      at:
+      - 20
+      - 1058
+      r: 20
+    - badge: '14'
+      at:
+      - 20
+      - 1122
+      r: 20
+    - badge: '15'
+      at:
+      - 20
+      - 1185
+      r: 20
+    - badge: '16'
+      at:
+      - 20
+      - 1314
+      r: 20
+    - badge: '17'
+      at:
+      - 20
+      - 1378
+      r: 20
+    - badge: '18'
+      at:
+      - 20
+      - 1441
+      r: 20
+    - badge: '19'
+      at:
+      - 20
+      - 1505
+      r: 20
+    - badge: '20'
+      at:
+      - 20
+      - 1632
+      r: 20
+    - badge: '21'
+      at:
+      - 20
+      - 1696
+      r: 20
+    - badge: '22'
+      at:
+      - 20
+      - 1823
+      r: 20
+    - badge: '23'
+      at:
+      - 20
+      - 1951
+      r: 20
+    - badge: '24'
+      at:
+      - 20
+      - 2015
+      r: 20
+    - badge: '25'
+      at:
+      - 1085
+      - 575
+      r: 20
+- id: tt-04
+  file: images/tt-04-slab-tool-slab.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    o = C.obj("IfcSlab"); C.select(o)
+    C.properties_width(610)
+    C.tool_panel("bim.slab_tool")
+  teardown: |
+    C.tool_panel_off()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 291
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 291
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 1186
+      r: 20
+- id: tt-05
+  file: images/tt-05-beam-tool-beam.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    o = C.obj("IfcBeam"); C.select(o)
+    C.properties_width(610)
+    C.tool_panel("bim.beam_tool")
+  teardown: |
+    C.tool_panel_off()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 291
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 356
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 675
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 738
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 803
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 1762
+      r: 20
+- id: tt-06
+  file: images/tt-06-door-tool-door.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    o = C.obj("IfcDoor"); C.select(o)
+    C.properties_width(610)
+    C.tool_panel("bim.door_tool")
+  teardown: |
+    C.tool_panel_off()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 297
+      r: 20
+- id: tt-07
+  file: images/tt-07-duct-tool-duct.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    o = C.obj("IfcDuctSegment"); C.select(o)
+    C.properties_width(610)
+    C.tool_panel("bim.duct_tool")
+  teardown: |
+    C.tool_panel_off()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 675
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 739
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 805
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 869
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 995
+      r: 20
+- id: tt-08
+  file: images/tt-08-cad-tool-profile.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    o = C.obj("IfcSlab"); C.select(o)
+    win, area, region = C.v3()
+    with bpy.context.temp_override(window=win, area=area, region=region):
+        bpy.ops.bim.enable_editing_extrusion_profile()
+    C.properties_width(610)
+    C.tool_panel("bim.cad_tool")
+  teardown: |
+    win, area, region = C.v3()
+    with bpy.context.temp_override(window=win, area=area, region=region):
+        bpy.ops.bim.disable_editing_extrusion_profile()
+    C.tool_panel_off()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 140
+      r: 20
+    - badge: '2'
+      at:
+      - 622
+      - 140
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 206
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 206
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 270
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 396
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 460
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 524
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 588
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 652
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 716
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 780
+      r: 20
+    - badge: '13'
+      at:
+      - 20
+      - 844
+      r: 20
+- id: tt-09
+  file: images/tt-09-cad-tool-axis.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    o = C.obj("IfcBeam"); C.select(o)
+    win, area, region = C.v3()
+    with bpy.context.temp_override(window=win, area=area, region=region):
+        bpy.ops.bim.enable_editing_extrusion_axis()
+    C.properties_width(610)
+    C.tool_panel("bim.cad_tool")
+  teardown: |
+    win, area, region = C.v3()
+    with bpy.context.temp_override(window=win, area=area, region=region):
+        bpy.ops.bim.disable_editing_extrusion_axis()
+    C.tool_panel_off()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 140
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 396
+      r: 20
+- id: tt-10
+  file: images/tt-10-covering-tool.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+
+    C.properties_width(610)
+    C.tool_panel("bim.covering_tool")
+  teardown: |
+    C.tool_panel_off()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 152
+      r: 20
+    - badge: '2'
+      at:
+      - 1107
+      - 108
+      r: 20
+    - badge: '3'
+      at:
+      - 1167
+      - 108
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 230
+      r: 20
+- id: tt-11
+  file: images/tt-11-covering-tool-header.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop:
+  - 683
+  - 82
+  - 3228
+  - 113
+  wrap:
+  - 1095
+  - 2144
+  wrap_gap: 24
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    win, area, region = C.v3()
+    area.spaces[0].show_region_tool_header = True
+    with bpy.context.temp_override(window=win, area=area, region=region):
+        bpy.ops.wm.tool_set_by_id(name="bim.covering_tool")
+  teardown: |
+    win, area, region = C.v3()
+    with bpy.context.temp_override(window=win, area=area, region=region):
+        bpy.ops.wm.tool_set_by_id(name="builtin.select_box")
+  annotate:
+    pad:
+    - 0
+    - 48
+    - 0
+    - 0
+    items:
+    - badge: '1'
+      at:
+      - 200
+      - 24
+      r: 20
+    - badge: '2'
+      at:
+      - 620
+      - 24
+      r: 20
+    - badge: '3'
+      at:
+      - 1040
+      - 24
+      r: 20
+    - badge: '4'
+      at:
+      - 1490
+      - 24
+      r: 20
+    - badge: '5'
+      at:
+      - 1940
+      - 24
+      r: 20
+    - badge: '6'
+      at:
+      - 350
+      - 134
+      r: 20
+    - badge: '7'
+      at:
+      - 950
+      - 134
+      r: 20
+    - badge: '8'
+      at:
+      - 1540
+      - 134
+      r: 20
+    - badge: '9'
+      at:
+      - 1985
+      - 134
+      r: 20
+- id: tt-12
+  file: images/tt-12-annotation-tool.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.activate_drawing("GROUND FLOOR PLAN")
+    bpy.context.scene.BIMAnnotationProperties.object_type = "TEXT"
+    C.properties_width(610)
+    C.tool_panel("bim.annotation_tool")
+  teardown: |
+    C.tool_panel_off()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 146
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 146
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 210
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 210
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 273
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 338
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 402
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 465
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 528
+      r: 20
+    - badge: '10'
+      at:
+      - 495
+      - 593
+      r: 20
+- id: tt-13
+  file: images/tt-13-explore-tool.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+
+    C.properties_width(610)
+    C.tool_panel("bim.explore_tool")
+  teardown: |
+    C.tool_panel_off()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 140
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 204
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 268
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 332
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 396
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 460
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 523
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 588
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 652
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 715
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 780
+      r: 20
+- id: tt-14
+  file: images/tt-14-spatial-tool.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    o = tool.Ifc.get_object(tool.Ifc.get().by_type("IfcSpace")[0])
+    o.hide_viewport = False
+    o.hide_set(False)
+    C.select(o)
+    C.properties_width(610)
+    C.tool_panel("bim.spatial_tool")
+  teardown: |
+    tool.Ifc.get_object(tool.Ifc.get().by_type("IfcSpace")[0]).hide_viewport = True
+    C.tool_panel_off()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 146
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 216
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 281
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 344
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 408
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 473
+      r: 20
+    - badge: '7'
+      at:
+      - 1200
+      - 473
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 536
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 600
+      r: 20
+- id: tt-15
+  file: images/tt-15-structural-tool.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+
+    C.properties_width(610)
+    C.tool_panel("bim.structural_tool")
+  teardown: |
+    C.tool_panel_off()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 146
+      r: 20
+---
+
 <div class="tested-on" markdown>
 **Tested on** Bonsai 0.9.0post1 · Blender 5.2 · checked against the `bonsai-0.9.0post1` source, 2026-12-10.
 Using a newer release? Tools move between versions; see [This edition](../about/edition.md).
@@ -7,7 +938,7 @@ Using a newer release? Tools move between versions; see [This edition](../about/
 
 Bonsai adds its own tools to the 3D Viewport's toolbar, on the left: one for each kind of element, plus tools for profiles, coverings, annotation, exploring, spaces and structure. Choose a tool, and its settings and commands appear in three places: in the **tool header**, a row above the Viewport; in the sidebar's **Tool** tab (++n++); and in the Properties editor's **Tool** tab. They're the same commands. This page shows them in the Properties editor, where they're drawn as a column with their names, and gives each tool's settings with nothing selected and with elements selected, since that changes what a tool offers.
 
-![The Bonsai tools in the Viewport toolbar](../part-1-foundations/images/03-06-bonsai-tools-in-the-viewport-toolbar.png){ width="465" }
+![The Bonsai tools in the Viewport toolbar](../part-1-foundations/images/05-06-bonsai-tools-in-the-viewport-toolbar.png){ width="465" }
 
 Most commands have a hotkey, shown on the right of the button: an arrow is ++shift++. The hotkeys work while the pointer is over the Viewport and the tool is active. The **Options** and **Workspace** panels under each tool are Blender's own: **Affect Only** moves origins, locations or parents instead of whole objects.
 
@@ -59,7 +990,7 @@ The **Multi Object Tool** creates and edits elements of any class. Each of the e
 | 8 | **Height** | How high to make it |
 | 9 | **Slope** | How far it leans |
 
-Press ++shift+a++ to add a wall at the 3D cursor, or click points in the Viewport to draw a run of walls ([Chapter 12](../part-3-building-elements/12-walls/index.md)).
+Press ++shift+a++ to add a wall at the 3D cursor, or click points in the Viewport to draw a run of walls ([Chapter 14](../part-3-building-elements/14-walls/index.md)).
 
 ### With elements selected
 
@@ -88,7 +1019,7 @@ Press ++shift+a++ to add a wall at the 3D cursor, or click points in the Viewpor
 | 19 | **Mirror** | Mirrors the selected elements |
 | 20 | **Assign** | Puts the selected elements in an aggregate: the active one, such as a curtain wall |
 | 21 | **Unassign** | Takes them out again |
-| 22 | **Perform Quantity Take-off** | Works out the selected elements' quantities ([Chapter 31](../part-6-analysis/31-quantity-takeoff.md)) |
+| 22 | **Perform Quantity Take-off** | Works out the selected elements' quantities ([Chapter 34](../part-6-model-to-site/34-quantity-takeoff.md)) |
 | 23 | **Toggle Openings** | Shows or hides the opening objects |
 | 24 | **Decomposition** | Selects the parts the element is made of |
 | 25 | Hotkeys | Each command's hotkey |
@@ -132,7 +1063,7 @@ Roofs, ramps and coverings are similar. Slabs and roofs also get **Add From Clos
 | 4 | **Add Obstruction** | Adds, removes or toggles an obstruction on the segment |
 | 5 | **Connect MEP Elements** | Connects two elements by their nearest ports, and adjusts them to meet |
 
-Pipes, cable carriers and cables work the same way ([Chapter 35](../part-6-analysis/35-services-and-systems/index.md)).
+Pipes, cable carriers and cables work the same way ([Chapter 38](../part-6-model-to-site/38-services-and-systems/index.md)).
 
 **Item mode.** With an element open in item mode, to edit the individual shapes it's made of, the tool shows the representation's context and type, an **Add Item** menu, and the active item's profile and attributes with **Update Item Attributes**.
 
@@ -175,7 +1106,7 @@ Edits 2D profiles and axes: a slab's outline, a profile's shape, a beam's line. 
 
 --8<-- "reference/toolbar-tools.md:toolbar-covering-tool-about"
 
-Adds coverings: floor finishes, ceilings, cladding and so on ([Chapter 17](../part-3-building-elements/17-coverings-and-finishes.md)).
+Adds coverings: floor finishes, ceilings, cladding and so on ([Chapter 20](../part-3-building-elements/20-coverings-and-finishes.md)).
 
 ![Screenshot tt-10 · Ready to add a floor finish](images/tt-10-covering-tool.png){ width="610" }
 
@@ -217,7 +1148,7 @@ The header is one long strip; it's shown here in two rows.
 
 --8<-- "reference/toolbar-tools.md:toolbar-annotation-tool-about"
 
-Adds annotations to the active drawing: text, dimensions, tags, symbols and so on ([Chapter 27](../part-5-documentation/27-annotation.md)).
+Adds annotations to the active drawing: text, dimensions, tags, symbols and so on ([Chapter 30](../part-5-documentation/30-annotation.md)).
 
 ![Screenshot tt-12 · On the ground floor plan, ready to add text](images/tt-12-annotation-tool.png){ width="610" }
 
@@ -244,7 +1175,7 @@ With an annotation selected, the tool adds **Edit Text** (++shift+e++) for text,
 
 --8<-- "reference/toolbar-tools.md:toolbar-explore-tool-about"
 
-For looking around a model without changing it, especially linked models ([Chapter 37](../part-7-coordination/37-federation.md)). The items in italics are hotkeys, not buttons.
+For looking around a model without changing it, especially linked models ([Chapter 40](../part-6-model-to-site/40-linking-and-coordinating/index.md)). The items in italics are hotkeys, not buttons.
 
 ![Screenshot tt-13 · The Explore Tool](images/tt-13-explore-tool.png){ width="610" }
 
@@ -270,7 +1201,7 @@ For looking around a model without changing it, especially linked models ([Chapt
 
 --8<-- "reference/toolbar-tools.md:toolbar-spatial-tool-about"
 
-Adds and edits spaces ([Chapter 18](../part-3-building-elements/18-spaces-and-zones/index.md)).
+Adds and edits spaces ([Chapter 21](../part-3-building-elements/21-spaces-and-zones/index.md)).
 
 ![Screenshot tt-14 · A space selected](images/tt-14-spatial-tool.png){ width="610" }
 
@@ -294,13 +1225,13 @@ Adds and edits spaces ([Chapter 18](../part-3-building-elements/18-spaces-and-zo
 
 --8<-- "reference/toolbar-tools.md:toolbar-structural-tool-about"
 
-Builds the structural analysis model ([Chapter 34](../part-6-analysis/34-structural-analysis.md)).
+Builds the structural analysis model ([Chapter 37](../part-6-model-to-site/37-structural-analysis.md)).
 
 ![Screenshot tt-15 · Nothing selected](images/tt-15-structural-tool.png){ width="610" }
 
 | # | Control | What it does |
 | --- | --- | --- |
-| 1 | **Placeholder** | In Bonsai 0.9.0post1 the tool is a placeholder: this button does nothing, and selecting structural items adds nothing. Build the analysis model in the **Structural Analysis** tab and *Object Information*, as Chapter 34 does |
+| 1 | **Placeholder** | In Bonsai 0.9.0post1 the tool is a placeholder: this button does nothing, and selecting structural items adds nothing. Build the analysis model in the **Structural Analysis** tab and *Object Information*, as Chapter 37 does |
 
 ??? info "Buttons and settings"
 

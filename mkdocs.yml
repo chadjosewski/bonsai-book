@@ -1,11 +1,11 @@
-site_name: "Bonsai BIM: The Living Book"
+site_name: "Bonsai for Blender: In Practice"
 site_description: A comprehensive, versioned, openly licensed book on native IFC authoring with Bonsai for Blender.
 site_author: Chad Josewski
 repo_url: https://github.com/cjosewski/bonsai-book
 repo_name: cjosewski/bonsai-book
 edit_uri: edit/main/docs/
 copyright: >-
-  Text © 2026 Chad Josewski and contributors, CC BY-SA 4.0 ·
+  Text © 2026 Chad Josewski and contributors, CC BY-NC-SA 4.0 ·
   Code samples GPL-3.0-or-later ·
   Not affiliated with the IfcOpenShell project or the Blender Foundation.
 
@@ -21,7 +21,6 @@ theme:
     edit: material/pencil
   features:
     - navigation.tabs
-    - navigation.sections
     - navigation.indexes
     - navigation.top
     - navigation.footer
@@ -36,16 +35,142 @@ extra_css:
   - assets/stylesheets/extra.css
 
 extra:
+  # hooks/assets.py: v2's chapters still link to v1's file names, so don't check or pin them here.
+  asset_links: true
   # Cloudflare Web Analytics site token (public; it ends up in every page). Empty: off.
-  cloudflare_web_analytics: "5f2ca1381ed5420c970b0c54998bc32a"
+  cloudflare_web_analytics: "c908067f0f3a43ae96ab468e669ff4a7"
+  # Where readers download the example files: a release of the public
+  # chadjosewski/bonsai-book-v2-examples repository, uploaded by the examples workflow
+  # from scripts/package_examples.py. hooks/examples.py points the chapters'
+  # checkpoint links here. v2-preview is the rolling pre-release; switch to a fixed
+  # tag (v2.0.0, ...) at publication.
+  examples:
+    base_url: "https://github.com/chadjosewski/bonsai-book-v2-examples/releases/download/v2-preview"
   edition:
-    release: "1.4"
     bonsai: "0.9.0post1"
     blender: "5.2"
     blender_supported: "5.1 or 5.2"
     ifcopenshell_commit: "2744f8426bdef98a486406628a121298a5479690"
     checked: "2026-12-04"
 
+plugins:
+  - search
+  # v1 URLs that move in v2 redirect to their new pages. Add a line per moved page when
+  # renumbering (V2-PLAN.md § 7); scripts/check_v1_urls.py fails the build if one is missing.
+  - redirects:
+      redirect_maps:
+        part-3-building-elements/13-slabs-and-roofs.md: part-3-building-elements/15-slabs-and-floors.md
+        part-3-building-elements/14-columns-and-beams.md: part-3-building-elements/17-columns-and-beams.md
+        part-3-building-elements/15-openings-doors-windows.md: part-3-building-elements/18-openings-doors-windows.md
+        part-3-building-elements/16-stairs-and-railings.md: part-3-building-elements/19-stairs-and-railings.md
+        part-3-building-elements/17-coverings-and-finishes.md: part-3-building-elements/20-coverings-and-finishes.md
+        part-3-building-elements/18-spaces-and-zones.md: part-3-building-elements/21-spaces-and-zones/index.md
+        part-3-building-elements/19-custom-elements.md: part-3-building-elements/22-custom-elements/index.md
+        part-4-data/20-types-and-occurrences.md: part-4-data/23-types-and-occurrences.md
+        part-4-data/21-materials-layers-profiles.md: part-4-data/24-materials-layers-profiles.md
+        part-4-data/22-property-sets.md: part-4-data/25-property-sets/index.md
+        part-4-data/23-classification-and-bsdd.md: part-4-data/26-classification-and-bsdd.md
+        part-4-data/24-bulk-editing.md: part-4-data/27-bulk-editing.md
+        part-4-data/25-ids-validation.md: part-4-data/28-ids-validation.md
+        part-5-documentation/26-drawings-and-views.md: part-5-documentation/29-drawings-and-views/index.md
+        part-5-documentation/27-annotation.md: part-5-documentation/30-annotation.md
+        part-5-documentation/28-drawing-styles.md: part-5-documentation/31-drawing-styles.md
+        part-5-documentation/29-sheets-and-titleblocks.md: part-5-documentation/32-sheets-and-titleblocks.md
+        part-5-documentation/30-schedules.md: part-5-documentation/33-schedules.md
+        part-6-analysis/31-quantity-takeoff.md: part-6-model-to-site/34-quantity-takeoff.md
+        part-6-analysis/32-cost-schedules.md: part-6-model-to-site/35-cost-schedules.md
+        part-6-analysis/33-work-schedules-4d.md: part-6-model-to-site/36-work-schedules-4d/index.md
+        part-6-analysis/34-structural-analysis.md: part-6-model-to-site/37-structural-analysis.md
+        part-6-analysis/35-services-and-systems.md: part-6-model-to-site/38-services-and-systems/index.md
+        part-6-analysis/36-facility-management.md: part-6-model-to-site/39-facility-management/index.md
+        part-6-analysis/index.md: part-6-model-to-site/index.md
+        part-7-coordination/37-federation.md: part-6-model-to-site/40-linking-and-coordinating/index.md
+        part-7-coordination/38-merging-and-patching.md: https://bonsai-book.cjosewski.workers.dev/v1/part-7-coordination/38-merging-and-patching/
+        part-7-coordination/39-clash-detection.md: part-6-model-to-site/40-linking-and-coordinating/index.md#check-for-clashes
+        part-7-coordination/40-bcf.md: part-6-model-to-site/40-linking-and-coordinating/index.md#track-the-issues-with-bcf
+        part-7-coordination/41-interoperability.md: part-6-model-to-site/41-interoperability/index.md
+        part-7-coordination/42-large-models.md: https://bonsai-book.cjosewski.workers.dev/v1/part-7-coordination/42-large-models/
+        part-7-coordination/index.md: part-6-model-to-site/index.md
+        part-8-extending/43-ifcopenshell-python.md: https://bonsai-book.cjosewski.workers.dev/v1/part-8-extending/43-ifcopenshell-python/
+        part-8-extending/44-ifcpatch-recipes.md: https://bonsai-book.cjosewski.workers.dev/v1/part-8-extending/44-ifcpatch-recipes/
+        part-8-extending/45-git-and-revisions.md: https://bonsai-book.cjosewski.workers.dev/v1/part-8-extending/45-git-and-revisions/
+        part-8-extending/46-visualization-in-cycles.md: part-6-model-to-site/42-visualization-in-cycles/index.md
+        part-8-extending/index.md: https://bonsai-book.cjosewski.workers.dev/v1/part-8-extending/
+        # 2026-12-09: chapters 3-99 became 5-101 (Bonsai Viewer and Bonsai Web are 3 and 4)
+        part-1-foundations/03-interface.md: part-1-foundations/05-interface/index.md
+        part-1-foundations/04-blender-for-cad-users.md: part-1-foundations/06-blender-for-cad-users.md
+        part-1-foundations/05-exploring-a-model.md: part-1-foundations/07-exploring-a-model/index.md
+        part-1-foundations/06-first-project.md: part-1-foundations/08-first-project.md
+        # 2026-12-15: Building disciplines became Part 11 (Chapters 75-78, Intermediate), so the Advanced parts moved up one and their chapters up two
+        part-2-project-setup/07-schemas-units-templates.md: part-2-project-setup/09-schemas-units-templates/index.md
+        part-2-project-setup/08-spatial-structure.md: part-2-project-setup/10-spatial-structure/index.md
+        part-2-project-setup/09-grids-and-levels.md: part-2-project-setup/11-grids-and-levels.md
+        part-2-project-setup/10-georeferencing.md: part-2-project-setup/12-georeferencing.md
+        part-2-project-setup/11-libraries.md: part-2-project-setup/13-libraries.md
+        part-3-building-elements/12-walls.md: part-3-building-elements/14-walls/index.md
+        part-3-building-elements/13-slabs-and-floors.md: part-3-building-elements/15-slabs-and-floors.md
+        part-3-building-elements/14-roofs.md: part-3-building-elements/16-roofs.md
+        part-3-building-elements/15-columns-and-beams.md: part-3-building-elements/17-columns-and-beams.md
+        part-3-building-elements/16-openings-doors-windows.md: part-3-building-elements/18-openings-doors-windows.md
+        part-3-building-elements/17-stairs-and-railings.md: part-3-building-elements/19-stairs-and-railings.md
+        part-3-building-elements/18-coverings-and-finishes.md: part-3-building-elements/20-coverings-and-finishes.md
+        part-3-building-elements/19-spaces-and-zones.md: part-3-building-elements/21-spaces-and-zones/index.md
+        part-3-building-elements/20-custom-elements.md: part-3-building-elements/22-custom-elements/index.md
+        part-4-data/21-types-and-occurrences.md: part-4-data/23-types-and-occurrences.md
+        part-4-data/22-materials-layers-profiles.md: part-4-data/24-materials-layers-profiles.md
+        part-4-data/23-property-sets.md: part-4-data/25-property-sets/index.md
+        part-4-data/24-classification-and-bsdd.md: part-4-data/26-classification-and-bsdd.md
+        part-4-data/25-bulk-editing.md: part-4-data/27-bulk-editing.md
+        part-4-data/26-ids-validation.md: part-4-data/28-ids-validation.md
+        part-5-documentation/27-drawings-and-views.md: part-5-documentation/29-drawings-and-views/index.md
+        part-5-documentation/28-annotation.md: part-5-documentation/30-annotation.md
+        part-5-documentation/29-drawing-styles.md: part-5-documentation/31-drawing-styles.md
+        part-5-documentation/30-sheets-and-titleblocks.md: part-5-documentation/32-sheets-and-titleblocks.md
+        part-5-documentation/31-schedules.md: part-5-documentation/33-schedules.md
+        part-6-model-to-site/32-quantity-takeoff.md: part-6-model-to-site/34-quantity-takeoff.md
+        part-6-model-to-site/33-cost-schedules.md: part-6-model-to-site/35-cost-schedules.md
+        part-6-model-to-site/34-work-schedules-4d.md: part-6-model-to-site/36-work-schedules-4d/index.md
+        part-6-model-to-site/35-structural-analysis.md: part-6-model-to-site/37-structural-analysis.md
+        part-6-model-to-site/36-services-and-systems.md: part-6-model-to-site/38-services-and-systems/index.md
+        part-6-model-to-site/37-facility-management.md: part-6-model-to-site/39-facility-management/index.md
+        part-6-model-to-site/38-linking-and-coordinating.md: part-6-model-to-site/40-linking-and-coordinating/index.md
+        part-6-model-to-site/39-interoperability.md: part-6-model-to-site/41-interoperability/index.md
+        part-6-model-to-site/40-visualization-in-cycles.md: part-6-model-to-site/42-visualization-in-cycles/index.md
+        # 2026-12-10: the first edition's sub-chapters (releases 1.2 and 1.3)
+        part-1-foundations/02-installation/1-bonsai-viewer.md: part-1-foundations/03-bonsai-viewer.md
+        part-1-foundations/02-installation/2-bonsai-web.md: part-1-foundations/04-bonsai-web.md
+        part-1-foundations/03-interface/1-snapping-and-viewport-aids.md: part-1-foundations/05-interface/1-snapping-and-viewport-aids.md
+        part-1-foundations/05-exploring-a-model/1-clip-boxes-and-section-cutaways.md: part-1-foundations/07-exploring-a-model/1-clip-boxes-and-section-cutaways.md
+        part-2-project-setup/07-schemas-units-templates/1-project-metadata.md: part-2-project-setup/09-schemas-units-templates/1-project-metadata.md
+        part-2-project-setup/08-spatial-structure/1-assemblies-and-nesting.md: part-2-project-setup/10-spatial-structure/1-assemblies-and-nesting.md
+        part-3-building-elements/12-walls/1-wall-connections.md: part-3-building-elements/14-walls/1-wall-connections.md
+        part-3-building-elements/18-spaces-and-zones/1-space-boundaries.md: part-3-building-elements/21-spaces-and-zones/1-space-boundaries.md
+        part-3-building-elements/19-custom-elements/1-arrays.md: part-3-building-elements/22-custom-elements/1-arrays.md
+        part-3-building-elements/19-custom-elements/2-booleans-and-representation-items.md: part-3-building-elements/22-custom-elements/2-booleans-and-representation-items.md
+        part-4-data/22-property-sets/1-groups.md: part-4-data/25-property-sets/1-groups.md
+        part-5-documentation/26-drawings-and-views/1-presentation-layers.md: part-5-documentation/29-drawings-and-views/1-presentation-layers.md
+        part-6-analysis/33-work-schedules-4d/1-resources-and-crews.md: part-6-model-to-site/36-work-schedules-4d/1-resources-and-crews.md
+        part-6-analysis/35-services-and-systems/1-solar-access.md: part-6-model-to-site/38-services-and-systems/1-solar-access.md
+        part-6-analysis/36-facility-management/1-brick.md: part-6-model-to-site/39-facility-management/1-brick.md
+        part-7-coordination/39-clash-detection/1-smart-clash-grouping.md: part-6-model-to-site/40-linking-and-coordinating/1-smart-clash-grouping.md
+        part-7-coordination/41-interoperability/1-cityjson.md: part-6-model-to-site/41-interoperability/1-cityjson.md
+        part-8-extending/46-visualization-in-cycles/1-radiance.md: part-6-model-to-site/42-visualization-in-cycles/1-radiance.md
+        # 2026-12-13: Studio in full merged into the Reference
+        studio/index.md: reference/index.md
+        studio/project-overview.md: reference/project-overview.md
+        studio/object-information.md: reference/object-information.md
+        studio/geometry-and-materials.md: reference/geometry-and-materials.md
+        studio/drawings-and-documents.md: reference/drawings-and-documents.md
+        studio/services-and-systems.md: reference/services-and-systems.md
+        studio/structural-analysis.md: reference/structural-analysis.md
+        studio/costing-and-scheduling.md: reference/costing-and-scheduling.md
+        studio/facility-management.md: reference/facility-management.md
+        studio/quality-and-coordination.md: reference/quality-and-coordination.md
+        studio/toolbar-tools.md: reference/toolbar-tools.md
+        studio/viewport-panels-and-menus.md: reference/viewport-panels-and-menus.md
+        studio/preferences.md: reference/preferences.md
+        # 2026-12-17: Chapter 102 removed, so Chapters 103-109 moved down one
+        # 2026-12-15: Chapter 47 (curtain walls) removed, so Chapters 48-110 moved down one
 markdown_extensions:
   - admonition
   - attr_list
@@ -55,6 +180,7 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+      title: On this page
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.details
@@ -82,87 +208,77 @@ nav:
       - Sources and acknowledgements: about/sources.md
       - Contributing: about/contributing.md
   - Contents: contents.md
-  - "1 · Foundations":
-      - part-1-foundations/index.md
-      - part-1-foundations/01-bim-and-ifc.md
-      - part-1-foundations/02-installation/index.md
-      - part-1-foundations/02-installation/1-bonsai-viewer.md
-      - part-1-foundations/02-installation/2-bonsai-web.md
-      - part-1-foundations/03-interface/index.md
-      - part-1-foundations/03-interface/1-snapping-and-viewport-aids.md
-      - part-1-foundations/04-blender-for-cad-users.md
-      - part-1-foundations/05-exploring-a-model/index.md
-      - part-1-foundations/05-exploring-a-model/1-clip-boxes-and-section-cutaways.md
-      - part-1-foundations/06-first-project.md
-  - "2 · Setup":
-      - part-2-project-setup/index.md
-      - part-2-project-setup/07-schemas-units-templates/index.md
-      - part-2-project-setup/07-schemas-units-templates/1-project-metadata.md
-      - part-2-project-setup/08-spatial-structure/index.md
-      - part-2-project-setup/08-spatial-structure/1-assemblies-and-nesting.md
-      - part-2-project-setup/09-grids-and-levels.md
-      - part-2-project-setup/10-georeferencing.md
-      - part-2-project-setup/11-libraries.md
-  - "3 · Elements":
-      - part-3-building-elements/index.md
-      - part-3-building-elements/12-walls/index.md
-      - part-3-building-elements/12-walls/1-wall-connections.md
-      - part-3-building-elements/13-slabs-and-roofs.md
-      - part-3-building-elements/14-columns-and-beams.md
-      - part-3-building-elements/15-openings-doors-windows.md
-      - part-3-building-elements/16-stairs-and-railings.md
-      - part-3-building-elements/17-coverings-and-finishes.md
-      - part-3-building-elements/18-spaces-and-zones/index.md
-      - part-3-building-elements/18-spaces-and-zones/1-space-boundaries.md
-      - part-3-building-elements/19-custom-elements/index.md
-      - part-3-building-elements/19-custom-elements/1-arrays.md
-      - part-3-building-elements/19-custom-elements/2-booleans-and-representation-items.md
-  - "4 · Data":
-      - part-4-data/index.md
-      - part-4-data/20-types-and-occurrences.md
-      - part-4-data/21-materials-layers-profiles.md
-      - part-4-data/22-property-sets/index.md
-      - part-4-data/22-property-sets/1-groups.md
-      - part-4-data/23-classification-and-bsdd.md
-      - part-4-data/24-bulk-editing.md
-      - part-4-data/25-ids-validation.md
-  - "5 · Drawings":
-      - part-5-documentation/index.md
-      - part-5-documentation/26-drawings-and-views/index.md
-      - part-5-documentation/26-drawings-and-views/1-presentation-layers.md
-      - part-5-documentation/27-annotation.md
-      - part-5-documentation/28-drawing-styles.md
-      - part-5-documentation/29-sheets-and-titleblocks.md
-      - part-5-documentation/30-schedules.md
-  - "6 · Analysis":
-      - part-6-analysis/index.md
-      - part-6-analysis/31-quantity-takeoff.md
-      - part-6-analysis/32-cost-schedules.md
-      - part-6-analysis/33-work-schedules-4d/index.md
-      - part-6-analysis/33-work-schedules-4d/1-resources-and-crews.md
-      - part-6-analysis/34-structural-analysis.md
-      - part-6-analysis/35-services-and-systems/index.md
-      - part-6-analysis/35-services-and-systems/1-solar-access.md
-      - part-6-analysis/36-facility-management/index.md
-      - part-6-analysis/36-facility-management/1-brick.md
-  - "7 · Coordination":
-      - part-7-coordination/index.md
-      - part-7-coordination/37-federation.md
-      - part-7-coordination/38-merging-and-patching.md
-      - part-7-coordination/39-clash-detection/index.md
-      - part-7-coordination/39-clash-detection/1-smart-clash-grouping.md
-      - part-7-coordination/40-bcf.md
-      - part-7-coordination/41-interoperability/index.md
-      - part-7-coordination/41-interoperability/1-cityjson.md
-      - part-7-coordination/42-large-models.md
-  - "8 · Extending":
-      - part-8-extending/index.md
-      - part-8-extending/43-ifcopenshell-python.md
-      - part-8-extending/44-ifcpatch-recipes.md
-      - part-8-extending/45-git-and-revisions.md
-      - part-8-extending/46-visualization-in-cycles/index.md
-      - part-8-extending/46-visualization-in-cycles/1-radiance.md
-      - part-8-extending/47-automating-the-book.md
+  - Core:
+      - "1 · Foundations":
+          - part-1-foundations/index.md
+          - part-1-foundations/01-bim-and-ifc.md
+          - part-1-foundations/02-installation.md
+          - part-1-foundations/03-bonsai-viewer.md
+          - part-1-foundations/04-bonsai-web.md
+          - part-1-foundations/05-interface/index.md
+          - part-1-foundations/05-interface/1-snapping-and-viewport-aids.md
+          - part-1-foundations/06-blender-for-cad-users.md
+          - part-1-foundations/07-exploring-a-model/index.md
+          - part-1-foundations/07-exploring-a-model/1-clip-boxes-and-section-cutaways.md
+          - part-1-foundations/08-first-project.md
+      - "2 · Setup":
+          - part-2-project-setup/index.md
+          - part-2-project-setup/09-schemas-units-templates/index.md
+          - part-2-project-setup/09-schemas-units-templates/1-project-metadata.md
+          - part-2-project-setup/10-spatial-structure/index.md
+          - part-2-project-setup/10-spatial-structure/1-assemblies-and-nesting.md
+          - part-2-project-setup/11-grids-and-levels.md
+          - part-2-project-setup/12-georeferencing.md
+          - part-2-project-setup/13-libraries.md
+      - "3 · Elements":
+          - part-3-building-elements/index.md
+          - part-3-building-elements/14-walls/index.md
+          - part-3-building-elements/14-walls/1-wall-connections.md
+          - part-3-building-elements/15-slabs-and-floors.md
+          - part-3-building-elements/16-roofs.md
+          - part-3-building-elements/17-columns-and-beams.md
+          - part-3-building-elements/18-openings-doors-windows.md
+          - part-3-building-elements/19-stairs-and-railings.md
+          - part-3-building-elements/20-coverings-and-finishes.md
+          - part-3-building-elements/21-spaces-and-zones/index.md
+          - part-3-building-elements/21-spaces-and-zones/1-space-boundaries.md
+          - part-3-building-elements/22-custom-elements/index.md
+          - part-3-building-elements/22-custom-elements/1-arrays.md
+          - part-3-building-elements/22-custom-elements/2-booleans-and-representation-items.md
+      - "4 · Data":
+          - part-4-data/index.md
+          - part-4-data/23-types-and-occurrences.md
+          - part-4-data/24-materials-layers-profiles.md
+          - part-4-data/25-property-sets/index.md
+          - part-4-data/25-property-sets/1-groups.md
+          - part-4-data/26-classification-and-bsdd.md
+          - part-4-data/27-bulk-editing.md
+          - part-4-data/28-ids-validation.md
+      - "5 · Drawings":
+          - part-5-documentation/index.md
+          - part-5-documentation/29-drawings-and-views/index.md
+          - part-5-documentation/29-drawings-and-views/1-presentation-layers.md
+          - part-5-documentation/30-annotation.md
+          - part-5-documentation/31-drawing-styles.md
+          - part-5-documentation/32-sheets-and-titleblocks.md
+          - part-5-documentation/33-schedules.md
+      - "6 · Model to site":
+          - part-6-model-to-site/index.md
+          - part-6-model-to-site/34-quantity-takeoff.md
+          - part-6-model-to-site/35-cost-schedules.md
+          - part-6-model-to-site/36-work-schedules-4d/index.md
+          - part-6-model-to-site/36-work-schedules-4d/1-resources-and-crews.md
+          - part-6-model-to-site/37-structural-analysis.md
+          - part-6-model-to-site/38-services-and-systems/index.md
+          - part-6-model-to-site/38-services-and-systems/1-solar-access.md
+          - part-6-model-to-site/39-facility-management/index.md
+          - part-6-model-to-site/39-facility-management/1-brick.md
+          - part-6-model-to-site/40-linking-and-coordinating/index.md
+          - part-6-model-to-site/40-linking-and-coordinating/1-smart-clash-grouping.md
+          - part-6-model-to-site/41-interoperability/index.md
+          - part-6-model-to-site/41-interoperability/1-cityjson.md
+          - part-6-model-to-site/42-visualization-in-cycles/index.md
+          - part-6-model-to-site/42-visualization-in-cycles/1-radiance.md
   - Reference:
       - reference/index.md
       - reference/project-overview.md
@@ -186,25 +302,9 @@ nav:
       - appendices/upstream-errata.md
       - appendices/further-resources.md
 
-plugins:
-  - search
-  - redirects:
-      redirect_maps:
-        # 2026-12-13 (release 1.4): Studio in full merged into the Reference
-        studio/index.md: reference/index.md
-        studio/project-overview.md: reference/project-overview.md
-        studio/object-information.md: reference/object-information.md
-        studio/geometry-and-materials.md: reference/geometry-and-materials.md
-        studio/drawings-and-documents.md: reference/drawings-and-documents.md
-        studio/services-and-systems.md: reference/services-and-systems.md
-        studio/structural-analysis.md: reference/structural-analysis.md
-        studio/costing-and-scheduling.md: reference/costing-and-scheduling.md
-        studio/facility-management.md: reference/facility-management.md
-        studio/quality-and-coordination.md: reference/quality-and-coordination.md
-        studio/toolbar-tools.md: reference/toolbar-tools.md
-        studio/viewport-panels-and-menus.md: reference/viewport-panels-and-menus.md
-        studio/preferences.md: reference/preferences.md
-
 hooks:
-  - hooks/contents.py
+  - hooks/examples.py
   - hooks/assets.py
+  - hooks/tiers.py
+  - hooks/contents.py
+  - hooks/unpublished.py

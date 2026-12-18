@@ -6,7 +6,7 @@
 --8<-- [start:quality-and-coordination-quality-control-purge-data-about]
 *Quality and Coordination › Quality Control › Purge Data* · starts closed
 
-Described in [Chapter 20: Types and occurrences › The Purge Data panel](../part-4-data/20-types-and-occurrences.md#the-purge-data-panel); [Chapter 37: Federating models › Remove the architect's duct](../part-7-coordination/37-federation.md#remove-the-architects-duct); [Chapter 38: Merging and patching › Check your own model first](../part-7-coordination/38-merging-and-patching.md#check-your-own-model-first).
+Described in [Chapter 23: Types and occurrences › The Purge Data panel](../part-4-data/23-types-and-occurrences.md#the-purge-data-panel); Chapter 57: Merging and patching › Check your own model first; [Chapter 40: Linking and coordinating models › Remove the architect's duct](../part-6-model-to-site/40-linking-and-coordinating/index.md#remove-the-architects-duct).
 --8<-- [end:quality-and-coordination-quality-control-purge-data-about]
 
 --8<-- [start:quality-and-coordination-quality-control-purge-data]
@@ -33,7 +33,7 @@ Described in [Chapter 20: Types and occurrences › The Purge Data panel](../par
 --8<-- [start:quality-and-coordination-quality-control-ifc-tester-about]
 *Quality and Coordination › Quality Control › IFC Tester* · starts closed
 
-Described in [Chapter 25: Validating with IDS › The IFC Tester panel in full](../part-4-data/25-ids-validation.md#the-ifc-tester-panel-in-full); [Chapter 25: Validating with IDS › Run the IDS](../part-4-data/25-ids-validation.md#run-the-ids).
+Described in [Chapter 28: Validating with IDS › The IFC Tester panel in full](../part-4-data/28-ids-validation.md#the-ifc-tester-panel-in-full); [Chapter 28: Validating with IDS › Run the IDS](../part-4-data/28-ids-validation.md#run-the-ids).
 --8<-- [end:quality-and-coordination-quality-control-ifc-tester-about]
 
 --8<-- [start:quality-and-coordination-quality-control-ifc-tester]
@@ -64,7 +64,7 @@ Described in [Chapter 25: Validating with IDS › The IFC Tester panel in full](
 --8<-- [start:quality-and-coordination-quality-control-diff-about]
 *Quality and Coordination › Quality Control › Diff* · starts closed
 
-Described in [Chapter 45: Git and revision tracking › Diff](../part-8-extending/45-git-and-revisions.md#diff); [Chapter 45: Git and revision tracking › Compare any two files](../part-8-extending/45-git-and-revisions.md#compare-any-two-files).
+Described in Chapter 71: Git and revision tracking › Diff; Chapter 71: Git and revision tracking › Compare any two files.
 --8<-- [end:quality-and-coordination-quality-control-diff-about]
 
 --8<-- [start:quality-and-coordination-quality-control-diff]
@@ -98,7 +98,7 @@ Described in [Chapter 45: Git and revision tracking › Diff](../part-8-extendin
 --8<-- [start:quality-and-coordination-quality-control-patch-about]
 *Quality and Coordination › Quality Control › Patch* · starts closed
 
-Described in [Chapter 38: Merging and patching › The Patch panel](../part-7-coordination/38-merging-and-patching.md#the-patch-panel); [Chapter 44: IfcPatch recipes › From Bonsai](../part-8-extending/44-ifcpatch-recipes.md#from-bonsai); [Chapter 7: Schemas, units and templates › Changing the schema or units later](../part-2-project-setup/07-schemas-units-templates/index.md#changing-the-schema-or-units-later).
+Described in Chapter 89: IfcPatch recipes › From Bonsai; Chapter 57: Merging and patching › The Patch panel; [Chapter 9: Schemas, units and templates › Changing the schema or units later](../part-2-project-setup/09-schemas-units-templates/index.md#changing-the-schema-or-units-later).
 --8<-- [end:quality-and-coordination-quality-control-patch-about]
 
 --8<-- [start:quality-and-coordination-quality-control-patch]
@@ -125,7 +125,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:quality-and-coordination-quality-control-debug-about]
 *Quality and Coordination › Quality Control › Debug* · starts closed
 
-Described in [Chapter 38: Merging and patching › The Debug panel in full](../part-7-coordination/38-merging-and-patching.md#the-debug-panel-in-full); [Chapter 38: Merging and patching › Check your own model first](../part-7-coordination/38-merging-and-patching.md#check-your-own-model-first).
+Described in Chapter 57: Merging and patching › The Debug panel in full; Chapter 57: Merging and patching › Check your own model first.
 --8<-- [end:quality-and-coordination-quality-control-debug-about]
 
 --8<-- [start:quality-and-coordination-quality-control-debug]
@@ -183,7 +183,7 @@ Described in [Chapter 38: Merging and patching › The Debug panel in full](../p
 --8<-- [start:quality-and-coordination-clash-detection-clash-sets-about]
 *Quality and Coordination › Clash Detection › Clash Sets* · starts closed
 
-Described in [Chapter 39: Clash detection › Clash sets](../part-7-coordination/39-clash-detection/index.md#clash-sets); [Chapter 39: Clash detection › Clash Sets](../part-7-coordination/39-clash-detection/index.md#clash-sets); [Chapter 40: BCF issue management › Clashes to topics](../part-7-coordination/40-bcf.md#clashes-to-topics).
+Described in [Chapter 40: Linking and coordinating models › Clash sets](../part-6-model-to-site/40-linking-and-coordinating/index.md#clash-sets); [Chapter 40: Linking and coordinating models › Clash Sets](../part-6-model-to-site/40-linking-and-coordinating/index.md#clash-sets); [Chapter 40: Linking and coordinating models › Check for clashes](../part-6-model-to-site/40-linking-and-coordinating/index.md#check-for-clashes).
 --8<-- [end:quality-and-coordination-clash-detection-clash-sets-about]
 
 --8<-- [start:quality-and-coordination-clash-detection-clash-sets]
@@ -220,7 +220,7 @@ Described in [Chapter 39: Clash detection › Clash sets](../part-7-coordination
 --8<-- [start:quality-and-coordination-clash-detection-clash-manager-about]
 *Quality and Coordination › Clash Detection › Clash Manager* · starts closed
 
-Described in [Chapter 39: Clash detection › Clash Manager](../part-7-coordination/39-clash-detection/index.md#clash-manager); [Chapter 39: Clash detection › Grouping](../part-7-coordination/39-clash-detection/index.md#grouping).
+Described in [Chapter 40: Linking and coordinating models › Clash Manager](../part-6-model-to-site/40-linking-and-coordinating/index.md#clash-manager); [Chapter 40: Linking and coordinating models › Grouping](../part-6-model-to-site/40-linking-and-coordinating/index.md#grouping).
 --8<-- [end:quality-and-coordination-clash-detection-clash-manager-about]
 
 --8<-- [start:quality-and-coordination-clash-detection-clash-manager]
@@ -230,7 +230,7 @@ Draws its content from other panels or from data only; it has no buttons of its 
 --8<-- [start:quality-and-coordination-clash-detection-clash-manager-smart-clash-manager-about]
 *Quality and Coordination › Clash Detection › Clash Manager › Smart Clash Manager* · starts closed
 
-Described in [39.1 Smart clash grouping › Group the clearance clashes](../part-7-coordination/39-clash-detection/1-smart-clash-grouping.md#group-the-clearance-clashes).
+Described in [40.1 Smart clash grouping › Group the clearance clashes](../part-6-model-to-site/40-linking-and-coordinating/1-smart-clash-grouping.md#group-the-clearance-clashes).
 --8<-- [end:quality-and-coordination-clash-detection-clash-manager-smart-clash-manager-about]
 
 --8<-- [start:quality-and-coordination-clash-detection-clash-manager-smart-clash-manager]
@@ -256,7 +256,7 @@ Described in [39.1 Smart clash grouping › Group the clearance clashes](../part
 --8<-- [start:quality-and-coordination-collaboration-bcf-project-about]
 *Quality and Coordination › Collaboration › BCF Project* · starts closed
 
-Described in [Chapter 40: BCF issue management › BCF Project](../part-7-coordination/40-bcf.md#bcf-project); [Chapter 40: BCF issue management › Load and edit topics](../part-7-coordination/40-bcf.md#load-and-edit-topics).
+Described in [Chapter 40: Linking and coordinating models › BCF Project](../part-6-model-to-site/40-linking-and-coordinating/index.md#bcf-project); [Chapter 40: Linking and coordinating models › Edit a topic](../part-6-model-to-site/40-linking-and-coordinating/index.md#edit-a-topic).
 --8<-- [end:quality-and-coordination-collaboration-bcf-project-about]
 
 --8<-- [start:quality-and-coordination-collaboration-bcf-project]
@@ -287,7 +287,7 @@ Described in [Chapter 40: BCF issue management › BCF Project](../part-7-coordi
 --8<-- [start:quality-and-coordination-collaboration-bcf-project-bcf-metadata-about]
 *Quality and Coordination › Collaboration › BCF Project › BCF Metadata* · starts closed
 
-Described in [Chapter 40: BCF issue management › BCF Metadata](../part-7-coordination/40-bcf.md#bcf-metadata).
+Described in [Chapter 40: Linking and coordinating models › BCF Metadata](../part-6-model-to-site/40-linking-and-coordinating/index.md#bcf-metadata).
 --8<-- [end:quality-and-coordination-collaboration-bcf-project-bcf-metadata-about]
 
 --8<-- [start:quality-and-coordination-collaboration-bcf-project-bcf-metadata]
@@ -337,7 +337,7 @@ Described in [Chapter 40: BCF issue management › BCF Metadata](../part-7-coord
 --8<-- [start:quality-and-coordination-collaboration-bcf-project-bcf-comments-about]
 *Quality and Coordination › Collaboration › BCF Project › BCF Comments* · starts closed
 
-Described in [Chapter 40: BCF issue management › BCF Comments](../part-7-coordination/40-bcf.md#bcf-comments); [Chapter 40: BCF issue management › Comment](../part-7-coordination/40-bcf.md#comment).
+Described in [Chapter 40: Linking and coordinating models › BCF Comments](../part-6-model-to-site/40-linking-and-coordinating/index.md#bcf-comments); [Chapter 40: Linking and coordinating models › Edit a topic](../part-6-model-to-site/40-linking-and-coordinating/index.md#edit-a-topic).
 --8<-- [end:quality-and-coordination-collaboration-bcf-project-bcf-comments-about]
 
 --8<-- [start:quality-and-coordination-collaboration-bcf-project-bcf-comments]
@@ -362,7 +362,7 @@ Described in [Chapter 40: BCF issue management › BCF Comments](../part-7-coord
 --8<-- [start:quality-and-coordination-collaboration-spreadsheet-importexport-about]
 *Quality and Coordination › Collaboration › Spreadsheet Import/Export* · starts closed
 
-Described in [Chapter 30: Schedules › Spreadsheet Import/Export](../part-5-documentation/30-schedules.md#spreadsheet-importexport); [Chapter 30: Schedules › From model to sheet in three steps](../part-5-documentation/30-schedules.md#from-model-to-sheet-in-three-steps); [Chapter 31: Quantity take-off › Export quantities by type](../part-6-analysis/31-quantity-takeoff.md#export-quantities-by-type).
+Described in [Chapter 33: Schedules › Spreadsheet Import/Export](../part-5-documentation/33-schedules.md#spreadsheet-importexport); [Chapter 33: Schedules › From model to sheet in three steps](../part-5-documentation/33-schedules.md#from-model-to-sheet-in-three-steps); [Chapter 34: Quantity take-off › Export quantities by type](../part-6-model-to-site/34-quantity-takeoff.md#export-quantities-by-type).
 --8<-- [end:quality-and-coordination-collaboration-spreadsheet-importexport-about]
 
 --8<-- [start:quality-and-coordination-collaboration-spreadsheet-importexport]
@@ -412,7 +412,7 @@ Described in [Chapter 30: Schedules › Spreadsheet Import/Export](../part-5-doc
 --8<-- [start:quality-and-coordination-collaboration-cityjson-about]
 *Quality and Coordination › Collaboration › CityJSON* · starts closed
 
-Described in [41.1 CityJSON › The CityJSON panel](../part-7-coordination/41-interoperability/1-cityjson.md#the-cityjson-panel).
+Described in [41.1 CityJSON › The CityJSON panel](../part-6-model-to-site/41-interoperability/1-cityjson.md#the-cityjson-panel).
 --8<-- [end:quality-and-coordination-collaboration-cityjson-about]
 
 --8<-- [start:quality-and-coordination-collaboration-cityjson]
@@ -456,7 +456,7 @@ Described in [41.1 CityJSON › The CityJSON panel](../part-7-coordination/41-in
 --8<-- [start:quality-and-coordination-sandbox-temporary-section-cutaways-about]
 *Quality and Coordination › Sandbox › Temporary Section Cutaways* · starts closed
 
-Described in [5.1 Clip boxes and section cutaways › Temporary section cutaways](../part-1-foundations/05-exploring-a-model/1-clip-boxes-and-section-cutaways.md#temporary-section-cutaways).
+Described in [7.1 Clip boxes and section cutaways › Temporary section cutaways](../part-1-foundations/07-exploring-a-model/1-clip-boxes-and-section-cutaways.md#temporary-section-cutaways).
 --8<-- [end:quality-and-coordination-sandbox-temporary-section-cutaways-about]
 
 --8<-- [start:quality-and-coordination-sandbox-temporary-section-cutaways]
@@ -476,7 +476,7 @@ Described in [5.1 Clip boxes and section cutaways › Temporary section cutaways
 --8<-- [start:quality-and-coordination-sandbox-section-cutaways-with-cappings-about]
 *Quality and Coordination › Sandbox › Section Cutaways With Cappings* · starts closed
 
-Described in [5.1 Clip boxes and section cutaways › Clipping planes](../part-1-foundations/05-exploring-a-model/1-clip-boxes-and-section-cutaways.md#clipping-planes).
+Described in [7.1 Clip boxes and section cutaways › Clipping planes](../part-1-foundations/07-exploring-a-model/1-clip-boxes-and-section-cutaways.md#clipping-planes).
 --8<-- [end:quality-and-coordination-sandbox-section-cutaways-with-cappings-about]
 
 --8<-- [start:quality-and-coordination-sandbox-section-cutaways-with-cappings]
@@ -595,7 +595,7 @@ Described in [5.1 Clip boxes and section cutaways › Clipping planes](../part-1
 --8<-- [start:quality-and-coordination-sandbox-clip-box-about]
 *Quality and Coordination › Sandbox › Clip Box* · starts closed
 
-Described in [5.1 Clip boxes and section cutaways › Clip boxes](../part-1-foundations/05-exploring-a-model/1-clip-boxes-and-section-cutaways.md#clip-boxes).
+Described in [7.1 Clip boxes and section cutaways › Clip boxes](../part-1-foundations/07-exploring-a-model/1-clip-boxes-and-section-cutaways.md#clip-boxes).
 --8<-- [end:quality-and-coordination-sandbox-clip-box-about]
 
 --8<-- [start:quality-and-coordination-sandbox-clip-box]

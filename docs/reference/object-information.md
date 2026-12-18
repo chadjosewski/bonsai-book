@@ -1,3 +1,1862 @@
+---
+shots:
+- id: oi-01
+  file: images/oi-01-object-information-tab.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_object_metadata', 'BIM_PT_tab_misc'], ['BIM_PT_tab_misc', 'BIM_PT_tab_object_metadata'], ['BIM_PT_aggregate', 'BIM_PT_class', 'BIM_PT_classification_references', 'BIM_PT_linked_aggregate', 'BIM_PT_nest', 'BIM_PT_object_attributes', 'BIM_PT_object_psets', 'BIM_PT_object_qtos', 'BIM_PT_spatial', 'BIM_PT_type', 'BIM_PT_type_attributes'])
+    o = C.obj("IfcWall"); C.select(o)
+    C.pscroll(-3000)
+- id: oi-02
+  file: images/oi-02-class.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    o = C.obj("IfcWall"); C.select(o)
+    C.solo(['BIM_PT_class'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 137
+      r: 20
+    - badge: '2'
+      at:
+      - 1027
+      - 96
+      r: 20
+    - badge: '3'
+      at:
+      - 1084
+      - 96
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 137
+      r: 20
+- id: oi-03
+  file: images/oi-03-class-reassign.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_reassign_class")
+    C.solo(['BIM_PT_class'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_reassign_class")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 137
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 137
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 424
+      r: 20
+- id: oi-04
+  file: images/oi-04-class-assign.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    bpy.ops.mesh.primitive_cube_add(location=(60, 60, 0))
+    o = bpy.context.active_object; o.name = "Cube"; C.select(o)
+    C.solo(['BIM_PT_class'])
+    C.pscroll(-3000)
+  teardown: |
+    o = bpy.data.objects.get("Cube")
+    if o: bpy.data.objects.remove(o)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 137
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 424
+      r: 20
+- id: oi-05
+  file: images/oi-05-object-attributes.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    o = C.obj("IfcWall"); C.select(o)
+    C.solo(['BIM_PT_object_attributes'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 640
+      - 280
+      r: 20
+- id: oi-06
+  file: images/oi-06-object-attributes-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_editing_attributes")
+    C.solo(['BIM_PT_object_attributes'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_attributes")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 1020
+      - 310
+      r: 20
+    - badge: '5'
+      at:
+      - 1080
+      - 310
+      r: 20
+    - badge: '6'
+      at:
+      - 1200
+      - 352
+      r: 20
+- id: oi-07
+  file: images/oi-07-type.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    o = C.obj("IfcWall"); C.select(o)
+    C.solo(['BIM_PT_type'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 907
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 967
+      - 164
+      r: 20
+    - badge: '4'
+      at:
+      - 1024
+      - 164
+      r: 20
+    - badge: '5'
+      at:
+      - 1081
+      - 164
+      r: 20
+    - badge: '6'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 385
+      r: 20
+    - badge: '8'
+      at:
+      - 1200
+      - 385
+      r: 20
+- id: oi-08
+  file: images/oi-08-type-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_editing_type")
+    C.solo(['BIM_PT_type'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_type")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 532
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1080
+      - 164
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 280
+      r: 20
+- id: oi-09
+  file: images/oi-09-type-none.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    o = C.obj("IfcFurniture"); C.select(o)
+    C.solo(['BIM_PT_type'])
+    C.pscroll(-3000)
+- id: oi-10
+  file: images/oi-10-type-of-a-type.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    o = C.obj("IfcWallType"); C.select(o)
+    C.solo(['BIM_PT_type'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1027
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1084
+      - 164
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: oi-11
+  file: images/oi-11-type-attributes-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_editing_type_attributes")
+    C.solo(['BIM_PT_type'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_type_attributes")
+- id: oi-12
+  file: images/oi-12-spatial-container.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    o = C.obj("IfcWall"); C.select(o)
+    C.solo(['BIM_PT_spatial'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 970
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1027
+      - 164
+      r: 20
+    - badge: '4'
+      at:
+      - 1084
+      - 164
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 280
+      r: 20
+- id: oi-13
+  file: images/oi-13-spatial-container-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_editing_container")
+    C.solo(['BIM_PT_spatial'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_container")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1084
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: oi-14
+  file: images/oi-14-aggregates.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_aggregate'], ['BIM_PT_aggregate', 'BIM_PT_linked_aggregate'], [])
+    o = C.obj("IfcBuildingStorey", "Ground Floor"); C.select(o)
+    C.solo(['BIM_PT_aggregate'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 907
+      - 236
+      r: 20
+    - badge: '4'
+      at:
+      - 967
+      - 236
+      r: 20
+    - badge: '5'
+      at:
+      - 1024
+      - 236
+      r: 20
+    - badge: '6'
+      at:
+      - 1083
+      - 236
+      r: 20
+    - badge: '7'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '9'
+      at:
+      - 1200
+      - 352
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 530
+      r: 20
+    - badge: '11'
+      at:
+      - 1200
+      - 530
+      r: 20
+- id: oi-15
+  file: images/oi-15-aggregates-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_aggregate'], ['BIM_PT_aggregate', 'BIM_PT_linked_aggregate'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_editing_aggregate")
+    C.solo(['BIM_PT_aggregate'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_aggregate")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 424
+      r: 20
+- id: oi-16
+  file: images/oi-16-nest.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_nest'], ['BIM_PT_nest'], [])
+    import ifcopenshell.api
+    f = tool.Ifc.get()
+    door = f.by_type("IfcDoor")[0]
+    if not [r for r in door.IsNestedBy if r.is_a("IfcRelNests")]:
+        handle = ifcopenshell.api.run("root.create_entity", f, ifc_class="IfcDiscreteAccessory", name="Lever handle")
+        ifcopenshell.api.run("nest.assign_object", f, related_objects=[handle], relating_object=door)
+    o = tool.Ifc.get_object(door); C.select(o)
+    C.solo(['BIM_PT_nest'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '6'
+      at:
+      - 1200
+      - 280
+      r: 20
+- id: oi-17
+  file: images/oi-17-nest-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_nest'], ['BIM_PT_nest'], [])
+    import ifcopenshell.api
+    f = tool.Ifc.get()
+    door = f.by_type("IfcDoor")[0]
+    if not [r for r in door.IsNestedBy if r.is_a("IfcRelNests")]:
+        handle = ifcopenshell.api.run("root.create_entity", f, ifc_class="IfcDiscreteAccessory", name="Lever handle")
+        ifcopenshell.api.run("nest.assign_object", f, related_objects=[handle], relating_object=door)
+    o = tool.Ifc.get_object(door); C.select(o)
+    C.op("enable_editing_nest")
+    C.solo(['BIM_PT_nest'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_nest")
+- id: oi-18
+  file: images/oi-18-property-sets.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    o = C.obj("IfcWall"); C.select(o)
+    C.solo(['BIM_PT_object_psets'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 636
+      - 122
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '5'
+      at:
+      - 87
+      - 326
+      r: 20
+    - badge: '6'
+      at:
+      - 180
+      - 326
+      r: 20
+    - badge: '8'
+      at:
+      - 952
+      - 326
+      r: 20
+    - badge: '9'
+      at:
+      - 1013
+      - 326
+      r: 20
+    - badge: '11'
+      at:
+      - 1200
+      - 366
+      r: 20
+    - badge: '12'
+      at:
+      - 700
+      - 442
+      r: 20
+    - badge: '13'
+      at:
+      - 20
+      - 1002
+      r: 20
+- id: oi-19
+  file: images/oi-19-property-sets-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    o = C.obj("IfcWall"); C.select(o)
+    import ifcopenshell.util.element as U
+    pid = U.get_pset(tool.Ifc.get_entity(o), "Pset_WallCommon")["id"]
+    C.op("enable_pset_editing", pset_id=pid, obj=o.name, obj_type="Object")
+    C.solo(['BIM_PT_object_psets'])
+    C.pscroll(-3000)
+  teardown: |
+    o = C.obj("IfcWall")
+    C.op("disable_pset_editing", obj=o.name, obj_type="Object")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 846
+      r: 20
+    - badge: '2'
+      at:
+      - 1068
+      - 802
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 846
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 927
+      r: 20
+    - badge: '5'
+      at:
+      - 870
+      - 1756
+      r: 20
+    - badge: '6'
+      at:
+      - 1070
+      - 885
+      r: 20
+    - badge: '7'
+      at:
+      - 1200
+      - 927
+      r: 20
+- id: oi-20
+  file: images/oi-20-quantity-sets.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    o = C.obj("IfcWall"); C.select(o)
+    C.solo(['BIM_PT_object_qtos'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 636
+      - 122
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '14'
+      at:
+      - 20
+      - 1222
+      r: 20
+    - badge: '15'
+      at:
+      - 1200
+      - 1222
+      r: 20
+    - badge: '16'
+      at:
+      - 20
+      - 1293
+      r: 20
+- id: oi-21
+  file: images/oi-21-quantity-sets-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    o = C.obj("IfcWall"); C.select(o)
+    import ifcopenshell.util.element as U
+    pid = U.get_pset(tool.Ifc.get_entity(o), "Qto_WallBaseQuantities")["id"]
+    C.op("enable_pset_editing", pset_id=pid, obj=o.name, obj_type="Object")
+    C.solo(['BIM_PT_object_qtos'])
+    C.pscroll(-3000)
+  teardown: |
+    o = C.obj("IfcWall")
+    C.op("disable_pset_editing", obj=o.name, obj_type="Object")
+- id: oi-22
+  file: images/oi-22-classification-references.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_classification_references'], ['BIM_PT_classification_references'], [])
+    o = C.obj("IfcSpace", "0.01"); C.select(o)
+    C.solo(['BIM_PT_classification_references'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '8'
+      at:
+      - 457
+      - 308
+      r: 20
+    - badge: '9'
+      at:
+      - 680
+      - 308
+      r: 20
+    - badge: '10'
+      at:
+      - 1020
+      - 308
+      r: 20
+    - badge: '11'
+      at:
+      - 1080
+      - 308
+      r: 20
+    - badge: '12'
+      at:
+      - 1200
+      - 352
+      r: 20
+- id: oi-23
+  file: images/oi-23-classification-references-manual.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_classification_references'], ['BIM_PT_classification_references'], [])
+    o = C.obj("IfcSpace", "0.01"); C.select(o)
+    tool.Classification.get_classification_props().classification_source = "MANUAL"
+    C.solo(['BIM_PT_classification_references'])
+    C.pscroll(-3000)
+  teardown: |
+    tool.Classification.get_classification_props().classification_source = "FILE"
+- id: oi-25
+  file: images/oi-25-text.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    import ifcopenshell.util.element as U
+    C.activate_drawing("GROUND FLOOR PLAN")
+    rel = next(r for r in tool.Ifc.get().by_type("IfcRelAssignsToProduct") if r.RelatingProduct.is_a("IfcSpace") and any(x.ObjectType == "TEXT" for x in r.RelatedObjects))
+    o = tool.Ifc.get_object(next(x for x in rel.RelatedObjects if x.ObjectType == "TEXT")); C.select(o)
+    C.solo(['BIM_PT_text'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 438
+      r: 20
+- id: oi-26
+  file: images/oi-26-text-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    import ifcopenshell.util.element as U
+    C.activate_drawing("GROUND FLOOR PLAN")
+    rel = next(r for r in tool.Ifc.get().by_type("IfcRelAssignsToProduct") if r.RelatingProduct.is_a("IfcSpace") and any(x.ObjectType == "TEXT" for x in r.RelatedObjects))
+    o = tool.Ifc.get_object(next(x for x in rel.RelatedObjects if x.ObjectType == "TEXT")); C.select(o)
+    C.op("enable_editing_text")
+    C.solo(['BIM_PT_text'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_text")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 496
+      r: 20
+    - badge: '8'
+      at:
+      - 1200
+      - 568
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 654
+      r: 20
+    - badge: '10'
+      at:
+      - 1010
+      - 610
+      r: 20
+    - badge: '11'
+      at:
+      - 1068
+      - 610
+      r: 20
+    - badge: '12'
+      at:
+      - 1200
+      - 654
+      r: 20
+    - badge: '13'
+      at:
+      - 20
+      - 736
+      r: 20
+    - badge: '14'
+      at:
+      - 20
+      - 819
+      r: 20
+- id: oi-27
+  file: images/oi-27-product-assignments.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    import ifcopenshell.util.element as U
+    C.activate_drawing("GROUND FLOOR PLAN")
+    rel = next(r for r in tool.Ifc.get().by_type("IfcRelAssignsToProduct") if r.RelatingProduct.is_a("IfcSpace") and any(x.ObjectType == "TEXT" for x in r.RelatedObjects))
+    o = tool.Ifc.get_object(next(x for x in rel.RelatedObjects if x.ObjectType == "TEXT")); C.select(o)
+    C.solo(['BIM_PT_product_assignments'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1084
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: oi-28
+  file: images/oi-28-product-assignments-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    import ifcopenshell.util.element as U
+    C.activate_drawing("GROUND FLOOR PLAN")
+    rel = next(r for r in tool.Ifc.get().by_type("IfcRelAssignsToProduct") if r.RelatingProduct.is_a("IfcSpace") and any(x.ObjectType == "TEXT" for x in r.RelatedObjects))
+    o = tool.Ifc.get_object(next(x for x in rel.RelatedObjects if x.ObjectType == "TEXT")); C.select(o)
+    C.op("enable_editing_assigned_product")
+    C.solo(['BIM_PT_product_assignments'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_assigned_product")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1027
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1084
+      - 164
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: om-01
+  file: images/om-01-groups.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_misc'], ['BIM_PT_object_groups', 'BIM_PT_tab_misc'], [])
+    o = C.obj("IfcSpace", "0.01"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_object_groups'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 1084
+      - 236
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 280
+      r: 20
+- id: om-02
+  file: images/om-02-actor-none.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_misc'], ['BIM_PT_object_actor', 'BIM_PT_tab_misc'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_object_actor'])
+    C.pscroll(-3000)
+- id: om-03
+  file: images/om-03-actor.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_misc'], ['BIM_PT_object_actor', 'BIM_PT_tab_misc'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import ifcopenshell.api
+    f = tool.Ifc.get()
+    if not f.by_type("IfcActor"):
+        person = ifcopenshell.api.run("owner.add_person", f, identification="FM-01", family_name="Weber", given_name="Anna")
+        org = ifcopenshell.api.run("owner.add_organisation", f, identification="KMU-FM", name="KMU Facilities")
+        pao = ifcopenshell.api.run("owner.add_person_and_organisation", f, person=person, organisation=org)
+        actor = ifcopenshell.api.run("owner.add_actor", f, actor=pao)
+        actor.Name = "Facilities manager"
+        ifcopenshell.api.run("owner.assign_actor", f, relating_actor=actor, related_object=tool.Ifc.get_entity(o))
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_object_actor'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 352
+      r: 20
+- id: om-04
+  file: images/om-04-library-references.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_misc'], ['BIM_PT_library_references', 'BIM_PT_tab_misc'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_library_references'])
+    C.pscroll(-3000)
+- id: om-05
+  file: images/om-05-constraints.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_misc'], ['BIM_PT_object_constraints', 'BIM_PT_tab_misc'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_object_constraints'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+- id: om-06
+  file: images/om-06-constraints-adding.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_misc'], ['BIM_PT_object_constraints', 'BIM_PT_tab_misc'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import ifcopenshell.api
+    f = tool.Ifc.get()
+    if not f.by_type("IfcObjective"):
+        objective = ifcopenshell.api.run("constraint.add_objective", f)
+        objective.Name = "Fire rating REI 90"
+    C.op("enable_assigning_constraint", obj=o.name)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_object_constraints'])
+    C.pscroll(-3000)
+  teardown: |
+    o = C.obj("IfcWall")
+    C.op("disable_assigning_constraint", obj=o.name)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 366
+      r: 20
+- id: om-07
+  file: images/om-07-documents.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_misc'], ['BIM_PT_object_documents', 'BIM_PT_tab_misc'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_object_documents'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 280
+      r: 20
+- id: om-08
+  file: images/om-08-documents-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_misc'], ['BIM_PT_object_documents', 'BIM_PT_tab_misc'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_object_documents")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_object_documents'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_object_document_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 380
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 740
+      r: 20
+- id: om-09
+  file: images/om-09-bulk-property-editor.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_misc'], ['BIM_PT_add_edit_custom_properties', 'BIM_PT_bulk_property_editor', 'BIM_PT_delete_psets', 'BIM_PT_rename_parameters', 'BIM_PT_tab_misc'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    g = tool.Pset.get_global_pset_props()
+    if not g.psets_to_rename:
+        C.op("add_property_to_edit", option="RENAME")
+        C.op("add_property_to_edit", option="ADD_EDIT", index=-1)
+        C.op("add_property_to_edit", option="DELETE")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_bulk_property_editor'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 80
+      - 308
+      r: 20
+    - badge: '3'
+      at:
+      - 420
+      - 308
+      r: 20
+    - badge: '4'
+      at:
+      - 780
+      - 308
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 352
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '7'
+      at:
+      - 1200
+      - 424
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 601
+      r: 20
+    - badge: '9'
+      at:
+      - 80
+      - 629
+      r: 20
+    - badge: '10'
+      at:
+      - 290
+      - 629
+      r: 20
+    - badge: '11'
+      at:
+      - 500
+      - 629
+      r: 20
+    - badge: '12'
+      at:
+      - 700
+      - 629
+      r: 20
+    - badge: '13'
+      at:
+      - 930
+      - 629
+      r: 20
+    - badge: '14'
+      at:
+      - 1200
+      - 673
+      r: 20
+    - badge: '15'
+      at:
+      - 20
+      - 745
+      r: 20
+    - badge: '16'
+      at:
+      - 1200
+      - 745
+      r: 20
+    - badge: '17'
+      at:
+      - 20
+      - 924
+      r: 20
+    - badge: '18'
+      at:
+      - 20
+      - 996
+      r: 20
+    - badge: '19'
+      at:
+      - 1200
+      - 996
+      r: 20
+    - badge: '20'
+      at:
+      - 20
+      - 1068
+      r: 20
+    - badge: '21'
+      at:
+      - 1200
+      - 1068
+      r: 20
+- id: om-10
+  file: images/om-10-structural-member.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_misc'], ['BIM_PT_structural_member', 'BIM_PT_tab_misc'], [])
+    o = C.obj("IfcStructuralCurveMember"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_structural_member'])
+    C.pscroll(-3000)
+- id: om-11
+  file: images/om-11-structural-member-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_misc'], ['BIM_PT_structural_member', 'BIM_PT_tab_misc'], [])
+    o = C.obj("IfcStructuralCurveMember"); C.select(o)
+    C.op("enable_editing_structural_item_axis")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_structural_member'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_structural_item_axis")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 1084
+      - 236
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 280
+      r: 20
+- id: om-12
+  file: images/om-12-structural-connection.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_misc'], ['BIM_PT_structural_connection', 'BIM_PT_tab_misc'], [])
+    o = C.obj("IfcStructuralPointConnection", "N-B1"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_structural_connection'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+- id: om-13
+  file: images/om-13-structural-connection-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_misc'], ['BIM_PT_structural_connection', 'BIM_PT_tab_misc'], [])
+    o = C.obj("IfcStructuralPointConnection", "N-B1"); C.select(o)
+    C.op("enable_editing_structural_connection_cs")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_structural_connection'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_structural_connection_cs")
+  annotate:
+    items:
+    - badge: '2'
+      at:
+      - 1078
+      - 236
+      r: 20
+    - badge: '3'
+      at:
+      - 1135
+      - 236
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 352
+      r: 20
+- id: om-14
+  file: images/om-14-structural-boundary-conditions.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_misc'], ['BIM_PT_structural_boundary_conditions', 'BIM_PT_tab_misc'], [])
+    o = C.obj("IfcStructuralPointConnection", "N-B1"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_structural_boundary_conditions'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 1083
+      - 236
+      r: 20
+    - badge: '3'
+      at:
+      - 1141
+      - 236
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 424
+      r: 20
+- id: om-15
+  file: images/om-15-structural-boundary-conditions-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_misc'], ['BIM_PT_structural_boundary_conditions', 'BIM_PT_tab_misc'], [])
+    o = C.obj("IfcStructuralPointConnection", "N-B1"); C.select(o)
+    bc = tool.Ifc.get_entity(o).AppliedCondition
+    C.op("enable_editing_structural_boundary_condition", boundary_condition=bc.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_structural_boundary_conditions'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_structural_boundary_condition")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 1078
+      - 236
+      r: 20
+    - badge: '3'
+      at:
+      - 1135
+      - 236
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '5'
+      at:
+      - 960
+      - 424
+      r: 20
+    - badge: '6'
+      at:
+      - 1074
+      - 828
+      r: 20
+    - badge: '7'
+      at:
+      - 1140
+      - 828
+      r: 20
+- id: om-16
+  file: images/om-16-connected-structural-members.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("OBJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_misc'], ['BIM_PT_connected_structural_members', 'BIM_PT_tab_misc'], [])
+    o = C.obj("IfcStructuralPointConnection", "N-B1"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_connected_structural_members'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 1137
+      - 236
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 1075
+      - 308
+      r: 20
+    - badge: '5'
+      at:
+      - 1136
+      - 308
+      r: 20
+---
+
 <div class="tested-on" markdown>
 **Tested on** Bonsai 0.9.0post1 · Blender 5.2 · checked against the `bonsai-0.9.0post1` source, 2026-12-09.
 Using a newer release? Panels move between versions; see [This edition](../about/edition.md).
@@ -154,7 +2013,7 @@ The element's construction type. What the panel shows depends on whether the sel
 | 4 | Cancel (X) | Leaves the type as it was |
 | 5 | **Copy Type** (eyedropper field) | Pick another element here and its type is assigned straight away |
 
-If no types of a suitable class exist, the row says *No Types Found*. Make one first, in *Geometry and Materials* or from a library ([Chapter 11](../part-2-project-setup/11-libraries.md)).
+If no types of a suitable class exist, the row says *No Types Found*. Make one first, in *Geometry and Materials* or from a library ([Chapter 13](../part-2-project-setup/13-libraries.md)).
 
 **An occurrence with no type** shows *No Relating Type* and just the pencil:
 
@@ -169,7 +2028,7 @@ If no types of a suitable class exist, the row says *No Types Found*. Make one f
 | 1 | Count | *N Typed Objects*: the occurrences of this type in the project |
 | 2 | **Select Type Objects** (arrow) | Selects all of them. Greyed out when there are none. Occurrences in hidden or excluded collections can't be selected, and Bonsai says so |
 | 3 | **Duplicate Type** | Copies the type, as above, without assigning it to anything |
-| 4 | **Auto Rename Occurrences** (italic *I*) | Renames every occurrence by the naming rule in Bonsai's preferences ([Chapter 2](../part-1-foundations/02-installation/index.md#model)), such as the type name plus a number |
+| 4 | **Auto Rename Occurrences** (italic *I*) | Renames every occurrence by the naming rule in Bonsai's preferences ([Chapter 2](../part-1-foundations/02-installation.md#model)), such as the type name plus a number |
 
 ??? info "Buttons and settings"
 
@@ -187,7 +2046,7 @@ If no types of a suitable class exist, the row says *No Types Found*. Make one f
 
 --8<-- "reference/object-information.md:object-information-object-spatial-container-about"
 
-Which storey or space the element is in. Every physical element should be in exactly one container; see [Chapter 8](../part-2-project-setup/08-spatial-structure/index.md). The panel appears for physical elements, annotations and grids, not for storeys and spaces themselves, which *are* containers.
+Which storey or space the element is in. Every physical element should be in exactly one container; see [Chapter 10](../part-2-project-setup/10-spatial-structure/index.md). The panel appears for physical elements, annotations and grids, not for storeys and spaces themselves, which *are* containers.
 
 ![Screenshot oi-12 · A wall's spatial container](images/oi-12-spatial-container.png){ width="610" }
 
@@ -287,7 +2146,7 @@ Nesting is the other whole-and-part relationship: components attached to a host 
 | 5 | Components | *No Components*, *1 Component* or *N Components*, with a down arrow |
 | 6 | **Select Components** (arrow) | Selects them. Only shown when there are some |
 
-Ports on services elements are nested too, but they aren't counted or listed here: work with them in *Services and Systems › Ports* ([Chapter 35](../part-6-analysis/35-services-and-systems/index.md)).
+Ports on services elements are nested too, but they aren't counted or listed here: work with them in *Services and Systems › Ports* ([Chapter 38](../part-6-model-to-site/38-services-and-systems/index.md)).
 
 **Editing.** Click the pencil, then pick the **Nest Host** and click the tick. Picking an object that isn't an IFC element shows *Please select a valid Ifc Element*.
 
@@ -301,7 +2160,7 @@ Ports on services elements are nested too, but they aren't counted or listed her
 
 --8<-- "reference/object-information.md:object-information-object-property-sets-about"
 
-The element's property sets, and its type's. See [Chapter 22](../part-4-data/22-property-sets/index.md) for what property sets are and how to use them.
+The element's property sets, and its type's. See [Chapter 25](../part-4-data/25-property-sets/index.md) for what property sets are and how to use them.
 
 ![Screenshot oi-18 · A door's property sets](images/oi-18-property-sets.png){ width="610" }
 
@@ -349,7 +2208,7 @@ Sets Bonsai uses for its own parametric geometry, such as `EPset_Parametric` or 
 | Selected properties | Each property you tick in the list appears as a field, to give it a value |
 | **Add bSDD Properties** (+) | Adds them to the element |
 
-The bSDD itself is set up in *Project Overview › bSDD* ([Chapter 23](../part-4-data/23-classification-and-bsdd.md)).
+The bSDD itself is set up in *Project Overview › bSDD* ([Chapter 26](../part-4-data/26-classification-and-bsdd.md)).
 
 ??? info "Buttons and settings"
 
@@ -359,7 +2218,7 @@ The bSDD itself is set up in *Project Overview › bSDD* ([Chapter 23](../part-4
 
 --8<-- "reference/object-information.md:object-information-object-quantity-sets-about"
 
-Quantity sets work like property sets, with lengths, areas, volumes, counts, weights and times instead of properties. See [Chapter 31](../part-6-analysis/31-quantity-takeoff.md) for calculating them.
+Quantity sets work like property sets, with lengths, areas, volumes, counts, weights and times instead of properties. See [Chapter 34](../part-6-model-to-site/34-quantity-takeoff.md) for calculating them.
 
 ![Screenshot oi-20 · A wall's quantity sets](images/oi-20-quantity-sets.png){ width="610" }
 
@@ -385,7 +2244,7 @@ Editing works as for property sets. Quantities you type by hand aren't recalcula
 
 --8<-- "reference/object-information.md:object-information-object-classification-references-about"
 
-The classification codes assigned to this element itself, such as a Uniclass or OmniClass code. Codes on its type aren't shown here: select the type to see them. Closed by default. See [Chapter 23](../part-4-data/23-classification-and-bsdd.md).
+The classification codes assigned to this element itself, such as a Uniclass or OmniClass code. Codes on its type aren't shown here: select the type to see them. Closed by default. See [Chapter 26](../part-4-data/26-classification-and-bsdd.md).
 
 ![Screenshot oi-22 · A space's classification references, adding from a file](images/oi-22-classification-references.png){ width="610" }
 
@@ -410,7 +2269,7 @@ With **Manual Entry** as the source, pick the classification system and click **
 
 ![Screenshot oi-23 · Adding a reference by hand](images/oi-23-classification-references-manual.png){ width="610" }
 
-With a bSDD source, type a keyword and click the magnifying glass. The funnel limits the search to classes related to the element's IFC class. Pick a result and click **Add Classification Reference**. *No Search Results* means nothing matched. The bSDD needs an internet connection; [Chapter 23](../part-4-data/23-classification-and-bsdd.md) shows it in use.
+With a bSDD source, type a keyword and click the magnifying glass. The funnel limits the search to classes related to the element's IFC class. Pick a result and click **Add Classification Reference**. *No Search Results* means nothing matched. The bSDD needs an internet connection; [Chapter 26](../part-4-data/26-classification-and-bsdd.md) shows it in use.
 
 ??? info "Buttons and settings"
 
@@ -420,7 +2279,7 @@ With a bSDD source, type a keyword and click the magnifying glass. The funnel li
 
 --8<-- "reference/object-information.md:object-information-object-text-about"
 
-Only for text annotations (`IfcAnnotation` of type `TEXT` or `TEXT_LEADER`) on drawings. See [Chapter 27](../part-5-documentation/27-annotation.md) for placing and using them.
+Only for text annotations (`IfcAnnotation` of type `TEXT` or `TEXT_LEADER`) on drawings. See [Chapter 30](../part-5-documentation/30-annotation.md) for placing and using them.
 
 ![Screenshot oi-25 · A room label's text](images/oi-25-text.png){ width="610" }
 
@@ -553,7 +2412,7 @@ The groups this element belongs to: zones, systems, drawing groups, structural l
 
 --8<-- "reference/object-information.md:object-information-misc-actor-about"
 
-The people and organisations responsible for the element, as IFC actors: an owner, a facilities manager, a maintenance contractor. Actors are set up in *Project Overview › Stakeholders › Actors* ([Chapter 36](../part-6-analysis/36-facility-management/index.md)). Appears whenever a project is open.
+The people and organisations responsible for the element, as IFC actors: an owner, a facilities manager, a maintenance contractor. Actors are set up in *Project Overview › Stakeholders › Actors* ([Chapter 39](../part-6-model-to-site/39-facility-management/index.md)). Appears whenever a project is open.
 
 With no actors in the project, the panel just says *No Actors Found*:
 
@@ -661,7 +2520,7 @@ Documents linked to this element: a product data sheet, a test certificate, a ma
 
 --8<-- "reference/object-information.md:object-information-misc-bulk-property-editor-about"
 
-Tools for changing properties on many elements at once: rename a property, add or change a custom property, or delete whole property sets. Adding, changing and deleting work on the **selected** elements; renaming works on **every** element in the model. Appears whenever a project is open. See [Chapter 24](../part-4-data/24-bulk-editing.md) for how it fits with the other bulk tools.
+Tools for changing properties on many elements at once: rename a property, add or change a custom property, or delete whole property sets. Adding, changing and deleting work on the **selected** elements; renaming works on **every** element in the model. Appears whenever a project is open. See [Chapter 27](../part-4-data/27-bulk-editing.md) for how it fits with the other bulk tools.
 
 ![Screenshot om-09 · The three bulk tools, each with one row](images/om-09-bulk-property-editor.png){ width="610" }
 
@@ -707,7 +2566,7 @@ Tools for changing properties on many elements at once: rename a property, add o
 
 ### Structural panels
 
-Four panels appear only for items of a structural analysis model ([Chapter 34](../part-6-analysis/34-structural-analysis.md)), not for physical beams and columns.
+Four panels appear only for items of a structural analysis model ([Chapter 37](../part-6-model-to-site/37-structural-analysis.md)), not for physical beams and columns.
 
 **Structural Member**, for an analysis member. For a curve member (a beam or column in the analysis model), it sets which way the member's cross-section faces:
 

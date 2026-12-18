@@ -1,3 +1,2418 @@
+---
+shots:
+- id: po-16b
+  file: images/po-16b-bsdd-loaded.png
+  kind: ui
+  status: manual
+- id: po-01
+  file: images/po-01-project-overview-tab.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_info', 'BIM_PT_tab_spatial', 'BIM_PT_tab_grouping_and_filtering', 'BIM_PT_tab_project_setup', 'BIM_PT_tab_geometry', 'BIM_PT_tab_stakeholders'], ['BIM_PT_tab_geometry', 'BIM_PT_tab_grouping_and_filtering', 'BIM_PT_tab_project_info', 'BIM_PT_tab_project_setup', 'BIM_PT_tab_spatial', 'BIM_PT_tab_stakeholders'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.pscroll(-3000)
+- id: po-02
+  file: images/po-02-current-project.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_info'], ['BIM_PT_project', 'BIM_PT_tab_project_info'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_project'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 137
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 137
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 496
+      r: 20
+    - badge: '8'
+      at:
+      - 1200
+      - 496
+      r: 20
+- id: po-03
+  file: images/po-03-current-project-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_info'], ['BIM_PT_project', 'BIM_PT_tab_project_info'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_editing_header")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_project'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_header")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1083
+      - 93
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 137
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 388
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 532
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 640
+      r: 20
+- id: po-04
+  file: images/po-04-git.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_info'], ['BIM_PT_tab_project_info', 'IFCGIT_PT_panel', 'IFCGIT_PT_revision_inspector'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['IFCGIT_PT_panel'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '5'
+      at:
+      - 610
+      - 308
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 555
+      r: 20
+    - badge: '7'
+      at:
+      - 210
+      - 739
+      r: 20
+    - badge: '8'
+      at:
+      - 465
+      - 739
+      r: 20
+    - badge: '9'
+      at:
+      - 757
+      - 739
+      r: 20
+    - badge: '10'
+      at:
+      - 1035
+      - 739
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 874
+      r: 20
+- id: po-05
+  file: images/po-05-advanced-loading.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_info'], ['BIM_PT_project', 'BIM_PT_tab_project_info'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    tool.Project.get_project_props().is_loading = True
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_project'])
+    C.pscroll(-3000)
+  teardown: |
+    tool.Project.get_project_props().is_loading = False
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 495
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 567
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 639
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 856
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 1000
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 1072
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 1144
+      r: 20
+- id: po-06
+  file: images/po-06-spatial-decomposition.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_spatial'], ['BIM_PT_spatial_decomposition', 'BIM_PT_tab_spatial'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    sp = tool.Spatial.get_spatial_props()
+    sp.active_container_index = next(i for i, c in enumerate(sp.containers) if c.name == 'Ground Floor')
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_spatial_decomposition'])
+    C.pscroll(-3000)
+  teardown: |
+    tool.Spatial.get_spatial_props().active_container_index = 0
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1094
+      - 72
+      r: 20
+    - badge: '2'
+      at:
+      - 1153
+      - 72
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '6'
+      at:
+      - 1200
+      - 279
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '8'
+      at:
+      - 1077
+      - 308
+      r: 20
+    - badge: '9'
+      at:
+      - 1200
+      - 352
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 600
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 1140
+      r: 20
+    - badge: '12'
+      at:
+      - 789
+      - 1169
+      r: 20
+    - badge: '13'
+      at:
+      - 906
+      - 1169
+      r: 20
+    - badge: '14'
+      at:
+      - 962
+      - 1169
+      r: 20
+    - badge: '15'
+      at:
+      - 1021
+      - 1169
+      r: 20
+    - badge: '16'
+      at:
+      - 1077
+      - 1169
+      r: 20
+    - badge: '17'
+      at:
+      - 1137
+      - 1169
+      r: 20
+    - badge: '18'
+      at:
+      - 20
+      - 1282
+      r: 20
+    - badge: '19'
+      at:
+      - 1200
+      - 1282
+      r: 20
+    - badge: '20'
+      at:
+      - 20
+      - 1450
+      r: 20
+- id: po-07
+  file: images/po-07-grids.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_spatial'], ['BIM_PT_grids', 'BIM_PT_tab_spatial'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_grids'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1100
+      - 72
+      r: 20
+    - badge: '2'
+      at:
+      - 1158
+      - 72
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 208
+      r: 20
+- id: po-08
+  file: images/po-08-search.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_grouping_and_filtering'], ['BIM_PT_search', 'BIM_PT_tab_grouping_and_filtering'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    if not tool.Search.get_search_props().filter_groups:
+        C.op("add_filter_group", module="search")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_search'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1078
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 279
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 366
+      r: 20
+    - badge: '7'
+      at:
+      - 861
+      - 322
+      r: 20
+    - badge: '8'
+      at:
+      - 1200
+      - 366
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 451
+      r: 20
+- id: po-09
+  file: images/po-09-filter-selection.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_grouping_and_filtering'], ['BIM_PT_filter', 'BIM_PT_tab_grouping_and_filtering'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_filter'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 347
+      - 164
+      r: 20
+    - badge: '2'
+      at:
+      - 909
+      - 164
+      r: 20
+- id: po-10
+  file: images/po-10-colour-by-property.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_grouping_and_filtering'], ['BIM_PT_colour_by_property', 'BIM_PT_tab_grouping_and_filtering'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("colour_by_property")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_colour_by_property'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("reset_object_colours")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 294
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 366
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 438
+      r: 20
+    - badge: '6'
+      at:
+      - 324
+      - 466
+      r: 20
+    - badge: '7'
+      at:
+      - 801
+      - 466
+      r: 20
+    - badge: '8'
+      at:
+      - 1083
+      - 466
+      r: 20
+    - badge: '9'
+      at:
+      - 1200
+      - 510
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 700
+      r: 20
+- id: po-11
+  file: images/po-11-select-similar.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_grouping_and_filtering'], ['BIM_PT_select_similar', 'BIM_PT_tab_grouping_and_filtering'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_select_similar'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: po-12
+  file: images/po-12-groups.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_grouping_and_filtering'], ['BIM_PT_group_psets', 'BIM_PT_group_qtos', 'BIM_PT_groups', 'BIM_PT_tab_grouping_and_filtering'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_groups")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_groups'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_group_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1078
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '4'
+      at:
+      - 729
+      - 320
+      r: 20
+    - badge: '5'
+      at:
+      - 846
+      - 320
+      r: 20
+    - badge: '6'
+      at:
+      - 962
+      - 320
+      r: 20
+    - badge: '7'
+      at:
+      - 1021
+      - 320
+      r: 20
+    - badge: '8'
+      at:
+      - 1078
+      - 320
+      r: 20
+    - badge: '9'
+      at:
+      - 1137
+      - 320
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 366
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 732
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 910
+      r: 20
+- id: po-13
+  file: images/po-13-groups-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_grouping_and_filtering'], ['BIM_PT_groups', 'BIM_PT_tab_grouping_and_filtering'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_groups")
+    C.op("enable_editing_group", group=tool.Ifc.get().by_type("IfcGroup")[1].id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_groups'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_group")
+    C.op("disable_group_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 640
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 640
+      r: 20
+- id: po-14
+  file: images/po-14-project-library.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_setup'], ['BIM_PT_project_library', 'BIM_PT_tab_project_setup'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    tool.Project.get_project_props().library_file = "IFC4 Demo Library.ifc"
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_project_library'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '3'
+      at:
+      - 1077
+      - 235
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 279
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '6'
+      at:
+      - 1020
+      - 308
+      r: 20
+    - badge: '7'
+      at:
+      - 1200
+      - 352
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 423
+      r: 20
+    - badge: '9'
+      at:
+      - 1200
+      - 423
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 540
+      r: 20
+- id: po-15
+  file: images/po-15-links.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_setup'], ['BIM_PT_links', 'BIM_PT_tab_project_setup'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.link("disciplines/kmu-mep.ifc")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_links'])
+    C.pscroll(-3000)
+  teardown: |
+    bpy.ops.bim.unlink_ifc(link_index=0)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 846
+      - 323
+      r: 20
+    - badge: '3'
+      at:
+      - 903
+      - 323
+      r: 20
+    - badge: '4'
+      at:
+      - 962
+      - 323
+      r: 20
+    - badge: '5'
+      at:
+      - 1021
+      - 323
+      r: 20
+    - badge: '6'
+      at:
+      - 1078
+      - 323
+      r: 20
+    - badge: '7'
+      at:
+      - 1137
+      - 323
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 366
+      r: 20
+    - badge: '9'
+      at:
+      - 1051
+      - 410
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 712
+      r: 20
+- id: po-16
+  file: images/po-16-bsdd.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_setup'], ['BIM_PT_bsdd', 'BIM_PT_tab_project_setup'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_bsdd'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+- id: po-17
+  file: images/po-17-explorer.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_setup'], ['BIM_PT_explorer', 'BIM_PT_tab_project_setup'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    tool.Attribute.get_explorer_props().is_loaded = True
+    tool.Attribute.get_explorer_props().ifc_class = "IfcTelecomAddress"
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_explorer'])
+    C.pscroll(-3000)
+  teardown: |
+    tool.Attribute.get_explorer_props().is_loaded = False
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 210
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 210
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 282
+      r: 20
+    - badge: '4'
+      at:
+      - 1084
+      - 238
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 282
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 367
+      r: 20
+- id: po-18
+  file: images/po-18-classifications.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_setup'], ['BIM_PT_classifications', 'BIM_PT_tab_project_setup'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_classifications'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 279
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '5'
+      at:
+      - 1078
+      - 308
+      r: 20
+    - badge: '6'
+      at:
+      - 1200
+      - 352
+      r: 20
+- id: po-19
+  file: images/po-19-classifications-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_setup'], ['BIM_PT_classifications', 'BIM_PT_tab_project_setup'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_editing_classification", classification=tool.Ifc.get().by_type("IfcClassification")[0].id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_classifications'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_classification")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 352
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 567
+      r: 20
+- id: po-20
+  file: images/po-20-libraries.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_setup'], ['BIM_PT_libraries', 'BIM_PT_tab_project_setup'], [])
+    f = tool.Ifc.get()
+    import ifcopenshell.api
+    if not f.by_type("IfcLibraryInformation"):
+        lib = ifcopenshell.api.run("library.add_library", f, name="KMU product library")
+        ref = ifcopenshell.api.run("library.add_reference", f, library=lib)
+        ref.Identification = "D01-DS"; ref.Name = "Door D01 data sheet"
+    library = f.by_type("IfcLibraryInformation")[0]
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_libraries'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '3'
+      at:
+      - 1083
+      - 235
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 279
+      r: 20
+- id: po-21
+  file: images/po-21-libraries-references.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_setup'], ['BIM_PT_libraries', 'BIM_PT_tab_project_setup'], [])
+    f = tool.Ifc.get()
+    import ifcopenshell.api
+    if not f.by_type("IfcLibraryInformation"):
+        lib = ifcopenshell.api.run("library.add_library", f, name="KMU product library")
+        ref = ifcopenshell.api.run("library.add_reference", f, library=lib)
+        ref.Identification = "D01-DS"; ref.Name = "Door D01 data sheet"
+    library = f.by_type("IfcLibraryInformation")[0]
+    C.op("enable_editing_library_references", library=library.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_libraries'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_library_references")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 438
+      r: 20
+- id: po-22
+  file: images/po-22-constraints.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_setup'], ['BIM_PT_constraints', 'BIM_PT_tab_project_setup'], [])
+    f = tool.Ifc.get()
+    import ifcopenshell.api
+    if not f.by_type("IfcObjective"):
+        o = ifcopenshell.api.run("constraint.add_objective", f)
+        o.Name = "Fire rating REI 90"; o.ObjectiveQualifier = "REQUIREMENT"
+    objective = f.by_type("IfcObjective")[0]
+    C.op("load_objectives")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_constraints'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_constraint_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1078
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 294
+      r: 20
+- id: po-23
+  file: images/po-23-constraints-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_setup'], ['BIM_PT_constraints', 'BIM_PT_tab_project_setup'], [])
+    f = tool.Ifc.get()
+    import ifcopenshell.api
+    if not f.by_type("IfcObjective"):
+        o = ifcopenshell.api.run("constraint.add_objective", f)
+        o.Name = "Fire rating REI 90"; o.ObjectiveQualifier = "REQUIREMENT"
+    objective = f.by_type("IfcObjective")[0]
+    C.op("load_objectives")
+    C.op("enable_editing_constraint", constraint=objective.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_constraints'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_constraint")
+    C.op("disable_constraint_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1056
+      - 250
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 294
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 640
+      r: 20
+- id: po-24
+  file: images/po-24-documents.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_setup'], ['BIM_PT_documents', 'BIM_PT_tab_project_setup'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_project_documents")
+    d = tool.Document.get_document_props()
+    d.active_document_index = next(i for i, x in enumerate(d.documents) if x.name == "GROUND FLOOR PLAN")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_documents'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_document_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 846
+      - 323
+      r: 20
+    - badge: '4'
+      at:
+      - 906
+      - 323
+      r: 20
+    - badge: '5'
+      at:
+      - 963
+      - 323
+      r: 20
+    - badge: '6'
+      at:
+      - 1020
+      - 323
+      r: 20
+    - badge: '7'
+      at:
+      - 1078
+      - 323
+      r: 20
+    - badge: '8'
+      at:
+      - 1137
+      - 323
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 437
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 726
+      r: 20
+- id: po-25
+  file: images/po-25-property-set-templates.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_setup'], ['BIM_PT_pset_template', 'BIM_PT_tab_project_setup'], [])
+    from bonsai.bim.module.pset_template.prop import getPsetTemplateFiles
+    pt = bpy.context.scene.BIMPsetTemplateProperties
+    pt.pset_template_files = next(i[0] for i in getPsetTemplateFiles(pt, bpy.context) if "EPset_Status" in i[0] + i[1])
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_pset_template'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1021
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1078
+      - 164
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '6'
+      at:
+      - 1021
+      - 235
+      r: 20
+    - badge: '7'
+      at:
+      - 1078
+      - 235
+      r: 20
+    - badge: '8'
+      at:
+      - 1200
+      - 279
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '10'
+      at:
+      - 1200
+      - 712
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 783
+      r: 20
+- id: po-26
+  file: images/po-26-property-set-templates-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_project_setup'], ['BIM_PT_pset_template', 'BIM_PT_tab_project_setup'], [])
+    from bonsai.bim.module.pset_template.prop import getPsetTemplateFiles
+    pt = bpy.context.scene.BIMPsetTemplateProperties
+    pt.pset_template_files = next(i[0] for i in getPsetTemplateFiles(pt, bpy.context) if "EPset_Status" in i[0] + i[1])
+    C.op("enable_editing_pset_template")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_pset_template'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_pset_template")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1083
+      - 235
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 279
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 351
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 495
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 567
+      r: 20
+- id: po-27
+  file: images/po-27-units.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometry'], ['BIM_PT_tab_geometry', 'BIM_PT_units'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_units'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+- id: po-28
+  file: images/po-28-units-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometry'], ['BIM_PT_tab_geometry', 'BIM_PT_units'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_units")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_units'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_unit_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1078
+      - 164
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '4'
+      at:
+      - 796
+      - 235
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 279
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 437
+      r: 20
+- id: po-29
+  file: images/po-29-units-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometry'], ['BIM_PT_tab_geometry', 'BIM_PT_units'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_units")
+    C.op("enable_editing_unit", unit=next(u for u in tool.Ifc.get().by_type("IfcSIUnit") if u.UnitType == "LENGTHUNIT").id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_units'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_unit")
+    C.op("disable_unit_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1000
+      - 641
+      r: 20
+    - badge: '2'
+      at:
+      - 1059
+      - 641
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 712
+      r: 20
+- id: po-30
+  file: images/po-30-georeferencing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometry'], ['BIM_PT_gis', 'BIM_PT_gis_blender', 'BIM_PT_gis_calculator', 'BIM_PT_gis_true_north', 'BIM_PT_gis_wcs', 'BIM_PT_tab_geometry'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_gis'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1153
+      - 77
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 1078
+      - 164
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 712
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 1164
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 1557
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 1735
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 1912
+      r: 20
+- id: po-31
+  file: images/po-31-true-north-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 780
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometry'], ['BIM_PT_gis', 'BIM_PT_gis_true_north', 'BIM_PT_tab_geometry'], ['BIM_PT_gis_blender', 'BIM_PT_gis_calculator', 'BIM_PT_gis_wcs'])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_editing_true_north")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_gis'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_true_north")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 132
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 204
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 349
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 349
+      r: 20
+- id: po-32
+  file: images/po-32-wcs-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 744
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometry'], ['BIM_PT_gis', 'BIM_PT_gis_wcs', 'BIM_PT_tab_geometry'], ['BIM_PT_gis_blender', 'BIM_PT_gis_calculator', 'BIM_PT_gis_true_north'])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_editing_wcs")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_gis'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_wcs")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1078
+      - 89
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 133
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 204
+      r: 20
+- id: po-33
+  file: images/po-33-georeferencing-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometry'], ['BIM_PT_gis', 'BIM_PT_tab_geometry'], ['BIM_PT_gis_blender', 'BIM_PT_gis_calculator', 'BIM_PT_gis_true_north', 'BIM_PT_gis_wcs'])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_editing_georeferencing")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_gis'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_georeferencing")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1078
+      - 164
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 784
+      r: 20
+- id: po-34
+  file: images/po-34-representation-contexts.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometry'], ['BIM_PT_context', 'BIM_PT_tab_geometry'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_context'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 294
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 375
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 375
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 457
+      r: 20
+- id: po-35
+  file: images/po-35-representation-contexts-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_geometry'], ['BIM_PT_context', 'BIM_PT_tab_geometry'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_editing_context", context=next(c for c in tool.Ifc.get().by_type("IfcGeometricRepresentationSubContext") if c.ContextIdentifier == "Body").id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_context'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_context")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 457
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 457
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 567
+      r: 20
+- id: po-36
+  file: images/po-36-people.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_stakeholders'], ['BIM_PT_people', 'BIM_PT_tab_stakeholders'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_people'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 279
+      r: 20
+- id: po-37
+  file: images/po-37-people-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_stakeholders'], ['BIM_PT_people', 'BIM_PT_tab_stakeholders'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_editing_person", person=tool.Ifc.get().by_type("IfcPerson")[0].id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_people'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_person")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 294
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 294
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 457
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 621
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 1113
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 1194
+      r: 20
+- id: po-38
+  file: images/po-38-organisations.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_stakeholders'], ['BIM_PT_organisations', 'BIM_PT_tab_stakeholders'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_organisations'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 279
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 351
+      r: 20
+- id: po-39
+  file: images/po-39-organisations-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_stakeholders'], ['BIM_PT_organisations', 'BIM_PT_tab_stakeholders'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_editing_organisation", organisation=tool.Ifc.get().by_type("IfcOrganization")[0].id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_organisations'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_organisation")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 294
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 294
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 457
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 662
+      r: 20
+- id: po-40
+  file: images/po-40-owner-history.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_stakeholders'], ['BIM_PT_owner', 'BIM_PT_tab_stakeholders'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_owner'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 423
+      r: 20
+    - badge: '5'
+      at:
+      - 1083
+      - 379
+      r: 20
+    - badge: '6'
+      at:
+      - 1200
+      - 423
+      r: 20
+- id: po-41
+  file: images/po-41-actors.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_stakeholders'], ['BIM_PT_actor', 'BIM_PT_tab_stakeholders'], [])
+    f = tool.Ifc.get()
+    import ifcopenshell.api
+    if not f.by_type("IfcActor"):
+        actor = ifcopenshell.api.run("owner.add_actor", f, actor=f.by_type("IfcPersonAndOrganization")[0])
+        actor.Name = "Facilities manager"
+    actor = f.by_type("IfcActor")[0]
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_actor'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 681
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 279
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 351
+      r: 20
+    - badge: '6'
+      at:
+      - 1078
+      - 307
+      r: 20
+    - badge: '7'
+      at:
+      - 1200
+      - 351
+      r: 20
+- id: po-42
+  file: images/po-42-actors-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_stakeholders'], ['BIM_PT_actor', 'BIM_PT_tab_stakeholders'], [])
+    f = tool.Ifc.get()
+    import ifcopenshell.api
+    if not f.by_type("IfcActor"):
+        actor = ifcopenshell.api.run("owner.add_actor", f, actor=f.by_type("IfcPersonAndOrganization")[0])
+        actor.Name = "Facilities manager"
+    actor = f.by_type("IfcActor")[0]
+    C.op("enable_editing_actor", actor=actor.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_actor'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_actor")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 366
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 366
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 520
+      r: 20
+- id: po-43
+  file: images/po-43-applications.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_stakeholders'], ['BIM_PT_applications', 'BIM_PT_tab_stakeholders'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_applications'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '3'
+      at:
+      - 1083
+      - 235
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 279
+      r: 20
+- id: po-44
+  file: images/po-44-applications-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("PROJECT")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_stakeholders'], ['BIM_PT_applications', 'BIM_PT_tab_stakeholders'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_editing_application", application_id=tool.Ifc.get().by_type("IfcApplication")[0].id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_applications'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_application")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 293
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 293
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 375
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 520
+      r: 20
+- id: po-45
+  file: images/po-45-new-project-wizard.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  wait: 4
+  setup: |
+    bpy.ops.bim.new_project(preset="wizard")
+
+
+    def after():
+        C.restore_panels()
+        C.tab("PROJECT")
+        C.properties_width(610)
+        C.solo(["BIM_PT_new_project_wizard"])
+        C.pscroll(-3000)
+
+
+    bpy.app.timers.register(after, first_interval=1.0)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 244
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 460
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 640
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 713
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 798
+      r: 20
+- id: po-46
+  file: images/po-46-unsaved-project.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  wait: 4
+  setup: |
+    bpy.ops.bim.new_project(preset="metric_m")
+
+
+    def after():
+        C.restore_panels()
+        C.tab("PROJECT")
+        C.properties_width(610)
+        C.solo(["BIM_PT_project"])
+        C.pscroll(-3000)
+
+
+    bpy.app.timers.register(after, first_interval=1.0)
+---
+
 <div class="tested-on" markdown>
 **Tested on** Bonsai 0.9.0post1 · Blender 5.2 · checked against the `bonsai-0.9.0post1` source, 2026-12-09.
 Using a newer release? Panels move between versions; see [This edition](../about/edition.md).
@@ -44,7 +2459,7 @@ The first panel, with no header of its own. It describes the open IFC file.
 | --- | --- | --- |
 | 1 | File name | The IFC file that's open |
 | 2 | **Enable Editing Header** (pencil) | Edits the file header (below) |
-| 3 | **IFC Schema** | The schema the file is written in: `IFC2X3`, `IFC4` or `IFC4X3_ADD2`. It can't be changed here; see [Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md) |
+| 3 | **IFC Schema** | The schema the file is written in: `IFC2X3`, `IFC4` or `IFC4X3_ADD2`. It can't be changed here; see [Chapter 9](../part-2-project-setup/09-schemas-units-templates/index.md) |
 | 4 | **MVD** | The model view definition named in the header, such as `DesignTransferView` |
 | 5 | Header fields | Author, author email, organisation, organisation email and authoriser, each shown only when it has a value |
 | 6 | **Saved** | When the file was last saved. *Saved\** means there are changes since |
@@ -132,7 +2547,7 @@ When the saved file differs from the last commit, the panel adds a warning, **Sh
 
 ### With no project open
 
-With no project open, the tab shows only the **New Project Wizard**. It's what **File › New IFC Project › New Project Wizard** opens, and [Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md) explains when to use it:
+With no project open, the tab shows only the **New Project Wizard**. It's what **File › New IFC Project › New Project Wizard** opens, and [Chapter 9](../part-2-project-setup/09-schemas-units-templates/index.md) explains when to use it:
 
 ![Screenshot po-45 · The New Project Wizard](images/po-45-new-project-wizard.png){ width="610" }
 
@@ -375,7 +2790,7 @@ A project library is another IFC file of reusable assets (types, materials, prof
 
 --8<-- "reference/project-overview.md:project-overview-project-setup-links-about"
 
-Linked IFC files: other models shown with this one, read-only, such as the services or structural model of the same building. [Chapter 37](../part-7-coordination/37-federation.md) uses them.
+Linked IFC files: other models shown with this one, read-only, such as the services or structural model of the same building. [Chapter 40](../part-6-model-to-site/40-linking-and-coordinating/index.md) uses them.
 
 ![Screenshot po-15 · A linked services model](images/po-15-links.png){ width="610" }
 
@@ -625,7 +3040,7 @@ The project's units: what a length, an area, a volume, an angle and so on are me
 | 3 | Attributes | The unit's attributes, which depend on its class. For an SI unit: its **UnitType**, a **Prefix** such as `MILLI`, and its **Name** such as `METRE`. A prefix that's switched off (the round button highlighted, as here) isn't used, whatever the drop-down shows |
 
 !!! warning "Changing units in a project that has geometry"
-    Changing a unit here relabels the numbers, it doesn't convert them: a 6 m wall becomes a 6 mm wall. To convert a model to another length unit, see [Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md#convert-the-length-unit).
+    Changing a unit here relabels the numbers, it doesn't convert them: a 6 m wall becomes a 6 mm wall. To convert a model to another length unit, see [Chapter 9](../part-2-project-setup/09-schemas-units-templates/index.md#convert-the-length-unit).
 
 ??? info "Buttons and settings"
 
@@ -635,7 +3050,7 @@ The project's units: what a length, an area, a volume, an angle and so on are me
 
 --8<-- "reference/project-overview.md:project-overview-geometry-georeferencing-about"
 
-Where the model sits on the Earth: the map coordinate system, and the coordinates of the model's origin in it. [Chapter 10](../part-2-project-setup/10-georeferencing.md) sets it up step by step.
+Where the model sits on the Earth: the map coordinate system, and the coordinates of the model's origin in it. [Chapter 12](../part-2-project-setup/12-georeferencing.md) sets it up step by step.
 
 The **Visualise** button in the header (eye) draws the map axes and true north in the Viewport, with a **Size** slider when it's on.
 

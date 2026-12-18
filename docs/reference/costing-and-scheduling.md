@@ -1,3 +1,3231 @@
+---
+shots:
+- id: cs-01
+  file: images/cs-01-costing-and-scheduling-tab.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_status', 'BIM_PT_tab_qto', 'BIM_PT_tab_resources', 'BIM_PT_tab_cost', 'BIM_PT_tab_sequence'], ['BIM_PT_tab_cost', 'BIM_PT_tab_qto', 'BIM_PT_tab_resources', 'BIM_PT_tab_sequence', 'BIM_PT_tab_status'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.pscroll(-3000)
+- id: cs-02
+  file: images/cs-02-status.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_status'], ['BIM_PT_status', 'BIM_PT_tab_status'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_status'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+- id: cs-03
+  file: images/cs-03-status-enabled.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_status'], ['BIM_PT_status', 'BIM_PT_tab_status'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("enable_status_filters")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_status'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_status_filters")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1078
+      - 91
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 135
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 400
+      r: 20
+    - badge: '4'
+      at:
+      - 951
+      - 180
+      r: 20
+    - badge: '5'
+      at:
+      - 1007
+      - 180
+      r: 20
+    - badge: '6'
+      at:
+      - 1063
+      - 180
+      r: 20
+    - badge: '7'
+      at:
+      - 1123
+      - 180
+      r: 20
+- id: cs-04
+  file: images/cs-04-quantity-take-off.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_qto'], ['BIM_PT_qto', 'BIM_PT_tab_qto'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_qto'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 500
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 789
+      r: 20
+- id: cs-05
+  file: images/cs-05-manual-quantification.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_qto'], ['BIM_PT_qto_manual', 'BIM_PT_tab_qto'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_qto_manual'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 496
+      r: 20
+- id: cs-06
+  file: images/cs-06-simple-quantity-calculator.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_qto'], ['BIM_PT_qto_simple', 'BIM_PT_tab_qto'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_qto_simple'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 496
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 568
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 640
+      r: 20
+- id: cs-07
+  file: images/cs-07-parametric-cost-relationships.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_qto'], ['BIM_PT_qto_cost', 'BIM_PT_tab_qto'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_qto_cost'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 496
+      r: 20
+- id: cs-08
+  file: images/cs-08-resources.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_resources'], ['BIM_PT_resources', 'BIM_PT_tab_resources'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_resources'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 1025
+      - 91
+      r: 20
+    - badge: '3'
+      at:
+      - 1083
+      - 91
+      r: 20
+    - badge: '4'
+      at:
+      - 1142
+      - 91
+      r: 20
+- id: cs-09
+  file: images/cs-09-resources-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_resources'], ['BIM_PT_resources', 'BIM_PT_tab_resources'], ['BIM_PT_resource_psets', 'BIM_PT_resource_qtos'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    import ifcopenshell.api
+    if not f.by_type("IfcConstructionResource"):
+        crew = ifcopenshell.api.run("resource.add_resource", f, ifc_class="IfcCrewResource", name="Shell crew")
+        for cls, name in (("IfcLaborResource", "Bricklayers"), ("IfcConstructionEquipmentResource", "Tower crane"),
+                          ("IfcConstructionMaterialResource", "Masonry blocks")):
+            ifcopenshell.api.run("resource.add_resource", f, parent_resource=crew, ifc_class=cls, name=name)
+    C.op("load_resources")
+    rp = tool.Resource.get_resource_props()
+    r = next(x for x in f.by_type("IfcLaborResource") if x.Name == "Bricklayers")
+    rp.active_resource_index = next(i for i, x in enumerate(rp.tree.resources) if x.ifc_definition_id == r.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_resources'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_resource")
+    C.op("disable_resource_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 135
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '6'
+      at:
+      - 903
+      - 317
+      r: 20
+    - badge: '7'
+      at:
+      - 962
+      - 317
+      r: 20
+    - badge: '8'
+      at:
+      - 1020
+      - 317
+      r: 20
+    - badge: '9'
+      at:
+      - 1078
+      - 317
+      r: 20
+    - badge: '10'
+      at:
+      - 1137
+      - 317
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 540
+      r: 20
+    - badge: '13'
+      at:
+      - 1200
+      - 568
+      r: 20
+    - badge: '14'
+      at:
+      - 1200
+      - 856
+      r: 20
+    - badge: '15'
+      at:
+      - 20
+      - 948
+      r: 20
+    - badge: '16'
+      at:
+      - 20
+      - 1020
+      r: 20
+- id: cs-10
+  file: images/cs-10-resources-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_resources'], ['BIM_PT_resources', 'BIM_PT_tab_resources'], ['BIM_PT_resource_psets', 'BIM_PT_resource_qtos'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    import ifcopenshell.api
+    if not f.by_type("IfcConstructionResource"):
+        crew = ifcopenshell.api.run("resource.add_resource", f, ifc_class="IfcCrewResource", name="Shell crew")
+        for cls, name in (("IfcLaborResource", "Bricklayers"), ("IfcConstructionEquipmentResource", "Tower crane"),
+                          ("IfcConstructionMaterialResource", "Masonry blocks")):
+            ifcopenshell.api.run("resource.add_resource", f, parent_resource=crew, ifc_class=cls, name=name)
+    C.op("load_resources")
+    rp = tool.Resource.get_resource_props()
+    r = next(x for x in f.by_type("IfcLaborResource") if x.Name == "Bricklayers")
+    rp.active_resource_index = next(i for i, x in enumerate(rp.tree.resources) if x.ifc_definition_id == r.id())
+    C.op("enable_editing_resource", resource=r.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_resources'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_resource")
+    C.op("disable_resource_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1077
+      - 317
+      r: 20
+    - badge: '2'
+      at:
+      - 1137
+      - 317
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 856
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 1287
+      r: 20
+- id: cs-11
+  file: images/cs-11-resources-time.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_resources'], ['BIM_PT_resources', 'BIM_PT_tab_resources'], ['BIM_PT_resource_psets', 'BIM_PT_resource_qtos'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    import ifcopenshell.api
+    if not f.by_type("IfcConstructionResource"):
+        crew = ifcopenshell.api.run("resource.add_resource", f, ifc_class="IfcCrewResource", name="Shell crew")
+        for cls, name in (("IfcLaborResource", "Bricklayers"), ("IfcConstructionEquipmentResource", "Tower crane"),
+                          ("IfcConstructionMaterialResource", "Masonry blocks")):
+            ifcopenshell.api.run("resource.add_resource", f, parent_resource=crew, ifc_class=cls, name=name)
+    C.op("load_resources")
+    rp = tool.Resource.get_resource_props()
+    r = next(x for x in f.by_type("IfcLaborResource") if x.Name == "Bricklayers")
+    rp.active_resource_index = next(i for i, x in enumerate(rp.tree.resources) if x.ifc_definition_id == r.id())
+    C.op("enable_editing_resource_time", resource=r.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_resources'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_resource")
+    C.op("disable_resource_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1084
+      - 310
+      r: 20
+    - badge: '2'
+      at:
+      - 1142
+      - 310
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 857
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 927
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 1072
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 1144
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 1250
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 1360
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 1432
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 1503
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 1575
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 1756
+      r: 20
+    - badge: '13'
+      at:
+      - 20
+      - 1973
+      r: 20
+    - badge: '14'
+      at:
+      - 20
+      - 2081
+      r: 20
+- id: cs-12
+  file: images/cs-12-resources-quantity.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_resources'], ['BIM_PT_resources', 'BIM_PT_tab_resources'], ['BIM_PT_resource_psets', 'BIM_PT_resource_qtos'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    import ifcopenshell.api
+    if not f.by_type("IfcConstructionResource"):
+        crew = ifcopenshell.api.run("resource.add_resource", f, ifc_class="IfcCrewResource", name="Shell crew")
+        for cls, name in (("IfcLaborResource", "Bricklayers"), ("IfcConstructionEquipmentResource", "Tower crane"),
+                          ("IfcConstructionMaterialResource", "Masonry blocks")):
+            ifcopenshell.api.run("resource.add_resource", f, parent_resource=crew, ifc_class=cls, name=name)
+    C.op("load_resources")
+    rp = tool.Resource.get_resource_props()
+    r = next(x for x in f.by_type("IfcLaborResource") if x.Name == "Bricklayers")
+    rp.active_resource_index = next(i for i, x in enumerate(rp.tree.resources) if x.ifc_definition_id == r.id())
+    C.op("enable_editing_resource_base_quantity", resource=r.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_resources'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_resource")
+    C.op("disable_resource_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 857
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 857
+      r: 20
+- id: cs-13
+  file: images/cs-13-resources-costs.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_resources'], ['BIM_PT_resources', 'BIM_PT_tab_resources'], ['BIM_PT_resource_psets', 'BIM_PT_resource_qtos'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    import ifcopenshell.api
+    if not f.by_type("IfcConstructionResource"):
+        crew = ifcopenshell.api.run("resource.add_resource", f, ifc_class="IfcCrewResource", name="Shell crew")
+        for cls, name in (("IfcLaborResource", "Bricklayers"), ("IfcConstructionEquipmentResource", "Tower crane"),
+                          ("IfcConstructionMaterialResource", "Masonry blocks")):
+            ifcopenshell.api.run("resource.add_resource", f, parent_resource=crew, ifc_class=cls, name=name)
+    C.op("load_resources")
+    rp = tool.Resource.get_resource_props()
+    r = next(x for x in f.by_type("IfcLaborResource") if x.Name == "Bricklayers")
+    rp.active_resource_index = next(i for i, x in enumerate(rp.tree.resources) if x.ifc_definition_id == r.id())
+    C.op("enable_editing_resource_costs", resource=r.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_resources'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_resource")
+    C.op("disable_resource_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 857
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 857
+      r: 20
+- id: cs-14
+  file: images/cs-14-resources-tools.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_resources'], ['BIM_PT_resources', 'BIM_PT_tab_resources'], ['BIM_PT_resource_psets', 'BIM_PT_resource_qtos'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    import ifcopenshell.api
+    if not f.by_type("IfcConstructionResource"):
+        crew = ifcopenshell.api.run("resource.add_resource", f, ifc_class="IfcCrewResource", name="Shell crew")
+        for cls, name in (("IfcLaborResource", "Bricklayers"), ("IfcConstructionEquipmentResource", "Tower crane"),
+                          ("IfcConstructionMaterialResource", "Masonry blocks")):
+            ifcopenshell.api.run("resource.add_resource", f, parent_resource=crew, ifc_class=cls, name=name)
+    C.op("load_resources")
+    rp = tool.Resource.get_resource_props()
+    r = next(x for x in f.by_type("IfcLaborResource") if x.Name == "Bricklayers")
+    rp.active_resource_index = next(i for i, x in enumerate(rp.tree.resources) if x.ifc_definition_id == r.id())
+    rp.should_show_resource_tools = True
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_resources'])
+    C.pscroll(-3000)
+  teardown: |
+    tool.Resource.get_resource_props().should_show_resource_tools = False
+    C.op("disable_editing_resource")
+    C.op("disable_resource_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1200
+      - 857
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 927
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 985
+      r: 20
+    - badge: '4'
+      at:
+      - 656
+      - 1030
+      r: 20
+    - badge: '5'
+      at:
+      - 740
+      - 1030
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 1078
+      r: 20
+    - badge: '7'
+      at:
+      - 630
+      - 1078
+      r: 20
+- id: cs-15
+  file: images/cs-15-cost-schedules.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_cost'], ['BIM_PT_cost_schedules', 'BIM_PT_tab_cost'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_cost_schedules'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 665
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 135
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '4'
+      at:
+      - 1083
+      - 164
+      r: 20
+    - badge: '5'
+      at:
+      - 1142
+      - 164
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '7'
+      at:
+      - 968
+      - 400
+      r: 20
+    - badge: '8'
+      at:
+      - 1025
+      - 400
+      r: 20
+    - badge: '9'
+      at:
+      - 1082
+      - 400
+      r: 20
+    - badge: '10'
+      at:
+      - 1142
+      - 400
+      r: 20
+- id: cs-16
+  file: images/cs-16-cost-schedule-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_cost'], ['BIM_PT_cost_schedules', 'BIM_PT_tab_cost'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    cs = next(x for x in f.by_type("IfcCostSchedule") if x.Name == "Design-stage estimate")
+    C.op("enable_editing_cost_schedule_attributes", cost_schedule=cs.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_cost_schedules'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_cost_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1077
+      - 91
+      r: 20
+    - badge: '2'
+      at:
+      - 1137
+      - 91
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 272
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 272
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 408
+      r: 20
+    - badge: '6'
+      at:
+      - 420
+      - 370
+      r: 20
+    - badge: '7'
+      at:
+      - 751
+      - 370
+      r: 20
+    - badge: '8'
+      at:
+      - 1036
+      - 370
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 472
+      r: 20
+    - badge: '10'
+      at:
+      - 690
+      - 472
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 545
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 903
+      r: 20
+    - badge: '13'
+      at:
+      - 20
+      - 975
+      r: 20
+    - badge: '14'
+      at:
+      - 20
+      - 1083
+      r: 20
+- id: cs-17
+  file: images/cs-17-cost-items.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_cost'], ['BIM_PT_cost_schedules', 'BIM_PT_tab_cost'], ['BIM_PT_cost_classifications', 'BIM_PT_cost_item_quantities', 'BIM_PT_cost_item_rates', 'BIM_PT_cost_item_types'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    cs = next(x for x in f.by_type("IfcCostSchedule") if x.Name == "Design-stage estimate")
+    C.op("enable_editing_cost_items", cost_schedule=cs.id())
+    C.op("expand_cost_items")
+    cp = tool.Cost.get_cost_props()
+    ci = next(x for x in f.by_type("IfcCostItem") if x.Name == "External walls" and x.id() < 3690)
+    cp.active_cost_item_index = next(i for i, x in enumerate(cp.cost_items) if x.ifc_definition_id == ci.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_cost_schedules'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_cost_item")
+    C.op("disable_editing_cost_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1200
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 272
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 272
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 408
+      r: 20
+    - badge: '5'
+      at:
+      - 435
+      - 370
+      r: 20
+    - badge: '6'
+      at:
+      - 750
+      - 370
+      r: 20
+    - badge: '7'
+      at:
+      - 1035
+      - 370
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 472
+      r: 20
+    - badge: '9'
+      at:
+      - 640
+      - 472
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 558
+      r: 20
+    - badge: '11'
+      at:
+      - 225
+      - 630
+      r: 20
+    - badge: '12'
+      at:
+      - 774
+      - 590
+      r: 20
+    - badge: '13'
+      at:
+      - 1035
+      - 590
+      r: 20
+    - badge: '14'
+      at:
+      - 420
+      - 702
+      r: 20
+    - badge: '15'
+      at:
+      - 705
+      - 666
+      r: 20
+    - badge: '16'
+      at:
+      - 870
+      - 666
+      r: 20
+    - badge: '17'
+      at:
+      - 1068
+      - 666
+      r: 20
+    - badge: '18'
+      at:
+      - 20
+      - 774
+      r: 20
+    - badge: '19'
+      at:
+      - 20
+      - 920
+      r: 20
+    - badge: '20'
+      at:
+      - 20
+      - 1225
+      r: 20
+    - badge: '21'
+      at:
+      - 20
+      - 1297
+      r: 20
+    - badge: '22'
+      at:
+      - 20
+      - 1369
+      r: 20
+- id: cs-18
+  file: images/cs-18-cost-items-settings.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_cost'], ['BIM_PT_cost_schedules', 'BIM_PT_tab_cost'], ['BIM_PT_cost_classifications', 'BIM_PT_cost_item_quantities', 'BIM_PT_cost_item_rates', 'BIM_PT_cost_item_types'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    cs = next(x for x in f.by_type("IfcCostSchedule") if x.Name == "Design-stage estimate")
+    C.op("enable_editing_cost_items", cost_schedule=cs.id())
+    C.op("expand_cost_items")
+    cp = tool.Cost.get_cost_props()
+    ci = next(x for x in f.by_type("IfcCostItem") if x.Name == "External walls" and x.id() < 3690)
+    cp.active_cost_item_index = next(i for i, x in enumerate(cp.cost_items) if x.ifc_definition_id == ci.id())
+    cp.should_show_column_ui = True
+    cp.should_show_currency_ui = True
+    cp.show_cost_item_operators = True
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_cost_schedules'])
+    C.pscroll(-3000)
+  teardown: |
+    cp = tool.Cost.get_cost_props()
+    cp.should_show_column_ui = cp.should_show_currency_ui = cp.show_cost_item_operators = False
+    C.op("disable_editing_cost_item")
+    C.op("disable_editing_cost_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 540
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 540
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 700
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 976
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 976
+      r: 20
+    - badge: '6'
+      at:
+      - 903
+      - 1243
+      r: 20
+    - badge: '7'
+      at:
+      - 962
+      - 1243
+      r: 20
+    - badge: '8'
+      at:
+      - 1020
+      - 1243
+      r: 20
+    - badge: '9'
+      at:
+      - 1078
+      - 1243
+      r: 20
+    - badge: '10'
+      at:
+      - 1137
+      - 1243
+      r: 20
+    - badge: '11'
+      at:
+      - 420
+      - 1207
+      r: 20
+- id: cs-19
+  file: images/cs-19-cost-item-attributes.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_cost'], ['BIM_PT_cost_schedules', 'BIM_PT_tab_cost'], ['BIM_PT_cost_classifications', 'BIM_PT_cost_item_quantities', 'BIM_PT_cost_item_rates', 'BIM_PT_cost_item_types'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    cs = next(x for x in f.by_type("IfcCostSchedule") if x.Name == "Design-stage estimate")
+    C.op("enable_editing_cost_items", cost_schedule=cs.id())
+    C.op("expand_cost_items")
+    cp = tool.Cost.get_cost_props()
+    ci = next(x for x in f.by_type("IfcCostItem") if x.Name == "External walls" and x.id() < 3690)
+    cp.active_cost_item_index = next(i for i, x in enumerate(cp.cost_items) if x.ifc_definition_id == ci.id())
+    cp.show_cost_item_operators = True
+    C.op("enable_editing_cost_item_attributes", cost_item=ci.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_cost_schedules'])
+    C.pscroll(-3000)
+  teardown: |
+    tool.Cost.get_cost_props().show_cost_item_operators = False
+    C.op("disable_editing_cost_item")
+    C.op("disable_editing_cost_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 1278
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 1638
+      r: 20
+    - badge: '3'
+      at:
+      - 1083
+      - 738
+      r: 20
+    - badge: '4'
+      at:
+      - 1142
+      - 738
+      r: 20
+- id: cs-20
+  file: images/cs-20-cost-item-quantities-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_cost'], ['BIM_PT_cost_schedules', 'BIM_PT_tab_cost'], ['BIM_PT_cost_classifications', 'BIM_PT_cost_item_quantities', 'BIM_PT_cost_item_rates', 'BIM_PT_cost_item_types'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    cs = next(x for x in f.by_type("IfcCostSchedule") if x.Name == "Design-stage estimate")
+    C.op("enable_editing_cost_items", cost_schedule=cs.id())
+    C.op("expand_cost_items")
+    cp = tool.Cost.get_cost_props()
+    ci = next(x for x in f.by_type("IfcCostItem") if x.Name == "External walls" and x.id() < 3690)
+    cp.active_cost_item_index = next(i for i, x in enumerate(cp.cost_items) if x.ifc_definition_id == ci.id())
+    cp.show_cost_item_operators = True
+    C.op("enable_editing_cost_item_quantities", cost_item=ci.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_cost_schedules'])
+    C.pscroll(-3000)
+  teardown: |
+    tool.Cost.get_cost_props().show_cost_item_operators = False
+    C.op("disable_editing_cost_item")
+    C.op("disable_editing_cost_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 1278
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 1278
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 1500
+      r: 20
+    - badge: '4'
+      at:
+      - 1078
+      - 1314
+      r: 20
+    - badge: '5'
+      at:
+      - 1137
+      - 1314
+      r: 20
+- id: cs-21
+  file: images/cs-21-cost-item-values.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_cost'], ['BIM_PT_cost_schedules', 'BIM_PT_tab_cost'], ['BIM_PT_cost_classifications', 'BIM_PT_cost_item_quantities', 'BIM_PT_cost_item_rates', 'BIM_PT_cost_item_types'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    cs = next(x for x in f.by_type("IfcCostSchedule") if x.Name == "Design-stage estimate")
+    C.op("enable_editing_cost_items", cost_schedule=cs.id())
+    C.op("expand_cost_items")
+    cp = tool.Cost.get_cost_props()
+    ci = next(x for x in f.by_type("IfcCostItem") if x.Name == "External walls" and x.id() < 3690)
+    cp.active_cost_item_index = next(i for i, x in enumerate(cp.cost_items) if x.ifc_definition_id == ci.id())
+    cp.show_cost_item_operators = True
+    C.op("enable_editing_cost_item_values", cost_item=ci.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_cost_schedules'])
+    C.pscroll(-3000)
+  teardown: |
+    tool.Cost.get_cost_props().show_cost_item_operators = False
+    C.op("disable_editing_cost_item")
+    C.op("disable_editing_cost_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 1278
+      r: 20
+    - badge: '2'
+      at:
+      - 600
+      - 1236
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 1278
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 1350
+      r: 20
+    - badge: '5'
+      at:
+      - 1025
+      - 1395
+      r: 20
+    - badge: '6'
+      at:
+      - 1082
+      - 1395
+      r: 20
+    - badge: '7'
+      at:
+      - 1142
+      - 1395
+      r: 20
+- id: cs-22
+  file: images/cs-22-cost-item-quantities.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_cost'], ['BIM_PT_cost_item_quantities', 'BIM_PT_tab_cost'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    cs = next(x for x in f.by_type("IfcCostSchedule") if x.Name == "Design-stage estimate")
+    C.op("enable_editing_cost_items", cost_schedule=cs.id())
+    C.op("expand_cost_items")
+    cp = tool.Cost.get_cost_props()
+    ci = next(x for x in f.by_type("IfcCostItem") if x.Name == "External walls" and x.id() < 3690)
+    cp.active_cost_item_index = next(i for i, x in enumerate(cp.cost_items) if x.ifc_definition_id == ci.id())
+    from bonsai.bim.module.cost.data import CostSchedulesData
+    def _draw(self, context):
+        if not CostSchedulesData.is_loaded:
+            CostSchedulesData.load()
+    for c in C._registered_panels():
+        if C._idname(c).startswith("BIM_PT_cost_schedules_cap"):
+            c.draw = _draw
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_cost_item_quantities'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_cost_item")
+    C.op("disable_editing_cost_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 200
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 258
+      - 164
+      r: 20
+    - badge: '4'
+      at:
+      - 317
+      - 164
+      r: 20
+    - badge: '5'
+      at:
+      - 375
+      - 164
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 272
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 500
+      r: 20
+    - badge: '8'
+      at:
+      - 500
+      - 164
+      r: 20
+    - badge: '9'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 687
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 752
+      r: 20
+- id: cs-23
+  file: images/cs-23-cost-item-rates.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_cost'], ['BIM_PT_cost_item_rates', 'BIM_PT_tab_cost'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    cs = next(x for x in f.by_type("IfcCostSchedule") if x.Name == "Design-stage estimate")
+    C.op("enable_editing_cost_items", cost_schedule=cs.id())
+    C.op("expand_cost_items")
+    cp = tool.Cost.get_cost_props()
+    ci = next(x for x in f.by_type("IfcCostItem") if x.Name == "External walls" and x.id() < 3690)
+    cp.active_cost_item_index = next(i for i, x in enumerate(cp.cost_items) if x.ifc_definition_id == ci.id())
+    from bonsai.bim.module.cost.data import CostSchedulesData
+    def _draw(self, context):
+        if not CostSchedulesData.is_loaded:
+            CostSchedulesData.load()
+    for c in C._registered_panels():
+        if C._idname(c).startswith("BIM_PT_cost_schedules_cap"):
+            c.draw = _draw
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_cost_item_rates'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_cost_item")
+    C.op("disable_editing_cost_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 294
+      r: 20
+- id: cs-24
+  file: images/cs-24-cost-item-classifications.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_cost'], ['BIM_PT_cost_classifications', 'BIM_PT_tab_cost'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    cs = next(x for x in f.by_type("IfcCostSchedule") if x.Name == "Design-stage estimate")
+    C.op("enable_editing_cost_items", cost_schedule=cs.id())
+    C.op("expand_cost_items")
+    cp = tool.Cost.get_cost_props()
+    ci = next(x for x in f.by_type("IfcCostItem") if x.Name == "External walls" and x.id() < 3690)
+    cp.active_cost_item_index = next(i for i, x in enumerate(cp.cost_items) if x.ifc_definition_id == ci.id())
+    from bonsai.bim.module.cost.data import CostSchedulesData
+    def _draw(self, context):
+        if not CostSchedulesData.is_loaded:
+            CostSchedulesData.load()
+    for c in C._registered_panels():
+        if C._idname(c).startswith("BIM_PT_cost_schedules_cap"):
+            c.draw = _draw
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_cost_classifications'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_cost_item")
+    C.op("disable_editing_cost_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 352
+      r: 20
+- id: cs-25
+  file: images/cs-25-cost-item-types.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_cost'], ['BIM_PT_cost_item_types', 'BIM_PT_tab_cost'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    import ifcopenshell.api
+    rs = next((x for x in f.by_type("IfcCostSchedule") if x.Name == "Schedule of rates"), None)
+    if not rs:
+        rs = ifcopenshell.api.run("cost.add_cost_schedule", f, name="Schedule of rates", predefined_type="SCHEDULEOFRATES")
+        item = ifcopenshell.api.run("cost.add_cost_item", f, cost_schedule=rs)
+        item.Name = "Masonry wall, per m2"
+        value = ifcopenshell.api.run("cost.add_cost_value", f, parent=item)
+        ifcopenshell.api.run("cost.edit_cost_value", f, cost_value=value, attributes={"AppliedValue": 95.0})
+    C.op("enable_editing_cost_items", cost_schedule=rs.id())
+    cp = tool.Cost.get_cost_props()
+    cp.active_cost_item_index = 0
+    from bonsai.bim.module.cost.data import CostSchedulesData
+    def _draw(self, context):
+        if not CostSchedulesData.is_loaded:
+            CostSchedulesData.load()
+    for c in C._registered_panels():
+        if C._idname(c).startswith("BIM_PT_cost_schedules_cap"):
+            c.draw = _draw
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_cost_item_types'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_cost_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 258
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 317
+      - 164
+      r: 20
+    - badge: '4'
+      at:
+      - 374
+      - 164
+      r: 20
+    - badge: '5'
+      at:
+      - 410
+      - 164
+      r: 20
+    - badge: '6'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 450
+      r: 20
+- id: cs-26
+  file: images/cs-26-5d-tools.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_cost'], ['BIM_PT_Costing_Tools', 'BIM_PT_tab_cost'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_product_cost_items")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_Costing_Tools'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 294
+      r: 20
+    - badge: '3'
+      at:
+      - 102
+      - 252
+      r: 20
+    - badge: '4'
+      at:
+      - 780
+      - 252
+      r: 20
+- id: cs-27
+  file: images/cs-27-work-plans.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_tab_sequence', 'BIM_PT_work_plans'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_work_plans'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: cs-28
+  file: images/cs-28-work-plans-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_tab_sequence', 'BIM_PT_work_plans'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    import ifcopenshell.api
+    if not f.by_type("IfcWorkPlan"):
+        wpl = ifcopenshell.api.run("sequence.add_work_plan", f, name="Construction stage")
+    wpl = f.by_type("IfcWorkPlan")[0]
+    C.op("enable_editing_work_plan_schedules", work_plan=wpl.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_work_plans'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_work_plan")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '6'
+      at:
+      - 1200
+      - 352
+      r: 20
+- id: cs-29
+  file: images/cs-29-work-schedules.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_tab_sequence', 'BIM_PT_work_schedules'], ['BIM_PT_animation_tools', 'BIM_PT_task_icom', 'BIM_PT_task_qtos', 'BIM_PT_work_schedule_psets'])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_work_schedules'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1078
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1137
+      - 164
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 294
+      r: 20
+    - badge: '5'
+      at:
+      - 962
+      - 340
+      r: 20
+    - badge: '6'
+      at:
+      - 1020
+      - 340
+      r: 20
+    - badge: '7'
+      at:
+      - 1078
+      - 340
+      r: 20
+    - badge: '8'
+      at:
+      - 1137
+      - 340
+      r: 20
+- id: cs-30
+  file: images/cs-30-work-schedule-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_tab_sequence', 'BIM_PT_work_schedules'], ['BIM_PT_animation_tools', 'BIM_PT_task_icom', 'BIM_PT_task_qtos', 'BIM_PT_work_schedule_psets'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    ws = f.by_type("IfcWorkSchedule")[0]
+    C.op("enable_editing_work_schedule", work_schedule=ws.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_work_schedules'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_work_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1077
+      - 164
+      r: 20
+    - badge: '2'
+      at:
+      - 1137
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 640
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 712
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 820
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 964
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 1072
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 1164
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 1236
+      r: 20
+- id: cs-31
+  file: images/cs-31-tasks.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_tab_sequence', 'BIM_PT_work_schedules'], ['BIM_PT_animation_tools', 'BIM_PT_task_icom', 'BIM_PT_task_qtos', 'BIM_PT_work_schedule_psets'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    ws = f.by_type("IfcWorkSchedule")[0]
+    C.op("enable_editing_work_schedule_tasks", work_schedule=ws.id())
+    shell = next(x for x in f.by_type("IfcTask") if x.Name == "Shell and core")
+    tp = tool.Sequence.get_task_tree_props()
+    if not any(x.ifc_definition_id != shell.id() for x in tp.tasks):
+        C.op("expand_task", task=shell.id())
+    t = next(x for x in f.by_type("IfcTask") if x.Name == "Ground floor walls and frame")
+    wp = tool.Sequence.get_work_schedule_props()
+    wp.active_task_index = next(i for i, x in enumerate(tp.tasks) if x.ifc_definition_id == t.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_work_schedules'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_task")
+    C.op("disable_editing_work_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 345
+      r: 20
+    - badge: '3'
+      at:
+      - 430
+      - 312
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 345
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 408
+      r: 20
+    - badge: '6'
+      at:
+      - 620
+      - 408
+      r: 20
+    - badge: '7'
+      at:
+      - 305
+      - 472
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 544
+      r: 20
+    - badge: '9'
+      at:
+      - 225
+      - 616
+      r: 20
+    - badge: '10'
+      at:
+      - 774
+      - 580
+      r: 20
+    - badge: '11'
+      at:
+      - 1035
+      - 580
+      r: 20
+    - badge: '12'
+      at:
+      - 420
+      - 702
+      r: 20
+    - badge: '13'
+      at:
+      - 705
+      - 666
+      r: 20
+    - badge: '14'
+      at:
+      - 870
+      - 666
+      r: 20
+    - badge: '15'
+      at:
+      - 1068
+      - 666
+      r: 20
+    - badge: '16'
+      at:
+      - 225
+      - 774
+      r: 20
+    - badge: '17'
+      at:
+      - 849
+      - 738
+      r: 20
+    - badge: '18'
+      at:
+      - 910
+      - 738
+      r: 20
+    - badge: '19'
+      at:
+      - 968
+      - 738
+      r: 20
+    - badge: '20'
+      at:
+      - 1025
+      - 738
+      r: 20
+    - badge: '21'
+      at:
+      - 1082
+      - 738
+      r: 20
+    - badge: '22'
+      at:
+      - 1142
+      - 738
+      r: 20
+    - badge: '23'
+      at:
+      - 20
+      - 846
+      r: 20
+    - badge: '24'
+      at:
+      - 20
+      - 1020
+      r: 20
+    - badge: '25'
+      at:
+      - 20
+      - 1297
+      r: 20
+    - badge: '26'
+      at:
+      - 20
+      - 1370
+      r: 20
+    - badge: '27'
+      at:
+      - 20
+      - 1441
+      r: 20
+    - badge: '28'
+      at:
+      - 20
+      - 1513
+      r: 20
+- id: cs-32
+  file: images/cs-32-tasks-columns.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_tab_sequence', 'BIM_PT_work_schedules'], ['BIM_PT_animation_tools', 'BIM_PT_task_icom', 'BIM_PT_task_qtos', 'BIM_PT_work_schedule_psets'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    ws = f.by_type("IfcWorkSchedule")[0]
+    C.op("enable_editing_work_schedule_tasks", work_schedule=ws.id())
+    shell = next(x for x in f.by_type("IfcTask") if x.Name == "Shell and core")
+    tp = tool.Sequence.get_task_tree_props()
+    if not any(x.ifc_definition_id != shell.id() for x in tp.tasks):
+        C.op("expand_task", task=shell.id())
+    t = next(x for x in f.by_type("IfcTask") if x.Name == "Ground floor walls and frame")
+    wp = tool.Sequence.get_work_schedule_props()
+    wp.active_task_index = next(i for i, x in enumerate(tp.tasks) if x.ifc_definition_id == t.id())
+    wp.should_show_column_ui = True
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_work_schedules'])
+    C.pscroll(-3000)
+  teardown: |
+    tool.Sequence.get_work_schedule_props().should_show_column_ui = False
+    C.op("disable_editing_task")
+    C.op("disable_editing_work_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 570
+      - 544
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 616
+      r: 20
+    - badge: '3'
+      at:
+      - 750
+      - 580
+      r: 20
+    - badge: '4'
+      at:
+      - 1025
+      - 580
+      r: 20
+    - badge: '5'
+      at:
+      - 1083
+      - 580
+      r: 20
+    - badge: '6'
+      at:
+      - 1142
+      - 580
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 780
+      r: 20
+- id: cs-33
+  file: images/cs-33-task-attributes.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_tab_sequence', 'BIM_PT_work_schedules'], ['BIM_PT_animation_tools', 'BIM_PT_task_icom', 'BIM_PT_task_qtos', 'BIM_PT_work_schedule_psets'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    ws = f.by_type("IfcWorkSchedule")[0]
+    C.op("enable_editing_work_schedule_tasks", work_schedule=ws.id())
+    shell = next(x for x in f.by_type("IfcTask") if x.Name == "Shell and core")
+    tp = tool.Sequence.get_task_tree_props()
+    if not any(x.ifc_definition_id != shell.id() for x in tp.tasks):
+        C.op("expand_task", task=shell.id())
+    t = next(x for x in f.by_type("IfcTask") if x.Name == "Ground floor walls and frame")
+    wp = tool.Sequence.get_work_schedule_props()
+    wp.active_task_index = next(i for i, x in enumerate(tp.tasks) if x.ifc_definition_id == t.id())
+    C.op("enable_editing_task_attributes", task=t.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_work_schedules'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_task")
+    C.op("disable_editing_work_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 923
+      - 666
+      r: 20
+    - badge: '2'
+      at:
+      - 1034
+      - 666
+      r: 20
+    - badge: '3'
+      at:
+      - 1055
+      - 774
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 1206
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 1638
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 1710
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 1782
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 1854
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 1926
+      r: 20
+    - badge: '10'
+      at:
+      - 1200
+      - 1278
+      r: 20
+- id: cs-34
+  file: images/cs-34-task-time.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_tab_sequence', 'BIM_PT_work_schedules'], ['BIM_PT_animation_tools', 'BIM_PT_task_icom', 'BIM_PT_task_qtos', 'BIM_PT_work_schedule_psets'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    ws = f.by_type("IfcWorkSchedule")[0]
+    C.op("enable_editing_work_schedule_tasks", work_schedule=ws.id())
+    shell = next(x for x in f.by_type("IfcTask") if x.Name == "Shell and core")
+    tp = tool.Sequence.get_task_tree_props()
+    if not any(x.ifc_definition_id != shell.id() for x in tp.tasks):
+        C.op("expand_task", task=shell.id())
+    t = next(x for x in f.by_type("IfcTask") if x.Name == "Ground floor walls and frame")
+    wp = tool.Sequence.get_work_schedule_props()
+    wp.active_task_index = next(i for i, x in enumerate(tp.tasks) if x.ifc_definition_id == t.id())
+    C.op("enable_editing_task_time", task=t.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_work_schedules'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_task")
+    C.op("disable_editing_work_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 923
+      - 666
+      r: 20
+    - badge: '2'
+      at:
+      - 1034
+      - 666
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 1206
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 1278
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 1422
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 1494
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 1602
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 1746
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 1890
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 2034
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 2142
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 2214
+      r: 20
+    - badge: '13'
+      at:
+      - 20
+      - 2358
+      r: 20
+    - badge: '14'
+      at:
+      - 20
+      - 2502
+      r: 20
+    - badge: '15'
+      at:
+      - 20
+      - 2574
+      r: 20
+- id: cs-35
+  file: images/cs-35-task-sequence.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_tab_sequence', 'BIM_PT_work_schedules'], ['BIM_PT_animation_tools', 'BIM_PT_task_icom', 'BIM_PT_task_qtos', 'BIM_PT_work_schedule_psets'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    ws = f.by_type("IfcWorkSchedule")[0]
+    C.op("enable_editing_work_schedule_tasks", work_schedule=ws.id())
+    shell = next(x for x in f.by_type("IfcTask") if x.Name == "Shell and core")
+    tp = tool.Sequence.get_task_tree_props()
+    if not any(x.ifc_definition_id != shell.id() for x in tp.tasks):
+        C.op("expand_task", task=shell.id())
+    t = next(x for x in f.by_type("IfcTask") if x.Name == "Ground floor walls and frame")
+    wp = tool.Sequence.get_work_schedule_props()
+    wp.active_task_index = next(i for i, x in enumerate(tp.tasks) if x.ifc_definition_id == t.id())
+    C.op("enable_editing_task_sequence", task=t.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_work_schedules'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_task")
+    C.op("disable_editing_work_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 930
+      - 702
+      r: 20
+    - badge: '2'
+      at:
+      - 996
+      - 817
+      r: 20
+    - badge: '3'
+      at:
+      - 1056
+      - 817
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 1206
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 1278
+      r: 20
+    - badge: '6'
+      at:
+      - 809
+      - 1242
+      r: 20
+    - badge: '7'
+      at:
+      - 1003
+      - 1242
+      r: 20
+    - badge: '8'
+      at:
+      - 1137
+      - 1242
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 1350
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 1422
+      r: 20
+- id: cs-36
+  file: images/cs-36-task-calendar.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_tab_sequence', 'BIM_PT_work_schedules'], ['BIM_PT_animation_tools', 'BIM_PT_task_icom', 'BIM_PT_task_qtos', 'BIM_PT_work_schedule_psets'])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    ws = f.by_type("IfcWorkSchedule")[0]
+    C.op("enable_editing_work_schedule_tasks", work_schedule=ws.id())
+    shell = next(x for x in f.by_type("IfcTask") if x.Name == "Shell and core")
+    tp = tool.Sequence.get_task_tree_props()
+    if not any(x.ifc_definition_id != shell.id() for x in tp.tasks):
+        C.op("expand_task", task=shell.id())
+    t = next(x for x in f.by_type("IfcTask") if x.Name == "Ground floor walls and frame")
+    wp = tool.Sequence.get_work_schedule_props()
+    wp.active_task_index = next(i for i, x in enumerate(tp.tasks) if x.ifc_definition_id == t.id())
+    C.op("enable_editing_task_calendar", task=t.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_work_schedules'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_task")
+    C.op("disable_editing_work_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 1206
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 1206
+      r: 20
+    - badge: '3'
+      at:
+      - 930
+      - 702
+      r: 20
+- id: cs-37
+  file: images/cs-37-task-icom.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_tab_sequence', 'BIM_PT_task_icom'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    ws = f.by_type("IfcWorkSchedule")[0]
+    C.op("enable_editing_work_schedule_tasks", work_schedule=ws.id())
+    shell = next(x for x in f.by_type("IfcTask") if x.Name == "Shell and core")
+    tp = tool.Sequence.get_task_tree_props()
+    if not any(x.ifc_definition_id != shell.id() for x in tp.tasks):
+        C.op("expand_task", task=shell.id())
+    t = next(x for x in f.by_type("IfcTask") if x.Name == "Ground floor walls and frame")
+    wp = tool.Sequence.get_work_schedule_props()
+    wp.active_task_index = next(i for i, x in enumerate(tp.tasks) if x.ifc_definition_id == t.id())
+    from bonsai.bim.module.cost.data import CostSchedulesData
+    def _draw(self, context):
+        if not CostSchedulesData.is_loaded:
+            CostSchedulesData.load()
+    for c in C._registered_panels():
+        if C._idname(c).startswith("BIM_PT_work_schedules_cap"):
+            c.draw = _draw
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_task_icom'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_task")
+    C.op("disable_editing_work_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 252
+      - 244
+      r: 20
+    - badge: '3'
+      at:
+      - 310
+      - 244
+      r: 20
+    - badge: '4'
+      at:
+      - 369
+      - 244
+      r: 20
+    - badge: '5'
+      at:
+      - 426
+      - 244
+      r: 20
+    - badge: '6'
+      at:
+      - 694
+      - 244
+      r: 20
+    - badge: '7'
+      at:
+      - 753
+      - 244
+      r: 20
+    - badge: '8'
+      at:
+      - 963
+      - 244
+      r: 20
+    - badge: '9'
+      at:
+      - 1021
+      - 244
+      r: 20
+    - badge: '10'
+      at:
+      - 1078
+      - 244
+      r: 20
+    - badge: '11'
+      at:
+      - 1137
+      - 244
+      r: 20
+    - badge: '12'
+      at:
+      - 1200
+      - 450
+      r: 20
+    - badge: '13'
+      at:
+      - 20
+      - 450
+      r: 20
+- id: cs-38
+  file: images/cs-38-task-quantity-sets.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_tab_sequence', 'BIM_PT_task_qtos'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    ws = f.by_type("IfcWorkSchedule")[0]
+    C.op("enable_editing_work_schedule_tasks", work_schedule=ws.id())
+    shell = next(x for x in f.by_type("IfcTask") if x.Name == "Shell and core")
+    tp = tool.Sequence.get_task_tree_props()
+    if not any(x.ifc_definition_id != shell.id() for x in tp.tasks):
+        C.op("expand_task", task=shell.id())
+    t = next(x for x in f.by_type("IfcTask") if x.Name == "Ground floor walls and frame")
+    wp = tool.Sequence.get_work_schedule_props()
+    wp.active_task_index = next(i for i, x in enumerate(tp.tasks) if x.ifc_definition_id == t.id())
+    from bonsai.bim.module.cost.data import CostSchedulesData
+    def _draw(self, context):
+        if not CostSchedulesData.is_loaded:
+            CostSchedulesData.load()
+    for c in C._registered_panels():
+        if C._idname(c).startswith("BIM_PT_work_schedules_cap"):
+            c.draw = _draw
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_task_qtos'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_task")
+    C.op("disable_editing_work_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 366
+      r: 20
+    - badge: '4'
+      at:
+      - 954
+      - 322
+      r: 20
+    - badge: '5'
+      at:
+      - 1013
+      - 322
+      r: 20
+    - badge: '6'
+      at:
+      - 1068
+      - 322
+      r: 20
+    - badge: '7'
+      at:
+      - 1128
+      - 322
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 441
+      r: 20
+- id: cs-39
+  file: images/cs-39-work-schedule-property-sets.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_tab_sequence', 'BIM_PT_work_schedule_psets'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    ws = f.by_type("IfcWorkSchedule")[0]
+    C.op("enable_editing_work_schedule_tasks", work_schedule=ws.id())
+    shell = next(x for x in f.by_type("IfcTask") if x.Name == "Shell and core")
+    tp = tool.Sequence.get_task_tree_props()
+    if not any(x.ifc_definition_id != shell.id() for x in tp.tasks):
+        C.op("expand_task", task=shell.id())
+    t = next(x for x in f.by_type("IfcTask") if x.Name == "Ground floor walls and frame")
+    wp = tool.Sequence.get_work_schedule_props()
+    wp.active_task_index = next(i for i, x in enumerate(tp.tasks) if x.ifc_definition_id == t.id())
+    from bonsai.bim.module.cost.data import CostSchedulesData
+    def _draw(self, context):
+        if not CostSchedulesData.is_loaded:
+            CostSchedulesData.load()
+    for c in C._registered_panels():
+        if C._idname(c).startswith("BIM_PT_work_schedules_cap"):
+            c.draw = _draw
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_work_schedule_psets'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_task")
+    C.op("disable_editing_work_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 280
+      r: 20
+- id: cs-40
+  file: images/cs-40-animation-tools.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_animation_tools', 'BIM_PT_tab_sequence'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    ws = f.by_type("IfcWorkSchedule")[0]
+    C.op("enable_editing_work_schedule_tasks", work_schedule=ws.id())
+    shell = next(x for x in f.by_type("IfcTask") if x.Name == "Shell and core")
+    tp = tool.Sequence.get_task_tree_props()
+    if not any(x.ifc_definition_id != shell.id() for x in tp.tasks):
+        C.op("expand_task", task=shell.id())
+    t = next(x for x in f.by_type("IfcTask") if x.Name == "Ground floor walls and frame")
+    wp = tool.Sequence.get_work_schedule_props()
+    wp.active_task_index = next(i for i, x in enumerate(tp.tasks) if x.ifc_definition_id == t.id())
+    from bonsai.bim.module.cost.data import CostSchedulesData
+    def _draw(self, context):
+        if not CostSchedulesData.is_loaded:
+            CostSchedulesData.load()
+    for c in C._registered_panels():
+        if C._idname(c).startswith("BIM_PT_work_schedules_cap"):
+            c.draw = _draw
+    wp.should_show_visualisation_ui = True
+    tool.Sequence.get_animation_props().should_show_task_bar_options = False
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_animation_tools'])
+    C.pscroll(-3000)
+  teardown: |
+    tool.Sequence.get_work_schedule_props().should_show_visualisation_ui = False
+    C.op("disable_editing_task")
+    C.op("disable_editing_work_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 360
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 420
+      - 424
+      r: 20
+    - badge: '4'
+      at:
+      - 694
+      - 424
+      r: 20
+    - badge: '5'
+      at:
+      - 975
+      - 424
+      r: 20
+    - badge: '6'
+      at:
+      - 240
+      - 568
+      r: 20
+    - badge: '7'
+      at:
+      - 605
+      - 568
+      r: 20
+    - badge: '8'
+      at:
+      - 840
+      - 568
+      r: 20
+    - badge: '9'
+      at:
+      - 890
+      - 712
+      r: 20
+    - badge: '10'
+      at:
+      - 320
+      - 784
+      r: 20
+    - badge: '11'
+      at:
+      - 1200
+      - 784
+      r: 20
+    - badge: '12'
+      at:
+      - 495
+      - 928
+      r: 20
+    - badge: '13'
+      at:
+      - 1200
+      - 928
+      r: 20
+- id: cs-41
+  file: images/cs-41-work-calendars.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_tab_sequence', 'BIM_PT_work_calendars'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_work_calendars'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 1025
+      - 322
+      r: 20
+    - badge: '5'
+      at:
+      - 1083
+      - 322
+      r: 20
+    - badge: '6'
+      at:
+      - 1142
+      - 322
+      r: 20
+- id: cs-42
+  file: images/cs-42-work-calendar-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_tab_sequence', 'BIM_PT_work_calendars'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    cal = f.by_type("IfcWorkCalendar")[0]
+    C.op("enable_editing_work_calendar", work_calendar=cal.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_work_calendars'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_work_calendar")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 560
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 712
+      r: 20
+- id: cs-43
+  file: images/cs-43-work-calendar-times.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_tab_sequence', 'BIM_PT_work_calendars'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    cal = f.by_type("IfcWorkCalendar")[0]
+    C.op("enable_editing_work_calendar_times", work_calendar=cal.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_work_calendars'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_work_calendar")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '5'
+      at:
+      - 1077
+      - 466
+      r: 20
+    - badge: '6'
+      at:
+      - 1137
+      - 466
+      r: 20
+- id: cs-44
+  file: images/cs-44-animation-color-scheme.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_animation_Color_Scheme', 'BIM_PT_tab_sequence'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_default_animation_color_scheme")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_animation_Color_Scheme'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 540
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 470
+      r: 20
+    - badge: '5'
+      at:
+      - 600
+      - 280
+      r: 20
+    - badge: '6'
+      at:
+      - 600
+      - 470
+      r: 20
+- id: cs-45
+  file: images/cs-45-4d-tools.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_4D_Tools', 'BIM_PT_tab_sequence'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_product_related_tasks")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_4D_Tools'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 607
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 470
+      r: 20
+    - badge: '5'
+      at:
+      - 600
+      - 280
+      r: 20
+    - badge: '6'
+      at:
+      - 669
+      - 318
+      r: 20
+- id: cs-46
+  file: images/cs-46-animation-settings.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_animation_tools', 'BIM_PT_tab_sequence'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    ws = f.by_type("IfcWorkSchedule")[0]
+    C.op("enable_editing_work_schedule_tasks", work_schedule=ws.id())
+    shell = next(x for x in f.by_type("IfcTask") if x.Name == "Shell and core")
+    tp = tool.Sequence.get_task_tree_props()
+    if not any(x.ifc_definition_id != shell.id() for x in tp.tasks):
+        C.op("expand_task", task=shell.id())
+    t = next(x for x in f.by_type("IfcTask") if x.Name == "Ground floor walls and frame")
+    wp = tool.Sequence.get_work_schedule_props()
+    wp.active_task_index = next(i for i, x in enumerate(tp.tasks) if x.ifc_definition_id == t.id())
+    from bonsai.bim.module.cost.data import CostSchedulesData
+    def _draw(self, context):
+        if not CostSchedulesData.is_loaded:
+            CostSchedulesData.load()
+    for c in C._registered_panels():
+        if C._idname(c).startswith("BIM_PT_work_schedules_cap"):
+            c.draw = _draw
+    wp.should_show_visualisation_ui = True
+    tool.Sequence.get_animation_props().should_show_task_bar_options = True
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_animation_tools'])
+    C.pscroll(-3000)
+  teardown: |
+    tool.Sequence.get_work_schedule_props().should_show_visualisation_ui = False
+    tool.Sequence.get_animation_props().should_show_task_bar_options = False
+    C.op("disable_editing_task")
+    C.op("disable_editing_work_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 890
+      - 712
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 856
+      r: 20
+    - badge: '3'
+      at:
+      - 615
+      - 856
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 927
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 990
+      r: 20
+- id: cs-47
+  file: images/cs-47-snapshot-settings.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SCHEDULING")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sequence'], ['BIM_PT_animation_tools', 'BIM_PT_tab_sequence'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    f = tool.Ifc.get()
+    ws = f.by_type("IfcWorkSchedule")[0]
+    C.op("enable_editing_work_schedule_tasks", work_schedule=ws.id())
+    shell = next(x for x in f.by_type("IfcTask") if x.Name == "Shell and core")
+    tp = tool.Sequence.get_task_tree_props()
+    if not any(x.ifc_definition_id != shell.id() for x in tp.tasks):
+        C.op("expand_task", task=shell.id())
+    t = next(x for x in f.by_type("IfcTask") if x.Name == "Ground floor walls and frame")
+    wp = tool.Sequence.get_work_schedule_props()
+    wp.active_task_index = next(i for i, x in enumerate(tp.tasks) if x.ifc_definition_id == t.id())
+    from bonsai.bim.module.cost.data import CostSchedulesData
+    def _draw(self, context):
+        if not CostSchedulesData.is_loaded:
+            CostSchedulesData.load()
+    for c in C._registered_panels():
+        if C._idname(c).startswith("BIM_PT_work_schedules_cap"):
+            c.draw = _draw
+    wp.should_show_snapshot_ui = True
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_animation_tools'])
+    C.pscroll(-3000)
+  teardown: |
+    tool.Sequence.get_work_schedule_props().should_show_snapshot_ui = False
+    C.op("disable_editing_task")
+    C.op("disable_editing_work_schedule")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 424
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 497
+      r: 20
+    - badge: '4'
+      at:
+      - 490
+      - 640
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 640
+      r: 20
+---
+
 <div class="tested-on" markdown>
 **Tested on** Bonsai 0.9.0post1 · Blender 5.2 · checked against the `bonsai-0.9.0post1` source, 2026-12-10.
 Using a newer release? Panels move between versions; see [This edition](../about/edition.md).
@@ -19,7 +3247,7 @@ The tab has five groups of panels:
 - **Cost**: cost schedules, their items, quantities and rates.
 - **Construction Scheduling**: work plans, work schedules and their tasks, calendars, and 4D animation.
 
-Apart from **Status** and **Quantity Take-off**, the panels don't appear in an IFC2X3 project. [Chapter 31](../part-6-analysis/31-quantity-takeoff.md), [Chapter 32](../part-6-analysis/32-cost-schedules.md) and [Chapter 33](../part-6-analysis/33-work-schedules-4d/index.md) build the quantities, cost plan and programme shown on this page.
+Apart from **Status** and **Quantity Take-off**, the panels don't appear in an IFC2X3 project. [Chapter 34](../part-6-model-to-site/34-quantity-takeoff.md), [Chapter 35](../part-6-model-to-site/35-cost-schedules.md) and [Chapter 36](../part-6-model-to-site/36-work-schedules-4d/index.md) build the quantities, cost plan and programme shown on this page.
 
 ## Status
 
@@ -131,7 +3359,7 @@ The cost items whose quantity is linked to the selected element. Starts closed.
 | 4 | *Quantity value* | Its value, in the project's units |
 | 5 | *Quantity type* | `IfcQuantityArea`, `IfcQuantityVolume` and so on |
 
-Here the wall counts in two items called *External walls*: one in each of the project's two cost plans ([Chapter 32](../part-6-analysis/32-cost-schedules.md) builds one and imports the other from CSV).
+Here the wall counts in two items called *External walls*: one in each of the project's two cost plans ([Chapter 35](../part-6-model-to-site/35-cost-schedules.md) builds one and imports the other from CSV).
 
 ??? info "Buttons and settings"
 
@@ -267,7 +3495,7 @@ A cost schedule is a cost plan, an estimate, a tender or a schedule of rates: a 
 | 2 | **Export Cost Schedule to PDF** (printer) | Prints a schedule to PDF, with options for the cover page, descriptions and how much of the tree to show. Greyed out until the `typst` Python package is installed, which the **Pip Install** box in *Quality and Coordination › Debug* can do |
 | 3 | *Cost Schedules Found* | How many schedules there are, or *No Cost Schedules found.* |
 | 4 | **Add Cost Schedule** (+) | Adds an empty schedule |
-| 5 | **Import Cost Schedule CSV** | Builds a schedule from a CSV file, as [Chapter 32](../part-6-analysis/32-cost-schedules.md#import-a-schedule-from-csv) does |
+| 5 | **Import Cost Schedule CSV** | Builds a schedule from a CSV file, as [Chapter 35](../part-6-model-to-site/35-cost-schedules.md#import-a-schedule-from-csv) does |
 | 6 | Schedule | Each schedule, as *name[type]* |
 | 7 | **Enable Editing Cost Items** (list) | Opens its cost items (below) |
 | 8 | **Enable Editing Cost Schedule Attributes** (pencil) | Edits its attributes (below) |

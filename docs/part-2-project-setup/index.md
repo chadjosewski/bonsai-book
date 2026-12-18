@@ -1,4 +1,4 @@
-# Part 2 · Project setup
+# Part 2 · Setting up a project
 
 Part 2 sets up the reference project properly before any walls go in. You'll choose the schema and units, build a clean spatial structure, lay out a structural grid, place the building in real-world coordinates, and bring in the first reusable element types.
 
@@ -6,11 +6,11 @@ None of this is glamorous, and all of it is hard to fix later. A storey at the w
 
 ## Chapters
 
-- [7. Schemas, units and templates](07-schemas-units-templates/index.md)
-- [8. The spatial structure](08-spatial-structure/index.md)
-- [9. Grids and levels](09-grids-and-levels.md)
-- [10. Georeferencing](10-georeferencing.md)
-- [11. Libraries and reusable types](11-libraries.md)
+- [9. Schemas, units and templates](09-schemas-units-templates/index.md)
+- [10. The spatial structure](10-spatial-structure/index.md)
+- [11. Grids and levels](11-grids-and-levels.md)
+- [12. Georeferencing](12-georeferencing.md)
+- [13. Libraries and reusable types](13-libraries.md)
 
 ## The reference building
 
@@ -33,14 +33,14 @@ Each chapter in this part ends by saving a checkpoint. If you want to skip a cha
 
 | After chapter | Checkpoint |
 | --- | --- |
-| 7 | [`07-project-setup.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/07-project-setup.ifc) |
-| 8 | [`08-spatial-structure.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/08-spatial-structure.ifc) |
-| 9 | [`09-grids.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/09-grids.ifc) |
-| 10 | [`10-georeferenced.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/10-georeferenced.ifc) |
-| 11 | [`11-libraries.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/11-libraries.ifc) |
+| 9 | [`09-project-setup.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/09-project-setup.ifc) |
+| 10 | [`10-spatial-structure.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/10-spatial-structure.ifc) |
+| 11 | [`11-grids.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/11-grids.ifc) |
+| 12 | [`12-georeferenced.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/12-georeferenced.ifc) |
+| 13 | [`13-libraries.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/13-libraries.ifc) |
 
 ## What you need
 
-- Bonsai installed and working ([Chapter 2](../part-1-foundations/02-installation/index.md)).
-- Comfort with the Properties editor and the Project Overview tab ([Chapter 3](../part-1-foundations/03-interface/index.md)).
+- Bonsai installed and working ([Chapter 2](../part-1-foundations/02-installation.md)).
+- Comfort with the Properties editor and the Project Overview tab ([Chapter 5](../part-1-foundations/05-interface/index.md)).
 - About two hours for the whole part.

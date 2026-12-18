@@ -1,3 +1,983 @@
+---
+shots:
+- id: ss-01
+  file: images/ss-01-services-and-systems-tab.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_services', 'BIM_PT_tab_zones', 'BIM_PT_tab_solar_analysis', 'BIM_PT_tab_lighting'], ['BIM_PT_flow_controls', 'BIM_PT_ports', 'BIM_PT_systems', 'BIM_PT_tab_lighting', 'BIM_PT_tab_services', 'BIM_PT_tab_solar_analysis', 'BIM_PT_tab_zones'], [])
+    o = bpy.data.objects["IfcDuctSegment/DuctSegment"]; C.select(o)
+    C.pscroll(-3000)
+- id: ss-02
+  file: images/ss-02-systems.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_services'], ['BIM_PT_systems', 'BIM_PT_tab_services'], [])
+    o = bpy.data.objects["IfcDuctSegment/DuctSegment"]; C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_systems'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 425
+      r: 20
+    - badge: '4'
+      at:
+      - 1082
+      - 381
+      r: 20
+    - badge: '5'
+      at:
+      - 1142
+      - 381
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 497
+      r: 20
+    - badge: '7'
+      at:
+      - 1200
+      - 497
+      r: 20
+- id: ss-03
+  file: images/ss-03-systems-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_services'], ['BIM_PT_systems', 'BIM_PT_tab_services'], [])
+    o = bpy.data.objects["IfcDuctSegment/DuctSegment"]; C.select(o)
+    C.op("load_systems")
+    sp = tool.System.get_system_props()
+    s = next(x for x in tool.Ifc.get().by_type("IfcDistributionSystem") if x.Name.startswith("SA-01"))
+    sp.active_group_index = next(i for i, x in enumerate(sp.systems) if x.ifc_definition_id == s.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_systems'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_system_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1040
+      - 497
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 497
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 569
+      r: 20
+    - badge: '4'
+      at:
+      - 852
+      - 611
+      r: 20
+    - badge: '5'
+      at:
+      - 909
+      - 611
+      r: 20
+    - badge: '6'
+      at:
+      - 968
+      - 611
+      r: 20
+    - badge: '7'
+      at:
+      - 1026
+      - 611
+      r: 20
+    - badge: '8'
+      at:
+      - 1083
+      - 611
+      r: 20
+    - badge: '9'
+      at:
+      - 1142
+      - 611
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 740
+      r: 20
+- id: ss-04
+  file: images/ss-04-systems-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_services'], ['BIM_PT_systems', 'BIM_PT_tab_services'], [])
+    o = bpy.data.objects["IfcDuctSegment/DuctSegment"]; C.select(o)
+    C.op("load_systems")
+    sp = tool.System.get_system_props()
+    s = next(x for x in tool.Ifc.get().by_type("IfcDistributionSystem") if x.Name.startswith("SA-01"))
+    sp.active_group_index = next(i for i, x in enumerate(sp.systems) if x.ifc_definition_id == s.id())
+    C.op("enable_editing_system", system=s.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_systems'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_system")
+    C.op("disable_system_editing_ui")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 999
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 1360
+      r: 20
+    - badge: '3'
+      at:
+      - 1083
+      - 611
+      r: 20
+    - badge: '4'
+      at:
+      - 1142
+      - 611
+      r: 20
+- id: ss-05
+  file: images/ss-05-ports.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_services'], ['BIM_PT_ports', 'BIM_PT_tab_services'], [])
+    o = bpy.data.objects["IfcDuctSegment/DuctSegment"]; C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_ports'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 960
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1020
+      - 164
+      r: 20
+    - badge: '4'
+      at:
+      - 1078
+      - 164
+      r: 20
+    - badge: '5'
+      at:
+      - 1137
+      - 164
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 381
+      r: 20
+- id: ss-06
+  file: images/ss-06-ports-shown.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_services'], ['BIM_PT_ports', 'BIM_PT_tab_services'], [])
+    o = bpy.data.objects["IfcDuctSegment/DuctSegment"]; C.select(o)
+    C.op("show_ports")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_ports'])
+    C.pscroll(-3000)
+  teardown: |
+    for o in list(bpy.data.objects):
+        e = tool.Ifc.get_entity(o)
+        if e and e.is_a("IfcDistributionElement"):
+            C.select(o)
+            try:
+                C.op("hide_ports")
+            except Exception:
+                pass
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 66
+      - 314
+      r: 20
+    - badge: '2'
+      at:
+      - 126
+      - 314
+      r: 20
+    - badge: '3'
+      at:
+      - 182
+      - 314
+      r: 20
+    - badge: '4'
+      at:
+      - 316
+      - 314
+      r: 20
+    - badge: '5'
+      at:
+      - 449
+      - 314
+      r: 20
+    - badge: '6'
+      at:
+      - 509
+      - 314
+      r: 20
+    - badge: '7'
+      at:
+      - 639
+      - 314
+      r: 20
+    - badge: '8'
+      at:
+      - 771
+      - 314
+      r: 20
+    - badge: '9'
+      at:
+      - 977
+      - 314
+      r: 20
+- id: ss-07
+  file: images/ss-07-port.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_services'], ['BIM_PT_port', 'BIM_PT_tab_services'], [])
+    o = bpy.data.objects["IfcDuctSegment/DuctSegment"]; C.select(o)
+    C.op("show_ports")
+    import ifcopenshell.util.system as S
+    duct = tool.Ifc.get_entity(o)
+    port = next(p for p in S.get_ports(duct) if S.get_connected_port(p))
+    C.select(tool.Ifc.get_object(port))
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_port'])
+    C.pscroll(-3000)
+  teardown: |
+    for o in list(bpy.data.objects):
+        e = tool.Ifc.get_entity(o)
+        if e and e.is_a("IfcDistributionElement"):
+            C.select(o)
+            try:
+                C.op("hide_ports")
+            except Exception:
+                pass
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 75
+      - 322
+      r: 20
+    - badge: '4'
+      at:
+      - 132
+      - 322
+      r: 20
+    - badge: '5'
+      at:
+      - 188
+      - 322
+      r: 20
+    - badge: '6'
+      at:
+      - 440
+      - 322
+      r: 20
+    - badge: '7'
+      at:
+      - 495
+      - 322
+      r: 20
+    - badge: '8'
+      at:
+      - 745
+      - 322
+      r: 20
+    - badge: '9'
+      at:
+      - 1143
+      - 322
+      r: 20
+- id: ss-08
+  file: images/ss-08-flow-controls.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_services'], ['BIM_PT_flow_controls', 'BIM_PT_tab_services'], [])
+    o = bpy.data.objects["IfcDuctSegment/DuctSegment"]; C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_flow_controls'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+- id: ss-09
+  file: images/ss-09-zones.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_zones'], ['BIM_PT_tab_zones', 'BIM_PT_zones'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_zones'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 135
+      r: 20
+- id: ss-10
+  file: images/ss-10-zones-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_zones'], ['BIM_PT_tab_zones', 'BIM_PT_zones'], ['BIM_PT_zone_classifications', 'BIM_PT_zone_psets'])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_zones")
+    zp = tool.System.get_zone_props()
+    z = next(x for x in tool.Ifc.get().by_type("IfcZone") if x.Name == "Office tenancy")
+    zp.active_zone_index = next(i for i, x in enumerate(zp.zones) if x.ifc_definition_id == z.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_zones'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("unload_zones")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1200
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 852
+      - 250
+      r: 20
+    - badge: '3'
+      at:
+      - 909
+      - 250
+      r: 20
+    - badge: '4'
+      at:
+      - 968
+      - 250
+      r: 20
+    - badge: '5'
+      at:
+      - 1026
+      - 250
+      r: 20
+    - badge: '6'
+      at:
+      - 1083
+      - 250
+      r: 20
+    - badge: '7'
+      at:
+      - 1142
+      - 250
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 380
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 660
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 732
+      r: 20
+- id: ss-11
+  file: images/ss-11-zones-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_zones'], ['BIM_PT_tab_zones', 'BIM_PT_zones'], ['BIM_PT_zone_classifications', 'BIM_PT_zone_psets'])
+    o = C.obj("IfcWall"); C.select(o)
+    C.op("load_zones")
+    zp = tool.System.get_zone_props()
+    z = next(x for x in tool.Ifc.get().by_type("IfcZone") if x.Name == "Office tenancy")
+    zp.active_zone_index = next(i for i, x in enumerate(zp.zones) if x.ifc_definition_id == z.id())
+    C.op("enable_editing_zone", zone=z.id())
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_zones'])
+    C.pscroll(-3000)
+  teardown: |
+    C.op("disable_editing_zone")
+    C.op("unload_zones")
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 639
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 1000
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 1000
+      r: 20
+- id: ss-12
+  file: images/ss-12-active-object-zones.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_zones'], ['BIM_PT_active_object_zones', 'BIM_PT_tab_zones'], [])
+    o = C.obj("IfcSpace", "1.01"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_active_object_zones'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1076
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1136
+      - 164
+      r: 20
+- id: ss-13
+  file: images/ss-13-active-object-zones-none.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_zones'], ['BIM_PT_active_object_zones', 'BIM_PT_tab_zones'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_active_object_zones'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+- id: ss-14
+  file: images/ss-14-solar-access.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_solar_analysis'], ['BIM_PT_solar', 'BIM_PT_tab_solar_analysis'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    sp = tool.Blender.get_solar_props()
+    sp.coordinates = "49.0079, 8.4052"
+    sp.year, sp.month, sp.day, sp.hour, sp.minute = 2026, 6, 21, 12, 0
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_solar'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 135
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '6'
+      at:
+      - 1200
+      - 496
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 568
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 640
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 712
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 798
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 883
+      r: 20
+    - badge: '12'
+      at:
+      - 1200
+      - 883
+      r: 20
+    - badge: '13'
+      at:
+      - 20
+      - 1051
+      r: 20
+    - badge: '14'
+      at:
+      - 1200
+      - 1051
+      r: 20
+    - badge: '15'
+      at:
+      - 20
+      - 1123
+      r: 20
+    - badge: '16'
+      at:
+      - 20
+      - 1195
+      r: 20
+- id: ss-15
+  file: images/ss-15-radiance-exporter.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_lighting'], ['BIM_PT_radiance_exporter', 'BIM_PT_tab_lighting'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_radiance_exporter'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 279
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 351
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 645
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 510
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 868
+      r: 20
+    - badge: '7'
+      at:
+      - 1200
+      - 868
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 939
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 1129
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 1329
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 1411
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 1497
+      r: 20
+    - badge: '13'
+      at:
+      - 20
+      - 1569
+      r: 20
+    - badge: '14'
+      at:
+      - 20
+      - 1640
+      r: 20
+    - badge: '15'
+      at:
+      - 20
+      - 1744
+      r: 20
+    - badge: '16'
+      at:
+      - 20
+      - 1816
+      r: 20
+    - badge: '17'
+      at:
+      - 20
+      - 1920
+      r: 20
+    - badge: '18'
+      at:
+      - 20
+      - 1992
+      r: 20
+    - badge: '19'
+      at:
+      - 20
+      - 2149
+      r: 20
+- id: ss-16
+  file: images/ss-16-radiance-exporter-materials.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_lighting'], ['BIM_PT_radiance_exporter', 'BIM_PT_tab_lighting'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    import ifcopenshell.api
+    f = tool.Ifc.get()
+    for s in f.by_type("IfcSurfaceStyle"):
+        if s.Name in ("Concrete", "Masonry", "Plaster") and not any(x.is_a("IfcSurfaceStyleRendering") for x in s.Styles):
+            c = next(x for x in s.Styles if x.is_a("IfcSurfaceStyleShading")).SurfaceColour
+            ifcopenshell.api.run("style.add_surface_style", f, style=s, ifc_class="IfcSurfaceStyleRendering", attributes={
+                "SurfaceColour": {"Name": None, "Red": c.Red, "Green": c.Green, "Blue": c.Blue}, "ReflectanceMethod": "NOTDEFINED"})
+    rp = tool.Blender.get_radiance_exporter_props()
+    rp.should_load_from_memory = True
+    C.op("refresh_ifc_materials")
+    rp.active_material_index = 0
+    rp.category = "Wall"
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_radiance_exporter'])
+    C.pscroll(-3000)
+  teardown: |
+    rp = tool.Blender.get_radiance_exporter_props()
+    rp.materials.clear()
+    rp.should_load_from_memory = False
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 453
+      r: 20
+    - badge: '2'
+      at:
+      - 1027
+      - 409
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 798
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 856
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 928
+      r: 20
+- id: ss-17
+  file: images/ss-17-solar-access-shadows.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("SERVICES")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_solar_analysis'], ['BIM_PT_solar', 'BIM_PT_tab_solar_analysis'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    sp = tool.Blender.get_solar_props()
+    sp.coordinates = "49.0079, 8.4052"
+    sp.year, sp.month, sp.day, sp.hour, sp.minute = 2026, 6, 21, 12, 0
+    sp["shadow_mode"] = 1
+    sp["display_sun_path"] = True
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_solar'])
+    C.pscroll(-3000)
+  teardown: |
+    sp = tool.Blender.get_solar_props()
+    sp["shadow_mode"] = 0
+    sp["display_sun_path"] = False
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 1110
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 1254
+      r: 20
+---
+
 <div class="tested-on" markdown>
 **Tested on** Bonsai 0.9.0post1 · Blender 5.2 · checked against the `bonsai-0.9.0post1` source, 2026-12-09.
 Using a newer release? Panels move between versions; see [This edition](../about/edition.md).
@@ -18,7 +998,7 @@ The tab has four groups of panels:
 - **Solar Analysis**: the sun's position, sun paths and shadows.
 - **Lighting**: the Radiance exporter. Starts closed.
 
-[Chapter 35](../part-6-analysis/35-services-and-systems/index.md) draws the supply-air run shown on this page and puts it in a system; [Chapter 18](../part-3-building-elements/18-spaces-and-zones/index.md) makes the two tenancy zones.
+[Chapter 38](../part-6-model-to-site/38-services-and-systems/index.md) draws the supply-air run shown on this page and puts it in a system; [Chapter 21](../part-3-building-elements/21-spaces-and-zones/index.md) makes the two tenancy zones.
 
 ## Services
 
@@ -239,7 +1219,7 @@ Sets the sun for a place, date and time, so you can see the shadows the building
 
 ![Screenshot ss-14 · The KMU building's location, at noon on 21 June](images/ss-14-solar-access.png){ width="610" }
 
-The KMU site has no latitude and longitude, so here they were typed in, from the map conversion set in [Chapter 10](../part-2-project-setup/10-georeferencing.md): the building is in Karlsruhe.
+The KMU site has no latitude and longitude, so here they were typed in, from the map conversion set in [Chapter 12](../part-2-project-setup/12-georeferencing.md): the building is in Karlsruhe.
 
 | # | Control | What it does |
 | --- | --- | --- |

@@ -6,7 +6,7 @@
 --8<-- [start:project-overview-new-project-wizard-new-project-wizard-about]
 *Project Overview › New Project Wizard › New Project Wizard* · no header
 
-Described in [Chapter 6: Your first native IFC project › Create the project](../part-1-foundations/06-first-project.md#create-the-project); [Chapter 3: The Bonsai interface › The IFC items at the top of File](../part-1-foundations/03-interface/index.md#the-ifc-items-at-the-top-of-file); [Chapter 7: Schemas, units and templates › Create the project with the wizard](../part-2-project-setup/07-schemas-units-templates/index.md#create-the-project-with-the-wizard).
+Described in [Chapter 8: Your first native IFC project › Create the project](../part-1-foundations/08-first-project.md#create-the-project); [Chapter 5: The Bonsai interface › The IFC items at the top of File](../part-1-foundations/05-interface/index.md#the-ifc-items-at-the-top-of-file); [Chapter 9: Schemas, units and templates › Create the project with the wizard](../part-2-project-setup/09-schemas-units-templates/index.md#create-the-project-with-the-wizard).
 --8<-- [end:project-overview-new-project-wizard-new-project-wizard-about]
 
 --8<-- [start:project-overview-new-project-wizard-new-project-wizard]
@@ -36,7 +36,7 @@ Described in [Chapter 6: Your first native IFC project › Create the project](.
 --8<-- [start:project-overview-project-info-current-project-about]
 *Project Overview › Project Info › Current Project* · no header
 
-Described in [Chapter 5: Exploring an IFC model › Check the schema first](../part-1-foundations/05-exploring-a-model/index.md#check-the-schema-first).
+Described in [Chapter 7: Exploring an IFC model › Check the schema first](../part-1-foundations/07-exploring-a-model/index.md#check-the-schema-first).
 --8<-- [end:project-overview-project-info-current-project-about]
 
 --8<-- [start:project-overview-project-info-current-project]
@@ -87,7 +87,7 @@ Described in [Chapter 5: Exploring an IFC model › Check the schema first](../p
 --8<-- [start:project-overview-project-info-git-about]
 *Project Overview › Project Info › Git* · starts closed
 
-Described in [Chapter 45: Git and revision tracking › Git](../part-8-extending/45-git-and-revisions.md#git); [Chapter 45: Git and revision tracking › Start a repository](../part-8-extending/45-git-and-revisions.md#start-a-repository); [Chapter 5: Exploring an IFC model › Check the schema first](../part-1-foundations/05-exploring-a-model/index.md#check-the-schema-first).
+Described in Chapter 71: Git and revision tracking › Git; Chapter 71: Git and revision tracking › Start a repository; [Chapter 7: Exploring an IFC model › Check the schema first](../part-1-foundations/07-exploring-a-model/index.md#check-the-schema-first).
 --8<-- [end:project-overview-project-info-git-about]
 
 --8<-- [start:project-overview-project-info-git]
@@ -134,7 +134,7 @@ Described in [Chapter 45: Git and revision tracking › Git](../part-8-extending
 --8<-- [start:project-overview-project-info-git-git-history-about]
 *Project Overview › Project Info › Git › Git History* · starts closed
 
-Described in [Chapter 45: Git and revision tracking › Git History](../part-8-extending/45-git-and-revisions.md#git-history); [Chapter 45: Git and revision tracking › Browse the history](../part-8-extending/45-git-and-revisions.md#browse-the-history).
+Described in Chapter 71: Git and revision tracking › Git History; Chapter 71: Git and revision tracking › Browse the history.
 --8<-- [end:project-overview-project-info-git-git-history-about]
 
 --8<-- [start:project-overview-project-info-git-git-history]
@@ -150,7 +150,7 @@ Described in [Chapter 45: Git and revision tracking › Git History](../part-8-e
 --8<-- [start:project-overview-spatial-spatial-decomposition-about]
 *Project Overview › Spatial › Spatial Decomposition*
 
-Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 6: Your first native IFC project › Create the project](../part-1-foundations/06-first-project.md#create-the-project); [Chapter 9: Grids and levels › Add the grid](../part-2-project-setup/09-grids-and-levels.md#add-the-grid).
+Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 8: Your first native IFC project › Create the project](../part-1-foundations/08-first-project.md#create-the-project); [Chapter 11: Grids and levels › Add the grid](../part-2-project-setup/11-grids-and-levels.md#add-the-grid).
 --8<-- [end:project-overview-spatial-spatial-decomposition-about]
 
 --8<-- [start:project-overview-spatial-spatial-decomposition]
@@ -185,7 +185,7 @@ Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of t
 --8<-- [start:project-overview-spatial-grids-about]
 *Project Overview › Spatial › Grids*
 
-Described in [Chapter 9: Grids and levels › Add the grid](../part-2-project-setup/09-grids-and-levels.md#add-the-grid); [Chapter 3: The Bonsai interface › The Properties panel](../part-1-foundations/03-interface/index.md#the-properties-panel).
+Described in [Chapter 11: Grids and levels › Add the grid](../part-2-project-setup/11-grids-and-levels.md#add-the-grid); [Chapter 5: The Bonsai interface › The Properties panel](../part-1-foundations/05-interface/index.md#the-properties-panel).
 --8<-- [end:project-overview-spatial-grids-about]
 
 --8<-- [start:project-overview-spatial-grids]
@@ -203,7 +203,7 @@ Described in [Chapter 9: Grids and levels › Add the grid](../part-2-project-se
 --8<-- [start:project-overview-grouping-and-filtering-search-about]
 *Project Overview › Grouping and Filtering › Search*
 
-Described in [Chapter 24: Editing data in bulk › Search](../part-4-data/24-bulk-editing.md#search); [Chapter 24: Editing data in bulk › Search for elements](../part-4-data/24-bulk-editing.md#search-for-elements).
+Described in [Chapter 27: Editing data in bulk › Search](../part-4-data/27-bulk-editing.md#search); [Chapter 27: Editing data in bulk › Search for elements](../part-4-data/27-bulk-editing.md#search-for-elements).
 --8<-- [end:project-overview-grouping-and-filtering-search-about]
 
 --8<-- [start:project-overview-grouping-and-filtering-search]
@@ -215,7 +215,7 @@ Described in [Chapter 24: Editing data in bulk › Search](../part-4-data/24-bul
 --8<-- [start:project-overview-grouping-and-filtering-filter-selection-about]
 *Project Overview › Grouping and Filtering › Filter Selection*
 
-Described in [Chapter 24: Editing data in bulk › Filter Selection](../part-4-data/24-bulk-editing.md#filter-selection).
+Described in [Chapter 27: Editing data in bulk › Filter Selection](../part-4-data/27-bulk-editing.md#filter-selection).
 --8<-- [end:project-overview-grouping-and-filtering-filter-selection-about]
 
 --8<-- [start:project-overview-grouping-and-filtering-filter-selection]
@@ -228,7 +228,7 @@ Described in [Chapter 24: Editing data in bulk › Filter Selection](../part-4-d
 --8<-- [start:project-overview-grouping-and-filtering-colour-by-property-about]
 *Project Overview › Grouping and Filtering › Colour By Property* · starts closed
 
-Described in [Chapter 24: Editing data in bulk › Colour By Property](../part-4-data/24-bulk-editing.md#colour-by-property); [Chapter 24: Editing data in bulk › Colour the model by a property](../part-4-data/24-bulk-editing.md#colour-the-model-by-a-property).
+Described in [Chapter 27: Editing data in bulk › Colour By Property](../part-4-data/27-bulk-editing.md#colour-by-property); [Chapter 27: Editing data in bulk › Colour the model by a property](../part-4-data/27-bulk-editing.md#colour-the-model-by-a-property).
 --8<-- [end:project-overview-grouping-and-filtering-colour-by-property-about]
 
 --8<-- [start:project-overview-grouping-and-filtering-colour-by-property]
@@ -259,7 +259,7 @@ Described in [Chapter 24: Editing data in bulk › Colour By Property](../part-4
 --8<-- [start:project-overview-grouping-and-filtering-select-similar-about]
 *Project Overview › Grouping and Filtering › Select Similar* · starts closed
 
-Described in [Chapter 24: Editing data in bulk › Select Similar](../part-4-data/24-bulk-editing.md#select-similar).
+Described in [Chapter 27: Editing data in bulk › Select Similar](../part-4-data/27-bulk-editing.md#select-similar).
 --8<-- [end:project-overview-grouping-and-filtering-select-similar-about]
 
 --8<-- [start:project-overview-grouping-and-filtering-select-similar]
@@ -279,7 +279,7 @@ Described in [Chapter 24: Editing data in bulk › Select Similar](../part-4-dat
 --8<-- [start:project-overview-grouping-and-filtering-groups-about]
 *Project Overview › Grouping and Filtering › Groups* · starts closed
 
-Described in [22.1 Groups › The Groups panel in full](../part-4-data/22-property-sets/1-groups.md#the-groups-panel-in-full); [22.1 Groups › Make a group with two subgroups](../part-4-data/22-property-sets/1-groups.md#make-a-group-with-two-subgroups).
+Described in [25.1 Groups › The Groups panel in full](../part-4-data/25-property-sets/1-groups.md#the-groups-panel-in-full); [25.1 Groups › Make a group with two subgroups](../part-4-data/25-property-sets/1-groups.md#make-a-group-with-two-subgroups).
 --8<-- [end:project-overview-grouping-and-filtering-groups-about]
 
 --8<-- [start:project-overview-grouping-and-filtering-groups]
@@ -376,7 +376,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:project-overview-project-setup-project-library-about]
 *Project Overview › Project Setup › Project Library* · starts closed
 
-Described in [Chapter 11: Libraries and reusable types › The Project Library panel in full](../part-2-project-setup/11-libraries.md#the-project-library-panel-in-full); [Chapter 11: Libraries and reusable types › Append types from the demo library](../part-2-project-setup/11-libraries.md#append-types-from-the-demo-library).
+Described in [Chapter 13: Libraries and reusable types › The Project Library panel in full](../part-2-project-setup/13-libraries.md#the-project-library-panel-in-full); [Chapter 13: Libraries and reusable types › Append types from the demo library](../part-2-project-setup/13-libraries.md#append-types-from-the-demo-library).
 --8<-- [end:project-overview-project-setup-project-library-about]
 
 --8<-- [start:project-overview-project-setup-project-library]
@@ -409,7 +409,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:project-overview-project-setup-links-about]
 *Project Overview › Project Setup › Links* · starts closed
 
-Described in [Chapter 37: Federating models › The Links panel in full](../part-7-coordination/37-federation.md#the-links-panel-in-full); [Chapter 37: Federating models › Link the model](../part-7-coordination/37-federation.md#link-the-model); [Chapter 38: Merging and patching › Merge the services model](../part-7-coordination/38-merging-and-patching.md#merge-the-services-model).
+Described in [Chapter 40: Linking and coordinating models › Links](../part-6-model-to-site/40-linking-and-coordinating/index.md#links); Chapter 57: Merging and patching › Merge the services model; [Chapter 40: Linking and coordinating models › Link it](../part-6-model-to-site/40-linking-and-coordinating/index.md#link-it).
 --8<-- [end:project-overview-project-setup-links-about]
 
 --8<-- [start:project-overview-project-setup-links]
@@ -434,7 +434,7 @@ Described in [Chapter 37: Federating models › The Links panel in full](../part
 --8<-- [start:project-overview-project-setup-buildingsmart-data-dictionary-about]
 *Project Overview › Project Setup › buildingSMART Data Dictionary* · starts closed
 
-Described in [Chapter 23: Classification and the bSDD › buildingSMART Data Dictionary](../part-4-data/23-classification-and-bsdd.md#buildingsmart-data-dictionary); [Chapter 23: Classification and the bSDD › Choose the dictionary](../part-4-data/23-classification-and-bsdd.md#choose-the-dictionary).
+Described in [Chapter 26: Classification and the bSDD › buildingSMART Data Dictionary](../part-4-data/26-classification-and-bsdd.md#buildingsmart-data-dictionary); [Chapter 26: Classification and the bSDD › Choose the dictionary](../part-4-data/26-classification-and-bsdd.md#choose-the-dictionary).
 --8<-- [end:project-overview-project-setup-buildingsmart-data-dictionary-about]
 
 --8<-- [start:project-overview-project-setup-buildingsmart-data-dictionary]
@@ -474,7 +474,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:project-overview-project-setup-classifications-about]
 *Project Overview › Project Setup › Classifications* · starts closed
 
-Described in [Chapter 23: Classification and the bSDD › Classifications (project setup)](../part-4-data/23-classification-and-bsdd.md#classifications-project-setup); [Chapter 23: Classification and the bSDD › Add Uniclass to the project](../part-4-data/23-classification-and-bsdd.md#add-uniclass-to-the-project).
+Described in [Chapter 26: Classification and the bSDD › Classifications (project setup)](../part-4-data/26-classification-and-bsdd.md#classifications-project-setup); [Chapter 26: Classification and the bSDD › Add Uniclass to the project](../part-4-data/26-classification-and-bsdd.md#add-uniclass-to-the-project).
 --8<-- [end:project-overview-project-setup-classifications-about]
 
 --8<-- [start:project-overview-project-setup-classifications]
@@ -506,7 +506,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:project-overview-project-setup-libraries-about]
 *Project Overview › Project Setup › Libraries* · starts closed
 
-Described in [36.1 Brick › What goes where](../part-6-analysis/36-facility-management/1-brick.md#what-goes-where).
+Described in [39.1 Brick › What goes where](../part-6-model-to-site/39-facility-management/1-brick.md#what-goes-where).
 --8<-- [end:project-overview-project-setup-libraries-about]
 
 --8<-- [start:project-overview-project-setup-libraries]
@@ -547,7 +547,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:project-overview-project-setup-documents-about]
 *Project Overview › Project Setup › Documents* · starts closed
 
-Described in [Chapter 29: Sheets and title blocks › Revisions and status](../part-5-documentation/29-sheets-and-titleblocks.md#revisions-and-status).
+Described in [Chapter 32: Sheets and title blocks › Revisions and status](../part-5-documentation/32-sheets-and-titleblocks.md#revisions-and-status).
 --8<-- [end:project-overview-project-setup-documents-about]
 
 --8<-- [start:project-overview-project-setup-documents]
@@ -573,7 +573,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:project-overview-project-setup-property-set-templates-about]
 *Project Overview › Project Setup › Property Set Templates* · starts closed
 
-Described in [Chapter 22: Property sets and templates › The Property Set Templates panel in full](../part-4-data/22-property-sets/index.md#the-property-set-templates-panel-in-full); [Chapter 5: Exploring an IFC model › Properties](../part-1-foundations/05-exploring-a-model/index.md#properties); [Chapter 22: Property sets and templates › Turn the custom set into a template](../part-4-data/22-property-sets/index.md#turn-the-custom-set-into-a-template).
+Described in [Chapter 25: Property sets and templates › The Property Set Templates panel in full](../part-4-data/25-property-sets/index.md#the-property-set-templates-panel-in-full); [Chapter 7: Exploring an IFC model › Properties](../part-1-foundations/07-exploring-a-model/index.md#properties); [Chapter 25: Property sets and templates › Turn the custom set into a template](../part-4-data/25-property-sets/index.md#turn-the-custom-set-into-a-template).
 --8<-- [end:project-overview-project-setup-property-set-templates-about]
 
 --8<-- [start:project-overview-project-setup-property-set-templates]
@@ -613,7 +613,7 @@ Described in [Chapter 22: Property sets and templates › The Property Set Templ
 --8<-- [start:project-overview-geometry-units-about]
 *Project Overview › Geometry › Units* · starts closed
 
-Described in [Chapter 7: Schemas, units and templates › Units](../part-2-project-setup/07-schemas-units-templates/index.md#units); [Chapter 21: Materials, layers and profiles › Add physical properties](../part-4-data/21-materials-layers-profiles.md#add-physical-properties); [Chapter 7: Schemas, units and templates › Check the units: the Units panel](../part-2-project-setup/07-schemas-units-templates/index.md#check-the-units-the-units-panel).
+Described in [Chapter 9: Schemas, units and templates › Units](../part-2-project-setup/09-schemas-units-templates/index.md#units); [Chapter 24: Materials, layers and profiles › Add physical properties](../part-4-data/24-materials-layers-profiles.md#add-physical-properties); [Chapter 9: Schemas, units and templates › Check the units: the Units panel](../part-2-project-setup/09-schemas-units-templates/index.md#check-the-units-the-units-panel).
 --8<-- [end:project-overview-geometry-units-about]
 
 --8<-- [start:project-overview-geometry-units]
@@ -643,7 +643,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:project-overview-geometry-georeferencing-about]
 *Project Overview › Geometry › Georeferencing* · starts closed
 
-Described in [Chapter 10: Georeferencing › The Georeferencing panel in full](../part-2-project-setup/10-georeferencing.md#the-georeferencing-panel-in-full); [Chapter 10: Georeferencing › Georeferencing](../part-2-project-setup/10-georeferencing.md#georeferencing); [Chapter 10: Georeferencing › Add georeferencing](../part-2-project-setup/10-georeferencing.md#add-georeferencing).
+Described in [Chapter 12: Georeferencing › The Georeferencing panel in full](../part-2-project-setup/12-georeferencing.md#the-georeferencing-panel-in-full); [Chapter 12: Georeferencing › Georeferencing](../part-2-project-setup/12-georeferencing.md#georeferencing); [Chapter 12: Georeferencing › Add georeferencing](../part-2-project-setup/12-georeferencing.md#add-georeferencing).
 --8<-- [end:project-overview-geometry-georeferencing-about]
 
 --8<-- [start:project-overview-geometry-georeferencing]
@@ -675,7 +675,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:project-overview-geometry-georeferencing-blender-coordinates-about]
 *Project Overview › Geometry › Georeferencing › Blender Coordinates* · starts closed
 
-Described in [Chapter 10: Georeferencing › Blender Coordinates](../part-2-project-setup/10-georeferencing.md#blender-coordinates).
+Described in [Chapter 12: Georeferencing › Blender Coordinates](../part-2-project-setup/12-georeferencing.md#blender-coordinates).
 --8<-- [end:project-overview-geometry-georeferencing-blender-coordinates-about]
 
 --8<-- [start:project-overview-geometry-georeferencing-blender-coordinates]
@@ -685,7 +685,7 @@ Described in [Chapter 10: Georeferencing › Blender Coordinates](../part-2-proj
 --8<-- [start:project-overview-geometry-georeferencing-world-coordinate-system-about]
 *Project Overview › Geometry › Georeferencing › World Coordinate System* · starts closed
 
-Described in [Chapter 10: Georeferencing › World Coordinate System](../part-2-project-setup/10-georeferencing.md#world-coordinate-system).
+Described in [Chapter 12: Georeferencing › World Coordinate System](../part-2-project-setup/12-georeferencing.md#world-coordinate-system).
 --8<-- [end:project-overview-geometry-georeferencing-world-coordinate-system-about]
 
 --8<-- [start:project-overview-geometry-georeferencing-world-coordinate-system]
@@ -710,7 +710,7 @@ Described in [Chapter 10: Georeferencing › World Coordinate System](../part-2-
 --8<-- [start:project-overview-geometry-georeferencing-true-north-about]
 *Project Overview › Geometry › Georeferencing › True North* · starts closed
 
-Described in [Chapter 10: Georeferencing › True North](../part-2-project-setup/10-georeferencing.md#true-north).
+Described in [Chapter 12: Georeferencing › True North](../part-2-project-setup/12-georeferencing.md#true-north).
 --8<-- [end:project-overview-geometry-georeferencing-true-north-about]
 
 --8<-- [start:project-overview-geometry-georeferencing-true-north]
@@ -735,7 +735,7 @@ Described in [Chapter 10: Georeferencing › True North](../part-2-project-setup
 --8<-- [start:project-overview-geometry-georeferencing-georeferencing-calculator-about]
 *Project Overview › Geometry › Georeferencing › Georeferencing Calculator* · starts closed
 
-Described in [Chapter 10: Georeferencing › Georeferencing Calculator](../part-2-project-setup/10-georeferencing.md#georeferencing-calculator).
+Described in [Chapter 12: Georeferencing › Georeferencing Calculator](../part-2-project-setup/12-georeferencing.md#georeferencing-calculator).
 --8<-- [end:project-overview-geometry-georeferencing-georeferencing-calculator-about]
 
 --8<-- [start:project-overview-geometry-georeferencing-georeferencing-calculator]
@@ -754,7 +754,7 @@ Described in [Chapter 10: Georeferencing › Georeferencing Calculator](../part-
 --8<-- [start:project-overview-geometry-geometric-representation-contexts-about]
 *Project Overview › Geometry › Geometric Representation Contexts* · starts closed
 
-Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 7: Schemas, units and templates › Representation contexts](../part-2-project-setup/07-schemas-units-templates/index.md#representation-contexts).
+Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 9: Schemas, units and templates › Representation contexts](../part-2-project-setup/09-schemas-units-templates/index.md#representation-contexts).
 --8<-- [end:project-overview-geometry-geometric-representation-contexts-about]
 
 --8<-- [start:project-overview-geometry-geometric-representation-contexts]
@@ -782,7 +782,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:project-overview-geometry-space-boundaries-about]
 *Project Overview › Geometry › Space Boundaries* · starts closed
 
-Described in [18.1 Space boundaries › Generate the shop's boundaries](../part-3-building-elements/18-spaces-and-zones/1-space-boundaries.md#generate-the-shops-boundaries).
+Described in [21.1 Space boundaries › Generate the shop's boundaries](../part-3-building-elements/21-spaces-and-zones/1-space-boundaries.md#generate-the-shops-boundaries).
 --8<-- [end:project-overview-geometry-space-boundaries-about]
 
 --8<-- [start:project-overview-geometry-space-boundaries]
@@ -796,7 +796,7 @@ Described in [18.1 Space boundaries › Generate the shop's boundaries](../part-
 --8<-- [start:project-overview-stakeholders-people-about]
 *Project Overview › Stakeholders › People* · starts closed
 
-Described in [7.1 Project metadata › People](../part-2-project-setup/07-schemas-units-templates/1-project-metadata.md#people); [7.1 Project metadata › The pieces](../part-2-project-setup/07-schemas-units-templates/1-project-metadata.md#the-pieces); [Chapter 36: Facility management › Add a contact](../part-6-analysis/36-facility-management/index.md#add-a-contact).
+Described in [9.1 Project metadata › People](../part-2-project-setup/09-schemas-units-templates/1-project-metadata.md#people); [9.1 Project metadata › The pieces](../part-2-project-setup/09-schemas-units-templates/1-project-metadata.md#the-pieces); [Chapter 39: Facility management › Add a contact](../part-6-model-to-site/39-facility-management/index.md#add-a-contact).
 --8<-- [end:project-overview-stakeholders-people-about]
 
 --8<-- [start:project-overview-stakeholders-people]
@@ -837,7 +837,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:project-overview-stakeholders-organisations-about]
 *Project Overview › Stakeholders › Organisations* · starts closed
 
-Described in [7.1 Project metadata › Organisations](../part-2-project-setup/07-schemas-units-templates/1-project-metadata.md#organisations); [7.1 Project metadata › The pieces](../part-2-project-setup/07-schemas-units-templates/1-project-metadata.md#the-pieces); [Chapter 36: Facility management › Add a contact](../part-6-analysis/36-facility-management/index.md#add-a-contact).
+Described in [9.1 Project metadata › Organisations](../part-2-project-setup/09-schemas-units-templates/1-project-metadata.md#organisations); [9.1 Project metadata › The pieces](../part-2-project-setup/09-schemas-units-templates/1-project-metadata.md#the-pieces); [Chapter 39: Facility management › Add a contact](../part-6-model-to-site/39-facility-management/index.md#add-a-contact).
 --8<-- [end:project-overview-stakeholders-organisations-about]
 
 --8<-- [start:project-overview-stakeholders-organisations]
@@ -876,7 +876,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:project-overview-stakeholders-owner-history-about]
 *Project Overview › Stakeholders › Owner History* · starts closed
 
-Described in [7.1 Project metadata › The pieces](../part-2-project-setup/07-schemas-units-templates/1-project-metadata.md#the-pieces); [Chapter 36: Facility management › Add a contact](../part-6-analysis/36-facility-management/index.md#add-a-contact).
+Described in [9.1 Project metadata › The pieces](../part-2-project-setup/09-schemas-units-templates/1-project-metadata.md#the-pieces); [Chapter 39: Facility management › Add a contact](../part-6-model-to-site/39-facility-management/index.md#add-a-contact).
 --8<-- [end:project-overview-stakeholders-owner-history-about]
 
 --8<-- [start:project-overview-stakeholders-owner-history]
@@ -900,7 +900,7 @@ Described in [7.1 Project metadata › The pieces](../part-2-project-setup/07-sc
 --8<-- [start:project-overview-stakeholders-actors-about]
 *Project Overview › Stakeholders › Actors* · starts closed
 
-Described in [7.1 Project metadata › Actors](../part-2-project-setup/07-schemas-units-templates/1-project-metadata.md#actors); [7.1 Project metadata › The pieces](../part-2-project-setup/07-schemas-units-templates/1-project-metadata.md#the-pieces).
+Described in [9.1 Project metadata › Actors](../part-2-project-setup/09-schemas-units-templates/1-project-metadata.md#actors); [9.1 Project metadata › The pieces](../part-2-project-setup/09-schemas-units-templates/1-project-metadata.md#the-pieces).
 --8<-- [end:project-overview-stakeholders-actors-about]
 
 --8<-- [start:project-overview-stakeholders-actors]
@@ -927,7 +927,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:project-overview-stakeholders-applications-about]
 *Project Overview › Stakeholders › Applications* · starts closed
 
-Described in [7.1 Project metadata › Applications](../part-2-project-setup/07-schemas-units-templates/1-project-metadata.md#applications); [7.1 Project metadata › The pieces](../part-2-project-setup/07-schemas-units-templates/1-project-metadata.md#the-pieces).
+Described in [9.1 Project metadata › Applications](../part-2-project-setup/09-schemas-units-templates/1-project-metadata.md#applications); [9.1 Project metadata › The pieces](../part-2-project-setup/09-schemas-units-templates/1-project-metadata.md#the-pieces).
 --8<-- [end:project-overview-stakeholders-applications-about]
 
 --8<-- [start:project-overview-stakeholders-applications]

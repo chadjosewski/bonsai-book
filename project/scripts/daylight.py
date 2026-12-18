@@ -1,4 +1,4 @@
-# Chapter 43: record each space's window-to-floor ratio in a property set.
+# Chapter 81: record each space's window-to-floor ratio in a property set.
 # Run in Blender's Text Editor with the reference model open in Bonsai.
 
 import bonsai.tool as tool

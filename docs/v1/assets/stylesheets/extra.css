@@ -1,0 +1,92 @@
+/* Matches the aia-portfolio dark theme: charcoal background, off-white text,
+   grey secondary text, soft-blue accent. Every text pair meets WCAG AA. */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #111418;
+  --md-default-fg-color: #e6e8eb;
+  --md-default-fg-color--light: #9aa3ad;
+  --md-default-fg-color--lighter: #6b747e;
+  --md-default-fg-color--lightest: #2a3038;
+  --md-primary-fg-color: #111418;
+  --md-primary-bg-color: #e6e8eb;
+  --md-accent-fg-color: #7aa2f7;
+  --md-typeset-a-color: #7aa2f7;
+  --md-code-bg-color: #1a1f25;
+  --md-footer-bg-color: #111418;
+  --md-footer-bg-color--dark: #0c0e11;
+}
+
+.md-header, .md-tabs {
+  background-color: #111418;
+  border-bottom: 1px solid #2a3038;
+}
+
+body, .md-typeset {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.md-typeset h1, .md-typeset h2, .md-typeset h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #e6e8eb;
+}
+
+.md-typeset h1 { font-size: 2.4em; }
+
+/* "Tested on" banner shown at the top of every chapter. */
+.md-typeset .tested-on {
+  border-left: 3px solid #7aa2f7;
+  background: #1a1f25;
+  padding: .6rem 1rem;
+  font-size: .78rem;
+  color: #9aa3ad;
+  margin: 0 0 1.5rem;
+}
+.md-typeset .tested-on strong { color: #e6e8eb; }
+
+/* Planned chapters are visibly unfinished. */
+.md-typeset .status-planned {
+  display: inline-block;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: #111418;
+  background: #9aa3ad;
+  padding: .15rem .5rem;
+  margin-bottom: 1rem;
+}
+
+.md-typeset a:focus-visible {
+  outline: 3px solid #7aa2f7;
+  outline-offset: 3px;
+}
+
+/* Screenshot placeholder: "!!! screenshot" admonition. Replaced by the image once captured. */
+:root {
+  --md-admonition-icon--screenshot: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 4h3l2-2h6l2 2h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2m8 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10m0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6"/></svg>');
+}
+.md-typeset .admonition.screenshot,
+.md-typeset details.screenshot {
+  border: 1px dashed #9aa3ad;
+  border-left-width: 4px;
+  background: #1a1f25;
+  font-size: .72rem;
+}
+.md-typeset .screenshot > .admonition-title,
+.md-typeset .screenshot > summary {
+  background-color: #2a3038;
+  color: #e6e8eb;
+}
+.md-typeset .screenshot > .admonition-title::before,
+.md-typeset .screenshot > summary::before {
+  background-color: #9aa3ad;
+  -webkit-mask-image: var(--md-admonition-icon--screenshot);
+          mask-image: var(--md-admonition-icon--screenshot);
+}
+
+/* Captured screenshots */
+.md-typeset img[src*="images/"] {
+  border: 1px solid #2a3038;
+  border-radius: 2px;
+}

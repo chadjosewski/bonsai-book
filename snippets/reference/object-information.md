@@ -6,7 +6,7 @@
 --8<-- [start:object-information-object-class-about]
 *Object Information › Object › Class* · no header
 
-Described in [Chapter 24: Editing data in bulk › Search](../part-4-data/24-bulk-editing.md#search).
+Described in [Chapter 27: Editing data in bulk › Search](../part-4-data/27-bulk-editing.md#search).
 --8<-- [end:object-information-object-class-about]
 
 --8<-- [start:object-information-object-class]
@@ -36,7 +36,7 @@ Described in [Chapter 24: Editing data in bulk › Search](../part-4-data/24-bul
 --8<-- [start:object-information-object-text-about]
 *Object Information › Object › Text*
 
-Described in [Chapter 27: Annotation › Text](../part-5-documentation/27-annotation.md#text); [Chapter 27: Annotation › Label the room](../part-5-documentation/27-annotation.md#label-the-room).
+Described in [Chapter 30: Annotation › Text](../part-5-documentation/30-annotation.md#text); [Chapter 30: Annotation › Label the room](../part-5-documentation/30-annotation.md#label-the-room).
 --8<-- [end:object-information-object-text-about]
 
 --8<-- [start:object-information-object-text]
@@ -84,7 +84,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:object-information-object-object-attributes-about]
 *Object Information › Object › Object Attributes*
 
-Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 6: Your first native IFC project › Make an IFC element](../part-1-foundations/06-first-project.md#make-an-ifc-element); [Chapter 9: Grids and levels › Change an axis](../part-2-project-setup/09-grids-and-levels.md#change-an-axis).
+Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 8: Your first native IFC project › Make an IFC element](../part-1-foundations/08-first-project.md#make-an-ifc-element); [Chapter 11: Grids and levels › Change an axis](../part-2-project-setup/11-grids-and-levels.md#change-an-axis).
 --8<-- [end:object-information-object-object-attributes-about]
 
 --8<-- [start:object-information-object-object-attributes]
@@ -102,7 +102,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:object-information-object-type-about]
 *Object Information › Object › Type*
 
-Described in [Chapter 5: Exploring an IFC model › Type](../part-1-foundations/05-exploring-a-model/index.md#type); [Chapter 24: Editing data in bulk › Search](../part-4-data/24-bulk-editing.md#search); [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai).
+Described in [Chapter 7: Exploring an IFC model › Type](../part-1-foundations/07-exploring-a-model/index.md#type); [Chapter 27: Editing data in bulk › Search](../part-4-data/27-bulk-editing.md#search); [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai).
 --8<-- [end:object-information-object-type-about]
 
 --8<-- [start:object-information-object-type]
@@ -151,7 +151,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:object-information-object-spatial-container-about]
 *Object Information › Object › Spatial Container*
 
-Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 6: Your first native IFC project › Make an IFC element](../part-1-foundations/06-first-project.md#make-an-ifc-element); [Chapter 5: Exploring an IFC model › Location](../part-1-foundations/05-exploring-a-model/index.md#location).
+Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 8: Your first native IFC project › Make an IFC element](../part-1-foundations/08-first-project.md#make-an-ifc-element); [Chapter 7: Exploring an IFC model › Location](../part-1-foundations/07-exploring-a-model/index.md#location).
 --8<-- [end:object-information-object-spatial-container-about]
 
 --8<-- [start:object-information-object-spatial-container]
@@ -177,7 +177,7 @@ Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of t
 --8<-- [start:object-information-object-aggregates-about]
 *Object Information › Object › Aggregates* · starts closed
 
-Described in [Chapter 16: Stairs, ramps and railings › Ramps](../part-3-building-elements/16-stairs-and-railings.md#ramps); [8.1 Assemblies and nesting › Make an aggregate: a stair](../part-2-project-setup/08-spatial-structure/1-assemblies-and-nesting.md#make-an-aggregate-a-stair); [Chapter 8: The spatial structure › Fixing a spatial tree you've received](../part-2-project-setup/08-spatial-structure/index.md#fixing-a-spatial-tree-youve-received).
+Described in [Chapter 19: Stairs, ramps and railings › Ramps](../part-3-building-elements/19-stairs-and-railings.md#ramps); [10.1 Assemblies and nesting › Make an aggregate: a stair](../part-2-project-setup/10-spatial-structure/1-assemblies-and-nesting.md#make-an-aggregate-a-stair); [Chapter 10: The spatial structure › Fixing a spatial tree you've received](../part-2-project-setup/10-spatial-structure/index.md#fixing-a-spatial-tree-youve-received).
 --8<-- [end:object-information-object-aggregates-about]
 
 --8<-- [start:object-information-object-aggregates]
@@ -205,7 +205,7 @@ Described in [Chapter 16: Stairs, ramps and railings › Ramps](../part-3-buildi
 --8<-- [start:object-information-object-aggregates-linked-aggregates-about]
 *Object Information › Object › Aggregates › Linked Aggregates* · starts closed
 
-Described in [8.1 Assemblies and nesting › Linked aggregates: repeated units](../part-2-project-setup/08-spatial-structure/1-assemblies-and-nesting.md#linked-aggregates-repeated-units).
+Described in [10.1 Assemblies and nesting › Linked aggregates: repeated units](../part-2-project-setup/10-spatial-structure/1-assemblies-and-nesting.md#linked-aggregates-repeated-units).
 --8<-- [end:object-information-object-aggregates-linked-aggregates-about]
 
 --8<-- [start:object-information-object-aggregates-linked-aggregates]
@@ -223,7 +223,7 @@ Described in [8.1 Assemblies and nesting › Linked aggregates: repeated units](
 --8<-- [start:object-information-object-nest-about]
 *Object Information › Object › Nest* · starts closed
 
-Described in [8.1 Assemblies and nesting › Nesting](../part-2-project-setup/08-spatial-structure/1-assemblies-and-nesting.md#nesting).
+Described in [10.1 Assemblies and nesting › Nesting](../part-2-project-setup/10-spatial-structure/1-assemblies-and-nesting.md#nesting).
 --8<-- [end:object-information-object-nest-about]
 
 --8<-- [start:object-information-object-nest]
@@ -248,7 +248,7 @@ Described in [8.1 Assemblies and nesting › Nesting](../part-2-project-setup/08
 --8<-- [start:object-information-object-property-sets-about]
 *Object Information › Object › Property Sets*
 
-Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets/index.md#the-property-sets-panel-in-full); [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 27: Annotation › Dimension the plan](../part-5-documentation/27-annotation.md#dimension-the-plan).
+Described in [Chapter 25: Property sets and templates › The Property Sets panel in full](../part-4-data/25-property-sets/index.md#the-property-sets-panel-in-full); [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 30: Annotation › Dimension the plan](../part-5-documentation/30-annotation.md#dimension-the-plan).
 --8<-- [end:object-information-object-property-sets-about]
 
 --8<-- [start:object-information-object-property-sets]
@@ -294,7 +294,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:object-information-object-quantity-sets-about]
 *Object Information › Object › Quantity Sets*
 
-Described in [Chapter 22: Property sets and templates › Quantity sets](../part-4-data/22-property-sets/index.md#quantity-sets); [Chapter 31: Quantity take-off › Run the take-off](../part-6-analysis/31-quantity-takeoff.md#run-the-take-off); [Chapter 32: Cost schedules › Add rates and the total](../part-6-analysis/32-cost-schedules.md#add-rates-and-the-total).
+Described in [Chapter 25: Property sets and templates › Quantity sets](../part-4-data/25-property-sets/index.md#quantity-sets); [Chapter 34: Quantity take-off › Run the take-off](../part-6-model-to-site/34-quantity-takeoff.md#run-the-take-off); [Chapter 35: Cost schedules › Add rates and the total](../part-6-model-to-site/35-cost-schedules.md#add-rates-and-the-total).
 --8<-- [end:object-information-object-quantity-sets-about]
 
 --8<-- [start:object-information-object-quantity-sets]
@@ -336,7 +336,7 @@ Described in [Chapter 22: Property sets and templates › Quantity sets](../part
 --8<-- [start:object-information-object-classification-references-about]
 *Object Information › Object › Classification References* · starts closed
 
-Described in [Chapter 23: Classification and the bSDD › Classification References (on an element)](../part-4-data/23-classification-and-bsdd.md#classification-references-on-an-element); [Chapter 23: Classification and the bSDD › Classify the wall type](../part-4-data/23-classification-and-bsdd.md#classify-the-wall-type).
+Described in [Chapter 26: Classification and the bSDD › Classification References (on an element)](../part-4-data/26-classification-and-bsdd.md#classification-references-on-an-element); [Chapter 26: Classification and the bSDD › Classify the wall type](../part-4-data/26-classification-and-bsdd.md#classify-the-wall-type).
 --8<-- [end:object-information-object-classification-references-about]
 
 --8<-- [start:object-information-object-classification-references]
@@ -346,7 +346,7 @@ Draws its content from other panels or from data only; it has no buttons of its 
 --8<-- [start:object-information-object-product-assignments-about]
 *Object Information › Object › Product Assignments*
 
-Described in [Chapter 27: Annotation › Product Assignments](../part-5-documentation/27-annotation.md#product-assignments); [Chapter 27: Annotation › Add the stair arrow](../part-5-documentation/27-annotation.md#add-the-stair-arrow).
+Described in [Chapter 30: Annotation › Product Assignments](../part-5-documentation/30-annotation.md#product-assignments); [Chapter 30: Annotation › Add the stair arrow](../part-5-documentation/30-annotation.md#add-the-stair-arrow).
 --8<-- [end:object-information-object-product-assignments-about]
 
 --8<-- [start:object-information-object-product-assignments]
@@ -367,7 +367,7 @@ Described in [Chapter 27: Annotation › Product Assignments](../part-5-document
 --8<-- [start:object-information-misc-bulk-property-editor-about]
 *Object Information › Misc › Bulk Property Editor* · starts closed
 
-Described in [Chapter 24: Editing data in bulk › The Bulk Property Editor in full](../part-4-data/24-bulk-editing.md#the-bulk-property-editor-in-full).
+Described in [Chapter 27: Editing data in bulk › The Bulk Property Editor in full](../part-4-data/27-bulk-editing.md#the-bulk-property-editor-in-full).
 --8<-- [end:object-information-misc-bulk-property-editor-about]
 
 --8<-- [start:object-information-misc-bulk-property-editor]
@@ -377,7 +377,7 @@ Draws its content from other panels or from data only; it has no buttons of its 
 --8<-- [start:object-information-misc-bulk-property-editor-bulk-rename-properties-about]
 *Object Information › Misc › Bulk Property Editor › Bulk Rename Properties* · starts closed
 
-Described in [Chapter 24: Editing data in bulk › The Bulk Property Editor in full](../part-4-data/24-bulk-editing.md#the-bulk-property-editor-in-full).
+Described in [Chapter 27: Editing data in bulk › The Bulk Property Editor in full](../part-4-data/27-bulk-editing.md#the-bulk-property-editor-in-full).
 --8<-- [end:object-information-misc-bulk-property-editor-bulk-rename-properties-about]
 
 --8<-- [start:object-information-misc-bulk-property-editor-bulk-rename-properties]
@@ -399,7 +399,7 @@ Described in [Chapter 24: Editing data in bulk › The Bulk Property Editor in f
 --8<-- [start:object-information-misc-bulk-property-editor-bulk-add-edit-custom-properties-about]
 *Object Information › Misc › Bulk Property Editor › Bulk Add / Edit Custom Properties* · starts closed
 
-Described in [Chapter 24: Editing data in bulk › The Bulk Property Editor in full](../part-4-data/24-bulk-editing.md#the-bulk-property-editor-in-full); [Chapter 24: Editing data in bulk › Edit properties in bulk](../part-4-data/24-bulk-editing.md#edit-properties-in-bulk); [Chapter 25: Validating with IDS › Fix and run again](../part-4-data/25-ids-validation.md#fix-and-run-again).
+Described in [Chapter 27: Editing data in bulk › The Bulk Property Editor in full](../part-4-data/27-bulk-editing.md#the-bulk-property-editor-in-full); [Chapter 27: Editing data in bulk › Edit properties in bulk](../part-4-data/27-bulk-editing.md#edit-properties-in-bulk); [Chapter 28: Validating with IDS › Fix and run again](../part-4-data/28-ids-validation.md#fix-and-run-again).
 --8<-- [end:object-information-misc-bulk-property-editor-bulk-add-edit-custom-properties-about]
 
 --8<-- [start:object-information-misc-bulk-property-editor-bulk-add-edit-custom-properties]
@@ -424,7 +424,7 @@ Described in [Chapter 24: Editing data in bulk › The Bulk Property Editor in f
 --8<-- [start:object-information-misc-bulk-property-editor-bulk-remove-psets-about]
 *Object Information › Misc › Bulk Property Editor › Bulk Remove Psets* · starts closed
 
-Described in [Chapter 24: Editing data in bulk › The Bulk Property Editor in full](../part-4-data/24-bulk-editing.md#the-bulk-property-editor-in-full).
+Described in [Chapter 27: Editing data in bulk › The Bulk Property Editor in full](../part-4-data/27-bulk-editing.md#the-bulk-property-editor-in-full).
 --8<-- [end:object-information-misc-bulk-property-editor-bulk-remove-psets-about]
 
 --8<-- [start:object-information-misc-bulk-property-editor-bulk-remove-psets]
@@ -444,7 +444,7 @@ Described in [Chapter 24: Editing data in bulk › The Bulk Property Editor in f
 --8<-- [start:object-information-misc-groups-about]
 *Object Information › Misc › Groups* · starts closed
 
-Described in [22.1 Groups › The Groups panel in full](../part-4-data/22-property-sets/1-groups.md#the-groups-panel-in-full); [22.1 Groups › Make a group with two subgroups](../part-4-data/22-property-sets/1-groups.md#make-a-group-with-two-subgroups).
+Described in [25.1 Groups › The Groups panel in full](../part-4-data/25-property-sets/1-groups.md#the-groups-panel-in-full); [25.1 Groups › Make a group with two subgroups](../part-4-data/25-property-sets/1-groups.md#make-a-group-with-two-subgroups).
 --8<-- [end:object-information-misc-groups-about]
 
 --8<-- [start:object-information-misc-groups]
@@ -460,7 +460,7 @@ Described in [22.1 Groups › The Groups panel in full](../part-4-data/22-proper
 --8<-- [start:object-information-misc-structural-member-about]
 *Object Information › Misc › Structural Member* · starts closed
 
-Described in [Chapter 34: Structural analysis models › On a selected structural element](../part-6-analysis/34-structural-analysis.md#on-a-selected-structural-element).
+Described in [Chapter 37: Structural analysis models › On a selected structural element](../part-6-model-to-site/37-structural-analysis.md#on-a-selected-structural-element).
 --8<-- [end:object-information-misc-structural-member-about]
 
 --8<-- [start:object-information-misc-structural-member]
@@ -482,7 +482,7 @@ Described in [Chapter 34: Structural analysis models › On a selected structura
 --8<-- [start:object-information-misc-structural-connection-about]
 *Object Information › Misc › Structural Connection* · starts closed
 
-Described in [Chapter 34: Structural analysis models › On a selected structural element](../part-6-analysis/34-structural-analysis.md#on-a-selected-structural-element).
+Described in [Chapter 37: Structural analysis models › On a selected structural element](../part-6-model-to-site/37-structural-analysis.md#on-a-selected-structural-element).
 --8<-- [end:object-information-misc-structural-connection-about]
 
 --8<-- [start:object-information-misc-structural-connection]
@@ -510,7 +510,7 @@ Described in [Chapter 34: Structural analysis models › On a selected structura
 --8<-- [start:object-information-misc-structural-boundary-conditions-about]
 *Object Information › Misc › Structural Boundary Conditions* · starts closed
 
-Described in [Chapter 34: Structural analysis models › On a selected structural element](../part-6-analysis/34-structural-analysis.md#on-a-selected-structural-element); [Chapter 34: Structural analysis models › Supports](../part-6-analysis/34-structural-analysis.md#supports).
+Described in [Chapter 37: Structural analysis models › On a selected structural element](../part-6-model-to-site/37-structural-analysis.md#on-a-selected-structural-element); [Chapter 37: Structural analysis models › Supports](../part-6-model-to-site/37-structural-analysis.md#supports).
 --8<-- [end:object-information-misc-structural-boundary-conditions-about]
 
 --8<-- [start:object-information-misc-structural-boundary-conditions]
@@ -539,7 +539,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:object-information-misc-connected-structural-members-about]
 *Object Information › Misc › Connected Structural Members* · starts closed
 
-Described in [Chapter 34: Structural analysis models › On a selected structural element](../part-6-analysis/34-structural-analysis.md#on-a-selected-structural-element).
+Described in [Chapter 37: Structural analysis models › On a selected structural element](../part-6-model-to-site/37-structural-analysis.md#on-a-selected-structural-element).
 --8<-- [end:object-information-misc-connected-structural-members-about]
 
 --8<-- [start:object-information-misc-connected-structural-members]
@@ -573,7 +573,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:object-information-misc-actor-about]
 *Object Information › Misc › Actor* · starts closed
 
-Described in [7.1 Project metadata › Actors](../part-2-project-setup/07-schemas-units-templates/1-project-metadata.md#actors).
+Described in [9.1 Project metadata › Actors](../part-2-project-setup/09-schemas-units-templates/1-project-metadata.md#actors).
 --8<-- [end:object-information-misc-actor-about]
 
 --8<-- [start:object-information-misc-actor]
@@ -627,7 +627,7 @@ Described in [7.1 Project metadata › Actors](../part-2-project-setup/07-schema
 --8<-- [start:object-information-misc-documents-about]
 *Object Information › Misc › Documents* · starts closed
 
-Described in [Chapter 29: Sheets and title blocks › Revisions and status](../part-5-documentation/29-sheets-and-titleblocks.md#revisions-and-status).
+Described in [Chapter 32: Sheets and title blocks › Revisions and status](../part-5-documentation/32-sheets-and-titleblocks.md#revisions-and-status).
 --8<-- [end:object-information-misc-documents-about]
 
 --8<-- [start:object-information-misc-documents]

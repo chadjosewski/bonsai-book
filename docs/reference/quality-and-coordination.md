@@ -1,3 +1,2460 @@
+---
+shots:
+- id: qc-01
+  file: images/qc-01-quality-and-coordination-tab.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_quality_control', 'BIM_PT_tab_clash_detection', 'BIM_PT_tab_collaboration', 'BIM_PT_tab_sandbox'], ['BIM_PT_tab_clash_detection', 'BIM_PT_tab_collaboration', 'BIM_PT_tab_quality_control', 'BIM_PT_tab_sandbox'], [])
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    C.pscroll(-3000)
+- id: qc-02
+  file: images/qc-02-purge-data.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_quality_control'], ['BIM_PT_purge', 'BIM_PT_tab_quality_control'], [])
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_purge'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '5'
+      at:
+      - 423
+      - 424
+      r: 20
+    - badge: '6'
+      at:
+      - 795
+      - 424
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 640
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 856
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 928
+      r: 20
+    - badge: '10'
+      at:
+      - 600
+      - 928
+      r: 20
+    - badge: '11'
+      at:
+      - 1200
+      - 928
+      r: 20
+- id: qc-03
+  file: images/qc-03-ifc-tester.png
+  kind: ui
+  status: recipe
+  checkpoint: 27-bulk
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_quality_control'], ['BIM_PT_tab_quality_control', 'BIM_PT_tester'], [])
+    import os
+    root = C._project_dir()
+    repo = os.path.dirname(os.path.dirname(root))
+    p = bpy.context.scene.IfcTesterProperties
+    p.specs.single_file = os.path.join(root, "ids", "kmu-requirements.ids")
+    p.should_load_from_memory = True
+    p.flag = True
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_tester'])
+    C.pscroll(-3000)
+  teardown: |
+    bpy.ops.bim.reset_object_colours()
+    p = bpy.context.scene.IfcTesterProperties
+    p.specifications.clear()
+    p.flag = False
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 470
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 470
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 470
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 470
+      - 424
+      r: 20
+    - badge: '5'
+      at:
+      - 470
+      - 496
+      r: 20
+    - badge: '6'
+      at:
+      - 260
+      - 568
+      r: 20
+    - badge: '7'
+      at:
+      - 1120
+      - 568
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 640
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 743
+      r: 20
+- id: qc-04
+  file: images/qc-04-ifc-tester-report.png
+  kind: ui
+  status: recipe
+  checkpoint: 27-bulk
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_quality_control'], ['BIM_PT_tab_quality_control', 'BIM_PT_tester'], [])
+    import os
+    root = C._project_dir()
+    repo = os.path.dirname(os.path.dirname(root))
+    p = bpy.context.scene.IfcTesterProperties
+    p.specs.single_file = os.path.join(root, "ids", "kmu-requirements.ids")
+    p.should_load_from_memory = True
+    p.flag = True
+    bpy.ops.bim.execute_ifc_tester()
+    p.active_specification_index = next(i for i, s in enumerate(p.specifications) if s.name.startswith("External walls"))
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_tester'])
+    C.pscroll(-3000)
+  teardown: |
+    bpy.ops.bim.reset_object_colours()
+    p = bpy.context.scene.IfcTesterProperties
+    p.specifications.clear()
+    p.flag = False
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 830
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 1062
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 1175
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 1247
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 1476
+      r: 20
+    - badge: '6'
+      at:
+      - 1200
+      - 1476
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 1563
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 1727
+      r: 20
+    - badge: '9'
+      at:
+      - 1070
+      - 1685
+      r: 20
+    - badge: '10'
+      at:
+      - 1128
+      - 1685
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 1814
+      r: 20
+- id: qc-05
+  file: images/qc-05-diff.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_quality_control'], ['BIM_PT_diff', 'BIM_PT_tab_quality_control'], [])
+    import os
+    root = C._project_dir()
+    repo = os.path.dirname(os.path.dirname(root))
+    d = tool.Blender.get_diff_props()
+    d.active_file = "NEW"
+    d.old_file = os.path.join(repo, "build", "kmu", "38-services.ifc")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_diff'])
+    C.pscroll(-3000)
+  teardown: |
+    d = tool.Blender.get_diff_props()
+    d.diff_json_file = ""
+    d.old_file = ""
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 270
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 270
+      - 352
+      r: 20
+    - badge: '3'
+      at:
+      - 1120
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 475
+      - 424
+      r: 20
+    - badge: '5'
+      at:
+      - 220
+      - 496
+      r: 20
+    - badge: '6'
+      at:
+      - 1120
+      - 496
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 568
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 640
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 712
+      r: 20
+    - badge: '10'
+      at:
+      - 220
+      - 784
+      r: 20
+    - badge: '11'
+      at:
+      - 1025
+      - 740
+      r: 20
+    - badge: '12'
+      at:
+      - 1083
+      - 740
+      r: 20
+- id: qc-06
+  file: images/qc-06-diff-results.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_quality_control'], ['BIM_PT_diff', 'BIM_PT_tab_quality_control'], [])
+    import os
+    root = C._project_dir()
+    repo = os.path.dirname(os.path.dirname(root))
+    d = tool.Blender.get_diff_props()
+    d.active_file = "NEW"
+    d.old_file = os.path.join(repo, "build", "kmu", "38-services.ifc")
+    # DiffData caches the last JSON path, and once the field has been cleared it returns nothing for that same path
+    # again: forget it, so the results show.
+    from bonsai.bim.module.diff.data import DiffData
+    DiffData.diff_json_file = None
+    bpy.ops.bim.execute_ifc_diff(filepath=os.path.join(root, "kmu-diff.json"))
+    import json
+    changed = json.load(open(d.diff_json_file))["changed"]
+    o = tool.Ifc.get_object(tool.Ifc.get().by_guid(sorted(changed)[0]))
+    C.select(o)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_diff'])
+    C.pscroll(-3000)
+  teardown: |
+    d = tool.Blender.get_diff_props()
+    d.diff_json_file = ""
+    d.old_file = ""
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 858
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 918
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 974
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 1062
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 1143
+      r: 20
+- id: qc-07
+  file: images/qc-07-patch.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_quality_control'], ['BIM_PT_patch', 'BIM_PT_tab_quality_control'], [])
+    import os
+    root = C._project_dir()
+    repo = os.path.dirname(os.path.dirname(root))
+    props = bpy.context.scene.BIMPatchProperties
+    props.should_load_from_memory = True
+    props.ifc_patch_recipes = "ExtractElements"
+    bpy.ops.bim.update_ifc_patch_arguments(recipe="ExtractElements")
+    props.ifc_patch_output = os.path.join(root, "patches", "kmu-extract.ifc")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_patch'])
+    C.pscroll(-3000)
+  teardown: |
+    props = bpy.context.scene.BIMPatchProperties
+    props.ifc_patch_input = ""
+    props.ifc_patch_output = ""
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 505
+      - 281
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 425
+      r: 20
+    - badge: '6'
+      at:
+      - 1200
+      - 425
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 498
+      r: 20
+    - badge: '8'
+      at:
+      - 1200
+      - 498
+      r: 20
+    - badge: '9'
+      at:
+      - 505
+      - 569
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 642
+      r: 20
+- id: qc-08
+  file: images/qc-08-patch-merge.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_quality_control'], ['BIM_PT_patch', 'BIM_PT_tab_quality_control'], [])
+    import os
+    root = C._project_dir()
+    repo = os.path.dirname(os.path.dirname(root))
+    props = bpy.context.scene.BIMPatchProperties
+    props.should_load_from_memory = False
+    props.ifc_patch_recipes = "MergeProjects"
+    bpy.ops.bim.update_ifc_patch_arguments(recipe="MergeProjects")
+    props.ifc_patch_input = os.path.join(root, "39-handover.ifc")
+    props.ifc_patch_output = os.path.join(root, "patches", "kmu-merged.ifc")
+    argument = [a for a in props.ifc_patch_args_attr if a.name == "Filepaths"][0]
+    argument.filepath_value.single_file = os.path.join(root, "disciplines", "kmu-mep.ifc")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_patch'])
+    C.pscroll(-3000)
+  teardown: |
+    props = bpy.context.scene.BIMPatchProperties
+    props.ifc_patch_input = ""
+    props.ifc_patch_output = ""
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 320
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 495
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 496
+      r: 20
+    - badge: '7'
+      at:
+      - 1200
+      - 496
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 568
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 640
+      r: 20
+- id: qc-09
+  file: images/qc-09-debug.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_quality_control'], ['BIM_PT_debug', 'BIM_PT_tab_quality_control'], [])
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_debug'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 209
+      r: 20
+    - badge: '2'
+      at:
+      - 1050
+      - 165
+      r: 20
+    - badge: '3'
+      at:
+      - 1112
+      - 165
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 351
+      r: 20
+    - badge: '7'
+      at:
+      - 1200
+      - 351
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 423
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 496
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 569
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 639
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 712
+      r: 20
+    - badge: '13'
+      at:
+      - 20
+      - 784
+      r: 20
+    - badge: '14'
+      at:
+      - 20
+      - 857
+      r: 20
+    - badge: '15'
+      at:
+      - 20
+      - 928
+      r: 20
+    - badge: '16'
+      at:
+      - 20
+      - 1000
+      r: 20
+    - badge: '17'
+      at:
+      - 20
+      - 1072
+      r: 20
+    - badge: '18'
+      at:
+      - 20
+      - 1145
+      r: 20
+    - badge: '19'
+      at:
+      - 20
+      - 1216
+      r: 20
+    - badge: '20'
+      at:
+      - 20
+      - 1288
+      r: 20
+    - badge: '21'
+      at:
+      - 20
+      - 1359
+      r: 20
+    - badge: '22'
+      at:
+      - 20
+      - 1432
+      r: 20
+    - badge: '23'
+      at:
+      - 20
+      - 1504
+      r: 20
+    - badge: '24'
+      at:
+      - 20
+      - 1647
+      r: 20
+    - badge: '25'
+      at:
+      - 20
+      - 1720
+      r: 20
+    - badge: '26'
+      at:
+      - 600
+      - 1720
+      r: 20
+- id: qc-10
+  file: images/qc-10-debug-inspector.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_quality_control'], ['BIM_PT_debug', 'BIM_PT_tab_quality_control'], [])
+    o = C.obj("IfcWall"); C.select(o)
+    bpy.ops.bim.inspect_from_object()
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_debug'])
+    C.pscroll_end()
+  max_height: 1290
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 217
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 290
+      r: 20
+    - badge: '3'
+      at:
+      - 615
+      - 290
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 362
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 433
+      r: 20
+    - badge: '6'
+      at:
+      - 1200
+      - 578
+      r: 20
+    - badge: '7'
+      at:
+      - 1076
+      - 895
+      r: 20
+    - badge: '8'
+      at:
+      - 1200
+      - 937
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 1225
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 2451
+      r: 20
+- id: qc-11
+  file: images/qc-11-clash-sets.png
+  kind: ui
+  status: recipe
+  checkpoint: 40-federated
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_clash_detection'], ['BIM_PT_ifcclash', 'BIM_PT_tab_clash_detection'], [])
+    props = bpy.context.scene.BIMClashProperties
+    while props.clash_sets:
+        bpy.ops.bim.remove_clash_set(index=0)
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_ifcclash'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1077
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1137
+      - 164
+      r: 20
+- id: qc-12
+  file: images/qc-12-clash-sets-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 40-federated
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_clash_detection'], ['BIM_PT_ifcclash', 'BIM_PT_tab_clash_detection'], [])
+    import os
+    root = C._project_dir()
+    repo = os.path.dirname(os.path.dirname(root))
+    props = bpy.context.scene.BIMClashProperties
+    while props.clash_sets:
+        bpy.ops.bim.remove_clash_set(index=0)
+    bpy.ops.bim.import_clash_sets(filepath=os.path.join(root, "clash", "kmu-clash-sets.json"))
+    for clash_set in props.clash_sets:
+        for source in list(clash_set.a) + list(clash_set.b):
+            source.name = os.path.join(root, source.name)
+    props.export_path = os.path.join(root, "clash", "kmu-clashes.json")
+    props.should_create_clash_snapshots = False
+    props.active_clash_set_index = [i for i, s in enumerate(props.clash_sets) if s.name == "Services clearance"][0]
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_ifcclash'])
+    C.pscroll(-3000)
+  teardown: |
+    props = bpy.context.scene.BIMClashProperties
+    while props.clash_sets:
+        bpy.ops.bim.remove_clash_set(index=0)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 207
+      r: 20
+    - badge: '2'
+      at:
+      - 1083
+      - 163
+      r: 20
+    - badge: '3'
+      at:
+      - 1143
+      - 163
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 293
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 640
+      r: 20
+    - badge: '6'
+      at:
+      - 1200
+      - 640
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 714
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 784
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 857
+      r: 20
+    - badge: '10'
+      at:
+      - 1200
+      - 961
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 1047
+      r: 20
+    - badge: '12'
+      at:
+      - 578
+      - 1005
+      r: 20
+    - badge: '13'
+      at:
+      - 689
+      - 1005
+      r: 20
+    - badge: '14'
+      at:
+      - 1200
+      - 1047
+      r: 20
+    - badge: '15'
+      at:
+      - 20
+      - 1130
+      r: 20
+    - badge: '16'
+      at:
+      - 20
+      - 1475
+      r: 20
+    - badge: '17'
+      at:
+      - 20
+      - 1547
+      r: 20
+    - badge: '18'
+      at:
+      - 20
+      - 1619
+      r: 20
+    - badge: '19'
+      at:
+      - 20
+      - 1691
+      r: 20
+- id: qc-13
+  file: images/qc-13-clash-results.png
+  kind: ui
+  status: recipe
+  checkpoint: 40-federated
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_clash_detection'], ['BIM_PT_ifcclash', 'BIM_PT_tab_clash_detection'], [])
+    import os
+    root = C._project_dir()
+    repo = os.path.dirname(os.path.dirname(root))
+    props = bpy.context.scene.BIMClashProperties
+    while props.clash_sets:
+        bpy.ops.bim.remove_clash_set(index=0)
+    bpy.ops.bim.import_clash_sets(filepath=os.path.join(root, "clash", "kmu-clash-sets.json"))
+    for clash_set in props.clash_sets:
+        for source in list(clash_set.a) + list(clash_set.b):
+            source.name = os.path.join(root, source.name)
+    props.export_path = os.path.join(root, "clash", "kmu-clashes.json")
+    props.should_create_clash_snapshots = False
+    props.active_clash_set_index = [i for i, s in enumerate(props.clash_sets) if s.name == "Services clearance"][0]
+    bpy.ops.bim.execute_ifc_clash(filepath=props.export_path)
+    props.active_clash_index = 0
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_ifcclash'])
+    C.pscroll_end()
+  teardown: |
+    props = bpy.context.scene.BIMClashProperties
+    while props.clash_sets:
+        bpy.ops.bim.remove_clash_set(index=0)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 1691
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 1691
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 1765
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 1850
+      r: 20
+    - badge: '5'
+      at:
+      - 837
+      - 1810
+      r: 20
+    - badge: '6'
+      at:
+      - 1056
+      - 1810
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 2196
+      r: 20
+    - badge: '8'
+      at:
+      - 1200
+      - 2196
+      r: 20
+- id: qc-14
+  file: images/qc-14-smart-clash-manager.png
+  kind: ui
+  status: recipe
+  checkpoint: 40-federated
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_clash_detection'], ['BIM_PT_clash_manager', 'BIM_PT_smart_clash_manager', 'BIM_PT_tab_clash_detection'], [])
+    import os
+    root = C._project_dir()
+    repo = os.path.dirname(os.path.dirname(root))
+    props = bpy.context.scene.BIMClashProperties
+    props.clash_results_path = os.path.join(root, "clash", "kmu-clashes.json")
+    props.smart_grouped_clashes_path = os.path.join(root, "clash", "kmu-clashes-grouped.json")
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_smart_clash_manager'])
+    C.pscroll(-3000)
+  teardown: |
+    props = bpy.context.scene.BIMClashProperties
+    props.clash_results_path = ""
+    props.smart_grouped_clashes_path = ""
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 366
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 366
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 524
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 524
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 596
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 668
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 740
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 888
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 1173
+      r: 20
+- id: qc-15
+  file: images/qc-15-bcf-project.png
+  kind: ui
+  status: recipe
+  checkpoint: 40-federated
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_collaboration'], ['BIM_PT_bcf', 'BIM_PT_bcf_comments', 'BIM_PT_bcf_metadata', 'BIM_PT_tab_collaboration'], [])
+    from bonsai.bim.module.bcf import bcfstore
+    if bcfstore.BcfStore.get_bcfxml():
+        bpy.ops.bim.unload_bcf_project()
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_bcf'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 610
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 260
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 458
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 636
+      r: 20
+- id: qc-16
+  file: images/qc-16-bcf-project-loaded.png
+  kind: ui
+  status: recipe
+  checkpoint: 40-federated
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_collaboration'], ['BIM_PT_bcf', 'BIM_PT_tab_collaboration'], ['BIM_PT_bcf_comments', 'BIM_PT_bcf_metadata'])
+    from bonsai.bim.module.bcf import bcfstore
+    if bcfstore.BcfStore.get_bcfxml():
+        bpy.ops.bim.unload_bcf_project()
+    import os
+    root = C._project_dir()
+    repo = os.path.dirname(os.path.dirname(root))
+    bpy.ops.bim.load_bcf_project(filepath=os.path.join(root, "bcf", "kmu-coordination.bcf"))
+    props = bpy.context.scene.BCFProperties
+    props.active_topic_index = next(i for i, t in enumerate(props.topics) if t.title.startswith("SA-02 branch"))
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_bcf'])
+    C.pscroll(-3000)
+  teardown: |
+    from bonsai.bim.module.bcf import bcfstore
+    if bcfstore.BcfStore.get_bcfxml():
+        bpy.ops.bim.unload_bcf_project()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 600
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 510
+      r: 20
+    - badge: '8'
+      at:
+      - 1200
+      - 495
+      r: 20
+    - badge: '9'
+      at:
+      - 1200
+      - 552
+      r: 20
+    - badge: '10'
+      at:
+      - 1200
+      - 612
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 855
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 927
+      r: 20
+    - badge: '13'
+      at:
+      - 1026
+      - 883
+      r: 20
+    - badge: '14'
+      at:
+      - 1084
+      - 883
+      r: 20
+    - badge: '15'
+      at:
+      - 1140
+      - 883
+      r: 20
+    - badge: '16'
+      at:
+      - 20
+      - 999
+      r: 20
+    - badge: '17'
+      at:
+      - 20
+      - 1303
+      r: 20
+- id: qc-17
+  file: images/qc-17-bcf-topic-editing.png
+  kind: ui
+  status: recipe
+  checkpoint: 40-federated
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_collaboration'], ['BIM_PT_bcf', 'BIM_PT_tab_collaboration'], ['BIM_PT_bcf_comments', 'BIM_PT_bcf_metadata'])
+    from bonsai.bim.module.bcf import bcfstore
+    if bcfstore.BcfStore.get_bcfxml():
+        bpy.ops.bim.unload_bcf_project()
+    import os
+    root = C._project_dir()
+    repo = os.path.dirname(os.path.dirname(root))
+    bpy.ops.bim.load_bcf_project(filepath=os.path.join(root, "bcf", "kmu-coordination.bcf"))
+    props = bpy.context.scene.BCFProperties
+    props.active_topic_index = next(i for i, t in enumerate(props.topics) if t.title.startswith("SA-02 branch"))
+    props.topics[props.active_topic_index].is_editable = True
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_bcf'])
+    C.pscroll(-3000)
+  teardown: |
+    from bonsai.bim.module.bcf import bcfstore
+    if bcfstore.BcfStore.get_bcfxml():
+        bpy.ops.bim.unload_bcf_project()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1200
+      - 612
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 855
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 999
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 999
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 1173
+      r: 20
+- id: qc-18
+  file: images/qc-18-bcf-metadata.png
+  kind: ui
+  status: recipe
+  checkpoint: 40-federated
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_collaboration'], ['BIM_PT_bcf', 'BIM_PT_bcf_metadata', 'BIM_PT_tab_collaboration'], [])
+    from bonsai.bim.module.bcf import bcfstore
+    if bcfstore.BcfStore.get_bcfxml():
+        bpy.ops.bim.unload_bcf_project()
+    import os
+    root = C._project_dir()
+    repo = os.path.dirname(os.path.dirname(root))
+    bpy.ops.bim.load_bcf_project(filepath=os.path.join(root, "bcf", "kmu-coordination.bcf"))
+    props = bpy.context.scene.BCFProperties
+    props.active_topic_index = next(i for i, t in enumerate(props.topics) if t.title.startswith("SA-02 branch"))
+    for c in C._registered_panels():
+        if C._idname(c).startswith("BIM_PT_bcf_cap"):
+            c.draw = lambda self, context: None
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_bcf_metadata'])
+    C.pscroll(-3000)
+  teardown: |
+    from bonsai.bim.module.bcf import bcfstore
+    if bcfstore.BcfStore.get_bcfxml():
+        bpy.ops.bim.unload_bcf_project()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 568
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 640
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 712
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 784
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 856
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 928
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 1000
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 1072
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 1144
+      r: 20
+    - badge: '13'
+      at:
+      - 20
+      - 1360
+      r: 20
+    - badge: '14'
+      at:
+      - 20
+      - 1432
+      r: 20
+    - badge: '15'
+      at:
+      - 20
+      - 1504
+      r: 20
+    - badge: '16'
+      at:
+      - 20
+      - 1576
+      r: 20
+    - badge: '17'
+      at:
+      - 20
+      - 1648
+      r: 20
+    - badge: '18'
+      at:
+      - 20
+      - 1720
+      r: 20
+    - badge: '19'
+      at:
+      - 20
+      - 1792
+      r: 20
+    - badge: '20'
+      at:
+      - 20
+      - 1864
+      r: 20
+- id: qc-19
+  file: images/qc-19-bcf-comments.png
+  kind: ui
+  status: recipe
+  checkpoint: 40-federated
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_collaboration'], ['BIM_PT_bcf', 'BIM_PT_bcf_comments', 'BIM_PT_tab_collaboration'], [])
+    from bonsai.bim.module.bcf import bcfstore
+    if bcfstore.BcfStore.get_bcfxml():
+        bpy.ops.bim.unload_bcf_project()
+    import os
+    root = C._project_dir()
+    repo = os.path.dirname(os.path.dirname(root))
+    bpy.ops.bim.load_bcf_project(filepath=os.path.join(root, "bcf", "kmu-coordination.bcf"))
+    props = bpy.context.scene.BCFProperties
+    props.active_topic_index = next(i for i, t in enumerate(props.topics) if t.title.startswith("SA-02 branch"))
+    for c in C._registered_panels():
+        if C._idname(c).startswith("BIM_PT_bcf_cap"):
+            c.draw = lambda self, context: None
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_bcf_comments'])
+    C.pscroll(-3000)
+  teardown: |
+    from bonsai.bim.module.bcf import bcfstore
+    if bcfstore.BcfStore.get_bcfxml():
+        bpy.ops.bim.unload_bcf_project()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 366
+      r: 20
+    - badge: '3'
+      at:
+      - 1011
+      - 322
+      r: 20
+    - badge: '4'
+      at:
+      - 1068
+      - 322
+      r: 20
+    - badge: '5'
+      at:
+      - 1128
+      - 322
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 470
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 614
+      r: 20
+    - badge: '8'
+      at:
+      - 500
+      - 686
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 758
+      r: 20
+- id: qc-20
+  file: images/qc-20-spreadsheet.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_collaboration'], ['BIM_PT_ifccsv', 'BIM_PT_tab_collaboration'], [])
+    import os
+    root = C._project_dir()
+    repo = os.path.dirname(os.path.dirname(root))
+    c = bpy.context.scene.CsvProperties
+    c.should_load_from_memory = True
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_ifccsv'])
+    C.pscroll(-3000)
+  teardown: |
+    c = bpy.context.scene.CsvProperties
+    c.should_show_settings = c.should_show_sort = c.should_show_group = c.should_show_summary = c.should_show_formatting = False
+    bpy.ops.bim.remove_all_csv_attributes()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1025
+      - 164
+      r: 20
+    - badge: '3'
+      at:
+      - 1083
+      - 164
+      r: 20
+    - badge: '4'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '6'
+      at:
+      - 1200
+      - 280
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '8'
+      at:
+      - 1200
+      - 352
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 527
+      r: 20
+    - badge: '11'
+      at:
+      - 966
+      - 483
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 600
+      r: 20
+    - badge: '13'
+      at:
+      - 642
+      - 600
+      r: 20
+- id: qc-21
+  file: images/qc-21-spreadsheet-settings.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_collaboration'], ['BIM_PT_ifccsv', 'BIM_PT_tab_collaboration'], [])
+    import os
+    root = C._project_dir()
+    repo = os.path.dirname(os.path.dirname(root))
+    c = bpy.context.scene.CsvProperties
+    c.should_load_from_memory = True
+    c.should_show_settings = True
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_ifccsv'])
+    C.pscroll(-3000)
+  teardown: |
+    c = bpy.context.scene.CsvProperties
+    c.should_show_settings = c.should_show_sort = c.should_show_group = c.should_show_summary = c.should_show_formatting = False
+    bpy.ops.bim.remove_all_csv_attributes()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 496
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 568
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 640
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 712
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 784
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 856
+      r: 20
+- id: qc-22
+  file: images/qc-22-spreadsheet-schedule.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_collaboration'], ['BIM_PT_ifccsv', 'BIM_PT_tab_collaboration'], [])
+    import os
+    root = C._project_dir()
+    repo = os.path.dirname(os.path.dirname(root))
+    c = bpy.context.scene.CsvProperties
+    c.should_load_from_memory = True
+    bpy.ops.bim.import_csv_attributes(filepath=os.path.join(root, "schedules", "room-schedule.json"))
+    c.should_show_sort = c.should_show_group = c.should_show_summary = c.should_show_formatting = True
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_ifccsv'])
+    C.pscroll(-3000)
+  teardown: |
+    c = bpy.context.scene.CsvProperties
+    c.should_show_settings = c.should_show_sort = c.should_show_group = c.should_show_summary = c.should_show_formatting = False
+    bpy.ops.bim.remove_all_csv_attributes()
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 436
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 519
+      r: 20
+    - badge: '3'
+      at:
+      - 966
+      - 665
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 781
+      r: 20
+    - badge: '5'
+      at:
+      - 225
+      - 739
+      r: 20
+    - badge: '6'
+      at:
+      - 456
+      - 739
+      r: 20
+    - badge: '7'
+      at:
+      - 621
+      - 739
+      r: 20
+    - badge: '8'
+      at:
+      - 778
+      - 739
+      r: 20
+    - badge: '9'
+      at:
+      - 966
+      - 739
+      r: 20
+    - badge: '10'
+      at:
+      - 1083
+      - 739
+      r: 20
+    - badge: '11'
+      at:
+      - 1200
+      - 781
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 1069
+      r: 20
+    - badge: '13'
+      at:
+      - 643
+      - 1069
+      r: 20
+- id: qc-23
+  file: images/qc-23-cityjson.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_collaboration'], ['BIM_PT_ifccityjson', 'BIM_PT_tab_collaboration'], [])
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_ifccityjson'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 208
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 352
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 352
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 424
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 496
+      r: 20
+    - badge: '8'
+      at:
+      - 590
+      - 496
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 568
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 640
+      r: 20
+- id: qc-24
+  file: images/qc-24-web-ui.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_collaboration'], ['BIM_PT_tab_collaboration', 'BIM_PT_webui'], [])
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_webui'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 208
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 280
+      r: 20
+    - badge: '3'
+      at:
+      - 1200
+      - 280
+      r: 20
+- id: qc-25
+  file: images/qc-25-temporary-section-cutaways.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sandbox'], ['BIM_PT_section_plane', 'BIM_PT_tab_sandbox'], [])
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_section_plane'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 475
+      - 314
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 386
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 458
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 528
+      r: 20
+    - badge: '5'
+      at:
+      - 606
+      - 528
+      r: 20
+- id: qc-26
+  file: images/qc-26-section-cutaways-with-cappings.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sandbox'], ['BIM_PT_section_with_cappings', 'BIM_PT_tab_sandbox'], [])
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_section_with_cappings'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 314
+      r: 20
+    - badge: '2'
+      at:
+      - 642
+      - 314
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 400
+      r: 20
+    - badge: '4'
+      at:
+      - 1012
+      - 356
+      r: 20
+    - badge: '5'
+      at:
+      - 1070
+      - 356
+      r: 20
+    - badge: '6'
+      at:
+      - 1128
+      - 356
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 600
+      r: 20
+- id: qc-27
+  file: images/qc-27-miscellaneous.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sandbox'], ['BIM_PT_misc_utilities', 'BIM_PT_tab_sandbox'], [])
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_misc_utilities'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 314
+      r: 20
+    - badge: '2'
+      at:
+      - 1200
+      - 314
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 386
+      r: 20
+    - badge: '4'
+      at:
+      - 20
+      - 458
+      r: 20
+    - badge: '5'
+      at:
+      - 1200
+      - 458
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 528
+      r: 20
+    - badge: '7'
+      at:
+      - 1200
+      - 528
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 601
+      r: 20
+    - badge: '9'
+      at:
+      - 20
+      - 673
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 745
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 817
+      r: 20
+    - badge: '12'
+      at:
+      - 20
+      - 888
+      r: 20
+    - badge: '13'
+      at:
+      - 1083
+      - 845
+      r: 20
+    - badge: '14'
+      at:
+      - 1140
+      - 845
+      r: 20
+    - badge: '15'
+      at:
+      - 20
+      - 961
+      r: 20
+- id: qc-28
+  file: images/qc-28-quick-favorites-manager.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sandbox'], ['BIM_PT_quick_favorites_manager', 'BIM_PT_tab_sandbox'], [])
+    mp = bpy.context.scene.BIMMiscProperties
+    while len(mp.quick_favorites):
+        bpy.ops.bim.remove_quick_favorites_item(index=0)
+    bpy.ops.bim.add_quick_favorites_item()
+    bpy.context.scene.BIMMiscProperties.quick_favorites[0].is_expanded = True
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_quick_favorites_manager'])
+    C.pscroll(-3000)
+  teardown: |
+    mp = bpy.context.scene.BIMMiscProperties
+    while len(mp.quick_favorites):
+        bpy.ops.bim.remove_quick_favorites_item(index=0)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 314
+      r: 20
+    - badge: '2'
+      at:
+      - 1025
+      - 270
+      r: 20
+    - badge: '3'
+      at:
+      - 1083
+      - 270
+      r: 20
+    - badge: '4'
+      at:
+      - 1140
+      - 270
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 386
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 504
+      r: 20
+    - badge: '7'
+      at:
+      - 1200
+      - 504
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 585
+      r: 20
+    - badge: '9'
+      at:
+      - 1200
+      - 585
+      r: 20
+    - badge: '10'
+      at:
+      - 20
+      - 666
+      r: 20
+    - badge: '11'
+      at:
+      - 20
+      - 765
+      r: 20
+    - badge: '12'
+      at:
+      - 1200
+      - 765
+      r: 20
+- id: qc-29
+  file: images/qc-29-cove-tool.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sandbox'], ['BIM_PT_covetool', 'BIM_PT_tab_sandbox'], [])
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_covetool'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 314
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 386
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 458
+      r: 20
+- id: qc-30
+  file: images/qc-30-augin.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sandbox'], ['BIM_PT_augin', 'BIM_PT_tab_sandbox'], [])
+    for _o in bpy.context.selected_objects:
+        _o.select_set(False)
+    bpy.context.view_layer.objects.active = None
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_augin'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 314
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 386
+      r: 20
+    - badge: '3'
+      at:
+      - 20
+      - 458
+      r: 20
+- id: qc-31
+  file: images/qc-31-clip-box.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sandbox'], ['BIM_PT_clip_box', 'BIM_PT_tab_sandbox'], [])
+    sp = tool.ClipBox.get_scene_props(bpy.context.scene)
+    while len(sp.clip_boxes):
+        bpy.ops.bim.remove_clip_box(index=0)
+    sp.enabled = False
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_clip_box'])
+    C.pscroll(-3000)
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 344
+      r: 20
+    - badge: '2'
+      at:
+      - 583
+      - 300
+      r: 20
+    - badge: '3'
+      at:
+      - 1081
+      - 300
+      r: 20
+    - badge: '4'
+      at:
+      - 1140
+      - 300
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 476
+      r: 20
+    - badge: '6'
+      at:
+      - 1200
+      - 476
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 600
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 792
+      r: 20
+- id: qc-32
+  file: images/qc-32-clip-box-active.png
+  kind: ui
+  status: recipe
+  checkpoint: 39-handover
+  crop: properties
+  trim: 16
+  scale: 2
+  cut_top: 150
+  setup: |
+    C.restore_panels()
+    C.tab("QUALITY")
+    C.properties_width(610)
+    C.open_panels(['BIM_PT_tab_sandbox'], ['BIM_PT_clip_box', 'BIM_PT_tab_sandbox'], [])
+    sp = tool.ClipBox.get_scene_props(bpy.context.scene)
+    while len(sp.clip_boxes):
+        bpy.ops.bim.remove_clip_box(index=0)
+    sp.enabled = False
+    bpy.ops.bim.add_clip_box()
+    import bonsai.bim.handler as H
+    H.refresh_ui_data()
+    C.solo(['BIM_PT_clip_box'])
+    C.pscroll(-3000)
+  teardown: |
+    sp = tool.ClipBox.get_scene_props(bpy.context.scene)
+    while len(sp.clip_boxes):
+        bpy.ops.bim.remove_clip_box(index=0)
+    sp.enabled = False
+  annotate:
+    items:
+    - badge: '1'
+      at:
+      - 20
+      - 344
+      r: 20
+    - badge: '2'
+      at:
+      - 20
+      - 562
+      r: 20
+    - badge: '3'
+      at:
+      - 1054
+      - 520
+      r: 20
+    - badge: '4'
+      at:
+      - 1120
+      - 520
+      r: 20
+    - badge: '5'
+      at:
+      - 20
+      - 792
+      r: 20
+    - badge: '6'
+      at:
+      - 20
+      - 849
+      r: 20
+    - badge: '7'
+      at:
+      - 20
+      - 1081
+      r: 20
+    - badge: '8'
+      at:
+      - 20
+      - 1312
+      r: 20
+---
+
 <div class="tested-on" markdown>
 **Tested on** Bonsai 0.9.0post1 · Blender 5.2 · checked against the `bonsai-0.9.0post1` source, 2026-12-10.
 Using a newer release? Panels move between versions; see [This edition](../about/edition.md).
@@ -45,7 +2502,7 @@ Removes data nothing uses, and merges duplicates.
 
 --8<-- "reference/quality-and-coordination.md:quality-and-coordination-quality-control-ifc-tester-about"
 
-Checks a model against an IDS file, and reports what fails. [Chapter 25](../part-4-data/25-ids-validation.md) runs the KMU building's IDS.
+Checks a model against an IDS file, and reports what fails. [Chapter 28](../part-4-data/28-ids-validation.md) runs the KMU building's IDS.
 
 ![Screenshot qc-03 · Set up to check the open model](images/qc-03-ifc-tester.png){ width="610" }
 
@@ -61,7 +2518,7 @@ Checks a model against an IDS file, and reports what fails. [Chapter 25](../part
 | 8 | **Execute IfcTester** | Runs the check |
 | 9 | **Start IfcTester Webapp** | Opens the IfcTester web app in your browser, connected to Bonsai. While it runs, the button becomes **Stop IfcTester Webapp**, with the ports it uses and a button to open the page again |
 
-![Screenshot qc-04 · The report, on the model before Chapter 25's fixes](images/qc-04-ifc-tester-report.png){ width="610" }
+![Screenshot qc-04 · The report, on the model before Chapter 28's fixes](images/qc-04-ifc-tester-report.png){ width="610" }
 
 | # | Control | What it does |
 | --- | --- | --- |
@@ -85,9 +2542,9 @@ Checks a model against an IDS file, and reports what fails. [Chapter 25](../part
 
 --8<-- "reference/quality-and-coordination.md:quality-and-coordination-quality-control-diff-about"
 
-Compares two versions of a model, element by element. [Chapter 45](../part-8-extending/45-git-and-revisions.md) uses it with Git.
+Compares two versions of a model, element by element. [Chapter 71](../part-10-coordination-in-practice/71-git-and-revisions.md) uses it with Git.
 
-![Screenshot qc-05 · The open model against Chapter 35's](images/qc-05-diff.png){ width="610" }
+![Screenshot qc-05 · The open model against Chapter 38's](images/qc-05-diff.png){ width="610" }
 
 | # | Control | What it does |
 | --- | --- | --- |
@@ -104,7 +2561,7 @@ Compares two versions of a model, element by element. [Chapter 45](../part-8-ext
 | 11 | Folder | Picks a report saved earlier |
 | 12 | **Visualise Diff** (eye) | Colours the model: added elements green, deleted red, changed blue, the rest white |
 
-![Screenshot qc-06 · Eleven elements changed between Chapters 35 and 36](images/qc-06-diff-results.png){ width="610" }
+![Screenshot qc-06 · Eleven elements changed between Chapters 38 and 39](images/qc-06-diff-results.png){ width="610" }
 
 Once there's a report, the panel lists what changed.
 
@@ -112,7 +2569,7 @@ Once there's a report, the panel lists what changed.
 | --- | --- | --- |
 | 1 | **Select n Added** | Selects the elements added since the old file |
 | 2 | **Select n Deleted** | Selects those deleted. They aren't in the open model, so this needs **Load Changed Elements** |
-| 3 | **Select n Changed** | Selects those changed. Here eleven: the elements Chapter 36 gave handover data |
+| 3 | **Select n Changed** | Selects those changed. Here eleven: the elements Chapter 39 gave handover data |
 | 4 | *Active Object Changes* | What changed on the active element: |
 | 5 | Change | here its attributes. Property, geometry and relationship changes show the same way |
 
@@ -124,7 +2581,7 @@ Once there's a report, the panel lists what changed.
 
 --8<-- "reference/quality-and-coordination.md:quality-and-coordination-quality-control-patch-about"
 
-Runs an IfcPatch recipe: a script that changes a whole file at once, such as extracting part of a model, merging projects or changing its schema. [Chapter 44](../part-8-extending/44-ifcpatch-recipes.md) covers the recipes.
+Runs an IfcPatch recipe: a script that changes a whole file at once, such as extracting part of a model, merging projects or changing its schema. [Chapter 89](../part-13-programming-bonsai/89-ifcpatch-recipes.md) covers the recipes.
 
 ![Screenshot qc-07 · Extracting elements from the open model](images/qc-07-patch.png){ width="610" }
 
@@ -141,7 +2598,7 @@ Runs an IfcPatch recipe: a script that changes a whole file at once, such as ext
 | 9 | **Assume Asset Uniqueness By Name** | Another of its settings: treat materials, profiles and styles with the same name as the same |
 | 10 | **Execute IFCPatch** | Runs it |
 
-![Screenshot qc-08 · Merging a services model into a file on disk, as in Chapter 38](images/qc-08-patch-merge.png){ width="610" }
+![Screenshot qc-08 · Merging a services model into a file on disk, as in Chapter 57](images/qc-08-patch-merge.png){ width="610" }
 
 | # | Control | What it does |
 | --- | --- | --- |
@@ -221,7 +2678,7 @@ Tools for finding out why something's wrong, mostly for bug reports. Most of the
 
 --8<-- "reference/quality-and-coordination.md:quality-and-coordination-clash-detection-clash-sets-about"
 
-Finds where elements clash: overlap, touch or come too close. A clash set compares two groups of elements, each read from an IFC file on disk, at the path its source names. It doesn't see unsaved changes in the model you have open, so save first, and check that each source path points at the file you mean. (*Debug › Validate IFC File* is the opposite: it checks only the model that's open.) [Chapter 39](../part-7-coordination/39-clash-detection/index.md) checks the KMU services against its structure.
+Finds where elements clash: overlap, touch or come too close. A clash set compares two groups of elements, each read from an IFC file on disk, at the path its source names. It doesn't see unsaved changes in the model you have open, so save first, and check that each source path points at the file you mean. (*Debug › Validate IFC File* is the opposite: it checks only the model that's open.) [Chapter 40](../part-6-model-to-site/40-linking-and-coordinating/index.md) checks the KMU services against its structure.
 
 ![Screenshot qc-11 · No clash sets](images/qc-11-clash-sets.png){ width="610" }
 
@@ -231,7 +2688,7 @@ Finds where elements clash: overlap, touch or come too close. A clash set compar
 | 2 | **Import Clash Sets** | Loads sets saved as JSON |
 | 3 | **Export Clash Sets** | Saves them, to reuse or share |
 
-![Screenshot qc-12 · Chapter 39's two sets, with the clearance check open](images/qc-12-clash-sets-loaded.png){ width="610" }
+![Screenshot qc-12 · Chapter 40's two sets, with the clearance check open](images/qc-12-clash-sets-loaded.png){ width="610" }
 
 | # | Control | What it does |
 | --- | --- | --- |
@@ -310,7 +2767,7 @@ Groups clashes that are close together, so twenty clashes along one duct are one
 
 --8<-- "reference/quality-and-coordination.md:quality-and-coordination-collaboration-bcf-project-about"
 
-Reads and writes BCF, the standard format for issues about a model: each issue, a *topic*, has a title, a description, viewpoints that show it, and comments. [Chapter 40](../part-7-coordination/40-bcf.md) raises the KMU building's first issues.
+Reads and writes BCF, the standard format for issues about a model: each issue, a *topic*, has a title, a description, viewpoints that show it, and comments. [Chapter 40](../part-6-model-to-site/40-linking-and-coordinating/index.md) raises the KMU building's first issues.
 
 ![Screenshot qc-15 · No BCF project open](images/qc-15-bcf-project.png){ width="610" }
 
@@ -423,7 +2880,7 @@ The discussion on the highlighted topic. Starts closed.
 
 --8<-- "reference/quality-and-coordination.md:quality-and-coordination-collaboration-spreadsheet-importexport-about"
 
-Exports element data as a spreadsheet, and imports changes made to it back into the model. [Chapter 30](../part-5-documentation/30-schedules.md) uses it for schedules, and [Chapter 31](../part-6-analysis/31-quantity-takeoff.md) for quantities.
+Exports element data as a spreadsheet, and imports changes made to it back into the model. [Chapter 33](../part-5-documentation/33-schedules.md) uses it for schedules, and [Chapter 34](../part-6-model-to-site/34-quantity-takeoff.md) for quantities.
 
 ![Screenshot qc-20 · Before choosing anything](images/qc-20-spreadsheet.png){ width="610" }
 
@@ -458,7 +2915,7 @@ Exports element data as a spreadsheet, and imports changes made to it back into 
 | 9 | **False Value** | For false |
 | 10 | **Concat Value** | What goes between values joined into one cell |
 
-![Screenshot qc-22 · Chapter 30's room schedule, loaded](images/qc-22-spreadsheet-schedule.png){ width="610" }
+![Screenshot qc-22 · Chapter 33's room schedule, loaded](images/qc-22-spreadsheet-schedule.png){ width="610" }
 
 | # | Control | What it does |
 | --- | --- | --- |

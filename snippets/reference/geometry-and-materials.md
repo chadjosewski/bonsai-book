@@ -6,7 +6,7 @@
 --8<-- [start:geometry-and-materials-placement-placement-about]
 *Geometry and Materials › Placement › Placement* · no header
 
-Described in [Chapter 4: Blender essentials for CAD users › Moving things precisely](../part-1-foundations/04-blender-for-cad-users.md#moving-things-precisely); [Chapter 14: Columns and beams › Place the columns](../part-3-building-elements/14-columns-and-beams.md#place-the-columns); [Chapter 15: Openings, doors and windows › Move a door or window](../part-3-building-elements/15-openings-doors-windows.md#move-a-door-or-window).
+Described in [Chapter 6: Blender essentials for CAD users › Moving things precisely](../part-1-foundations/06-blender-for-cad-users.md#moving-things-precisely); [Chapter 17: Columns and beams › Place the columns](../part-3-building-elements/17-columns-and-beams.md#place-the-columns); [Chapter 18: Openings, doors and windows › Move a door or window](../part-3-building-elements/18-openings-doors-windows.md#move-a-door-or-window).
 --8<-- [end:geometry-and-materials-placement-placement-about]
 
 --8<-- [start:geometry-and-materials-placement-placement]
@@ -22,7 +22,7 @@ Described in [Chapter 4: Blender essentials for CAD users › Moving things prec
 --8<-- [start:geometry-and-materials-placement-derived-coordinates-about]
 *Geometry and Materials › Placement › Derived Coordinates* · starts closed
 
-Described in [Chapter 4: Blender essentials for CAD users › Measuring](../part-1-foundations/04-blender-for-cad-users.md#measuring).
+Described in [Chapter 6: Blender essentials for CAD users › Measuring](../part-1-foundations/06-blender-for-cad-users.md#measuring).
 --8<-- [end:geometry-and-materials-placement-derived-coordinates-about]
 
 --8<-- [start:geometry-and-materials-placement-derived-coordinates]
@@ -45,7 +45,7 @@ Described in [Chapter 4: Blender essentials for CAD users › Measuring](../part
 --8<-- [start:geometry-and-materials-representations-representations-about]
 *Geometry and Materials › Representations › Representations* · no header
 
-Described in [Chapter 19: Custom and freeform elements › Representations](../part-3-building-elements/19-custom-elements/index.md#representations); [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 19: Custom and freeform elements › Looking at and changing an element's shape](../part-3-building-elements/19-custom-elements/index.md#looking-at-and-changing-an-elements-shape).
+Described in [Chapter 22: Custom and freeform elements › Representations](../part-3-building-elements/22-custom-elements/index.md#representations); [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 22: Custom and freeform elements › Looking at and changing an element's shape](../part-3-building-elements/22-custom-elements/index.md#looking-at-and-changing-an-elements-shape).
 --8<-- [end:geometry-and-materials-representations-representations-about]
 
 --8<-- [start:geometry-and-materials-representations-representations]
@@ -72,7 +72,7 @@ Described in [Chapter 19: Custom and freeform elements › Representations](../p
 --8<-- [start:geometry-and-materials-representations-representation-items-about]
 *Geometry and Materials › Representations › Representation Items*
 
-Described in [Chapter 19: Custom and freeform elements › Representation Items](../part-3-building-elements/19-custom-elements/index.md#representation-items); [19.2 Booleans and representation items › Representation items in the Properties editor](../part-3-building-elements/19-custom-elements/2-booleans-and-representation-items.md#representation-items-in-the-properties-editor).
+Described in [Chapter 22: Custom and freeform elements › Representation Items](../part-3-building-elements/22-custom-elements/index.md#representation-items); [22.2 Booleans and representation items › Representation items in the Properties editor](../part-3-building-elements/22-custom-elements/2-booleans-and-representation-items.md#representation-items-in-the-properties-editor).
 --8<-- [end:geometry-and-materials-representations-representation-items-about]
 
 --8<-- [start:geometry-and-materials-representations-representation-items]
@@ -112,7 +112,7 @@ Described in [Chapter 19: Custom and freeform elements › Representation Items]
 --8<-- [start:geometry-and-materials-representations-representation-utilities-about]
 *Geometry and Materials › Representations › Representation Utilities* · starts closed
 
-Described in [Chapter 19: Custom and freeform elements › Representation Utilities](../part-3-building-elements/19-custom-elements/index.md#representation-utilities); [19.2 Booleans and representation items](../part-3-building-elements/19-custom-elements/2-booleans-and-representation-items.md); [Chapter 19: Custom and freeform elements › Add the shop counter](../part-3-building-elements/19-custom-elements/index.md#add-the-shop-counter).
+Described in [Chapter 22: Custom and freeform elements › Representation Utilities](../part-3-building-elements/22-custom-elements/index.md#representation-utilities); [22.2 Booleans and representation items](../part-3-building-elements/22-custom-elements/2-booleans-and-representation-items.md); [Chapter 22: Custom and freeform elements › Add the shop counter](../part-3-building-elements/22-custom-elements/index.md#add-the-shop-counter).
 --8<-- [end:geometry-and-materials-representations-representation-utilities-about]
 
 --8<-- [start:geometry-and-materials-representations-representation-utilities]
@@ -153,7 +153,7 @@ Described in [Chapter 19: Custom and freeform elements › Representation Utilit
 --8<-- [start:geometry-and-materials-geometric-relationships-space-boundary-about]
 *Geometry and Materials › Geometric Relationships › Space Boundary*
 
-Described in [18.1 Space boundaries › One boundary](../part-3-building-elements/18-spaces-and-zones/1-space-boundaries.md#one-boundary).
+Described in [21.1 Space boundaries › One boundary](../part-3-building-elements/21-spaces-and-zones/1-space-boundaries.md#one-boundary).
 --8<-- [end:geometry-and-materials-geometric-relationships-space-boundary-about]
 
 --8<-- [start:geometry-and-materials-geometric-relationships-space-boundary]
@@ -180,7 +180,7 @@ Described in [18.1 Space boundaries › One boundary](../part-3-building-element
 --8<-- [start:geometry-and-materials-geometric-relationships-presentation-layers-about]
 *Geometry and Materials › Geometric Relationships › Presentation Layers* · starts closed
 
-Described in [26.1 Presentation layers › Make the layers](../part-5-documentation/26-drawings-and-views/1-presentation-layers.md#make-the-layers).
+Described in [29.1 Presentation layers › Make the layers](../part-5-documentation/29-drawings-and-views/1-presentation-layers.md#make-the-layers).
 --8<-- [end:geometry-and-materials-geometric-relationships-presentation-layers-about]
 
 --8<-- [start:geometry-and-materials-geometric-relationships-presentation-layers]
@@ -204,7 +204,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:geometry-and-materials-geometric-relationships-voids-about]
 *Geometry and Materials › Geometric Relationships › Voids* · starts closed
 
-Described in [Chapter 15: Openings, doors and windows › The Voids panel](../part-3-building-elements/15-openings-doors-windows.md#the-voids-panel).
+Described in [Chapter 18: Openings, doors and windows › The Voids panel](../part-3-building-elements/18-openings-doors-windows.md#the-voids-panel).
 --8<-- [end:geometry-and-materials-geometric-relationships-voids-about]
 
 --8<-- [start:geometry-and-materials-geometric-relationships-voids]
@@ -223,7 +223,7 @@ Described in [Chapter 15: Openings, doors and windows › The Voids panel](../pa
 --8<-- [start:geometry-and-materials-geometric-relationships-booleans-about]
 *Geometry and Materials › Geometric Relationships › Booleans* · starts closed
 
-Described in [19.2 Booleans and representation items › The Booleans panel](../part-3-building-elements/19-custom-elements/2-booleans-and-representation-items.md#the-booleans-panel).
+Described in [22.2 Booleans and representation items › The Booleans panel](../part-3-building-elements/22-custom-elements/2-booleans-and-representation-items.md#the-booleans-panel).
 --8<-- [end:geometry-and-materials-geometric-relationships-booleans-about]
 
 --8<-- [start:geometry-and-materials-geometric-relationships-booleans]
@@ -248,7 +248,7 @@ Described in [19.2 Booleans and representation items › The Booleans panel](../
 --8<-- [start:geometry-and-materials-geometric-relationships-connections-about]
 *Geometry and Materials › Geometric Relationships › Connections* · starts closed
 
-Described in [12.1 Wall connections › The icons on two selected walls](../part-3-building-elements/12-walls/1-wall-connections.md#the-icons-on-two-selected-walls).
+Described in [14.1 Wall connections › The icons on two selected walls](../part-3-building-elements/14-walls/1-wall-connections.md#the-icons-on-two-selected-walls).
 --8<-- [end:geometry-and-materials-geometric-relationships-connections-about]
 
 --8<-- [start:geometry-and-materials-geometric-relationships-connections]
@@ -265,7 +265,7 @@ Described in [12.1 Wall connections › The icons on two selected walls](../part
 --8<-- [start:geometry-and-materials-geometric-relationships-space-boundaries-about]
 *Geometry and Materials › Geometric Relationships › Space Boundaries* · starts closed
 
-Described in [18.1 Space boundaries › Generate the shop's boundaries](../part-3-building-elements/18-spaces-and-zones/1-space-boundaries.md#generate-the-shops-boundaries).
+Described in [21.1 Space boundaries › Generate the shop's boundaries](../part-3-building-elements/21-spaces-and-zones/1-space-boundaries.md#generate-the-shops-boundaries).
 --8<-- [end:geometry-and-materials-geometric-relationships-space-boundaries-about]
 
 --8<-- [start:geometry-and-materials-geometric-relationships-space-boundaries]
@@ -279,7 +279,7 @@ Described in [18.1 Space boundaries › Generate the shop's boundaries](../part-
 --8<-- [start:geometry-and-materials-parametric-geometry-array-about]
 *Geometry and Materials › Parametric Geometry › Array* · starts closed
 
-Described in [19.1 Arrays › Turn three windows into one window and an array](../part-3-building-elements/19-custom-elements/1-arrays.md#turn-three-windows-into-one-window-and-an-array).
+Described in [22.1 Arrays › Turn three windows into one window and an array](../part-3-building-elements/22-custom-elements/1-arrays.md#turn-three-windows-into-one-window-and-an-array).
 --8<-- [end:geometry-and-materials-parametric-geometry-array-about]
 
 --8<-- [start:geometry-and-materials-parametric-geometry-array]
@@ -316,7 +316,7 @@ Described in [19.1 Arrays › Turn three windows into one window and an array](.
 --8<-- [start:geometry-and-materials-parametric-geometry-stair-about]
 *Geometry and Materials › Parametric Geometry › Stair* · starts closed
 
-Described in [Chapter 16: Stairs, ramps and railings › The Stair panel in full](../part-3-building-elements/16-stairs-and-railings.md#the-stair-panel-in-full); [Chapter 16: Stairs, ramps and railings › Set the parameters](../part-3-building-elements/16-stairs-and-railings.md#set-the-parameters).
+Described in [Chapter 19: Stairs, ramps and railings › The Stair panel in full](../part-3-building-elements/19-stairs-and-railings.md#the-stair-panel-in-full); [Chapter 19: Stairs, ramps and railings › Set the parameters](../part-3-building-elements/19-stairs-and-railings.md#set-the-parameters).
 --8<-- [end:geometry-and-materials-parametric-geometry-stair-about]
 
 --8<-- [start:geometry-and-materials-parametric-geometry-stair]
@@ -342,7 +342,7 @@ Described in [Chapter 16: Stairs, ramps and railings › The Stair panel in full
 --8<-- [start:geometry-and-materials-parametric-geometry-wall-about]
 *Geometry and Materials › Parametric Geometry › Wall* · starts closed
 
-Described in [12.1 Wall connections › See and remove a wall's connections](../part-3-building-elements/12-walls/1-wall-connections.md#see-and-remove-a-walls-connections).
+Described in [14.1 Wall connections › See and remove a wall's connections](../part-3-building-elements/14-walls/1-wall-connections.md#see-and-remove-a-walls-connections).
 --8<-- [end:geometry-and-materials-parametric-geometry-wall-about]
 
 --8<-- [start:geometry-and-materials-parametric-geometry-wall]
@@ -378,7 +378,7 @@ Described in [12.1 Wall connections › See and remove a wall's connections](../
 --8<-- [start:geometry-and-materials-parametric-geometry-window-about]
 *Geometry and Materials › Parametric Geometry › Window* · starts closed
 
-Described in [Chapter 15: Openings, doors and windows › The Window panel in full](../part-3-building-elements/15-openings-doors-windows.md#the-window-panel-in-full); [Chapter 15: Openings, doors and windows › Make the window types](../part-3-building-elements/15-openings-doors-windows.md#make-the-window-types); [Chapter 3: The Bonsai interface › The tab bar](../part-1-foundations/03-interface/index.md#the-tab-bar).
+Described in [Chapter 18: Openings, doors and windows › The Window panel in full](../part-3-building-elements/18-openings-doors-windows.md#the-window-panel-in-full); [Chapter 18: Openings, doors and windows › Make the window types](../part-3-building-elements/18-openings-doors-windows.md#make-the-window-types); [Chapter 5: The Bonsai interface › The tab bar](../part-1-foundations/05-interface/index.md#the-tab-bar).
 --8<-- [end:geometry-and-materials-parametric-geometry-window-about]
 
 --8<-- [start:geometry-and-materials-parametric-geometry-window]
@@ -404,7 +404,7 @@ Described in [Chapter 15: Openings, doors and windows › The Window panel in fu
 --8<-- [start:geometry-and-materials-parametric-geometry-door-about]
 *Geometry and Materials › Parametric Geometry › Door* · starts closed
 
-Described in [Chapter 15: Openings, doors and windows › The Door panel in full](../part-3-building-elements/15-openings-doors-windows.md#the-door-panel-in-full); [Chapter 15: Openings, doors and windows › Set the size and operation](../part-3-building-elements/15-openings-doors-windows.md#set-the-size-and-operation); [Upstream errata](../appendices/upstream-errata.md).
+Described in [Chapter 18: Openings, doors and windows › The Door panel in full](../part-3-building-elements/18-openings-doors-windows.md#the-door-panel-in-full); [Chapter 18: Openings, doors and windows › Set the size and operation](../part-3-building-elements/18-openings-doors-windows.md#set-the-size-and-operation); [Upstream errata](../appendices/upstream-errata.md).
 --8<-- [end:geometry-and-materials-parametric-geometry-door-about]
 
 --8<-- [start:geometry-and-materials-parametric-geometry-door]
@@ -430,7 +430,7 @@ Described in [Chapter 15: Openings, doors and windows › The Door panel in full
 --8<-- [start:geometry-and-materials-parametric-geometry-railing-about]
 *Geometry and Materials › Parametric Geometry › Railing* · starts closed
 
-Described in [Chapter 16: Stairs, ramps and railings › The Railing panel in full](../part-3-building-elements/16-stairs-and-railings.md#the-railing-panel-in-full); [Chapter 16: Stairs, ramps and railings › Add the railing](../part-3-building-elements/16-stairs-and-railings.md#add-the-railing).
+Described in [Chapter 19: Stairs, ramps and railings › The Railing panel in full](../part-3-building-elements/19-stairs-and-railings.md#the-railing-panel-in-full); [Chapter 19: Stairs, ramps and railings › Add the railing](../part-3-building-elements/19-stairs-and-railings.md#add-the-railing).
 --8<-- [end:geometry-and-materials-parametric-geometry-railing-about]
 
 --8<-- [start:geometry-and-materials-parametric-geometry-railing]
@@ -454,7 +454,7 @@ Described in [Chapter 16: Stairs, ramps and railings › The Railing panel in fu
 --8<-- [start:geometry-and-materials-parametric-geometry-roof-about]
 *Geometry and Materials › Parametric Geometry › Roof* · starts closed
 
-Described in [Chapter 13: Slabs and roofs › The Roof panel](../part-3-building-elements/13-slabs-and-roofs.md#the-roof-panel).
+Described in [Chapter 16: Roofs › The Roof panel](../part-3-building-elements/16-roofs.md#the-roof-panel).
 --8<-- [end:geometry-and-materials-parametric-geometry-roof-about]
 
 --8<-- [start:geometry-and-materials-parametric-geometry-roof]
@@ -546,7 +546,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:geometry-and-materials-object-materials-object-material-material-set-item-property-sets-about]
 *Geometry and Materials › Object Materials › Object Material › Material Set Item Property Sets* · starts closed
 
-Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets/index.md#the-property-sets-panel-in-full); [Chapter 21: Materials, layers and profiles › Properties on layers and profiles](../part-4-data/21-materials-layers-profiles.md#properties-on-layers-and-profiles).
+Described in [Chapter 25: Property sets and templates › The Property Sets panel in full](../part-4-data/25-property-sets/index.md#the-property-sets-panel-in-full); [Chapter 24: Materials, layers and profiles › Properties on layers and profiles](../part-4-data/24-materials-layers-profiles.md#properties-on-layers-and-profiles).
 --8<-- [end:geometry-and-materials-object-materials-object-material-material-set-item-property-sets-about]
 
 --8<-- [start:geometry-and-materials-object-materials-object-material-material-set-item-property-sets]
@@ -583,7 +583,7 @@ Described in [Chapter 22: Property sets and templates › The Property Sets pane
 --8<-- [start:geometry-and-materials-materials-materials-about]
 *Geometry and Materials › Materials › Materials* · no header
 
-Described in [Chapter 13: Slabs and roofs › Make the slab type](../part-3-building-elements/13-slabs-and-roofs.md#make-the-slab-type); [Chapter 17: Coverings and finishes › Make the covering types](../part-3-building-elements/17-coverings-and-finishes.md#make-the-covering-types); [Chapter 21: Materials, layers and profiles › Assign the styles to the materials](../part-4-data/21-materials-layers-profiles.md#assign-the-styles-to-the-materials).
+Described in [Chapter 15: Slabs and floors › Make the slab type](../part-3-building-elements/15-slabs-and-floors.md#make-the-slab-type); [Chapter 20: Coverings and finishes › Make the covering types](../part-3-building-elements/20-coverings-and-finishes.md#make-the-covering-types); [Chapter 24: Materials, layers and profiles › Assign the styles to the materials](../part-4-data/24-materials-layers-profiles.md#assign-the-styles-to-the-materials).
 --8<-- [end:geometry-and-materials-materials-materials-about]
 
 --8<-- [start:geometry-and-materials-materials-materials]
@@ -622,7 +622,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:geometry-and-materials-materials-materials-material-property-sets-about]
 *Geometry and Materials › Materials › Materials › Material Property Sets*
 
-Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets/index.md#the-property-sets-panel-in-full); [Chapter 21: Materials, layers and profiles › Add physical properties](../part-4-data/21-materials-layers-profiles.md#add-physical-properties).
+Described in [Chapter 25: Property sets and templates › The Property Sets panel in full](../part-4-data/25-property-sets/index.md#the-property-sets-panel-in-full); [Chapter 24: Materials, layers and profiles › Add physical properties](../part-4-data/24-materials-layers-profiles.md#add-physical-properties).
 --8<-- [end:geometry-and-materials-materials-materials-material-property-sets-about]
 
 --8<-- [start:geometry-and-materials-materials-materials-material-property-sets]
@@ -667,7 +667,7 @@ Draws its content from other panels or from data only; it has no buttons of its 
 --8<-- [start:geometry-and-materials-styles-styles-about]
 *Geometry and Materials › Styles › Styles* · no header
 
-Described in [Chapter 21: Materials, layers and profiles › The Styles panel in full](../part-4-data/21-materials-layers-profiles.md#the-styles-panel-in-full); [Chapter 21: Materials, layers and profiles › Add surface styles](../part-4-data/21-materials-layers-profiles.md#add-surface-styles); [Chapter 46: Visualisation in Cycles › Render styles](../part-8-extending/46-visualization-in-cycles/index.md#render-styles).
+Described in [Chapter 24: Materials, layers and profiles › The Styles panel in full](../part-4-data/24-materials-layers-profiles.md#the-styles-panel-in-full); [Chapter 24: Materials, layers and profiles › Add surface styles](../part-4-data/24-materials-layers-profiles.md#add-surface-styles); [Chapter 42: Visualisation in Cycles › Render styles](../part-6-model-to-site/42-visualization-in-cycles/index.md#render-styles).
 --8<-- [end:geometry-and-materials-styles-styles-about]
 
 --8<-- [start:geometry-and-materials-styles-styles]
@@ -733,7 +733,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:geometry-and-materials-profiles-profiles-about]
 *Geometry and Materials › Profiles › Profiles* · no header
 
-Described in [Chapter 14: Columns and beams › The Profiles panel in full](../part-3-building-elements/14-columns-and-beams.md#the-profiles-panel-in-full); [Chapter 14: Columns and beams › Make the profiles](../part-3-building-elements/14-columns-and-beams.md#make-the-profiles); [Chapter 21: Materials, layers and profiles › The Object Materials panel in full](../part-4-data/21-materials-layers-profiles.md#the-object-materials-panel-in-full).
+Described in [Chapter 17: Columns and beams › The Profiles panel in full](../part-3-building-elements/17-columns-and-beams.md#the-profiles-panel-in-full); [Chapter 17: Columns and beams › Make the profiles](../part-3-building-elements/17-columns-and-beams.md#make-the-profiles); [Chapter 24: Materials, layers and profiles › The Object Materials panel in full](../part-4-data/24-materials-layers-profiles.md#the-object-materials-panel-in-full).
 --8<-- [end:geometry-and-materials-profiles-profiles-about]
 
 --8<-- [start:geometry-and-materials-profiles-profiles]
@@ -768,7 +768,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:geometry-and-materials-profiles-profiles-profile-property-sets-about]
 *Geometry and Materials › Profiles › Profiles › Profile Property Sets* · starts closed
 
-Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets/index.md#the-property-sets-panel-in-full).
+Described in [Chapter 25: Property sets and templates › The Property Sets panel in full](../part-4-data/25-property-sets/index.md#the-property-sets-panel-in-full).
 --8<-- [end:geometry-and-materials-profiles-profiles-profile-property-sets-about]
 
 --8<-- [start:geometry-and-materials-profiles-profiles-profile-property-sets]
