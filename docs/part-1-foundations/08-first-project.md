@@ -275,7 +275,7 @@ The point of IFC is that anyone can read it. Check your file:
 
 ![Screenshot 08-05 · first-project.ifc in Bonsai Viewer: the Spatial panel shows My Site › My Building › My Storey, and Properties shows IfcColumn C-01 contained in My Storey](images/08-05-the-column-in-another-viewer.png)
 
-If it shows up correctly, your data has survived the trip into another program unchanged. That's what native IFC means.
+If it shows up correctly, a second program reads the column's class, name and storey as you made them. That's what native IFC means: the file is the data, not an export of it. It's a check of three things, not proof that everything survived: comparing the reopened file's GlobalIds and dimensions with yours is a separate check, which [Chapter 72](../part-10-coordination-in-practice/72-comparing-issues-with-ifcdiff.md) automates.
 
 !!! note "Not every viewer reads the data"
     General 3D viewers that open IFC files, such as [3D Viewer](https://3dviewer.net/), show only the geometry: the cube appears as a numbered mesh, with no class or name. That's a limit of the viewer, not a problem with your file. To check IFC data, use a viewer built for IFC.

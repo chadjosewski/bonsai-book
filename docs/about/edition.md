@@ -4,6 +4,7 @@
 
 | Component | Version |
 | --- | --- |
+| This book | 1.5, 18 December 2026 ([what changed](changelog.md)) |
 | Bonsai | 0.9.0post1 (current stable at the time of writing; 0.9.1 exists only as daily alpha builds) |
 | Blender | 5.2 (Bonsai 0.9.0post1 supports Blender 5.1 or 5.2 with Python 3.13) |
 | Upstream documentation checked against | IfcOpenShell tag `bonsai-0.9.0post1`, commit `2744f842` |

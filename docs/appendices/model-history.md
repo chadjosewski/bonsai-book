@@ -71,7 +71,16 @@ Chapter 109 renders the construction issue: ARC-33 with MEC-06, PLU-06, ELE-05 a
 
 The Foundations tier's checkpoints are numbered by chapter, `14-walls.ifc` and so on, and are the same files the chapter packages contain. Two later files go back to the KMU building, in this order:
 
-1. Chapter 67.1 validates and repairs `validation/42-validation-exercise.ifc` (Chapter 42's model with two faults planted for the exercise) and saves the architectural model alone as `58-validated.ifc`. It has no ductwork.
+1. Chapter 67.1 validates and repairs a working copy of `validation/42-validation-exercise.ifc` and saves the architectural model alone as `58-validated.ifc`. It has no ductwork.
 2. It then merges `58-validated.ifc` with `disciplines/kmu-mep.ifc` into `patches/kmu-merged.ifc`, a file of its own, which isn't in the repository.
+
+Four different files are involved, and they're easy to confuse:
+
+| File | What it is |
+| --- | --- |
+| `validation/42-validation-exercise.ifc` | The planted fixture: Chapter 42's model with two faults added on purpose. Leave it untouched |
+| `project/kmu/42-validation-exercise.ifc` | Your working copy, which you repair |
+| `58-validated.ifc` | The published answer. You can start the merge from it instead of your own repair: both give the same result |
+| `patches/kmu-merged.ifc` | The merged output, made by you; not in the repository |
 
 Part 13's scripting chapters go back to the KMU model too. The numbers in the file names are file names, not the chapters that make them: each chapter says which file it opens.

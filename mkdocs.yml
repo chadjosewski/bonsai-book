@@ -47,6 +47,7 @@ extra:
   examples:
     base_url: "https://github.com/chadjosewski/bonsai-book-v2-examples/releases/download/v2-preview"
   edition:
+    version: "1.5"          # the book's release, on the PDFs' title pages, the edition page and the git tag v1.5
     bonsai: "0.9.0post1"
     blender: "5.2"
     blender_supported: "5.1 or 5.2"
