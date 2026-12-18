@@ -21,6 +21,9 @@ import ifcopenshell.util.element
 import ifcopenshell.util.selector
 import ifcpatch
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from extract_storey import extract_storey  # noqa: E402
+
 big, small, out = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
 out.mkdir(parents=True, exist_ok=True)
 
@@ -44,11 +47,11 @@ timed("write it back", lambda: model.write(str(out / "copy.ifc")) or f"{os.path.
 
 def split():
     # One file per storey with ExtractElements, not SplitByBuildingStorey: on Windows that recipe
-    # fails writing its temporary copy (E-40).
+    # fails writing its temporary copy (E-40), and it drops aggregates' parts and openings (E-41).
+    # extract_storey puts back the fills and wall joins ExtractElements leaves out (E-42).
     tower = ifcopenshell.open(small)
     for storey in tower.by_type("IfcBuildingStorey"):
-        part = ifcpatch.execute({"input": small, "file": tower, "recipe": "ExtractElements",
-                                 "arguments": [f'IfcElement, location="{storey.Name}"']})
+        part, _ = extract_storey(tower, small, storey.Name)
         part.write(str(out / "storeys" / f"{storey.Name}.ifc"))
     files = sorted((out / "storeys").glob("*.ifc"))
     sizes = [f.stat().st_size / 1e6 for f in files]
