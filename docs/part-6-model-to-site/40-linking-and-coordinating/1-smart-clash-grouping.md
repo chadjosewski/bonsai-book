@@ -54,7 +54,7 @@ shots:
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
-**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-10.
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · steps in Bonsai run on Windows, command-line scripts on Windows and Linux, macOS untested · checked 2026-12-10.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
@@ -98,7 +98,7 @@ Then restart Blender. pip also fetches what scikit-learn needs, such as SciPy, i
 At this version, step 4 fails for the reference building with `ValueError: min_samples must be no greater than the number of samples (1)`. The *Services vs structure* set has a single clash, and a set with one clash can't be clustered. The whole grouping stops, not just that set ([E-24](../../appendices/upstream-errata.md)). Until it's fixed, group a results file that holds only sets with two clashes or more: in *Clash Sets*, remove the one-clash set (or save the sets and keep a copy with it removed), run the check again, and group that.
 
 !!! warning "Put the one-clash set back before you go on"
-    The workaround changes your clash sets, and the next chapter needs both, in their original order. Do the grouping on a copy of the clash sets (export them first with the export icon next to **Add Clash Set**). When you've finished, import [`kmu-clash-sets.json`](https://github.com/cjosewski/bonsai-book/blob/main/project/clash/kmu-clash-sets.json) again, point its sources at your two files, and run the check. *Services vs structure* should be first, with one intersection, and *Services clearance* second, with six results.
+    The workaround changes your clash sets, and the next chapter needs both, in their original order. Do the grouping on a copy of the clash sets (export them first with the export icon next to **Add Clash Set**). When you've finished, import [`kmu-clash-sets.json`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/clash/kmu-clash-sets.json) again, point its sources at your two files, and run the check. *Services vs structure* should be first, with one intersection, and *Services clearance* second, with six results.
 
 The six clearance clashes become five groups:
 

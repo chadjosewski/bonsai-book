@@ -28,7 +28,7 @@ shots:
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
-**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · steps in Bonsai run on Windows, command-line scripts on Windows and Linux, macOS untested · checked 2026-12-04.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
@@ -57,7 +57,7 @@ COBie spreadsheets colour their columns: yellow for required, salmon for a refer
 
 ## Prepare the data
 
-If you're starting here, open [`38-services.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/38-services.ifc).
+If you're starting here, open [`38-services.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/38-services.ifc).
 
 ### Give components unique names
 
@@ -137,7 +137,7 @@ The export for the reference building:
 | Connection | 2 | The duct segment to bend joints, from Chapter 38 (see below) |
 | Attribute | 96 | Properties of all the above |
 
-The file is in the repository as [`kmu-cobie.xlsx`](https://github.com/cjosewski/bonsai-book/raw/main/project/fm/kmu-cobie.xlsx). It's a partial teaching export, showing what Bonsai produces from this model, not a handover-ready COBie file: read the next section before you treat any of it as complete.
+The file is in the repository as [`kmu-cobie.xlsx`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/fm/kmu-cobie.xlsx). It's a partial teaching export, showing what Bonsai produces from this model, not a handover-ready COBie file: read the next section before you treat any of it as complete.
 
 ### Read it critically
 
@@ -188,7 +188,7 @@ The **IFC Basic** engine writes a simpler spreadsheet: facilities, storeys, spac
 
 ## Checkpoint
 
-[`39-handover.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/39-handover.ifc): everything from Chapter 38, with numbered windows and floor finishes, manufacturer and warranty data on the door and window types, and the facilities contact. The COBie export is in [`project/fm/`](https://github.com/cjosewski/bonsai-book/tree/main/project/fm).
+[`39-handover.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/39-handover.ifc): everything from Chapter 38, with numbered windows and floor finishes, manufacturer and warranty data on the door and window types, and the facilities contact. The COBie export is in [`project/fm/`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/kmu/fm).
 
 ## Next
 

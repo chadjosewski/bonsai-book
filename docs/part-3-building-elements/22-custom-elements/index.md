@@ -37,7 +37,7 @@ shots:
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
-**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · steps in Bonsai run on Windows, command-line scripts on Windows and Linux, macOS untested · checked 2026-12-04.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
@@ -66,7 +66,7 @@ Tessellated shapes are exact copies of your mesh, faces and all. That's fine for
 
 ## Add the shop counter
 
-If you're starting here, open [`21-spaces.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/21-spaces.ifc).
+If you're starting here, open [`21-spaces.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/21-spaces.ifc).
 
 1. Check that the default container is **Ground Floor**.
 2. Switch to the **Select Box** tool (top of the toolbar), so ++shift+a++ isn't taken over by a Bonsai tool. Then choose **Add › Mesh › Cube**.
@@ -162,7 +162,7 @@ Don't use a proxy for something that has a class you just haven't found yet. Cou
 
 ## Checkpoint
 
-[`22-custom-elements.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/22-custom-elements.ifc): everything from Chapter 21 plus the shop counter, an `IfcFurniture` (`USERDEFINED`, `COUNTER`) on the ground floor.
+[`22-custom-elements.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/22-custom-elements.ifc): everything from Chapter 21 plus the shop counter, an `IfcFurniture` (`USERDEFINED`, `COUNTER`) on the ground floor.
 
 That completes the building's elements for this edition: walls, slabs, columns and beams, doors and windows, a stair and railing, finishes, spaces and zones, and a piece of furniture. Part 4 puts data on them.
 

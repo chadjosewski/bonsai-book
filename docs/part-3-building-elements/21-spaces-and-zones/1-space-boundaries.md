@@ -204,13 +204,13 @@ shots:
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
-**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-10.
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · steps in Bonsai run on Windows, command-line scripts on Windows and Linux, macOS untested · checked 2026-12-10.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
 A space knows its own shape. A **space boundary** records where that shape touches the building: this face of the shop is the inside of the south wall, this patch of it is a window, the floor is the ground slab. Energy and daylight analysis need exactly that, because heat and light pass through particular walls and windows, not through "the shop". Facility management and quantity rules can use it too, for example to find the wall area each room is responsible for.
 
-This sub-chapter generates the shop's boundaries, shows them, and explains what each one records. Open [`21-spaces.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/21-spaces.ifc). Don't save the result over the checkpoint: later chapters don't expect boundaries in it.
+This sub-chapter generates the shop's boundaries, shows them, and explains what each one records. Open [`21-spaces.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/21-spaces.ifc). Don't save the result over the checkpoint: later chapters don't expect boundaries in it.
 
 ## What a boundary records
 

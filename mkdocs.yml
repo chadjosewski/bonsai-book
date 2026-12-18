@@ -209,7 +209,7 @@ markdown_extensions:
   - pymdownx.highlight
   - pymdownx.inlinehilite
   - pymdownx.snippets:
-      base_path: [snippets]
+      base_path: [snippets, .]
       check_paths: true
 
 validation:
@@ -226,8 +226,8 @@ nav:
       - Sources and acknowledgements: about/sources.md
       - Contributing: about/contributing.md
   - Contents: contents.md
-  - Core:
-      - "1 · Foundations":
+  - Foundations:
+      - "1 · Intro to Bonsai":
           - part-1-foundations/index.md
           - part-1-foundations/01-bim-and-ifc.md
           - part-1-foundations/02-installation.md

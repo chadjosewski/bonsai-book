@@ -27,7 +27,7 @@ def _title(docs_dir, path):
 
 def _part_sections(nav):
     """Yield (name, items) for every nav section, however deeply nested: the Parts sit under
-    their tier's tab (Core, Intermediate, Advanced), the Appendices at the top level."""
+    their tier's tab (Foundations, Intermediate, Advanced), the Appendices at the top level."""
     for section in nav:
         if not isinstance(section, dict):
             continue

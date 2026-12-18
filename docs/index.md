@@ -29,7 +29,7 @@ The [Contents](contents.md) lists every chapter in order. Or pick a starting poi
 
 | If you are… | Start with |
 | --- | --- |
-| New to BIM and IFC | [Part 1 · Foundations](part-1-foundations/index.md), from the first chapter |
+| New to BIM and IFC | [Part 1 · Intro to Bonsai](part-1-foundations/index.md), from the first chapter |
 | A Revit, Archicad or AutoCAD user | [BIM and IFC](part-1-foundations/01-bim-and-ifc.md), then [Blender essentials for CAD users](part-1-foundations/06-blender-for-cad-users.md) |
 | A Blender user new to BIM | [BIM and IFC](part-1-foundations/01-bim-and-ifc.md), then [Exploring an IFC model](part-1-foundations/07-exploring-a-model/index.md) |
 | A coordinator who receives models from others | [Bonsai Viewer](part-1-foundations/03-bonsai-viewer.md), then [Exploring an IFC model](part-1-foundations/07-exploring-a-model/index.md) and [Linking and coordinating models](part-6-model-to-site/40-linking-and-coordinating/index.md) |
@@ -41,10 +41,10 @@ Eighteen parts in three tiers, with chapters numbered continuously through the w
 
 | Tier | Parts | Chapters | Project |
 | --- | --- | --- | --- |
-| **Core** | 1–6 | 1–42 | The small KMU office building, from the first model to handover |
+| **Foundations** | 1–6 | 1–42 | The small KMU office building, from the first model to handover |
 | **Intermediate** | 7–11 | 43–77 | The Rheinhafen Quarter: a mixed-use block and a refurbished warehouse, with several consultants, and each building discipline in depth |
 | **Advanced** | 12–18 | 78–112 | Construction and operation, programming Bonsai, specialist domains, BIM in a practice, process piping on a gas plant, detailing for visualization, and digital twins |
 
 ## Status of this edition
 
-This is the **second edition, in progress**, written for **Bonsai 0.9.0post1 on Blender 5.2**. The Core tier is published; the Intermediate and Advanced tiers are being written and will be published as they're finished. The first edition stays readable, as it was, at [/v1/](/v1/). [This edition](about/edition.md) tracks what's done.
+This is the **second edition, in progress**, written for **Bonsai 0.9.0post1 on Blender 5.2**. The Foundations tier is published; the Intermediate and Advanced tiers are being written and will be published as they're finished. The first edition stays readable, as it was, at [/v1/](/v1/). [This edition](about/edition.md) tracks what's done.

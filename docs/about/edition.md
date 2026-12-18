@@ -15,12 +15,12 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 
 | Part | Tier | Status |
 | --- | --- | --- |
-| 1 · Foundations | Core | First edition text, renumbered; new chapters on Bonsai Viewer (3) and Bonsai Web (4) |
-| 2 · Setting up a project | Core | First edition text, renumbered |
-| 3 · Building elements | Core | First edition text; roofs now their own chapter (16) |
-| 4 · Data | Core | First edition text, renumbered |
-| 5 · Drawings and schedules | Core | First edition text, renumbered |
-| 6 · From model to site | Core | First edition text; coordination condensed into Chapter 40, rendering moved to Chapter 42 |
+| 1 · Intro to Bonsai | Foundations | First edition text, renumbered; new chapters on Bonsai Viewer (3) and Bonsai Web (4) |
+| 2 · Setting up a project | Foundations | First edition text, renumbered |
+| 3 · Building elements | Foundations | First edition text; roofs now their own chapter (16) |
+| 4 · Data | Foundations | First edition text, renumbered |
+| 5 · Drawings and schedules | Foundations | First edition text, renumbered |
+| 6 · From model to site | Foundations | First edition text; coordination condensed into Chapter 40, rendering moved to Chapter 42 |
 | 7 · A larger project | Intermediate | First draft |
 | 8 · Data that works | Intermediate | First draft; Chapter 57 carried over from the first edition |
 | 9 · Documentation at scale | Intermediate | First draft |

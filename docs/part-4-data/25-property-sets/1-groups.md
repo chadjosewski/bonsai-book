@@ -180,7 +180,7 @@ shots:
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
-**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-10.
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · steps in Bonsai run on Windows, command-line scripts on Windows and Linux, macOS untested · checked 2026-12-10.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
@@ -188,7 +188,7 @@ The spatial structure says where an element is, and a type says what it is. A **
 
 IFC uses groups for several special purposes too. A zone ([Chapter 21](../../part-3-building-elements/21-spaces-and-zones/index.md#group-the-spaces-into-zones)) is a group of spaces, a distribution system ([Chapter 38](../../part-6-model-to-site/38-services-and-systems/index.md)) a group of the elements in one circuit, and a structural load group a group of loads. Those have panels of their own. This sub-chapter is about plain groups, `IfcGroup`, which carry no meaning except the one you give them.
 
-Open [`25-psets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/25-psets.ifc) and use **Save IFC Project As** to save a copy under another name: the exercise adds groups that later chapters don't expect, so don't save over the checkpoint. The model should have eight windows and twelve exterior walls.
+Open [`25-psets.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/25-psets.ifc) and use **Save IFC Project As** to save a copy under another name: the exercise adds groups that later chapters don't expect, so don't save over the checkpoint. The model should have eight windows and twelve exterior walls.
 
 ## Make a group with two subgroups
 

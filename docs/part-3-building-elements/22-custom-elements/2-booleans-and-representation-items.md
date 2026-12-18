@@ -252,7 +252,7 @@ shots:
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
-**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-10.
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · steps in Bonsai run on Windows, command-line scripts on Windows and Linux, macOS untested · checked 2026-12-10.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
@@ -260,7 +260,7 @@ An element's shape in IFC isn't one mesh. It's a list of **representation items*
 
 Chapter 22 showed the *Representations*, *Representation Items* and *Representation Utilities* panels, which list an element's shape. This sub-chapter edits it: in **IFC Item Mode**, which Chapter 5.1 introduced, you add items and booleans, and move them in the Viewport.
 
-Open [`22-custom-elements.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/22-custom-elements.ifc). The exercise isn't part of the checkpoints, so save under another name, or close without saving.
+Open [`22-custom-elements.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/22-custom-elements.ifc). The exercise isn't part of the checkpoints, so save under another name, or close without saving.
 
 ## Booleans or openings?
 

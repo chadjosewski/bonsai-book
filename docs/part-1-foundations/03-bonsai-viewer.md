@@ -12,7 +12,7 @@ shots:
   status: manual
 ---
 <div class="tested-on" markdown>
-**Tested on** Bonsai Viewer 0.9.0post1 · Windows, macOS and Linux · checked against the `bonsaiviewer-0.9.0post1` source, 2026-12-09.
+**Tested on** Bonsai Viewer 0.9.0post1 · built for Windows, macOS and Linux, not run on each · checked against the `bonsaiviewer-0.9.0post1` source, 2026-12-09.
 Using a newer release? The Viewer is moving fast; see [This edition](../about/edition.md).
 </div>
 

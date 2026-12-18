@@ -1,8 +1,16 @@
 # How to read this book
 
-## One building, start to finish
+## Three projects, and where their files are
 
-Most of the book follows one reference project: a small, three-storey, mixed-use building. Its brief is in [Part 2](../part-2-project-setup/index.md#the-reference-building). Each chapter that changes the model ends with a **checkpoint**, an IFC file saved at that point. You can download a checkpoint and start any chapter without doing the earlier ones. Checkpoints live in the [`project/` folder of the repository](https://github.com/cjosewski/bonsai-book/tree/main/project).
+The book follows three reference projects, one per tier:
+
+| Tier | Project | Where its brief is |
+| --- | --- | --- |
+| Foundations | The KMU office: a small, three-storey, mixed-use building in one model | [Part 2](../part-2-project-setup/index.md#the-reference-building) |
+| Intermediate | The Rheinhafen Quarter: two buildings and a market hall, in six models from five firms | [Chapter 43](../part-7-a-larger-project/43-rheinhafen-quarter-brief.md) |
+| Advanced | The Rheinhafen Quarter carried into construction and operation, and the Moorbrück gas plant | [Part 16](../part-16-process-piping/index.md) |
+
+Each chapter that changes a model ends with a **checkpoint**, an IFC file saved at that point. You can download a checkpoint and start a chapter without doing the earlier ones: each Intermediate and Advanced chapter opens with the file to open, and the [model history](../appendices/model-history.md) lists every Rheinhafen Quarter checkpoint in build order. All the files are in the [example files repository](https://github.com/chadjosewski/bonsai-book-v2-examples), `project/kmu`, `project/harbour*` and `project/gasplant`, with a `MANIFEST.json` that names the book build each file belongs to and its SHA-256 checksum; the first edition's `project/` folder is for the first edition only.
 
 The building is deliberately generic. It uses metric units, with imperial values in brackets where it matters. It isn't tied to any one country's codes. Where a step depends on local practice, such as concrete grades, brick sizes or classification systems, the book says so and shows how to swap in your own.
 

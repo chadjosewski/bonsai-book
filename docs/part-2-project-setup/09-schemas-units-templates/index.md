@@ -89,7 +89,7 @@ shots:
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
-**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · steps in Bonsai run on Windows, command-line scripts on Windows and Linux, macOS untested · checked 2026-12-04.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
@@ -304,7 +304,7 @@ The bike shed was a side trip. Close it, and before Chapter 10 reopen your own p
 
 ## Checkpoint
 
-[`09-project-setup.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/09-project-setup.ifc): IFC4, metric units, file header filled in, project named *KMU*. The storey is still the default *My Storey*.
+[`09-project-setup.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/09-project-setup.ifc): IFC4, metric units, file header filled in, project named *KMU*. The storey is still the default *My Storey*.
 
 ## Next
 

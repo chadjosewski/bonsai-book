@@ -57,7 +57,7 @@ shots:
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
-**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-10.
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · steps in Bonsai run on Windows, command-line scripts on Windows and Linux, macOS untested · checked 2026-12-10.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
@@ -65,7 +65,7 @@ Cycles, in Chapter 42, makes pictures that look right. [Radiance](https://www.ra
 
 The run in this sub-chapter is an illustration, not a measurement. Only the two styles you map, Glass and Aluminium, have chosen material properties; every other surface falls back to the exporter's default, a white plastic that reflects 80% of the light, which is far brighter than real render, concrete or carpet. And the exporter lets light bounce only once between surfaces (Radiance's `ambbounce` is fixed at 1 in this release, with no setting in the panel), which leaves interiors far too dark. Before you read numbers off a Radiance image, map every surface the light falls on, and run Radiance yourself with more bounces, increasing them until the result stops changing. This is also different from the window-to-floor ratio of [Chapter 83](../../part-13-programming-bonsai/83-ifcopenshell-python.md#changing-a-model-inside-bonsai): that ratio counts frame area; Radiance simulates the light. Bonsai's **Radiance Exporter** sends the model to Radiance and renders a view, from the open IFC model.
 
-This sub-chapter renders the reference building on a March morning. Open [`42-render.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/42-render.ifc).
+This sub-chapter renders the reference building on a March morning. Open [`42-render.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/42-render.ifc).
 
 ## Before you start
 
@@ -132,4 +132,4 @@ The TIFF is for looking at. The HDR file is for analysis: Radiance's own program
 
 **The light looks wrong for the time.** The sky follows *Solar Analysis*. Check the place, date and time there.
 
-Next: That completes Part 6 and the Core tier: you can now model, document, coordinate and hand over a small building. The Intermediate tier moves to the larger Rheinhafen Quarter, starting with its brief in [Chapter 43](../../part-7-a-larger-project/43-rheinhafen-quarter-brief.md).
+Next: That completes Part 6 and the Foundations tier: you can now model, document, coordinate and hand over a small building. The Intermediate tier moves to the larger Rheinhafen Quarter, starting with its brief in [Chapter 43](../../part-7-a-larger-project/43-rheinhafen-quarter-brief.md).

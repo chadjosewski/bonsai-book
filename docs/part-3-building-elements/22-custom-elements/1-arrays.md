@@ -140,7 +140,7 @@ shots:
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
-**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-10.
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · steps in Bonsai run on Windows, command-line scripts on Windows and Linux, macOS untested · checked 2026-12-10.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
@@ -148,7 +148,7 @@ Buildings repeat things at regular spacings: windows along a facade, columns alo
 
 The copies are ordinary IFC elements, so schedules, quantities and exports count each one. What makes them an array is a property set on the original, `BBIM_Array`, which records the settings and the copies' IDs. Other software ignores it and just sees the elements.
 
-This sub-chapter rebuilds the Level 1 windows of the reference building as an array. Open [`22-custom-elements.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/22-custom-elements.ifc). The exercise isn't part of the checkpoints, so save under another name, or close without saving.
+This sub-chapter rebuilds the Level 1 windows of the reference building as an array. Open [`22-custom-elements.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/22-custom-elements.ifc). The exercise isn't part of the checkpoints, so save under another name, or close without saving.
 
 ## Turn three windows into one window and an array
 

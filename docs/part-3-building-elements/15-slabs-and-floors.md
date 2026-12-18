@@ -61,7 +61,7 @@ Software downstream uses the predefined type to sort slabs in schedules, to appl
 
 ## Make the slab type
 
-If you're starting here, open [`14-walls.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/14-walls.ifc).
+If you're starting here, open [`14-walls.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/14-walls.ifc).
 
 1. In *Geometry and Materials › Materials*, add a material called `Reinforced concrete`, with the category `concrete`.
 2. In the Viewport toolbar, click the **Slab Tool** (the flat green slab icon).
@@ -192,7 +192,7 @@ With a slab selected and the **Slab Tool** active, the sidebar shows **Slab Edit
 
 ## Checkpoint
 
-[`15-slabs.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/15-slabs.ifc): everything from Chapter 14 plus the SL-220 slab type and three slabs (`BASESLAB` and two `FLOOR`) with tops at the storey elevations, and the ground-floor and Level 1 walls trimmed to the underside of the slab above.
+[`15-slabs.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/15-slabs.ifc): everything from Chapter 14 plus the SL-220 slab type and three slabs (`BASESLAB` and two `FLOOR`) with tops at the storey elevations, and the ground-floor and Level 1 walls trimmed to the underside of the slab above.
 
 ## Next
 

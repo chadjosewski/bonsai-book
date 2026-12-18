@@ -158,7 +158,7 @@ shots:
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
-**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · steps in Bonsai run on Windows, command-line scripts on Windows and Linux, macOS untested · checked 2026-12-04.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
@@ -179,7 +179,7 @@ A task's **outputs** are what makes this 4D: they link the programme to the mode
 
 ## Create the schedule
 
-If you're starting here, open [`35-costs.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/35-costs.ifc).
+If you're starting here, open [`35-costs.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/35-costs.ifc).
 
 1. Open the **Costing and Scheduling** tab and scroll to **Construction Scheduling › Work Schedules**.
 2. Click the **+**. Name the schedule `Construction programme`, choose **PLANNED** as the type, and click **OK**.
@@ -312,7 +312,7 @@ Planners rarely build programmes in Blender. Bonsai reads and writes their forma
 
 They're in Blender's **File** menu: **File › Import** has *Work Schedule (.csv)*, *P6 (.xml)*, *P6 (.xer)*, *Powerproject (.pp)* and *Microsoft Project (.xml)*; **File › Export** has *P6 (.xml)* and *Microsoft Project (.xml)*. The CSV import is also the icon next to the **+** in *Work Schedules*.
 
-The programme exported with **File › Export › Microsoft Project (.xml)** is in the repository as [`construction-programme.xml`](https://github.com/cjosewski/bonsai-book/blob/main/project/schedules/construction-programme.xml). It carries the tasks, durations, dates, dependencies, critical flags and the 5-day calendar. It doesn't carry the outputs: the link to the model lives only in the IFC. The export takes the file's first work schedule, whichever one is being edited.
+The programme exported with **File › Export › Microsoft Project (.xml)** is in the repository as [`construction-programme.xml`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/schedules/construction-programme.xml). It carries the tasks, durations, dates, dependencies, critical flags and the 5-day calendar. It doesn't carry the outputs: the link to the model lives only in the IFC. The export takes the file's first work schedule, whichever one is being edited.
 
 An imported programme has no outputs. The workflow is: import the planner's programme once, and assign outputs in Bonsai.
 
@@ -416,7 +416,7 @@ The **Status** panel, in the same tab, filters the Viewport by construction stat
 
 ## Checkpoint
 
-[`36-work-schedule.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/36-work-schedule.ifc): everything from Chapter 35, with the "Construction programme" work schedule, its eleven tasks, dependencies, outputs and the 5-day calendar.
+[`36-work-schedule.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/36-work-schedule.ifc): everything from Chapter 35, with the "Construction programme" work schedule, its eleven tasks, dependencies, outputs and the 5-day calendar.
 
 ## Next
 

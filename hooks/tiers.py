@@ -1,4 +1,4 @@
-"""Show each chapter's tier (Core, Intermediate or Advanced) as a badge under its title.
+"""Show each chapter's tier (Foundations, Intermediate or Advanced) as a badge under its title.
 
 The tier comes from the page's own `tier:` front matter if it has one, otherwise from the
 chapter number in its file name (V2-PLAN.md § 3: chapters 1-42 are Core, 43-77 Intermediate,
@@ -10,7 +10,7 @@ Licence: GPL-3.0-or-later.
 import re
 
 TIERS = {
-    "core": ("Core", "Core tier: the essentials, on the KMU project"),
+    "core": ("Foundations", "Foundations tier: the essentials, on the KMU project"),
     "intermediate": ("Intermediate", "Intermediate tier: real projects and each building discipline, on the Rheinhafen Quarter"),
     "advanced": ("Advanced", "Advanced tier: practice-wide, automation, specialist domains and process piping"),
 }

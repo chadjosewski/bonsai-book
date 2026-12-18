@@ -481,13 +481,13 @@ shots:
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
-**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-10.
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · steps in Bonsai run on Windows, command-line scripts on Windows and Linux, macOS untested · checked 2026-12-10.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
 Chapter 14 joined the corners of the exterior walls with ++shift+t++ and left it there. This sub-chapter looks at what a join is, the three ways two walls can meet, the icons Bonsai shows in the Viewport when you select walls, and how to round a corner.
 
-Open [`14-walls.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/14-walls.ifc). The exercises add a wall and change corners that the later chapters don't expect, so don't save over the checkpoint: save under another name, or close without saving.
+Open [`14-walls.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/14-walls.ifc). The exercises add a wall and change corners that the later chapters don't expect, so don't save over the checkpoint: save under another name, or close without saving.
 
 ## What a join is
 

@@ -249,13 +249,13 @@ shots:
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
-**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-10.
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · steps in Bonsai run on Windows, command-line scripts on Windows and Linux, macOS untested · checked 2026-12-10.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
 Chapter 36 typed each task's duration by hand: ten days for the Level 1 walls because that felt right. A contractor works it out instead: so many square metres of wall, built by a crew that lays so many square metres a day. IFC can hold that reasoning as **construction resources**, and Bonsai can do the arithmetic.
 
-This sub-chapter builds a masonry crew, gives its bricklayers a productivity rate, assigns them to task A40 *Level 1 walls*, and lets Bonsai work out the task's duration. Open [`36-work-schedule.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/36-work-schedule.ifc). Save under another name: the later chapters don't expect resources.
+This sub-chapter builds a masonry crew, gives its bricklayers a productivity rate, assigns them to task A40 *Level 1 walls*, and lets Bonsai work out the task's duration. Open [`36-work-schedule.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/36-work-schedule.ifc). Save under another name: the later chapters don't expect resources.
 
 ## Kinds of resource
 

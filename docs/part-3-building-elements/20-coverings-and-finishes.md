@@ -71,7 +71,7 @@ The storey elevations in this book are the tops of the *structural* slabs. Floor
 
 ## Make the covering types
 
-If you're starting here, open [`19-stair.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/19-stair.ifc).
+If you're starting here, open [`19-stair.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/19-stair.ifc).
 
 1. Add these materials in *Geometry and Materials › Materials*: `Cement screed` (category `concrete`), `Ceramic tiles`, `EPS insulation` (category `plastic`), `Bituminous membrane` and `Gravel` (category `stone`).
 2. Click the **Covering Tool** in the toolbar, and launch the Type Manager.
@@ -173,7 +173,7 @@ Set the default container back to **Ground Floor**.
 
 ## Checkpoint
 
-[`20-coverings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/20-coverings.ifc): everything from Chapter 19 plus covering types FL-80 (screed and tiles, 80 mm) and RF-260 (roof build-up, 260 mm), a floor finish on each of the three storeys (with the stairwell cut out on Level 1), and the roof build-up.
+[`20-coverings.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/20-coverings.ifc): everything from Chapter 19 plus covering types FL-80 (screed and tiles, 80 mm) and RF-260 (roof build-up, 260 mm), a floor finish on each of the three storeys (with the stairwell cut out on Level 1), and the roof build-up.
 
 ## Next
 

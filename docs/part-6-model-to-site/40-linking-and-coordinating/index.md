@@ -160,7 +160,7 @@ shots:
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
-**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · steps in Bonsai run on Windows, command-line scripts on Windows and Linux, macOS untested · checked 2026-12-04.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
@@ -210,14 +210,14 @@ A `.bcf` file is a zip of XML files and PNG snapshots. It doesn't contain the mo
 
 ## The consultant's model
 
-[`kmu-mep.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/disciplines/kmu-mep.ifc) is the mechanical consultant's model. It has two supply air systems:
+[`kmu-mep.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/disciplines/kmu-mep.ifc) is the mechanical consultant's model. It has two supply air systems:
 
 | System | Storey | Elements |
 | --- | --- | --- |
 | SA-01 Supply air | Level 1 | The run from Chapter 38: two segments and a bend |
 | SA-02 Supply air | Ground Floor | A main run along the north of the shop at +3.600, and a branch running south across grid line B |
 
-It's made from the architectural model by a script, [`make_mep.py`](https://github.com/cjosewski/bonsai-book/blob/main/project/scripts/make_mep.py), using the extraction you'll meet in [Chapter 67.1](../../part-10-coordination-in-practice/67-patching-consultants-models/1-merging-extracting-optimising.md). On a real project it would arrive from the consultant. Save it in a `disciplines/` folder next to your IFC.
+It's made from the architectural model by a script, [`make_mep.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/scripts/make_mep.py), using the extraction you'll meet in [Chapter 67.1](../../part-10-coordination-in-practice/67-patching-consultants-models/1-merging-extracting-optimising.md). On a real project it would arrive from the consultant. Save it in a `disciplines/` folder next to your IFC.
 
 It's a geometry and systems exchange. Each duct has its ports (twelve in all), but the ports aren't connected to each other: the file has no port connections, so software can't trace the air from one segment to the next, even though the segments belong to the same system and look continuous. Belonging to a system isn't the same as being connected. If you need to trace or size the network, ask the consultant for connected ports, and check a delivered file by following one route from end to end.
 
@@ -225,7 +225,7 @@ It's a geometry and systems exchange. Each duct has its ports (twelve in all), b
 
 ### Remove the architect's duct
 
-If you're starting here, open [`39-handover.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/39-handover.ifc).
+If you're starting here, open [`39-handover.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/39-handover.ifc).
 
 The services are the consultant's now, so the duct you modelled in Chapter 38 has to go, or it would appear twice.
 
@@ -376,7 +376,7 @@ Not every issue comes from a clash check, and the six clearance results deserve 
 
 ### Save and send
 
-Give the BCF project a name first: in *BCF Project*, set **Name** to *KMU coordination*. Then click **Save Project As...**, choose `bcf/kmu-coordination.bcf`, and send it to the consultant with the models it refers to. The file is in the repository: [`kmu-coordination.bcf`](https://github.com/cjosewski/bonsai-book/raw/main/project/bcf/kmu-coordination.bcf). Reloaded, it has the project name *KMU coordination* and both topics, with their title, description, status, priority, assignee, due date, the comment and one viewpoint each. To check the viewpoints, start a new session, open the IFC with the services link, load the BCF and activate each topic's viewpoint: the camera should move and the beam, or the slab, should be selected. The comment's viewpoint should do the same.
+Give the BCF project a name first: in *BCF Project*, set **Name** to *KMU coordination*. Then click **Save Project As...**, choose `bcf/kmu-coordination.bcf`, and send it to the consultant with the models it refers to. The file is in the repository: [`kmu-coordination.bcf`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/bcf/kmu-coordination.bcf). Reloaded, it has the project name *KMU coordination* and both topics, with their title, description, status, priority, assignee, due date, the comment and one viewpoint each. To check the viewpoints, start a new session, open the IFC with the services link, load the BCF and activate each topic's viewpoint: the camera should move and the beam, or the slab, should be selected. The comment's viewpoint should do the same.
 
 ![Screenshot 40-08 · In a new session, the topic's viewpoint and the comment's viewpoint restore the same camera and selection](../images/40-08-two-viewpoint-routes.png){ width="900" }
 
@@ -494,7 +494,7 @@ The topic's links to other files and topics, each with **+** fields at the botto
 
 ## Checkpoint
 
-[`40-federated.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/40-federated.ifc): everything from Chapter 39 without the ducts, with a relative link to [`disciplines/kmu-mep.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/disciplines/kmu-mep.ifc). Keep the two files in the same arrangement for the link to work. The clash setup is in [`clash/kmu-clash-sets.json`](https://github.com/cjosewski/bonsai-book/blob/main/project/clash/kmu-clash-sets.json): import it, then point the sources at your copies of the two files, as Bonsai needs absolute paths. The issues are in [`bcf/kmu-coordination.bcf`](https://github.com/cjosewski/bonsai-book/raw/main/project/bcf/kmu-coordination.bcf).
+[`40-federated.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/40-federated.ifc): everything from Chapter 39 without the ducts, with a relative link to [`disciplines/kmu-mep.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/disciplines/kmu-mep.ifc). Keep the two files in the same arrangement for the link to work. The clash setup is in [`clash/kmu-clash-sets.json`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/clash/kmu-clash-sets.json): import it, then point the sources at your copies of the two files, as Bonsai needs absolute paths. The issues are in [`bcf/kmu-coordination.bcf`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/bcf/kmu-coordination.bcf).
 
 ## Next
 

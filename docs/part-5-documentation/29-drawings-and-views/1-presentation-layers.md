@@ -212,13 +212,13 @@ shots:
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
-**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-10.
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · steps in Bonsai run on Windows, command-line scripts on Windows and Linux, macOS untested · checked 2026-12-10.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
 Anyone who has drawn in CAD knows layers: *A-WALL*, *A-GLAZ*, *S-COLS*, each switched on, off or frozen as the drawing needs. IFC has them too, as **presentation layers** (`IfcPresentationLayerAssignment`). This sub-chapter explains what they are for in an IFC model, sets up four of them, and says plainly what Bonsai does and doesn't do with them.
 
-Open [`29-drawings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/29-drawings.ifc). Save under another name if you want to keep the layers.
+Open [`29-drawings.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/29-drawings.ifc). Save under another name if you want to keep the layers.
 
 ## What a presentation layer is
 

@@ -1,6 +1,6 @@
 # Model history
 
-The Rheinhafen Quarter's models are built in a fixed order, by the build steps in each project's `build/` folder, but the chapters teach them in a different order: a tender branch is taught before a construction issue it comes from, and a later chapter sometimes reopens an earlier stage. This page lists every checkpoint once, in build order, with the file it's made from, what else it uses, and the chapter that teaches it. Use it when a chapter opens a file you didn't make, or when a screen shows an older building than the one you last saw.
+The Rheinhafen Quarter's models are built in a fixed order, by the build steps in each project's `build/` folder, but the chapters teach them in a different order. Part 11 takes the design forward to construction. Part 12 then returns to ARC-25 through ARC-28 for the tender exercises: keep the later files, as you'll need them again for the finished views and drawings. This page lists every checkpoint once, in build order, with the file it's made from, what else it uses, and the chapter that teaches it. Use it when a chapter opens a file you didn't make, or when a screen shows an older building than the one you last saw.
 
 Every file is in the example files' [`project`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project) folder. Open the supplied file at a chapter's start rather than carrying on with your own: a file you've changed by hand may differ in ways a later step doesn't expect, and saving over a newer checkpoint loses its work.
 
@@ -69,4 +69,9 @@ Chapter 109 renders the construction issue: ARC-33 with MEC-06, PLU-06, ELE-05 a
 
 ## The KMU building
 
-The Core tier's checkpoints are numbered by chapter, `14-walls.ifc` and so on. Two later files go back to it: Chapter 67.1 merges `42-render.ifc` with `disciplines/kmu-mep.ifc` into `58-validated.ifc`, and Part 13's scripting chapters go back to the KMU model too. Those numbers are file names, not the chapters that make them: each chapter says which file it opens.
+The Foundations tier's checkpoints are numbered by chapter, `14-walls.ifc` and so on, and are the same files the chapter packages contain. Two later files go back to the KMU building, in this order:
+
+1. Chapter 67.1 validates and repairs `validation/42-validation-exercise.ifc` (Chapter 42's model with two faults planted for the exercise) and saves the architectural model alone as `58-validated.ifc`. It has no ductwork.
+2. It then merges `58-validated.ifc` with `disciplines/kmu-mep.ifc` into `patches/kmu-merged.ifc`, a file of its own, which isn't in the repository.
+
+Part 13's scripting chapters go back to the KMU model too. The numbers in the file names are file names, not the chapters that make them: each chapter says which file it opens.

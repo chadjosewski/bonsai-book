@@ -77,7 +77,7 @@ Each layer, profile or constituent points to an `IfcMaterial`. The colour and th
 
 ## Add surface styles
 
-If you're starting here, open [`23-types.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/23-types.ifc).
+If you're starting here, open [`23-types.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/23-types.ifc).
 
 1. Open *Geometry and Materials › Styles* and click the **load** icon. The style type drop-down should read `IfcSurfaceStyle`.
 2. Click **+**. Enter a **Name**, pick a **Colour**, and click **Save New Style**.
@@ -233,7 +233,7 @@ Sometimes a property belongs to one *use* of a material, not to the material in 
 
 ## Checkpoint
 
-[`24-materials.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/24-materials.ifc): everything from Chapter 23 plus ten surface styles, one per material, and `Pset_MaterialCommon` and `Pset_MaterialThermal` on every material.
+[`24-materials.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/24-materials.ifc): everything from Chapter 23 plus ten surface styles, one per material, and `Pset_MaterialCommon` and `Pset_MaterialThermal` on every material.
 
 ## Next
 

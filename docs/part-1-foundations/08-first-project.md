@@ -308,7 +308,7 @@ If it shows up correctly, your data has survived the trip into another program u
 
 ## Checkpoint
 
-[`08-first-project.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/08-first-project.ifc): the project as this chapter leaves it, for comparing with your own. IFC4, metric units, the default *My Site*, *My Building* and *My Storey*, and one `IfcColumn` named *C-01*, 2 m tall, standing on the storey.
+[`08-first-project.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/first/08-first-project.ifc): the project as this chapter leaves it, for comparing with your own. IFC4, metric units, the default *My Site*, *My Building* and *My Storey*, and one `IfcColumn` named *C-01*, 2 m tall, standing on the storey.
 
 ## Part 1 complete
 

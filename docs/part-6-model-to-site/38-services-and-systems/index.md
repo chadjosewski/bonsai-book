@@ -64,7 +64,7 @@ shots:
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
-**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · steps in Bonsai run on Windows, command-line scripts on Windows and Linux, macOS untested · checked 2026-12-04.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
@@ -85,7 +85,7 @@ Two connected ports say *these two elements are joined here*. A port's **flow di
 
 ## Create a duct type
 
-Carry on in your file from the previous chapter, or open [`37-structural.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/37-structural.ifc) if you're starting here.
+Carry on in your file from the previous chapter, or open [`37-structural.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/37-structural.ifc) if you're starting here.
 
 1. In *Spatial Decomposition*, set **Level 1** as the default container, so the duct is placed on that storey.
 2. In the toolbar, choose the **Duct Tool**.
@@ -228,7 +228,7 @@ Each listed element has an **X** to unassign it and an arrow to select it.
 
 ## Checkpoint
 
-[`38-services.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/38-services.ifc): everything from Chapter 37, with the DU-400x200 duct type in galvanised steel, two duct segments and a bend on Level 1, their ports meeting, the SA-01 Supply air system, and flow directions from the east run onwards.
+[`38-services.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/38-services.ifc): everything from Chapter 37, with the DU-400x200 duct type in galvanised steel, two duct segments and a bend on Level 1, their ports meeting, the SA-01 Supply air system, and flow directions from the east run onwards.
 
 ## Next
 

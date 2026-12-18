@@ -121,7 +121,7 @@ Bonsai runs IDS files with **IfcTester**, part of IfcOpenShell. It reads propert
 
 ## The reference project's IDS
 
-The book's IDS is [`project/ids/kmu-requirements.ids`](https://github.com/cjosewski/bonsai-book/raw/main/project/ids/kmu-requirements.ids). It has five specifications, one for each kind of data you added in this part:
+The book's IDS is [`project/ids/kmu-requirements.ids`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/ids/kmu-requirements.ids). It has five specifications, one for each kind of data you added in this part:
 
 | Specification | Applies to | Requires |
 | --- | --- | --- |
@@ -152,14 +152,14 @@ Here's the core of the last one, trimmed. You don't need to write XML by hand, b
 </specification>
 ```
 
-The file was generated with a short IfcTester script, [`project/ids/make_ids.py`](https://github.com/cjosewski/bonsai-book/blob/main/project/ids/make_ids.py), which is easier to keep correct than hand-written XML.
+The file was generated with a short IfcTester script, [`project/ids/make_ids.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/ids/make_ids.py), which is easier to keep correct than hand-written XML.
 
 !!! note "The data type is part of the rule"
     The requirement says `IFCCOUNTMEASURE`, so a **Warranty** stored as an integer fails even though it reads 5. That's exactly the inconsistency the template in [Chapter 25](25-property-sets/index.md#turn-the-custom-set-into-a-template) prevents.
 
 ## Run the IDS
 
-If you're starting here, open [`27-bulk.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/27-bulk.ifc), and download the IDS file.
+If you're starting here, open [`27-bulk.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/27-bulk.ifc), and download the IDS file.
 
 1. Open the **Quality and Coordination** tab, then *Quality Control › IFC Tester*.
 2. Tick **Load from Memory**, so IfcTester checks the model as it is in Bonsai, unsaved changes included. While it's unticked, an **IFC File(s)** row asks for a file on disk instead.
@@ -262,9 +262,9 @@ Flagging changes the Viewport's colour mode to *Object*. Set **Color** back in t
 
 ## Checkpoint
 
-[`28-validated.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/28-validated.ifc): everything from Chapter 27 plus **Warranty** on every external wall. It passes every specification in [`kmu-requirements.ids`](https://github.com/cjosewski/bonsai-book/raw/main/project/ids/kmu-requirements.ids), with the applicable counts above.
+[`28-validated.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/28-validated.ifc): everything from Chapter 27 plus **Warranty** on every external wall. It passes every specification in [`kmu-requirements.ids`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/ids/kmu-requirements.ids), with the applicable counts above.
 
-Passing the IDS isn't the same as being a valid IFC file. An IDS checks that the information you asked for is present and has the right values; it doesn't check the file against IFC's own rules, and it says nothing about whether the geometry is coordinated. This checkpoint has one known IFC rule failure: the railing type RL01 is `USERDEFINED` without saying what it is (`IfcRailingType.CorrectPredefinedType`). [Chapter 67.1](../part-10-coordination-in-practice/67-patching-consultants-models/1-merging-extracting-optimising.md#check-your-own-model-first) finds and fixes it with *Validate IFC File*, and clashes in the geometry are a job for coordination ([Chapter 40](../part-6-model-to-site/40-linking-and-coordinating/index.md)).
+Passing the IDS isn't the same as being a valid IFC file. An IDS checks that the information you asked for is present and has the right values; it doesn't check the file against IFC's own rules, and it says nothing about whether the geometry is coordinated. A common IFC rule failure at this stage is a railing type that's `USERDEFINED` without saying what it is (`IfcRailingType.CorrectPredefinedType`): if you left RL01's **ElementType** empty in Chapter 19, your model has it, though the supplied checkpoint doesn't. [Chapter 67.1](../part-10-coordination-in-practice/67-patching-consultants-models/1-merging-extracting-optimising.md#check-your-own-model-first) finds and fixes it with *Validate IFC File*, and clashes in the geometry are a job for coordination ([Chapter 40](../part-6-model-to-site/40-linking-and-coordinating/index.md)).
 
 ## Next
 

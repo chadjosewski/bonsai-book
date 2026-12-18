@@ -55,7 +55,7 @@ Two entities do the work:
 
 ## Add georeferencing
 
-Carry on in your file from Chapter 11, or open [`11-grids.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/11-grids.ifc) if you're starting here. Either way, use **Save IFC Project As** now to save it as `12-georeferenced.ifc` (or a name of your own), so the Chapter 11 file stays as it was.
+Carry on in your file from Chapter 11, or open [`11-grids.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/11-grids.ifc) if you're starting here. Either way, use **Save IFC Project As** now to save it as `12-georeferenced.ifc` (or a name of your own), so the Chapter 11 file stays as it was.
 
 1. Open *Project Overview › Geometry › Georeferencing*. It reads **Not Georeferenced**.
 2. Leave the drop-down on `IfcMapConversion` and click **+**.
@@ -150,7 +150,7 @@ When a model arrives from someone else, look at this panel before you link it to
 
 ## Checkpoint
 
-[`12-georeferenced.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/12-georeferenced.ifc): everything from Chapter 11 plus `IfcProjectedCRS` EPSG:25832 and an `IfcMapConversion` placing the local origin at 456 500 E, 5 428 500 N, 115 m.
+[`12-georeferenced.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/12-georeferenced.ifc): everything from Chapter 11 plus `IfcProjectedCRS` EPSG:25832 and an `IfcMapConversion` placing the local origin at 456 500 E, 5 428 500 N, 115 m.
 
 ## Next
 
