@@ -16,7 +16,7 @@ Every file is in the example files' [`project`](https://github.com/chadjosewski/
 | `ARC-06-openings` | ARC-05 | Build step only | Supplied: Chapter 47 starts from it |
 | `ARC-07-interiors` | ARC-06 | 47 | |
 | `ARC-08-warehouse-existing` | ARC-07 | 45 | Checked against `SIT-01-survey` in the chapter |
-| `ARC-09-warehouse-phases` | ARC-08 | 46 | Part 8 starts here |
+| `ARC-09-warehouse-phases` | ARC-08 | 46 | The warehouse's phases and the bridge between the buildings; Part 8 starts here |
 | `ARC-10-numbered` to `ARC-17-issue` | ARC-09, in turn | 50 to 57 | The design issue |
 | `ARC-18-views` to `ARC-24-schedules` | ARC-17, in turn | 58 to 64 | The design set's drawings |
 | `ARC-25-linked` | ARC-24 | 65 | The design and tender model: Part 10's federation uses it |
@@ -27,7 +27,7 @@ Every file is in the example files' [`project`](https://github.com/chadjosewski/
 | `ARC-30-furniture` | ARC-29 | Build step only | The apartments' furniture and kitchens |
 | `ARC-31-basement-and-hall` | ARC-30 | Build step only | The basement's rooms and parking, Building B's spaces: the architecture the services lay out from in 75.1 to 77.1 |
 | `ARC-32-riser-shaft` | ARC-31 | 75.1 | The shaft for the office risers; the refuse store and meeting rooms lose area to it |
-| `ARC-33-construction-issue` | ARC-32 | 77.2 | The construction issue, C01; schedules written again from this model |
+| `ARC-33-construction-issue` | ARC-32 | 77.2 | The construction issue, C01; schedules written again from this model, every sheet's views at the largest standard scale that fits, centred |
 
 So the chain is one line, but the chapters visit it twice. Part 12 (Chapters 78 to 81) works on the tender branch, ARC-25 to ARC-28, after Part 11 has taught the construction issue, ARC-31 to ARC-33. That's why the building on screen in Chapter 78 has no riser shaft and no apartment rooms: it's the earlier stage, reopened.
 
@@ -35,7 +35,7 @@ So the chain is one line, but the chapters visit it twice. Part 12 (Chapters 78 
 
 | Checkpoint | Made from | Taught in | Uses |
 | --- | --- | --- | --- |
-| `STR-01-structure` | Nothing (as received) | 66 | |
+| `STR-01-structure` | Nothing (as received) | 66 | Includes the bridge's steel |
 | `STR-02-analysis` | STR-01 | 74 | |
 | `STR-03-drawings` | STR-02 | 77.2 | ARC-33 |
 | `MEC-01-mechanical` | Nothing (as received) | 66 | |
