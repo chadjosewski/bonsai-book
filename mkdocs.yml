@@ -184,7 +184,25 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.details
-  - pymdownx.keys
+  - pymdownx.keys:
+      # Blender's numpad keys, which pymdownx doesn't know by these names: unknown, they printed as
+      # raw ++numpad-7++ markup.
+      key_map:
+        numpad-0: "Numpad 0"
+        numpad-1: "Numpad 1"
+        numpad-2: "Numpad 2"
+        numpad-3: "Numpad 3"
+        numpad-4: "Numpad 4"
+        numpad-5: "Numpad 5"
+        numpad-6: "Numpad 6"
+        numpad-7: "Numpad 7"
+        numpad-8: "Numpad 8"
+        numpad-9: "Numpad 9"
+        numpad-decimal: "Numpad ."
+        numpad-slash: "Numpad /"
+        numpad-plus: "Numpad +"
+        numpad-minus: "Numpad −"
+        numpad-asterisk: "Numpad *"
   - pymdownx.superfences
   - pymdownx.tabbed:
       alternate_style: true
@@ -299,6 +317,7 @@ nav:
       - appendices/hotkeys.md
       - appendices/bonsai-safe.md
       - appendices/glossary.md
+      - appendices/model-history.md
       - appendices/upstream-errata.md
       - appendices/further-resources.md
 

@@ -315,11 +315,12 @@ An actor gives a person, organisation or user a role on the project that element
 
 To say who is responsible for an element, assign the actor to it. Try it on a copy of the file:
 
-3. Select *My Building* in the Outliner.
-4. In *Object Information › Misc › Actor*, choose *Client* and click **+** (**Assign Actor**). The client appears in the panel's list.
+1. Select *My Building* in the Outliner.
+2. In *Object Information › Misc › Actor*, choose *Client* and click **+** (**Assign Actor**). The client appears in the panel's list.
 
     ![The Actor panel with My Building selected: Client chosen, then assigned with +](../images/09-1-06-actor-assigned.png){ width="760" }
-5. Save, reopen the file and select the building again: the assignment is still there. **X** beside it removes it.
+
+3. Save, reopen the file and select the building again: the assignment is still there. **X** beside it removes it.
 
 The other class, **Occupant**, is an actor who occupies a space, such as a tenant or an owner-occupier, with a predefined type to say which.
 
