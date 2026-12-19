@@ -16,13 +16,10 @@ Each chapter starts from the previous chapter's checkpoint and ends with its own
 - [16. Roofs](16-roofs.md)
 - [17. Columns and beams](17-columns-and-beams.md)
 - [18. Openings, doors and windows](18-openings-doors-windows.md)
-    - [Make a glazed balcony door](18-openings-doors-windows.md#make-a-glazed-balcony-door)
-    - [Build a window for a brick arch](18-openings-doors-windows.md#build-a-window-for-a-brick-arch)
 - [19. Stairs, ramps and railings](19-stairs-and-railings.md)
 - [20. Coverings and finishes](20-coverings-and-finishes.md)
 - [21. Spaces and zones](21-spaces-and-zones/index.md)
 - [22. Custom and freeform elements](22-custom-elements/index.md)
-    - [Make a steel and glass canopy](22-custom-elements/index.md#make-a-canopy-from-separate-parts)
 
 ## Checkpoints
 
