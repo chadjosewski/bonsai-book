@@ -138,6 +138,17 @@ Marked *Advanced Users Only*. These rewrite the shape directly:
 | **Convert To Rectangle Extrusion**, **Circle Extrusion**, **Arbitrary Extrusion**, **Arbitrary Extrusion With Voids** | Rebuilds the shape as an extruded profile of that kind, worked out from the mesh |
 | **Get Representation IFC Parameters** | Lists the numbers the shape is built from, such as an extrusion's depth, so you can change one and click refresh beside it |
 
+## Make a canopy from separate parts
+
+The [glazed-door study](../../downloads/custom-parts/glazed-doors.ifc) includes a small canopy above the practice wall. Save your working IFC before opening the study. This is a separate exercise. The Quarter brief does not call for a canopy.
+
+1. Select *Entrance canopy*. Find the `IfcCovering` and its `IfcCoveringType`, `CN-3000`. This IFC4 example uses `USERDEFINED` with `AWNING` as its element type.
+2. Find the back edge at 3.20 m above the ground floor. Mark out 3.00 m along the façade and 1.20 m out from it. Sketch a front and back member with four cross members forming three bays. Place a glass pane between each pair.
+3. In **Representation Items**, distinguish six steel members from three panes. Look for *Frame* and *Glass* in the shape aspects and the material constituents. Inspect the per-item styles too. The plan cuts its body. It has no door swing.
+4. In the [generator](../../downloads/custom-parts/custom_parts.py), follow `canopy` from the two lists of solids to the mapped body, then the type, storey and placement. Compare it with the [glazed door](../18-openings-doors-windows.md#make-a-glazed-balcony-door). Which parts of the method could you reuse for a louvred screen?
+
+Return to your KMU file. Keep one custom type per repeatable design and retain its inputs and generator alongside the IFC.
+
 ## When to use IfcBuildingElementProxy
 
 `IfcBuildingElementProxy` is IFC's catch-all for "a building element that doesn't fit any other class". Some programs export everything they don't understand as proxies, and models full of proxies are hard to check, schedule or cost.

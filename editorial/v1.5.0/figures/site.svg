@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 512" width="1080" height="512" role="img" aria-labelledby="title desc">
+  <title id="title">The two buildings from the quay</title>
+  <desc id="desc">The view points south. Building A is west of the warehouse. The two south walls align, nine metres apart. This diagram is for orientation only.</desc>
+  <rect width="100%" height="100%" fill="#fcfaf4"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#1c303a">
+    <text x="40" y="43" font-weight="bold" letter-spacing="3" fill="#175e60">52   /   RHEINHAFEN</text>
+    <text x="1038" y="43" text-anchor="end">Project directions only   ·   dimensions in metres</text>
+    <rect x="0" y="68" width="1080" height="79" fill="#d6e9e9"/>
+    <path d="M0 147H1080" stroke="#275a67" stroke-width="4"/>
+    <text x="49" y="117" font-weight="bold" font-size="24">Südbecken</text>
+    <text x="50" y="176">North quay edge of site</text>
+    <path d="M995 174V91L986 112L995 104L1004 112L995 91" stroke="#193842" stroke-width="3" fill="#193842"/>
+    <text x="1011" y="114" font-weight="bold">N</text>
+    <path d="M609 118V207" stroke="#a64221" stroke-width="4"/>
+    <path d="M609 221L597 197L621 197Z" fill="#a64221"/>
+    <circle cx="609" cy="115" r="7" fill="#a64221"/>
+    <text x="630" y="120" fill="#903d20" font-weight="bold">Look south</text>
+    <rect x="84" y="250" width="480" height="168" fill="#e1ede9" stroke="#193842" stroke-width="3"/>
+    <rect x="654" y="278" width="320" height="140" fill="#efd0b9" stroke="#193842" stroke-width="3"/>
+    <path d="M564 269V242M654 269V242M564 255H654M559 260L569 250M649 260L659 250" stroke="#1c303a" stroke-width="2" fill="none"/>
+    <g>
+      <text text-anchor="middle" x="609" y="247">9</text>
+      <text text-anchor="middle" x="324" y="315" font-size="25" font-weight="bold">A   /   New block</text>
+      <text text-anchor="middle" x="324" y="349">48 × 16.8</text>
+      <text text-anchor="middle" x="324" y="385" fill="#175e60">WEST</text>
+      <text text-anchor="middle" x="814" y="323" font-size="23" font-weight="bold">B   /   Warehouse</text>
+      <text text-anchor="middle" x="814" y="358">32 × 14</text>
+      <text text-anchor="middle" x="814" y="393" fill="#175e60" font-weight="bold">EAST</text>
+      <path d="M40 448H1040" stroke="#75898f" stroke-width="2"/>
+      <text text-anchor="middle" x="540" y="484" letter-spacing="2">HAFENSTRASSE    /    SOUTH</text>
+    </g>
+    <text x="81" y="442" font-weight="bold">A/1</text>
+  </g>
+</svg>
