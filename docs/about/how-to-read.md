@@ -14,14 +14,6 @@ Each chapter that changes a model ends with a **checkpoint**, an IFC file saved 
 
 The building is deliberately generic. It uses metric units, with imperial values in brackets where it matters. It isn't tied to any one country's codes. Where a step depends on local practice, such as concrete grades, brick sizes or classification systems, the book says so and shows how to swap in your own.
 
-## Working with an AI partner
-
-Try giving a colleague or an AI assistant a finding from your model. “There are five doors in this house.” What would they need to know before ordering them? [Try the count yourself](../part-1-foundations/07-exploring-a-model/index.md#which-doors-did-you-count).
-
-You can work through the book with the supplied alternatives and a pencil. If you use an assistant, share only what the project allows. A sketch or two measurements may be enough. Ask what could disprove its suggestion, then check the drawing or reopen the model. Someone who has seen only your sketch can suggest what to look for. To report a finding from an IFC, identify the file, revision, selection and result.
-
-Keep the decision and the evidence beside the drawing. Agreeing to discuss a change gives nobody permission to edit the project.
-
 ## Conventions
 
 | You'll see | It means |
@@ -47,4 +39,4 @@ Blender's hotkeys depend on where the mouse pointer is. A key pressed over the 3
 
 ## The "Tested on" banner
 
-The banner identifies the software and the date of the last full check. Read the notes in the chapter for the scope of each check. A supplied model can demonstrate a result even when nobody has repeated the steps by hand on your platform. Check the build in the examples manifest against the edition you're following before comparing results. [This edition](edition.md) lists what has changed.
+Every written chapter opens with a banner naming the Bonsai version, Blender version and the date its steps were last checked. If your version is newer, the concepts almost certainly still hold, but button names and panel locations may have moved. [This edition](edition.md) lists what has changed.
