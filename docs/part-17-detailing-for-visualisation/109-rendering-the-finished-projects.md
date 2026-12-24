@@ -179,7 +179,7 @@ Try each operation yourself, then give the shaded prompt to **GPT Astra 6.3** in
 
 ## Start from the construction issue
 
-Download the [complete Chapter 109 kit, revision 9](https://github.com/chadjosewski/bonsai-book/releases/download/v1.5.0/chapter-109-kit.zip) and extract it into an empty folder. The package identifier in ``109-production.json`` is ``e0d5177c-kit-r9``. The 19 shot IDs keep their original ``109-`` prefix. Use this folder for the entire exercise. Mixing a prompt, model or shot list from a different edition can put the camera in a different building.
+Download the [complete Chapter 109 kit, revision 9](https://github.com/chadjosewski/bonsai-book/raw/main/downloads/chapter-109-kit.zip) and extract it into an empty folder. The package identifier in ``109-production.json`` is ``e0d5177c-kit-r9``. The 19 shot IDs keep their original ``109-`` prefix. Use this folder for the entire exercise. Mixing a prompt, model or shot list from a different edition can put the camera in a different building.
 
 Open a terminal in the extracted folder. With Python 3.9 or later, run the check before opening Blender.
 
