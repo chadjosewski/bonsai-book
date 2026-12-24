@@ -10,7 +10,7 @@ A practical guide to native IFC authoring with [Bonsai](https://bonsaibim.org) f
   <https://bonsai-book.cjosewski.workers.dev/v1/>, and its sources are at the tag `v1-final`.
 - The reference files the chapters link to are in [`project/`](project/); each chapter's example
   files are also packaged in the releases of
-  [bonsai-book-v2-examples](https://github.com/chadjosewski/bonsai-book-v2-examples).
+  [bonsai-book-development](https://github.com/chadjosewski/bonsai-book-development).
 
 Corrections are welcome as issues. Text and images: CC BY-NC-SA 4.0 ([LICENSE.md](LICENSE.md)).
 Code: GPL-3.0-or-later ([LICENSE-CODE](LICENSE-CODE)). The first edition under `/v1/` keeps its own
