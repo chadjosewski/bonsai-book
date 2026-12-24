@@ -7,6 +7,10 @@ hide:
 
 What changed in each update of this edition, newest first.
 
+## 2026-12-24 · Prompts for any LLM
+
+- The 20 rendering prompts in Part 18 are headed "Ask your LLM" instead of naming one model, with a note on how quickly LLMs are improving at AEC, BIM and 3D work. The prompts themselves are unchanged. The kit's files keep their earlier headings and the same prompt numbers.
+
 ## 2026-12-24 · Version 1.5.0: all four volumes published
 
 - The Intermediate and Advanced volumes and the drawing atlas join Foundations on the public site: 165 chapters in 20 parts, both drawing sets and six teaching plates. [Earlier numbers](previous-numbers.md) lead to the new chapters, and every earlier page keeps its address.
@@ -44,6 +48,10 @@ What changed in each update of this edition, newest first.
 - The atlas includes six teaching plates. New workshops identify the work that still needs independent replay.
 
 Earlier entries use the numbering of their own edition.
+
+## 2026-12-24 · Prompts for any LLM
+
+- The 20 rendering prompts in Chapter 109 are headed "Ask your LLM" instead of naming one model, with a note on how quickly LLMs are improving at AEC, BIM and 3D work. The prompts themselves are unchanged. The kit's files keep their earlier headings and the same prompt numbers.
 
 ## 2026-12-24 · Five pictures redone
 
