@@ -8,6 +8,11 @@
   "compatibility_date": "2026-12-03",
   // Branch and PR builds run `wrangler preview`, which requires this block (may be empty).
   "previews": {},
+  // Build the site here too, so a deploy works even if the dashboard's build command
+  // is only the pip install (as it can be after reconnecting the repository).
+  "build": {
+    "command": "mkdocs build --strict"
+  },
   "assets": {
     // MkDocs writes the built site here; only this folder is published.
     "directory": "./site",
