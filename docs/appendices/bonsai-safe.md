@@ -2,7 +2,7 @@
 
 --8<-- "tested-on.md"
 
-[Chapter 6](../part-1-foundations/06-blender-for-cad-users.md#blender-features-to-avoid-in-a-bonsai-model) lists the Blender features that don't belong in a Bonsai model, and Bonsai replaces some of their hotkeys. Blender's menus and toolbar still offer the rest. **Bonsai Safe** is a Blender *application template*, written by the author of this book, that hides or guards those tools while you work on an IFC model.
+[Chapter 8](../v1-5-part-01/008.md#blender-features-to-avoid-in-a-bonsai-model) lists the Blender features that don't belong in a Bonsai model, and Bonsai replaces some of their hotkeys. Blender's menus and toolbar still offer the rest. **Bonsai Safe** is a Blender *application template*, written by the author of this book, that hides or guards those tools while you work on an IFC model.
 
 An application template is a separate start-up setup for Blender. Your normal Blender setup isn't touched: you choose Bonsai Safe when you want it, and **File › New › General** takes you back to ordinary Blender.
 
@@ -79,7 +79,7 @@ If an item fails, note which one, with your exact Blender version (**Help › Ab
 
 ## What it changes
 
-The menu and hotkey guards act only when an **IFC element** is selected or active; with a plain Blender object, such as a context model or a render prop, menus and keys behave exactly as usual. The toolbar is different: while you're in Bonsai Safe, its Object Mode tools are removed whatever is selected ([below](#hidden-tools-and-guarded-keys)).
+The menu and hotkey guards act only when an **IFC element** is selected or active; with a plain Blender object, such as a context model or a render prop, menus and keys behave exactly as usual. The toolbar is different: while you're in Bonsai Safe, its Object Mode tools are removed whatever is selected ([below](bonsai-safe.md#hidden-tools-and-guarded-keys)).
 
 ### Replaced menu items
 
@@ -113,7 +113,7 @@ Some things are too deep in Blender to remove, so Bonsai Safe warns about them i
 
 | Warning | What it means | What to do |
 | --- | --- | --- |
-| **Native Edit Mode on IFC: changes may be lost. Use Tab.** | You went into Edit Mode with Blender's mode drop-down rather than Bonsai's IFC mode | Leave Edit Mode, and use ++tab++ or the IFC mode drop-down instead ([Chapter 5](../part-1-foundations/05-interface/index.md#the-viewport-header)) |
+| **Native Edit Mode on IFC: changes may be lost. Use Tab.** | You went into Edit Mode with Blender's mode drop-down rather than Bonsai's IFC mode | Leave Edit Mode, and use ++tab++ or the IFC mode drop-down instead ([Chapter 3](../v1-5-part-01/003.md#the-viewport-header)) |
 | ***N* IFC object(s) with modifiers** | Some IFC elements have Blender modifiers, which aren't saved to IFC | Click the warning to select them, then remove the modifiers |
 
 ## Changing it
@@ -144,4 +144,4 @@ The template doesn't rewrite Blender's menus. It runs Blender's own menu code an
 
 **Update:** install the new zip the same way, over the old one. If you saved your own startup file while using the template, choose **File › Defaults › Load Factory Settings** with the template active, to pick up the new `startup.blend`.
 
-**Remove:** switch back with **File › New › General**, delete the `bonsai_safe` folder from `bl_app_templates_user` (see the table under [By hand](#by-hand)), and restart Blender. Your normal startup file and preferences were never changed.
+**Remove:** switch back with **File › New › General**, delete the `bonsai_safe` folder from `bl_app_templates_user` (see the table under [By hand](bonsai-safe.md#by-hand)), and restart Blender. Your normal startup file and preferences were never changed.

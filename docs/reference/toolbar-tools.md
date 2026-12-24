@@ -990,7 +990,7 @@ The **Multi Object Tool** creates and edits elements of any class. Each of the e
 | 8 | **Height** | How high to make it |
 | 9 | **Slope** | How far it leans |
 
-Press ++shift+a++ to add a wall at the 3D cursor, or click points in the Viewport to draw a run of walls ([Chapter 14](../part-3-building-elements/14-walls/index.md)).
+Press ++shift+a++ to add a wall at the 3D cursor, or click points in the Viewport to draw a run of walls ([Chapter 16](../v1-5-part-03/016.md)).
 
 ### With elements selected
 
@@ -1019,7 +1019,7 @@ Press ++shift+a++ to add a wall at the 3D cursor, or click points in the Viewpor
 | 19 | **Mirror** | Mirrors the selected elements |
 | 20 | **Assign** | Puts the selected elements in an aggregate: the active one, such as a curtain wall |
 | 21 | **Unassign** | Takes them out again |
-| 22 | **Perform Quantity Take-off** | Works out the selected elements' quantities ([Chapter 34](../part-6-model-to-site/34-quantity-takeoff.md)) |
+| 22 | **Perform Quantity Take-off** | Works out the selected elements' quantities ([Chapter 41](../v1-5-part-06/041.md)) |
 | 23 | **Toggle Openings** | Shows or hides the opening objects |
 | 24 | **Decomposition** | Selects the parts the element is made of |
 | 25 | Hotkeys | Each command's hotkey |
@@ -1063,7 +1063,7 @@ Roofs, ramps and coverings are similar. Slabs and roofs also get **Add From Clos
 | 4 | **Add Obstruction** | Adds, removes or toggles an obstruction on the segment |
 | 5 | **Connect MEP Elements** | Connects two elements by their nearest ports, and adjusts them to meet |
 
-Pipes, cable carriers and cables work the same way ([Chapter 38](../part-6-model-to-site/38-services-and-systems/index.md)).
+Pipes, cable carriers and cables work the same way ([Chapter 45](../v1-5-part-06/045.md)).
 
 **Item mode.** With an element open in item mode, to edit the individual shapes it's made of, the tool shows the representation's context and type, an **Add Item** menu, and the active item's profile and attributes with **Update Item Attributes**.
 
@@ -1106,7 +1106,7 @@ Edits 2D profiles and axes: a slab's outline, a profile's shape, a beam's line. 
 
 --8<-- "reference/toolbar-tools.md:toolbar-covering-tool-about"
 
-Adds coverings: floor finishes, ceilings, cladding and so on ([Chapter 20](../part-3-building-elements/20-coverings-and-finishes.md)).
+Adds coverings: floor finishes, ceilings, cladding and so on ([Chapter 23](../v1-5-part-03/023.md)).
 
 ![Screenshot tt-10 · Ready to add a floor finish](images/tt-10-covering-tool.png){ width="610" }
 
@@ -1148,7 +1148,7 @@ The header is one long strip; it's shown here in two rows.
 
 --8<-- "reference/toolbar-tools.md:toolbar-annotation-tool-about"
 
-Adds annotations to the active drawing: text, dimensions, tags, symbols and so on ([Chapter 30](../part-5-documentation/30-annotation.md)).
+Adds annotations to the active drawing: text, dimensions, tags, symbols and so on ([Chapter 36](../v1-5-part-05/036.md)).
 
 ![Screenshot tt-12 · On the ground floor plan, ready to add text](images/tt-12-annotation-tool.png){ width="610" }
 
@@ -1175,7 +1175,7 @@ With an annotation selected, the tool adds **Edit Text** (++shift+e++) for text,
 
 --8<-- "reference/toolbar-tools.md:toolbar-explore-tool-about"
 
-For looking around a model without changing it, especially linked models ([Chapter 40](../part-6-model-to-site/40-linking-and-coordinating/index.md)). The items in italics are hotkeys, not buttons.
+For looking around a model without changing it, especially linked models ([Chapter 48](../v1-5-part-06/048.md)). The items in italics are hotkeys, not buttons.
 
 ![Screenshot tt-13 · The Explore Tool](images/tt-13-explore-tool.png){ width="610" }
 
@@ -1201,7 +1201,7 @@ For looking around a model without changing it, especially linked models ([Chapt
 
 --8<-- "reference/toolbar-tools.md:toolbar-spatial-tool-about"
 
-Adds and edits spaces ([Chapter 21](../part-3-building-elements/21-spaces-and-zones/index.md)).
+Adds and edits spaces ([Chapter 24](../v1-5-part-03/024.md)).
 
 ![Screenshot tt-14 · A space selected](images/tt-14-spatial-tool.png){ width="610" }
 
@@ -1225,15 +1225,14 @@ Adds and edits spaces ([Chapter 21](../part-3-building-elements/21-spaces-and-zo
 
 --8<-- "reference/toolbar-tools.md:toolbar-structural-tool-about"
 
-Builds the structural analysis model ([Chapter 37](../part-6-model-to-site/37-structural-analysis.md)).
+Builds the structural analysis model ([Chapter 44](../v1-5-part-06/044.md)).
 
 ![Screenshot tt-15 · Nothing selected](images/tt-15-structural-tool.png){ width="610" }
 
 | # | Control | What it does |
 | --- | --- | --- |
-| 1 | **Placeholder** | In Bonsai 0.9.0post1 the tool is a placeholder: this button does nothing, and selecting structural items adds nothing. Build the analysis model in the **Structural Analysis** tab and *Object Information*, as Chapter 37 does |
+| 1 | **Placeholder** | In Bonsai 0.9.0post1 the tool is a placeholder: this button does nothing, and selecting structural items adds nothing. Build the analysis model in the **Structural Analysis** tab and *Object Information*, as Chapter 44 does |
 
 ??? info "Buttons and settings"
 
     --8<-- "reference/toolbar-tools.md:toolbar-structural-tool"
-

@@ -229,7 +229,12 @@ shots:
     C.restore_panels()
     # Leave a new, unsaved project open: the runner then reopens the checkpoint for the next shot.
     bpy.ops.bim.new_project(preset="metric_m")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [9 · Schemas, templates, units and project records](../../v1-5-part-02/009.md).
+
 
 # 9.1 Project metadata
 

@@ -58,7 +58,12 @@ shots:
     C.titleblocks()
     C.create_drawing("GROUND FLOOR PLAN")
     C.create_sheet("A-101")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [38 · Layouts, title blocks and sheets](../v1-5-part-05/038.md).
+
 # 32. Sheets and title blocks
 
 --8<-- "tested-on.md"

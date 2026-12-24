@@ -40,7 +40,12 @@ shots:
   drawing: EAST SECTION
   setup: |
     C.create_drawing("EAST SECTION")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [37 · Drawing styles and linework](../v1-5-part-05/037.md).
+
 # 31. Drawing styles
 
 --8<-- "tested-on.md"

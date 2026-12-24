@@ -10,7 +10,12 @@ shots:
   kind: ui
   size: [1044, 327]
   status: manual
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [7 · Bonsai Viewer and browser-based review](../v1-5-part-01/007.md).
+
 <div class="tested-on" markdown>
 **Tested on** Bonsai Viewer 0.9.0post1 · built for Windows, macOS and Linux, not run on each · checked against the `bonsaiviewer-0.9.0post1` source, 2026-12-09.
 Using a newer release? The Viewer is moving fast; see [This edition](../about/edition.md).

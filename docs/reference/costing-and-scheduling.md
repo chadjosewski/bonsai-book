@@ -3247,7 +3247,7 @@ The tab has five groups of panels:
 - **Cost**: cost schedules, their items, quantities and rates.
 - **Construction Scheduling**: work plans, work schedules and their tasks, calendars, and 4D animation.
 
-Apart from **Status** and **Quantity Take-off**, the panels don't appear in an IFC2X3 project. [Chapter 34](../part-6-model-to-site/34-quantity-takeoff.md), [Chapter 35](../part-6-model-to-site/35-cost-schedules.md) and [Chapter 36](../part-6-model-to-site/36-work-schedules-4d/index.md) build the quantities, cost plan and programme shown on this page.
+Apart from **Status** and **Quantity Take-off**, the panels don't appear in an IFC2X3 project. [Chapter 41](../v1-5-part-06/041.md), [Chapter 42](../v1-5-part-06/042.md) and [Chapter 43](../v1-5-part-06/043.md) build the quantities, cost plan and programme shown on this page.
 
 ## Status
 
@@ -3359,7 +3359,7 @@ The cost items whose quantity is linked to the selected element. Starts closed.
 | 4 | *Quantity value* | Its value, in the project's units |
 | 5 | *Quantity type* | `IfcQuantityArea`, `IfcQuantityVolume` and so on |
 
-Here the wall counts in two items called *External walls*: one in each of the project's two cost plans ([Chapter 35](../part-6-model-to-site/35-cost-schedules.md) builds one and imports the other from CSV).
+Here the wall counts in two items called *External walls*: one in each of the project's two cost plans ([Chapter 42](../v1-5-part-06/042.md) builds one and imports the other from CSV).
 
 ??? info "Buttons and settings"
 
@@ -3495,7 +3495,7 @@ A cost schedule is a cost plan, an estimate, a tender or a schedule of rates: a 
 | 2 | **Export Cost Schedule to PDF** (printer) | Prints a schedule to PDF, with options for the cover page, descriptions and how much of the tree to show. Greyed out until the `typst` Python package is installed, which the **Pip Install** box in *Quality and Coordination › Debug* can do |
 | 3 | *Cost Schedules Found* | How many schedules there are, or *No Cost Schedules found.* |
 | 4 | **Add Cost Schedule** (+) | Adds an empty schedule |
-| 5 | **Import Cost Schedule CSV** | Builds a schedule from a CSV file, as [Chapter 35](../part-6-model-to-site/35-cost-schedules.md#import-a-schedule-from-csv) does |
+| 5 | **Import Cost Schedule CSV** | Builds a schedule from a CSV file, as [Chapter 42](../v1-5-part-06/042.md#import-a-schedule-from-csv) does |
 | 6 | Schedule | Each schedule, as *name[type]* |
 | 7 | **Enable Editing Cost Items** (list) | Opens its cost items (below) |
 | 8 | **Enable Editing Cost Schedule Attributes** (pencil) | Edits its attributes (below) |
@@ -4086,4 +4086,3 @@ Which tasks the selected element belongs to. Starts closed.
 ??? info "Buttons and settings"
 
     --8<-- "reference/costing-and-scheduling.md:costing-and-scheduling-construction-scheduling-4d-tools"
-

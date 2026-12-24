@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 625" width="980" height="625" role="img" aria-labelledby="title desc">
+  <title id="title">One west gable opening changes use</title>
+  <desc id="desc">An elevation looking east from the bridge. The 1.60 m opening in the survey has a semicircular head at 8.00 m. A 2.20 m pair of doors has its threshold at 4.20 m and its head at 6.80 m. The drawing distinguishes brick to remove from the area above the new head that needs a repair design.</desc>
+  <defs>
+    <pattern id="brick" width="52" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0H52M0 12H52M1 0V12M27 12V24" stroke="#ddcabe" stroke-width="1.2" fill="none"/>
+    </pattern>
+    <pattern id="take" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fae5d4"/>
+      <path d="M0 10L10 0" stroke="#ae562f" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="repair" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#deeeee"/>
+      <path d="M0 0L9 9" stroke="#397577" stroke-width="1.5"/>
+    </pattern>
+    <style>
+      text { font: 17px 'DejaVu Sans',Arial,sans-serif; fill:#183446 }
+      .bold { font-weight:bold } .heading { font-weight:bold; font-size:23px }
+      .note { font-size:15px; fill:#425f6b } .old { fill:none; stroke:#874220; stroke-width:2.6; stroke-dasharray:8 4 }
+      .line { fill:none; stroke:#355868; stroke-width:1.35 } .guide { stroke:#607e88; stroke-dasharray:5 4; fill:none }
+      .new { stroke:#145f62; stroke-width:3; fill:none } .small { font-size:14px; font-weight:bold; fill:#185f61 }
+    </style>
+  </defs>
+  <rect width="980" height="625" fill="#fff"/>
+  <text x="30" y="34" class="heading">West gable  /  From window to bridge door</text>
+  <text x="30" y="60" class="note">Looking east from the bridge   ·   North is on the left   ·   Dimensions in metres</text>
+  <text x="949" y="33" class="small" text-anchor="end">TEACHING ONLY</text>
+  <!-- 100 units per metre. Axis y = 7.00 at x = 300. Gallery +4.20 at y = 480. -->
+  <rect x="118" y="80" width="364" height="400" fill="#fcf7f3"/>
+  <rect x="118" y="80" width="364" height="400" fill="url(#brick)"/>
+  <path fill="url(#repair)" d="M220 220V180A80 80 0 0 1 380 180V220Z"/>
+  <path fill="url(#take)" d="M190 220H410V480H190Z"/>
+  <path fill="white" d="M220 220H380V400H220Z"/>
+  <path class="guide" d="M300 78V488 M96 100H300 M96 180H385 M96 220H190 M96 400H220"/>
+  <path class="old" d="M220 400V180A80 80 0 0 1 380 180V400Z"/>
+  <path class="new" d="M190 480V220H410V480 M300 220V480"/>
+  <path class="line" d="M96 480H482"/>
+  <g text-anchor="end">
+    <text x="88" y="106">+8.00</text><text x="88" y="186">+7.20</text>
+    <text x="88" y="226">+6.80</text><text x="88" y="406">+5.00</text>
+    <text x="88" y="486">+4.20</text>
+  </g>
+  <g text-anchor="middle">
+    <rect x="250" y="259" width="100" height="27" fill="#fff"/>
+    <text x="300" y="279" class="small">B01-D001</text>
+    <path class="line" d="M220 311H380 M215 316L225 306 M375 316L385 306"/>
+    <rect x="268" y="298" width="64" height="25" fill="#fff"/>
+    <text x="300" y="317" class="bold">1.60</text>
+    <path class="line" d="M190 490V535 M410 490V535 M190 523H410 M185 528L195 518 M405 528L415 518"/>
+    <rect x="268" y="510" width="64" height="25" fill="#fff"/>
+    <text x="300" y="529" class="bold">2.20</text>
+    <text x="190" y="557" class="note">y = 8.10</text><text x="410" y="557" class="note">y = 5.90</text>
+  </g>
+  <path class="line" d="M486 100H508 M486 220H508 M499 100V220 M494 105L504 95 M494 225L504 215"/>
+  <text transform="translate(521 160) rotate(-90)" text-anchor="middle" class="bold">1.20</text>
+  <path class="old" d="M563 100H613"/>
+  <text x="631" y="106" class="bold">1928 opening</text>
+  <text x="563" y="139">The sill is 0.80 above the gallery.</text>
+  <text x="563" y="164">The arch rises 0.80 above the spring.</text>
+  <rect x="563" y="196" width="50" height="23" fill="url(#take)"/>
+  <text x="631" y="214" class="bold">Brick to remove</text>
+  <text x="563" y="249">Widen each jamb by 0.30. Take the</text>
+  <text x="563" y="274">opening down to the gallery floor.</text>
+  <path class="new" d="M563 327V311H613V327"/>
+  <text x="631" y="326" class="bold">New door pair</text>
+  <text x="563" y="360">The frame is 2.60 high. Its head sits</text>
+  <text x="563" y="385">0.40 below the old spring line.</text>
+  <rect x="563" y="421" width="50" height="23" fill="url(#repair)"/>
+  <text x="631" y="439" class="bold">Repair above the door</text>
+  <text x="563" y="474">The model shows the finished opening.</text>
+  <text x="563" y="499">Who supports the arch while the jambs</text>
+  <text x="563" y="524">change, and what carries the infill?</text>
+  <path d="M30 577H950" stroke="#a5b9bc"/>
+  <text x="30" y="605" class="note">ARC-08 survey   /   ARC-09 refurbishment   ·   Centreline y = 7.00   ·   The deck bearing sits below the threshold.</text>
+</svg>

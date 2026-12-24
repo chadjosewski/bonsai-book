@@ -1,3 +1,10 @@
+---
+search:
+  exclude: true
+---
+
+**Earlier chapter numbering.** In this edition, see [Contents](../contents.md).
+
 # Part 5 · Drawings and schedules
 
 Turn the model into drawings and schedules that a contractor can build from. The official documentation for this area is still marked incomplete, so this part matters most.

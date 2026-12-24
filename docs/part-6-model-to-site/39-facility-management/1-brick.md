@@ -130,7 +130,12 @@ shots:
     C.restore_panels()
     # Leave a new, unsaved project open: the runner then reopens the checkpoint for the next shot.
     bpy.ops.bim.new_project(preset="metric_m")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [47 · Facility management, assets and Brick](../../v1-5-part-06/047.md).
+
 
 # 39.1 Brick
 

@@ -37,7 +37,12 @@ shots:
     C.create_schedule("door-and-window-schedule")
     C.create_schedule("room-schedule")
     C.create_sheet("A-601")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [39 · Door, window and room schedules](../v1-5-part-05/039.md).
+
 # 33. Schedules
 
 --8<-- "tested-on.md"
@@ -156,6 +161,19 @@ A schedule is a snapshot of the model at export time. After the model changes:
 Run **Perform Quantity Take-off** first if any spaces changed, so their areas are current.
 
 ![Screenshot 33-04 · Deleting the eight windows: a preserved .xlsx keeps nine rows, a fresh export has one, and the rebuilt schedule lists the door only](images/33-04-refresh-after-deletion.png){ width="900" }
+
+### Would you issue this sheet again?
+
+Suppose a colleague moves the door along the same wall. The plan changes, yet the type, storey, size and fire rating in your schedule can all stay the same. Which change would you have to make to test whether the table really refreshed?
+
+1. Keep the first issue of the KMU plan, section and A-601 together. Put a spare copy of that schedule sheet in a folder marked *Training only*. Work in a separate copy of the IFC and its drawing, layout and schedule folders. Check the active paths before editing.
+2. Find the entrance on A-101 and the south elevation on A-201. Record its `GlobalId` in a separate checking export with **Include GlobalId** on. Keep the published table at its original width.
+3. [Move the door and its opening](../part-3-building-elements/18-openings-doors-windows.md#move-a-door-or-window) along the wall in the copy. Predict what should change on the elevation and whether the section cut crosses the opening at either position.
+4. To make a change that the schedule can show, [override one occurrence](../part-4-data/25-property-sets/index.md#override-a-value-on-one-occurrence). Record the original `Pset_DoorCommon.FireRating` and use the text `TEST` on this door only. Leave its type alone.
+5. Save and reopen the working IFC. Regenerate the drawings, repeat both exports and rebuild the schedules and sheets. Match the changed row to the door in your checking export. Check for `TEST` and the last complete row on the final practice sheet at issue scale.
+6. Substitute the old A-601 in the **practice** set. The row count still passes. Find the obsolete value, reject the set and restore the rebuilt practice sheet. Keep all files marked `TEST` out of real issues.
+
+If you ask a partner to review the reissue, give them the two issue IDs and the selection rule. Ask them to point to the changed row and the opening in the drawing. A matching total alone would have let the old sheet through.
 
 ## The schedule panels in full
 

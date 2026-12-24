@@ -82,7 +82,12 @@ shots:
     C.select(tool.Ifc.get_object(tool.Ifc.get().by_type("IfcColumn")[0]))
     C.properties_width(610)
     C.tool_panel("bim.column_tool")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [20 · Columns, beams and profiles](../v1-5-part-03/020.md).
+
 # 17. Columns and beams
 
 --8<-- "tested-on.md"

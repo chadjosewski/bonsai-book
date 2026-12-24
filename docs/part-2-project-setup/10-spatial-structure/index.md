@@ -52,7 +52,12 @@ shots:
     C.restore_panels()
     C.tab("PROJECT")
     C.properties_width(610)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [10 · Sites, buildings, storeys and containment](../../v1-5-part-02/010.md).
+
 # 10. The spatial structure
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->

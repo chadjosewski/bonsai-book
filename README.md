@@ -4,8 +4,8 @@ A practical guide to native IFC authoring with [Bonsai](https://bonsaibim.org) f
 
 **Read it:** <https://bonsai-book.cjosewski.workers.dev>
 
-- The **Foundations** tier (Parts 1–6, Chapters 1–42) is published. The Intermediate and Advanced tiers
-  are being written and will be published as they're finished.
+- All four volumes are published: **Foundations**, **Intermediate**, **Advanced** and the **drawing atlas**,
+  165 chapters in 20 parts. Pages keep the addresses of earlier versions too.
 - The **first edition** stays readable, as it was published, at
   <https://bonsai-book.cjosewski.workers.dev/v1/>, and its sources are at the tag `v1-final`.
 - The reference files the chapters link to are in [`project/`](project/); each chapter's example

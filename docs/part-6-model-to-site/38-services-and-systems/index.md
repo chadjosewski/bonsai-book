@@ -59,7 +59,12 @@ shots:
     C.open_panels(["BIM_PT_systems", "BIM_PT_flow_controls", "BIM_PT_ports"], {"BIM_PT_systems", "BIM_PT_ports"})
     C.tab("SERVICES")
     C.properties_width(610)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [45 · Building services, systems and ports](../../v1-5-part-06/045.md).
+
 # 38. Services and systems (MEP)
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->

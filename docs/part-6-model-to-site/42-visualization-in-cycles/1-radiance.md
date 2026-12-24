@@ -51,7 +51,12 @@ shots:
   kind: ui
   size: [1200, 800]
   status: manual
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [51 · Radiance and the limits of a rendered image](../../v1-5-part-06/051.md).
+
 
 # 42.1 Radiance
 

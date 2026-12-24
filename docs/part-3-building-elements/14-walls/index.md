@@ -201,7 +201,12 @@ shots:
     hide(lambda e, c, y: False)
     C.properties_width(610)
     C.view((9, 6, 5), azimuth=-22, elevation=28, distance=25, overlays=True)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [16 · Walls, reference lines and offsets](../../v1-5-part-03/016.md).
+
 # 14. Walls
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->

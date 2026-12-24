@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 465" width="980" height="465" role="img" aria-labelledby="title desc">
+  <title id="title">Round heads in the 1928 survey</title>
+  <desc id="desc">Two 1.60 m spans, with a radius of 0.80 m. The upper arch leaves 400 mm below the eaves.</desc>
+  <style>
+    text{font-family:Arial,sans-serif;fill:#183446;font-size:16px} .title{font-weight:bold;font-size:22px}
+    .note{font-size:15px;fill:#465d68} .val{font-weight:bold;font-size:16px;fill:#176667}
+    .axis{stroke:#839596;stroke-width:1.2;stroke-dasharray:6 4} .line{stroke:#34546a;fill:none;stroke-width:1.35}
+    .old{stroke:#a34c24;stroke-width:2.6;fill:none;stroke-dasharray:7 4}
+  </style>
+  <rect width="980" height="465" fill="#fff"/>
+  <g transform="translate(0 0)">
+    <text class="title" x="24" y="30">Market hall · 20 openings</text>
+    <g transform="translate(110 0)">
+      <path d="M0 355V155a80 80 0 0 1 160 0V355Z" fill="#dcedef" stroke="#ba754c" stroke-width="18"/>
+      <path d="M3.25 351.75V155a76.75 76.75 0 0 1 153.5 0V351.75Z" fill="#e0f0f3" stroke="#233947" stroke-width="6.5"/>
+      <g stroke="#233947" fill="none">
+        <path d="M80 81.5V349 M6.5 157H154" stroke-width="3.6"/>
+        <path d="M43.25 91.4V349 M116.75 91.4V349 M6.5 222.16666666666666H154 M6.5 285.3333333333333H154" stroke-width="2.4"/>
+      </g>
+      <path class="axis" d="M-6 155H184 M80 75H184 M-6 355H184"/>
+      <path class="line" d="M-23 75V355m-5 0h10M-28 75h10 M0 376V386M160 376V386 M0 381H160"/>
+      <text text-anchor="middle" transform="translate(-37 215) rotate(-90)">2.80 m</text>
+      <text x="80" y="404" text-anchor="middle">1.60 m</text>
+      <text x="193" y="81" class="val">+3.70 crown</text>
+      <text x="193" y="161">+2.90 spring</text>
+      <text x="193" y="360">+0.90 sill</text>
+      <text x="193" y="205" class="note">R 0.80 m</text>
+    </g>
+    <text x="24" y="441" class="note">250 mm to the floor soffit at +3.95</text>
+  </g>
+  <g transform="translate(490 0)">
+    <text class="title" x="24" y="30">Upper floor · 18 openings</text>
+    <g transform="translate(110 0)">
+      <path d="M0 355V135a80 80 0 0 1 160 0V355Z" fill="#dcedef" stroke="#ba754c" stroke-width="18"/>
+      <path d="M3.25 351.75V135a76.75 76.75 0 0 1 153.5 0V351.75Z" fill="#e0f0f3" stroke="#233947" stroke-width="6.5"/>
+      <g stroke="#233947" fill="none">
+        <path d="M80 61.5V349 M6.5 137H154" stroke-width="3.6"/>
+        <path d="M43.25 71.4V349 M116.75 71.4V349 M6.5 208.83333333333331H154 M6.5 278.66666666666663H154" stroke-width="2.4"/>
+      </g>
+      <path class="axis" d="M-6 135H184 M80 55H184 M-6 355H184"/>
+      <path class="line" d="M-23 55V355m-5 0h10M-28 55h10 M0 376V386M160 376V386 M0 381H160"/>
+      <text text-anchor="middle" transform="translate(-37 205) rotate(-90)">3.00 m</text>
+      <text x="80" y="404" text-anchor="middle">1.60 m</text>
+      <text x="193" y="61" class="val">+8.00 crown</text>
+      <text x="193" y="141">+7.20 spring</text>
+      <text x="193" y="360">+5.00 sill</text>
+      <text x="193" y="185" class="note">R 0.80 m</text>
+    </g>
+    <text x="24" y="441" class="note">400 mm to the eaves at +8.40</text>
+  </g>
+</svg>

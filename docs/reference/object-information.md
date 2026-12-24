@@ -2013,7 +2013,7 @@ The element's construction type. What the panel shows depends on whether the sel
 | 4 | Cancel (X) | Leaves the type as it was |
 | 5 | **Copy Type** (eyedropper field) | Pick another element here and its type is assigned straight away |
 
-If no types of a suitable class exist, the row says *No Types Found*. Make one first, in *Geometry and Materials* or from a library ([Chapter 13](../part-2-project-setup/13-libraries.md)).
+If no types of a suitable class exist, the row says *No Types Found*. Make one first, in *Geometry and Materials* or from a library ([Chapter 14](../v1-5-part-02/014.md)).
 
 **An occurrence with no type** shows *No Relating Type* and just the pencil:
 
@@ -2028,7 +2028,7 @@ If no types of a suitable class exist, the row says *No Types Found*. Make one f
 | 1 | Count | *N Typed Objects*: the occurrences of this type in the project |
 | 2 | **Select Type Objects** (arrow) | Selects all of them. Greyed out when there are none. Occurrences in hidden or excluded collections can't be selected, and Bonsai says so |
 | 3 | **Duplicate Type** | Copies the type, as above, without assigning it to anything |
-| 4 | **Auto Rename Occurrences** (italic *I*) | Renames every occurrence by the naming rule in Bonsai's preferences ([Chapter 2](../part-1-foundations/02-installation.md#model)), such as the type name plus a number |
+| 4 | **Auto Rename Occurrences** (italic *I*) | Renames every occurrence by the naming rule in Bonsai's preferences ([Chapter 2](../v1-5-part-01/002.md#model)), such as the type name plus a number |
 
 ??? info "Buttons and settings"
 
@@ -2046,7 +2046,7 @@ If no types of a suitable class exist, the row says *No Types Found*. Make one f
 
 --8<-- "reference/object-information.md:object-information-object-spatial-container-about"
 
-Which storey or space the element is in. Every physical element should be in exactly one container; see [Chapter 10](../part-2-project-setup/10-spatial-structure/index.md). The panel appears for physical elements, annotations and grids, not for storeys and spaces themselves, which *are* containers.
+Which storey or space the element is in. Every physical element should be in exactly one container; see [Chapter 10](../v1-5-part-02/010.md). The panel appears for physical elements, annotations and grids, not for storeys and spaces themselves, which *are* containers.
 
 ![Screenshot oi-12 · A wall's spatial container](images/oi-12-spatial-container.png){ width="610" }
 
@@ -2146,7 +2146,7 @@ Nesting is the other whole-and-part relationship: components attached to a host 
 | 5 | Components | *No Components*, *1 Component* or *N Components*, with a down arrow |
 | 6 | **Select Components** (arrow) | Selects them. Only shown when there are some |
 
-Ports on services elements are nested too, but they aren't counted or listed here: work with them in *Services and Systems › Ports* ([Chapter 38](../part-6-model-to-site/38-services-and-systems/index.md)).
+Ports on services elements are nested too, but they aren't counted or listed here: work with them in *Services and Systems › Ports* ([Chapter 45](../v1-5-part-06/045.md)).
 
 **Editing.** Click the pencil, then pick the **Nest Host** and click the tick. Picking an object that isn't an IFC element shows *Please select a valid Ifc Element*.
 
@@ -2160,7 +2160,7 @@ Ports on services elements are nested too, but they aren't counted or listed her
 
 --8<-- "reference/object-information.md:object-information-object-property-sets-about"
 
-The element's property sets, and its type's. See [Chapter 25](../part-4-data/25-property-sets/index.md) for what property sets are and how to use them.
+The element's property sets, and its type's. See [Chapter 30](../v1-5-part-04/030.md) for what property sets are and how to use them.
 
 ![Screenshot oi-18 · A door's property sets](images/oi-18-property-sets.png){ width="610" }
 
@@ -2208,7 +2208,7 @@ Sets Bonsai uses for its own parametric geometry, such as `EPset_Parametric` or 
 | Selected properties | Each property you tick in the list appears as a field, to give it a value |
 | **Add bSDD Properties** (+) | Adds them to the element |
 
-The bSDD itself is set up in *Project Overview › bSDD* ([Chapter 26](../part-4-data/26-classification-and-bsdd.md)).
+The bSDD itself is set up in *Project Overview › bSDD* ([Chapter 31](../v1-5-part-04/031.md)).
 
 ??? info "Buttons and settings"
 
@@ -2218,7 +2218,7 @@ The bSDD itself is set up in *Project Overview › bSDD* ([Chapter 26](../part-4
 
 --8<-- "reference/object-information.md:object-information-object-quantity-sets-about"
 
-Quantity sets work like property sets, with lengths, areas, volumes, counts, weights and times instead of properties. See [Chapter 34](../part-6-model-to-site/34-quantity-takeoff.md) for calculating them.
+Quantity sets work like property sets, with lengths, areas, volumes, counts, weights and times instead of properties. See [Chapter 41](../v1-5-part-06/041.md) for calculating them.
 
 ![Screenshot oi-20 · A wall's quantity sets](images/oi-20-quantity-sets.png){ width="610" }
 
@@ -2244,7 +2244,7 @@ Editing works as for property sets. Quantities you type by hand aren't recalcula
 
 --8<-- "reference/object-information.md:object-information-object-classification-references-about"
 
-The classification codes assigned to this element itself, such as a Uniclass or OmniClass code. Codes on its type aren't shown here: select the type to see them. Closed by default. See [Chapter 26](../part-4-data/26-classification-and-bsdd.md).
+The classification codes assigned to this element itself, such as a Uniclass or OmniClass code. Codes on its type aren't shown here: select the type to see them. Closed by default. See [Chapter 31](../v1-5-part-04/031.md).
 
 ![Screenshot oi-22 · A space's classification references, adding from a file](images/oi-22-classification-references.png){ width="610" }
 
@@ -2269,7 +2269,7 @@ With **Manual Entry** as the source, pick the classification system and click **
 
 ![Screenshot oi-23 · Adding a reference by hand](images/oi-23-classification-references-manual.png){ width="610" }
 
-With a bSDD source, type a keyword and click the magnifying glass. The funnel limits the search to classes related to the element's IFC class. Pick a result and click **Add Classification Reference**. *No Search Results* means nothing matched. The bSDD needs an internet connection; [Chapter 26](../part-4-data/26-classification-and-bsdd.md) shows it in use.
+With a bSDD source, type a keyword and click the magnifying glass. The funnel limits the search to classes related to the element's IFC class. Pick a result and click **Add Classification Reference**. *No Search Results* means nothing matched. The bSDD needs an internet connection; [Chapter 31](../v1-5-part-04/031.md) shows it in use.
 
 ??? info "Buttons and settings"
 
@@ -2279,7 +2279,7 @@ With a bSDD source, type a keyword and click the magnifying glass. The funnel li
 
 --8<-- "reference/object-information.md:object-information-object-text-about"
 
-Only for text annotations (`IfcAnnotation` of type `TEXT` or `TEXT_LEADER`) on drawings. See [Chapter 30](../part-5-documentation/30-annotation.md) for placing and using them.
+Only for text annotations (`IfcAnnotation` of type `TEXT` or `TEXT_LEADER`) on drawings. See [Chapter 36](../v1-5-part-05/036.md) for placing and using them.
 
 ![Screenshot oi-25 · A room label's text](images/oi-25-text.png){ width="610" }
 
@@ -2412,7 +2412,7 @@ The groups this element belongs to: zones, systems, drawing groups, structural l
 
 --8<-- "reference/object-information.md:object-information-misc-actor-about"
 
-The people and organisations responsible for the element, as IFC actors: an owner, a facilities manager, a maintenance contractor. Actors are set up in *Project Overview › Stakeholders › Actors* ([Chapter 39](../part-6-model-to-site/39-facility-management/index.md)). Appears whenever a project is open.
+The people and organisations responsible for the element, as IFC actors: an owner, a facilities manager, a maintenance contractor. Actors are set up in *Project Overview › Stakeholders › Actors* ([Chapter 47](../v1-5-part-06/047.md)). Appears whenever a project is open.
 
 With no actors in the project, the panel just says *No Actors Found*:
 
@@ -2520,7 +2520,7 @@ Documents linked to this element: a product data sheet, a test certificate, a ma
 
 --8<-- "reference/object-information.md:object-information-misc-bulk-property-editor-about"
 
-Tools for changing properties on many elements at once: rename a property, add or change a custom property, or delete whole property sets. Adding, changing and deleting work on the **selected** elements; renaming works on **every** element in the model. Appears whenever a project is open. See [Chapter 27](../part-4-data/27-bulk-editing.md) for how it fits with the other bulk tools.
+Tools for changing properties on many elements at once: rename a property, add or change a custom property, or delete whole property sets. Adding, changing and deleting work on the **selected** elements; renaming works on **every** element in the model. Appears whenever a project is open. See [Chapter 32](../v1-5-part-04/032.md) for how it fits with the other bulk tools.
 
 ![Screenshot om-09 · The three bulk tools, each with one row](images/om-09-bulk-property-editor.png){ width="610" }
 
@@ -2566,7 +2566,7 @@ Tools for changing properties on many elements at once: rename a property, add o
 
 ### Structural panels
 
-Four panels appear only for items of a structural analysis model ([Chapter 37](../part-6-model-to-site/37-structural-analysis.md)), not for physical beams and columns.
+Four panels appear only for items of a structural analysis model ([Chapter 44](../v1-5-part-06/044.md)), not for physical beams and columns.
 
 **Structural Member**, for an analysis member. For a curve member (a beam or column in the analysis model), it sets which way the member's cross-section faces:
 
@@ -2659,4 +2659,3 @@ While editing, each restraint has a drop-down for its kind, `IfcBoolean` (fixed 
     --8<-- "reference/object-information.md:object-information-misc-connected-structural-members-about"
 
     --8<-- "reference/object-information.md:object-information-misc-connected-structural-members"
-

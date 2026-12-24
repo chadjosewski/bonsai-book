@@ -23,7 +23,12 @@ shots:
     C.table_png("shot-37-01", names, [[v[c] for c in cols] for v, _ in body], [154, 370, 339, 247, 340], (1497, 298),
                 fills=[[f[c] for c in cols] for _, f in body], header_fill=sheet[0][1][0] or "#c0c0c0",
                 font=31, header_font=32, row_h=41.5, margin=(24, 24))
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [47 · Facility management, assets and Brick](../../v1-5-part-06/047.md).
+
 # 39. Facility management
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->

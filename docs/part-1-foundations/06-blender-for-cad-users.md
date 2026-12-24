@@ -108,7 +108,12 @@ shots:
   kind: ui
   size: [1700, 1300]
   status: manual
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [3 · Your first ten minutes in Blender and Bonsai](../v1-5-part-01/003.md) · [8 · The workspace, snapping and CAD navigation](../v1-5-part-01/008.md).
+
 # 6. Blender essentials for CAD users
 
 --8<-- "tested-on.md"

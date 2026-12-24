@@ -998,7 +998,7 @@ The tab has four groups of panels:
 - **Solar Analysis**: the sun's position, sun paths and shadows.
 - **Lighting**: the Radiance exporter. Starts closed.
 
-[Chapter 38](../part-6-model-to-site/38-services-and-systems/index.md) draws the supply-air run shown on this page and puts it in a system; [Chapter 21](../part-3-building-elements/21-spaces-and-zones/index.md) makes the two tenancy zones.
+[Chapter 45](../v1-5-part-06/045.md) draws the supply-air run shown on this page and puts it in a system; [Chapter 24](../v1-5-part-03/024.md) makes the two tenancy zones.
 
 ## Services
 
@@ -1219,7 +1219,7 @@ Sets the sun for a place, date and time, so you can see the shadows the building
 
 ![Screenshot ss-14 · The KMU building's location, at noon on 21 June](images/ss-14-solar-access.png){ width="610" }
 
-The KMU site has no latitude and longitude, so here they were typed in, from the map conversion set in [Chapter 12](../part-2-project-setup/12-georeferencing.md): the building is in Karlsruhe.
+The KMU site has no latitude and longitude, so here they were typed in, from the map conversion set in [Chapter 13](../v1-5-part-02/013.md): the building is in Karlsruhe.
 
 | # | Control | What it does |
 | --- | --- | --- |
@@ -1298,4 +1298,3 @@ The list has only styles with rendering settings (`IfcSurfaceStyleRendering`). A
 ??? info "Buttons and settings"
 
     --8<-- "reference/services-and-systems.md:services-and-systems-lighting-radiance-exporter"
-

@@ -35,7 +35,12 @@ shots:
 
 
     bpy.app.timers.register(frame_house, first_interval=1.0)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [49 · Exchanging and checking IFC files](../../v1-5-part-06/049.md).
+
 # 41. Interoperability
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="1000" height="600" fill="#ffffff"/>
+<defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b59c3"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker></defs>
+<line x1="150.0" y1="470.0" x2="978.0" y2="470.0" stroke="#222222" stroke-width="1.6"/>
+<rect x="150.0" y="470.0" width="432.0" height="57.8" fill="#e6e6e6" stroke="#888888" stroke-width="0.8"/>
+<text x="366.0" y="502.9" text-anchor="middle" fill="#222222" font-weight="normal" font-size="12">Car park, plant, bike store</text>
+<line x1="114.0" y1="527.8" x2="150.0" y2="527.8" stroke="#888888" stroke-width="0.8"/>
+<text x="105.0" y="531.8" text-anchor="end" fill="#222222" font-weight="normal" font-size="11">B1  -3.40</text>
+<rect x="150.0" y="393.5" width="432.0" height="76.5" fill="#f7e7c6" stroke="#888888" stroke-width="0.8"/>
+<text x="366.0" y="435.8" text-anchor="middle" fill="#222222" font-weight="normal" font-size="12">Shops and entrance lobbies</text>
+<line x1="114.0" y1="470.0" x2="150.0" y2="470.0" stroke="#888888" stroke-width="0.8"/>
+<text x="105.0" y="474.0" text-anchor="end" fill="#222222" font-weight="normal" font-size="11">Ground floor  ±0.00</text>
+<rect x="150.0" y="335.7" width="432.0" height="57.8" fill="#e8eef9" stroke="#888888" stroke-width="0.8"/>
+<text x="366.0" y="368.6" text-anchor="middle" fill="#222222" font-weight="normal" font-size="12">Offices · bridge</text>
+<line x1="114.0" y1="393.5" x2="150.0" y2="393.5" stroke="#888888" stroke-width="0.8"/>
+<text x="105.0" y="397.5" text-anchor="end" fill="#222222" font-weight="normal" font-size="11">Level 1  +4.50</text>
+<rect x="150.0" y="277.9" width="432.0" height="57.8" fill="#e8eef9" stroke="#888888" stroke-width="0.8"/>
+<text x="366.0" y="310.8" text-anchor="middle" fill="#222222" font-weight="normal" font-size="12">Offices</text>
+<line x1="114.0" y1="335.7" x2="150.0" y2="335.7" stroke="#888888" stroke-width="0.8"/>
+<text x="105.0" y="339.7" text-anchor="end" fill="#222222" font-weight="normal" font-size="11">Level 2  +7.90</text>
+<rect x="150.0" y="220.1" width="432.0" height="57.8" fill="#e8eef9" stroke="#888888" stroke-width="0.8"/>
+<text x="366.0" y="253.0" text-anchor="middle" fill="#222222" font-weight="normal" font-size="12">Offices</text>
+<line x1="114.0" y1="277.9" x2="150.0" y2="277.9" stroke="#888888" stroke-width="0.8"/>
+<text x="105.0" y="281.9" text-anchor="end" fill="#222222" font-weight="normal" font-size="11">Level 3  +11.30</text>
+<rect x="150.0" y="162.3" width="432.0" height="57.8" fill="#dcefe2" stroke="#888888" stroke-width="0.8"/>
+<text x="366.0" y="195.2" text-anchor="middle" fill="#222222" font-weight="normal" font-size="12">Apartments</text>
+<line x1="114.0" y1="220.1" x2="150.0" y2="220.1" stroke="#888888" stroke-width="0.8"/>
+<text x="105.0" y="224.1" text-anchor="end" fill="#222222" font-weight="normal" font-size="11">Level 4  +14.70</text>
+<rect x="150.0" y="104.5" width="432.0" height="57.8" fill="#dcefe2" stroke="#888888" stroke-width="0.8"/>
+<text x="366.0" y="137.4" text-anchor="middle" fill="#222222" font-weight="normal" font-size="12">Apartments</text>
+<line x1="114.0" y1="162.3" x2="150.0" y2="162.3" stroke="#888888" stroke-width="0.8"/>
+<text x="105.0" y="166.3" text-anchor="end" fill="#222222" font-weight="normal" font-size="11">Level 5  +18.10</text>
+<line x1="114.0" y1="104.5" x2="150.0" y2="104.5" stroke="#888888" stroke-width="0.8"/>
+<text x="105.0" y="108.5" text-anchor="end" fill="#222222" font-weight="normal" font-size="11">Roof  +21.50</text>
+<rect x="150.0" y="104.5" width="432.0" height="10.2" fill="#7fb37f" stroke="#4f8a4f" stroke-width="0.8"/>
+<rect x="438.0" y="53.5" width="72.0" height="51.0" fill="#c9d6ef" stroke="#2b59c3" stroke-width="0.8"/>
+<text x="474.0" y="47.5" text-anchor="middle" fill="#2b59c3" font-weight="normal" font-size="11">east core to roof</text>
+<rect x="150.0" y="470.0" width="432.0" height="0.0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<text x="366.0" y="549.8" text-anchor="middle" fill="#2b59c3" font-weight="bold">Building A · 48.0 m along the street</text>
+<rect x="663.0" y="327.2" width="288.0" height="142.8" fill="#f6ecd9" stroke="#9a6b2f" stroke-width="1.6"/>
+<rect x="663.0" y="398.6" width="108.0" height="5.1" fill="#c49a5b" stroke="#9a6b2f" stroke-width="1.2"/>
+<text x="717.0" y="420.6" text-anchor="middle" fill="#7a5320" font-weight="normal" font-size="11">gallery +4.20 (1928 floor)</text>
+<text x="861.0" y="436.0" text-anchor="middle" fill="#7a5320" font-weight="normal" font-size="12">market hall, double height</text>
+<line x1="663.0" y1="276.2" x2="951.0" y2="276.2" stroke="#9a6b2f" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="951.0" y="270.2" text-anchor="end" fill="#7a5320" font-weight="normal" font-size="11">ridge +11.40</text>
+<text x="951.0" y="321.2" text-anchor="end" fill="#7a5320" font-weight="normal" font-size="11">eaves +8.40</text>
+<text x="807.0" y="549.8" text-anchor="middle" fill="#7a5320" font-weight="bold">Building B · warehouse</text>
+<polygon points="582.0,393.5 663.0,398.6 663.0,347.6 582.0,342.5" fill="#d9822b" stroke="#d9822b" stroke-width="1.2" fill-opacity="0.45"/>
+<text x="622.5" y="334.5" text-anchor="middle" fill="#a85a10" font-weight="normal" font-size="11">bridge</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="1000" height="600" fill="#ffffff"/>
+<defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b59c3"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker></defs>
+<rect x="40.0" y="497.0" width="942.0" height="46.0" fill="#eeeeee" stroke="none" stroke-width="1.2"/>
+<text x="511.0" y="525.0" text-anchor="middle" fill="#555555" font-weight="normal">Hafenstraße (street)  ±0.00 = 107.50 m NHN</text>
+<rect x="40.0" y="37.0" width="942.0" height="46.0" fill="#dce8f4" stroke="none" stroke-width="1.2"/>
+<text x="511.0" y="65.0" text-anchor="middle" fill="#3d6b99" font-weight="normal">Quay and harbour basin  (ground 0.80 m lower)</text>
+<polygon points="70.0,497.0 952.0,497.0 952.0,83.0 70.0,83.0" fill="none" stroke="#222222" stroke-width="1.6" stroke-dasharray="10 5"/>
+<text x="76.0" y="101.0" text-anchor="start" fill="#555555" font-weight="normal" font-size="12">Plot 98 × 46 m</text>
+<rect x="83.5" y="182.0" width="432.0" height="288.0" fill="#f6f6f6" stroke="#888888" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="299.5" y="204.0" text-anchor="middle" fill="#666666" font-weight="normal" font-size="12">Basement B1 under the yard (48.0 × 32.0 m)</text>
+<rect x="83.5" y="318.8" width="432.0" height="151.2" fill="#e8eef9" stroke="#2b59c3" stroke-width="1.8"/>
+<line x1="83.5" y1="304.8" x2="83.5" y2="476.0" stroke="#888888" stroke-width="0.8" stroke-dasharray="8 3 2 3"/>
+<circle cx="83.5" cy="292.8" r="10" fill="#ffffff" stroke="#888888" stroke-width="1.2"/>
+<text x="83.5" y="296.8" text-anchor="middle" fill="#222222" font-weight="normal" font-size="11">1</text>
+<line x1="155.5" y1="304.8" x2="155.5" y2="476.0" stroke="#888888" stroke-width="0.8" stroke-dasharray="8 3 2 3"/>
+<circle cx="155.5" cy="292.8" r="10" fill="#ffffff" stroke="#888888" stroke-width="1.2"/>
+<text x="155.5" y="296.8" text-anchor="middle" fill="#222222" font-weight="normal" font-size="11">2</text>
+<line x1="227.5" y1="304.8" x2="227.5" y2="476.0" stroke="#888888" stroke-width="0.8" stroke-dasharray="8 3 2 3"/>
+<circle cx="227.5" cy="292.8" r="10" fill="#ffffff" stroke="#888888" stroke-width="1.2"/>
+<text x="227.5" y="296.8" text-anchor="middle" fill="#222222" font-weight="normal" font-size="11">3</text>
+<line x1="299.5" y1="304.8" x2="299.5" y2="476.0" stroke="#888888" stroke-width="0.8" stroke-dasharray="8 3 2 3"/>
+<circle cx="299.5" cy="292.8" r="10" fill="#ffffff" stroke="#888888" stroke-width="1.2"/>
+<text x="299.5" y="296.8" text-anchor="middle" fill="#222222" font-weight="normal" font-size="11">4</text>
+<line x1="371.5" y1="304.8" x2="371.5" y2="476.0" stroke="#888888" stroke-width="0.8" stroke-dasharray="8 3 2 3"/>
+<circle cx="371.5" cy="292.8" r="10" fill="#ffffff" stroke="#888888" stroke-width="1.2"/>
+<text x="371.5" y="296.8" text-anchor="middle" fill="#222222" font-weight="normal" font-size="11">5</text>
+<line x1="443.5" y1="304.8" x2="443.5" y2="476.0" stroke="#888888" stroke-width="0.8" stroke-dasharray="8 3 2 3"/>
+<circle cx="443.5" cy="292.8" r="10" fill="#ffffff" stroke="#888888" stroke-width="1.2"/>
+<text x="443.5" y="296.8" text-anchor="middle" fill="#222222" font-weight="normal" font-size="11">6</text>
+<line x1="515.5" y1="304.8" x2="515.5" y2="476.0" stroke="#888888" stroke-width="0.8" stroke-dasharray="8 3 2 3"/>
+<circle cx="515.5" cy="292.8" r="10" fill="#ffffff" stroke="#888888" stroke-width="1.2"/>
+<text x="515.5" y="296.8" text-anchor="middle" fill="#222222" font-weight="normal" font-size="11">7</text>
+<line x1="69.5" y1="470.0" x2="521.5" y2="470.0" stroke="#888888" stroke-width="0.8" stroke-dasharray="8 3 2 3"/>
+<circle cx="57.5" cy="470.0" r="10" fill="#ffffff" stroke="#888888" stroke-width="1.2"/>
+<text x="57.5" y="474.0" text-anchor="middle" fill="#222222" font-weight="normal" font-size="11">A</text>
+<line x1="69.5" y1="416.0" x2="521.5" y2="416.0" stroke="#888888" stroke-width="0.8" stroke-dasharray="8 3 2 3"/>
+<circle cx="57.5" cy="416.0" r="10" fill="#ffffff" stroke="#888888" stroke-width="1.2"/>
+<text x="57.5" y="420.0" text-anchor="middle" fill="#222222" font-weight="normal" font-size="11">B</text>
+<line x1="69.5" y1="372.8" x2="521.5" y2="372.8" stroke="#888888" stroke-width="0.8" stroke-dasharray="8 3 2 3"/>
+<circle cx="57.5" cy="372.8" r="10" fill="#ffffff" stroke="#888888" stroke-width="1.2"/>
+<text x="57.5" y="376.8" text-anchor="middle" fill="#222222" font-weight="normal" font-size="11">C</text>
+<line x1="69.5" y1="318.8" x2="521.5" y2="318.8" stroke="#888888" stroke-width="0.8" stroke-dasharray="8 3 2 3"/>
+<circle cx="57.5" cy="318.8" r="10" fill="#ffffff" stroke="#888888" stroke-width="1.2"/>
+<text x="57.5" y="322.8" text-anchor="middle" fill="#222222" font-weight="normal" font-size="11">D</text>
+<rect x="155.5" y="318.8" width="72.0" height="54.0" fill="#c9d6ef" stroke="#2b59c3" stroke-width="1.2"/>
+<text x="191.5" y="349.8" text-anchor="middle" fill="#2b59c3" font-weight="normal" font-size="11">West core</text>
+<rect x="371.5" y="318.8" width="72.0" height="54.0" fill="#c9d6ef" stroke="#2b59c3" stroke-width="1.2"/>
+<text x="407.5" y="349.8" text-anchor="middle" fill="#2b59c3" font-weight="normal" font-size="11">East core</text>
+<text x="299.5" y="450.2" text-anchor="middle" fill="#2b59c3" font-weight="bold">Building A · new block, 6 storeys over B1</text>
+<rect x="596.5" y="344.0" width="288.0" height="126.0" fill="#f1e3c8" stroke="#9a6b2f" stroke-width="1.8"/>
+<rect x="596.5" y="344.0" width="108.0" height="126.0" fill="#e6cfa3" stroke="#9a6b2f" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="650.5" y="411.0" text-anchor="middle" fill="#7a5320" font-weight="normal" font-size="11">gallery +4.20</text>
+<text x="785.5" y="443.0" text-anchor="middle" fill="#7a5320" font-weight="bold">Building B · warehouse, 1928</text>
+<polygon points="515.5,380.9 596.5,393.5 596.5,420.5 515.5,407.9" fill="#d9822b" stroke="#d9822b" stroke-width="1.2" fill-opacity="0.45"/>
+<text x="556.0" y="372.9" text-anchor="middle" fill="#a85a10" font-weight="normal" font-size="11">bridge at L1</text>
+<circle cx="83.5" cy="470.0" r="4" fill="#c0392b" stroke="#c0392b" stroke-width="1.2"/>
+<text x="91.5" y="462.0" text-anchor="start" fill="#c0392b" font-weight="normal" font-size="11">A/1: 452 800 E, 5 430 300 N</text>
+<line x1="821.5" y1="207.0" x2="821.5" y2="139.0" stroke="#888888" stroke-width="1.4" marker-end="url(#ag)"/>
+<text x="829.5" y="145.0" text-anchor="start" fill="#888888" font-weight="normal" font-size="11">project N</text>
+<line x1="821.5" y1="207.0" x2="807.9" y2="140.4" stroke="#222222" stroke-width="1.8" marker-end="url(#ak)"/>
+<text x="799.9" y="154.4" text-anchor="end" fill="#222222" font-weight="bold" font-size="11">true N</text>
+<text x="821.5" y="229.0" text-anchor="middle" fill="#222222" font-weight="normal" font-size="11">11.51°</text>
+<rect x="83.5" y="578.0" width="90.0" height="6.0" fill="#222222" stroke="#222222" stroke-width="0.8"/>
+<rect x="173.5" y="578.0" width="90.0" height="6.0" fill="#ffffff" stroke="#222222" stroke-width="0.8"/>
+<rect x="263.5" y="578.0" width="90.0" height="6.0" fill="#222222" stroke="#222222" stroke-width="0.8"/>
+<text x="83.5" y="574.0" text-anchor="start" fill="#222222" font-weight="normal" font-size="10">0</text>
+<text x="353.5" y="574.0" text-anchor="middle" fill="#222222" font-weight="normal" font-size="10">30 m</text>
+</svg>

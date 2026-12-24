@@ -2,17 +2,35 @@
 
 ## Three projects, and where their files are
 
-The book follows three reference projects, one per tier:
+Three projects carry the exercises across the volumes.
 
 | Tier | Project | Where its brief is |
 | --- | --- | --- |
-| Foundations | The KMU office: a small, three-storey, mixed-use building in one model | [Part 2](../part-2-project-setup/index.md#the-reference-building) |
-| Intermediate | The Rheinhafen Quarter: two buildings and a market hall, in six models from five firms | [Chapter 43](../part-7-a-larger-project/43-rheinhafen-quarter-brief.md) |
-| Advanced | The Rheinhafen Quarter carried into construction and operation, and the Moorbrück gas plant | [Part 16](../part-16-process-piping/index.md) |
+| Foundations | The KMU office: a small, three-storey, mixed-use building in one model | [Part 2](../v1-5-part-02/index.md#the-reference-building) |
+| Intermediate | The Rheinhafen Quarter: two buildings and a market hall, in six models from five firms | [Chapter 52](../v1-5-part-07/052.md) |
+| Advanced | The Rheinhafen Quarter carried into construction and operation, and the Moorbrück gas plant | [Part 16](../v1-5-part-16/index.md) |
 
-Each chapter that changes a model ends with a **checkpoint**, an IFC file saved at that point. You can download a checkpoint and start a chapter without doing the earlier ones: an Intermediate or Advanced chapter that works on a model names the file it starts from near its start (some start from a script, data or a scene instead, and a chapter about concepts needs no file), and the [model history](../appendices/model-history.md) lists every Rheinhafen Quarter checkpoint in build order. All the files are in the [example files repository](https://github.com/chadjosewski/bonsai-book-v2-examples), `project/kmu`, `project/harbour*` and `project/gasplant`, with a `MANIFEST.json` that names the book build each file belongs to and its SHA-256 checksum; the first edition's `project/` folder is for the first edition only.
+A **checkpoint** is a model saved at a named stage. Several lessons may use the same checkpoint. You can download a checkpoint and start a chapter without doing the earlier ones: an Intermediate or Advanced chapter that works on a model names the file it starts from near its start (some start from a script, data or a scene instead, and a chapter about concepts needs no file), and the [model history](../appendices/model-history.md) lists every Rheinhafen Quarter checkpoint in build order. All the files are in the [example files repository](https://github.com/chadjosewski/bonsai-book-v2-examples), `project/kmu`, `project/harbour*` and `project/gasplant`, with a `MANIFEST.json` that names the book build each file belongs to and its SHA-256 checksum; the first edition's `project/` folder is for the first edition only.
 
 The building is deliberately generic. It uses metric units, with imperial values in brackets where it matters. It isn't tied to any one country's codes. Where a step depends on local practice, such as concrete grades, brick sizes or classification systems, the book says so and shows how to swap in your own.
+
+## Read a procedure
+
+Identify the starting file, revision, active tool, mode and container. Record the action, the result to look for and where you saved it. Close the copy and check the result in a fresh session. If it differs, return to the last verified input before repeating the step. A supplied checkpoint lets you compare work. Keep your own result under a separate name.
+
+## Project and drawing key
+
+KMU uses numbered checkpoints. The Quarter uses ARC, STR, MEC, PLU and ELE for discipline models. Its drawing numbers identify sheets within a set, and grid north differs from map north. Moorbrück uses equipment tags, line numbers and isometrics. Check the north arrow and issue on the sheet you actually opened.
+
+Start in [the Quarter register](../appendices/drawing-sets.md), [the plant register](../appendices/drawing-sets-gas-plant.md) or [the teaching plates](../appendices/teaching-plates.md). Use the plate numbers as exercise references only.
+
+## Working with an AI partner
+
+Try giving a colleague or an AI assistant a finding from your model. “There are five doors in this house.” What would they need to know before ordering them? [Try the count yourself](../part-1-foundations/07-exploring-a-model/index.md#which-doors-did-you-count).
+
+You can work through the book with the supplied alternatives and a pencil. If you use an assistant, share only what the project allows. A sketch or two measurements may be enough. Ask what could disprove its suggestion, then check the drawing or reopen the model. Someone who has seen only your sketch can suggest what to look for. To report a finding from an IFC, identify the file, revision, selection and result.
+
+Keep the decision and the evidence beside the drawing. Agreeing to discuss a change gives nobody permission to edit the project.
 
 ## Conventions
 
@@ -39,4 +57,4 @@ Blender's hotkeys depend on where the mouse pointer is. A key pressed over the 3
 
 ## The "Tested on" banner
 
-Every written chapter opens with a banner naming the Bonsai version, Blender version and the date its steps were last checked. If your version is newer, the concepts almost certainly still hold, but button names and panel locations may have moved. [This edition](edition.md) lists what has changed.
+The banner identifies the software and the date of the last full check. Read the notes in the chapter for the scope of each check. A supplied model can demonstrate a result even when nobody has repeated the steps by hand on your platform. Check the build in the examples manifest against the edition you're following before comparing results. [This edition](edition.md) lists what has changed.

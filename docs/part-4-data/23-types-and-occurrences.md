@@ -35,7 +35,12 @@ shots:
     C.tab("OBJECT")
     C.properties_width(610)
     C.pscroll(-3000)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [14 · Libraries, reusable types and occurrences](../v1-5-part-02/014.md) · [29 · Auditing types, occurrences and material assignments](../v1-5-part-04/029.md).
+
 # 23. Types and occurrences
 
 --8<-- "tested-on.md"

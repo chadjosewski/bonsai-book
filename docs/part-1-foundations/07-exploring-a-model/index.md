@@ -424,7 +424,12 @@ shots:
 
 
     bpy.app.timers.register(after, first_interval=1.0)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [4 · Inspecting a building in plan, section and 3D](../../v1-5-part-01/004.md).
+
 # 7. Exploring an IFC model
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
@@ -789,6 +794,19 @@ Answer these questions using only the techniques in this chapter. Answers are at
     4. **`IfcSlab` with predefined type `ROOF`**, shown as `IfcSlab[ROOF]` at the top of the *Object* sub-tab.
     5. **`Pset_WallCommon`**, containing only `ThermalTransmittance` (0.4). The rest of the wall's data is in Archicad's custom sets.
     6. **Two**: show the `IfcTypeProduct` collection in the Outliner and count the `IfcWallType` entries (*Leichtbeton … 240* and *Leichtbeton … 300*).
+
+### Which doors did you count?
+
+“There are five doors in the house.” You got the number right. Could the sentence still be wrong?
+
+1. In *Spatial Decomposition*, activate *Erdgeschoss*. Write the file name, storey, class and count from the `IfcDoor` row on the same line.
+2. Activate *Dachgeschoss* and repeat the count. If the list has no `IfcDoor` row, check the active storey and any filters before recording zero.
+3. Reopen the sample and repeat the two selections. If a count differs, check the file and the scope before changing your answer.
+
+Ask a colleague or an assistant what the person pricing the doors still needs. Working alone, try this objection. “What about doors assigned somewhere other than those two storeys?” Compare the two lists with a whole-model selection of `IfcDoor` before reporting a house total.
+
+??? success "Why the count happened to work"
+    The supplied house has five doors on *Erdgeschoss*, none on *Dachgeschoss* and five in the file. The first count happens to equal the house total. Only the wider check established that.
 
 ## Summary
 

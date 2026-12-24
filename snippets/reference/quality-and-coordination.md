@@ -6,7 +6,7 @@
 --8<-- [start:quality-and-coordination-quality-control-purge-data-about]
 *Quality and Coordination › Quality Control › Purge Data* · starts closed
 
-Described in [Chapter 23: Types and occurrences › The Purge Data panel](../part-4-data/23-types-and-occurrences.md#the-purge-data-panel); Chapter 57: Merging and patching › Check your own model first; [Chapter 40: Linking and coordinating models › Remove the architect's duct](../part-6-model-to-site/40-linking-and-coordinating/index.md#remove-the-architects-duct).
+Described in [Chapter 23: Types and occurrences › The Purge Data panel](../part-4-data/23-types-and-occurrences.md#the-purge-data-panel); [Chapter 57: Merging and patching › Check your own model first](../part-10-coordination-in-practice/67-patching-consultants-models/1-merging-extracting-optimising.md#check-your-own-model-first); [Chapter 40: Linking and coordinating models › Remove the architect's duct](../part-6-model-to-site/40-linking-and-coordinating/index.md#remove-the-architects-duct).
 --8<-- [end:quality-and-coordination-quality-control-purge-data-about]
 
 --8<-- [start:quality-and-coordination-quality-control-purge-data]
@@ -64,7 +64,7 @@ Described in [Chapter 28: Validating with IDS › The IFC Tester panel in full](
 --8<-- [start:quality-and-coordination-quality-control-diff-about]
 *Quality and Coordination › Quality Control › Diff* · starts closed
 
-Described in Chapter 71: Git and revision tracking › Diff; Chapter 71: Git and revision tracking › Compare any two files.
+Described in [Chapter 71: Git and revision tracking › Diff](../part-10-coordination-in-practice/71-git-and-revisions.md#diff); [Chapter 71: Git and revision tracking › Compare any two files](../part-10-coordination-in-practice/71-git-and-revisions.md#compare-any-two-files).
 --8<-- [end:quality-and-coordination-quality-control-diff-about]
 
 --8<-- [start:quality-and-coordination-quality-control-diff]
@@ -98,7 +98,7 @@ Described in Chapter 71: Git and revision tracking › Diff; Chapter 71: Git and
 --8<-- [start:quality-and-coordination-quality-control-patch-about]
 *Quality and Coordination › Quality Control › Patch* · starts closed
 
-Described in Chapter 89: IfcPatch recipes › From Bonsai; Chapter 57: Merging and patching › The Patch panel; [Chapter 9: Schemas, units and templates › Changing the schema or units later](../part-2-project-setup/09-schemas-units-templates/index.md#changing-the-schema-or-units-later).
+Described in [Chapter 89: IfcPatch recipes › From Bonsai](../part-13-programming-bonsai/89-ifcpatch-recipes.md#from-bonsai); [Chapter 57: Merging and patching › The Patch panel](../part-10-coordination-in-practice/67-patching-consultants-models/1-merging-extracting-optimising.md#the-patch-panel); [Chapter 9: Schemas, units and templates › Changing the schema or units later](../part-2-project-setup/09-schemas-units-templates/index.md#changing-the-schema-or-units-later).
 --8<-- [end:quality-and-coordination-quality-control-patch-about]
 
 --8<-- [start:quality-and-coordination-quality-control-patch]
@@ -125,7 +125,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:quality-and-coordination-quality-control-debug-about]
 *Quality and Coordination › Quality Control › Debug* · starts closed
 
-Described in Chapter 57: Merging and patching › The Debug panel in full; Chapter 57: Merging and patching › Check your own model first.
+Described in [Chapter 57: Merging and patching › The Debug panel in full](../part-10-coordination-in-practice/67-patching-consultants-models/1-merging-extracting-optimising.md#the-debug-panel-in-full); [Chapter 57: Merging and patching › Check your own model first](../part-10-coordination-in-practice/67-patching-consultants-models/1-merging-extracting-optimising.md#check-your-own-model-first).
 --8<-- [end:quality-and-coordination-quality-control-debug-about]
 
 --8<-- [start:quality-and-coordination-quality-control-debug]

@@ -84,7 +84,12 @@ shots:
     C.restore_panels()
     # Leave a new, unsaved project open: the runner then reopens the checkpoint for the next shot.
     bpy.ops.bim.new_project(preset="metric_m")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [123 · CityJSON in both directions](../../v1-5-part-15/123.md).
+
 
 # 41.1 CityJSON
 

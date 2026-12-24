@@ -1,3 +1,10 @@
+---
+search:
+  exclude: true
+---
+
+**Earlier chapter numbering.** In this edition, see [Contents](../contents.md).
+
 # Part 4 · Data
 
 Part 3 gave the reference building its shape. Part 4 gives it information: types that carry shared data, materials with colours and physical properties, property sets, classification codes, and finally a written specification that checks all of it automatically.

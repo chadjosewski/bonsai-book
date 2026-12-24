@@ -19,7 +19,12 @@ shots:
     C.tab("PROJECT")
     C.properties_width(610)
     C.pscroll_end()
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [13 · Local coordinates, grid north and true north](../v1-5-part-02/013.md).
+
 # 12. Georeferencing
 
 --8<-- "tested-on.md"
@@ -51,7 +56,9 @@ Two entities do the work:
 
 ### True north and grid north
 
-*Grid north* is the Y direction of the map grid. *True north* points to the geographic pole. In a UTM zone they differ by up to a few degrees, depending on where you are in the zone. The map conversion records the angle between your model and grid north. The **True North** sub-panel records true north separately, for sun studies. The reference building is drawn square to grid north, so this chapter leaves both angles at their defaults.
+*Grid north* is the Y direction of the map grid. *True north* points to the geographic pole. In a UTM zone they can differ by a few degrees. The map conversion relates your model to grid north. The **True North** sub-panel records true north separately for sun studies.
+
+The KMU office is square to the grid, so its grid rotation is zero. This exercise leaves true north unset. Before using the building for a sun study, obtain the true direction at the site and check it independently. An accurate position at the origin alone tells you nothing about rotation.
 
 ## Add georeferencing
 

@@ -246,7 +246,12 @@ shots:
     C.close_popups()
     # Leave a new, unsaved project open: the runner then reopens the checkpoint for the next shot.
     bpy.ops.bim.new_project(preset="metric_m")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [28 · Booleans, representation items and repair](../../v1-5-part-03/028.md).
+
 
 # 22.2 Booleans and representation items
 

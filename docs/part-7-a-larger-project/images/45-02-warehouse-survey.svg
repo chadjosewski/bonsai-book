@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="1000" height="640" fill="#ffffff"/>
+<defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b59c3"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker></defs>
+<rect x="60.0" y="110.0" width="480.0" height="210.0" fill="#d9c3a0" stroke="#222222" stroke-width="1.2"/>
+<rect x="67.6" y="117.7" width="464.7" height="194.7" fill="#ffffff" stroke="#222222" stroke-width="0.8"/>
+<rect x="78.0" y="312.4" width="24.0" height="7.7" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="78.0" y="110.0" width="24.0" height="7.7" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="138.0" y="312.4" width="24.0" height="7.7" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="138.0" y="110.0" width="24.0" height="7.7" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="198.0" y="312.4" width="24.0" height="7.7" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="198.0" y="110.0" width="24.0" height="7.7" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="258.0" y="312.4" width="24.0" height="7.7" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="258.0" y="110.0" width="24.0" height="7.7" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="318.0" y="312.4" width="24.0" height="7.7" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="318.0" y="110.0" width="24.0" height="7.7" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="378.0" y="312.4" width="24.0" height="7.7" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="378.0" y="110.0" width="24.0" height="7.7" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<g transform="translate(450 316.2) scale(15 15)" stroke="#222222" stroke-width="0.095" fill="none">
+<title>Street · timber loading doors</title>
+<rect x="-1.8" y="-.33" width="3.6" height=".68" stroke="none" fill="#fff"/>
+<path d="M-1.8 -.26 V.26 M1.8 -.26 V.26"/>
+<path d="M-1 0 V1 A1 1 0 0 0 0 0 A1 1 0 0 0 1 1 V0" transform="scale(1.74)" stroke-width="0.063"/>
+</g>
+<g transform="translate(450 113.85) scale(15 -15)" stroke="#222222" stroke-width="0.095" fill="none">
+<title>Quay · timber loading doors</title>
+<rect x="-1.8" y="-.33" width="3.6" height=".68" stroke="none" fill="#fff"/>
+<path d="M-1.8 -.26 V.26 M1.8 -.26 V.26"/>
+<path d="M-1 0 V1 A1 1 0 0 0 0 0 A1 1 0 0 0 1 1 V0" transform="scale(1.74)" stroke-width="0.063"/>
+</g>
+<rect x="498.0" y="312.4" width="24.0" height="7.7" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="498.0" y="110.0" width="24.0" height="7.7" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="60.0" y="255.5" width="7.7" height="24.0" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="532.3" y="255.5" width="7.7" height="24.0" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="60.0" y="150.5" width="7.7" height="24.0" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="532.3" y="150.5" width="7.7" height="24.0" fill="#ffffff" stroke="#222222" stroke-width="0.6"/>
+<rect x="238.2" y="117.7" width="3.6" height="194.7" fill="#d9c3a0" stroke="#222222" stroke-width="0.8"/>
+<rect x="418.2" y="117.7" width="3.6" height="194.7" fill="#d9c3a0" stroke="#222222" stroke-width="0.8"/>
+<line x1="120.0" y1="312.4" x2="120.0" y2="117.7" stroke="#888888" stroke-width="0.8" stroke-dasharray="6 3"/>
+<rect x="118.5" y="213.5" width="3.0" height="3.0" fill="#222222" stroke="#222222" stroke-width="1.2"/>
+<line x1="180.0" y1="312.4" x2="180.0" y2="117.7" stroke="#888888" stroke-width="0.8" stroke-dasharray="6 3"/>
+<rect x="178.5" y="213.5" width="3.0" height="3.0" fill="#222222" stroke="#222222" stroke-width="1.2"/>
+<line x1="240.0" y1="312.4" x2="240.0" y2="117.7" stroke="#888888" stroke-width="0.8" stroke-dasharray="6 3"/>
+<line x1="300.0" y1="312.4" x2="300.0" y2="117.7" stroke="#888888" stroke-width="0.8" stroke-dasharray="6 3"/>
+<rect x="298.5" y="213.5" width="3.0" height="3.0" fill="#222222" stroke="#222222" stroke-width="1.2"/>
+<line x1="360.0" y1="312.4" x2="360.0" y2="117.7" stroke="#888888" stroke-width="0.8" stroke-dasharray="6 3"/>
+<rect x="358.5" y="213.5" width="3.0" height="3.0" fill="#222222" stroke="#222222" stroke-width="1.2"/>
+<line x1="420.0" y1="312.4" x2="420.0" y2="117.7" stroke="#888888" stroke-width="0.8" stroke-dasharray="6 3"/>
+<line x1="480.0" y1="312.4" x2="480.0" y2="117.7" stroke="#888888" stroke-width="0.8" stroke-dasharray="6 3"/>
+<rect x="478.5" y="213.5" width="3.0" height="3.0" fill="#222222" stroke="#222222" stroke-width="1.2"/>
+<rect x="360.0" y="27.5" width="180.0" height="82.5" fill="none" stroke="#222222" stroke-width="1.0"/>
+<text x="450" y="190" text-anchor="middle" fill="#213d66" font-size="10">Loading</text>
+<text x="450" y="203" text-anchor="middle" fill="#213d66" font-size="10">3.60 m</text>
+<text x="548.0" y="72.8" text-anchor="start" fill="#222222" font-weight="normal" font-size="11">lean-to shed, brick 240,</text>
+<text x="548.0" y="86.8" text-anchor="start" fill="#222222" font-weight="normal" font-size="11">doorway 3.0 m in its east wall</text>
+<text x="64.0" y="384.0" text-anchor="start" fill="#222222" font-weight="normal" font-size="10">ground floor, 8 bays of 4.0 m: steel beams 150 × 300 on the bay lines (dashed) onto cast-iron columns at mid-span;</text>
+<text x="64.0" y="398.0" text-anchor="start" fill="#222222" font-weight="normal" font-size="10">brick cross walls 240 at x = 69 and 81, under two of the beams</text>
+<line x1="60.0" y1="338.0" x2="540.0" y2="338.0" stroke="#222222" stroke-width="0.8" marker-end="url(#ak)" marker-start="url(#ak)"/>
+<text x="300.0" y="352.0" text-anchor="middle" fill="#222222" font-weight="normal" font-size="11">32.00 outside</text>
+<line x1="42.0" y1="320.0" x2="42.0" y2="110.0" stroke="#222222" stroke-width="0.8" marker-end="url(#ak)" marker-start="url(#ak)"/>
+<text x="36.0" y="215.0" text-anchor="end" fill="#222222" font-weight="normal" font-size="11">14.00</text>
+<text x="64.0" y="370.0" text-anchor="start" fill="#222222" font-weight="normal" font-size="10">Brick 510 mm below, 380 mm above. Two loading pairs at x = 83 m, each 3.60 m wide. Windows 1.60 m wide.</text>
+<polyline points="560.0,610.0 560.0,484.0 665.0,439.0 770.0,484.0 770.0,610.0" fill="none" stroke="#222222" stroke-width="1.2"/>
+<line x1="560.0" y1="547.0" x2="770.0" y2="547.0" stroke="#9a6b2f" stroke-width="3"/>
+<line x1="565.7" y1="485.9" x2="764.3" y2="485.9" stroke="#9a6b2f" stroke-width="1.5"/>
+<line x1="560.0" y1="610.0" x2="770.0" y2="610.0" stroke="#222222" stroke-width="2"/>
+<line x1="665.0" y1="610.0" x2="665.0" y2="555.2" stroke="#222222" stroke-width="2"/>
+<text x="778.0" y="614.0" text-anchor="start" fill="#222222" font-weight="normal" font-size="10">±0.00 floor (107.50 NHN)</text>
+<text x="778.0" y="551.0" text-anchor="start" fill="#222222" font-weight="normal" font-size="10">+4.20 first floor, timber 250</text>
+<text x="778.0" y="488.0" text-anchor="start" fill="#222222" font-weight="normal" font-size="10">+8.40 eaves</text>
+<text x="778.0" y="443.0" text-anchor="start" fill="#222222" font-weight="normal" font-size="10">+11.40 ridge</text>
+<text x="665.0" y="429.0" text-anchor="middle" fill="#222222" font-weight="normal" font-size="10">trusses at 4.0 m, clay tiles, pitch 23.2°</text>
+<text x="665.0" y="626.0" text-anchor="middle" fill="#222222" font-weight="normal" font-size="11">cross-section, looking east</text>
+<text x="500.0" y="24.0" text-anchor="middle" fill="#222222" font-weight="bold">Measured survey of the warehouse, 1928 (Vermessung Weber, summarised)</text>
+</svg>

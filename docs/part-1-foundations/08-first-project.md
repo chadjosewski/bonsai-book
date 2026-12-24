@@ -138,7 +138,12 @@ shots:
   kind: ui
   size: [1920, 1127]
   status: manual
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [5 · Your first native IFC project](../v1-5-part-01/005.md).
+
 # 8. Your first native IFC project
 
 --8<-- "tested-on.md"
@@ -148,6 +153,9 @@ In this chapter you'll create a new IFC project, turn a plain Blender shape into
 The model you make here is a throwaway. The book's reference project starts properly in Part 2, once you've made deliberate choices about schema, units and structure.
 
 ## Start from a fresh session
+
+!!! warning "Save the project you already have open"
+    Before closing Blender or starting a new project, save any IFC changes you want to keep with **File › Save IFC Project**. Use **Save IFC Project As** for a separate working IFC and check its path. Save any Blender-only work in its own `.blend` file too.
 
 Close Blender and start it again before creating a new project. A fresh session means nothing from a previous file is still loaded.
 
@@ -284,7 +292,7 @@ If it shows up correctly, a second program reads the column's class, name and st
 
 1. Close Blender (don't save the `.blend` if asked).
 2. Start Blender, choose **File › Open IFC Project**, and open `first-project.ifc`.
-3. Select the column and confirm its class, name and container are as you left them.
+3. Select the column. Check for `IfcColumn`, `C-01` and *My Storey* in the reopened IFC. If the name is missing, check the active path before saving anything.
 
 ## What can go wrong
 

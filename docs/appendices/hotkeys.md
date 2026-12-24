@@ -55,7 +55,7 @@ Individual tools, such as the Wall tool and the Annotation tool, have more hotke
 
 ## Bonsai Viewer
 
-The Viewer's keys ([Chapter 3](../part-1-foundations/03-bonsai-viewer.md)). They're fixed in 0.9.0post1. Most work when the viewport has focus; the ++ctrl+shift++ measuring keys work anywhere in the window.
+The Viewer's keys ([Chapter 7](../v1-5-part-01/007.md)). They're fixed in 0.9.0post1. Most work when the viewport has focus; the ++ctrl+shift++ measuring keys work anywhere in the window.
 
 | Key | Does |
 | --- | --- |

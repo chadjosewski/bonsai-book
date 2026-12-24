@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 465" width="980" height="465" role="img" aria-labelledby="title desc">
+  <title id="title">Two thresholds on a skewed bridge</title>
+  <desc id="desc">The deck shifts 1.40 m south over 9 m east. At each wall a 2.20 m door pair sits between two margins of 400 mm. Leaves open away from the bridge.</desc>
+  <style>
+    text{font-family:Arial,sans-serif;fill:#183446;font-size:16px} .title{font-weight:bold;font-size:22px}
+    .note{font-size:15px;fill:#465d68} .val{font-weight:bold;font-size:16px;fill:#176667}
+    .axis{stroke:#839596;stroke-width:1.2;stroke-dasharray:6 4} .line{stroke:#34546a;fill:none;stroke-width:1.35}
+    .old{stroke:#a34c24;stroke-width:2.6;fill:none;stroke-dasharray:7 4}
+  </style>
+  <rect width="980" height="465" fill="#fff"/>
+  <text x="36" y="38" class="title">The bridge in plan</text>
+  <text x="944" y="37" text-anchor="end" class="note">Level 1   /   North ↑   /   metres</text>
+  <path d="M220 65 H760 M220 58 v14 M760 58 v14" class="line"/>
+  <rect x="420" y="50" width="140" height="25" fill="white"/>
+  <text x="490" y="71" text-anchor="middle" class="val">9.00 east</text>
+  <path d="M220 98 L760 182 V362 L220 278 Z" fill="#e8f5f5" stroke="#175967" stroke-width="2"/>
+  <path d="M226 108 L754 190 M226 270 L754 352" stroke="#547681" stroke-width="6" fill="none"/>
+  <path d="M220 188 H760 V272" class="axis"/>
+  <path d="M220 188 L760 272" stroke="#176667" stroke-dasharray="12 5 3 5" stroke-width="1.8"/>
+  <text x="490" y="215" class="val" text-anchor="middle" transform="rotate(8.84 490 215)">9.108 along the centreline</text>
+  <path d="M701 188 V272 M695 188 h12 M695 272 h12 M701 272 H765" class="line"/>
+  <text x="671" y="151" class="note" text-anchor="middle">1.40 south</text>
+  <path d="M671 157 L701 188" class="line"/>
+  <path d="M208 82 h12 v40 h-12 Z M208 254 h12 v47 h-12 Z M760 159 h12 v47 h-12 Z M760 338 h12 v49 h-12 Z" fill="#41505a"/>
+  <g fill="none" stroke="#98613c" stroke-width="2.5">
+    <path d="M220 122 H154 M220 254 H154 M760 206 H826 M760 338 H826"/>
+    <path d="M154 122 A66 66 0 0 0 220 188 A66 66 0 0 0 154 254 M826 206 A66 66 0 0 1 760 272 A66 66 0 0 1 826 338" stroke-dasharray="5 3" stroke-width="1.4"/>
+  </g>
+  <path d="M220 122 V254 M760 206 V338" stroke="#176667" stroke-width="4"/>
+  <circle cx="220" cy="188" r="5" fill="#176667"/><circle cx="760" cy="272" r="5" fill="#176667"/>
+  <g text-anchor="middle">
+    <text x="87" y="165" class="val">Building A</text>
+    <text x="87" y="189">y = 8.40</text><text x="87" y="213">+4.50</text>
+    <text x="893" y="249" class="val">Gallery</text>
+    <text x="893" y="273">y = 7.00</text><text x="893" y="297">+4.20</text>
+  </g>
+  <path d="M220 301 V314 M760 387 V407" class="axis"/>
+  <text x="220" y="332" class="note" text-anchor="end">x = 48.00</text>
+  <text x="770" y="403" class="note">x = 57.00</text>
+  <text x="490" y="375" class="val" text-anchor="middle">At either wall</text>
+  <text x="490" y="401" text-anchor="middle">0.40 + 2.20 + 0.40 = 3.00 m</text>
+  <text x="490" y="438" text-anchor="middle" class="note">Measure from the jamb to the deck edge first. Check the steel posts separately.</text>
+</svg>

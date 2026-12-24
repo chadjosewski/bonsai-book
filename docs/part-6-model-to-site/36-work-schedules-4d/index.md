@@ -153,7 +153,12 @@ shots:
 
 
     bpy.app.timers.register(object_colours, first_interval=0.5)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [43 · Work schedules, crews, resources and 4D](../../v1-5-part-06/043.md).
+
 # 36. Work schedules and 4D
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->

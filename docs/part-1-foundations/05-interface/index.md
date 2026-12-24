@@ -325,7 +325,12 @@ shots:
   kind: ui
   size: [752, 614]
   status: manual
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [3 · Your first ten minutes in Blender and Bonsai](../../v1-5-part-01/003.md) · [8 · The workspace, snapping and CAD navigation](../../v1-5-part-01/008.md).
+
 # 5. The Bonsai interface
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->

@@ -440,7 +440,12 @@ shots:
         tool.Geometry.get_geometry_props().mode = "OBJECT"
     from bonsai.bim.module.geometry.data import ViewportData
     ViewportData.is_loaded = False
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [8 · The workspace, snapping and CAD navigation](../../v1-5-part-01/008.md).
+
 
 # 5.1 Snapping and viewport aids
 

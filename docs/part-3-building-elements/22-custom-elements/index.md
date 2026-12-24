@@ -32,7 +32,12 @@ shots:
     C.select(tool.Ifc.get_object(tool.Ifc.get().by_type("IfcFurniture")[0]))
     C.properties_width(610)
     C.view((8, 6.5, 1.5), azimuth=-30, elevation=38, distance=15, overlays=True)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [26 · Custom and freeform elements](../../v1-5-part-03/026.md).
+
 # 22. Custom and freeform elements
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
@@ -137,6 +142,17 @@ Marked *Advanced Users Only*. These rewrite the shape directly:
 | **Convert To Tessellation** | Stores the shape as faces. Layer and profile sets are removed, because a tessellation has no thickness or profile for them to drive |
 | **Convert To Rectangle Extrusion**, **Circle Extrusion**, **Arbitrary Extrusion**, **Arbitrary Extrusion With Voids** | Rebuilds the shape as an extruded profile of that kind, worked out from the mesh |
 | **Get Representation IFC Parameters** | Lists the numbers the shape is built from, such as an extrusion's depth, so you can change one and click refresh beside it |
+
+## Make a canopy from separate parts
+
+The [glazed-door study](../../downloads/custom-parts/glazed-doors.ifc) includes a small canopy above the practice wall. Save your working IFC before opening the study. This is a separate exercise. The Quarter brief does not call for a canopy.
+
+1. Select *Entrance canopy*. Find the `IfcCovering` and its `IfcCoveringType`, `CN-3000`. This IFC4 example uses `USERDEFINED` with `AWNING` as its element type.
+2. Find the back edge at 3.20 m above the ground floor. Mark out 3.00 m along the façade and 1.20 m out from it. Sketch a front and back member with four cross members forming three bays. Place a glass pane between each pair.
+3. In **Representation Items**, distinguish six steel members from three panes. Look for *Frame* and *Glass* in the shape aspects and the material constituents. Inspect the per-item styles too. The plan cuts its body. It has no door swing.
+4. In the [generator](../../downloads/custom-parts/custom_parts.py), follow `canopy` from the two lists of solids to the mapped body, then the type, storey and placement. Compare it with the [glazed door](../18-openings-doors-windows.md#make-a-glazed-balcony-door). Which parts of the method could you reuse for a louvred screen?
+
+Return to your KMU file. Keep one custom type per repeatable design and retain its inputs and generator alongside the IFC.
 
 ## When to use IfcBuildingElementProxy
 

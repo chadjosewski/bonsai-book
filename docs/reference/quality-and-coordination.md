@@ -2502,7 +2502,7 @@ Removes data nothing uses, and merges duplicates.
 
 --8<-- "reference/quality-and-coordination.md:quality-and-coordination-quality-control-ifc-tester-about"
 
-Checks a model against an IDS file, and reports what fails. [Chapter 28](../part-4-data/28-ids-validation.md) runs the KMU building's IDS.
+Checks a model against an IDS file, and reports what fails. [Chapter 33](../v1-5-part-04/033.md) runs the KMU building's IDS.
 
 ![Screenshot qc-03 · Set up to check the open model](images/qc-03-ifc-tester.png){ width="610" }
 
@@ -2542,7 +2542,7 @@ Checks a model against an IDS file, and reports what fails. [Chapter 28](../part
 
 --8<-- "reference/quality-and-coordination.md:quality-and-coordination-quality-control-diff-about"
 
-Compares two versions of a model, element by element. [Chapter 71](../part-10-coordination-in-practice/71-git-and-revisions.md) uses it with Git.
+Compares two versions of a model, element by element. [Chapter 86](../v1-5-part-10/086.md) uses it with Git.
 
 ![Screenshot qc-05 · The open model against Chapter 38's](images/qc-05-diff.png){ width="610" }
 
@@ -2569,7 +2569,7 @@ Once there's a report, the panel lists what changed.
 | --- | --- | --- |
 | 1 | **Select n Added** | Selects the elements added since the old file |
 | 2 | **Select n Deleted** | Selects those deleted. They aren't in the open model, so this needs **Load Changed Elements** |
-| 3 | **Select n Changed** | Selects those changed. Here eleven: the elements Chapter 39 gave handover data |
+| 3 | **Select n Changed** | Selects those changed. Here eleven: the elements Chapter 47 gave handover data |
 | 4 | *Active Object Changes* | What changed on the active element: |
 | 5 | Change | here its attributes. Property, geometry and relationship changes show the same way |
 
@@ -2581,7 +2581,7 @@ Once there's a report, the panel lists what changed.
 
 --8<-- "reference/quality-and-coordination.md:quality-and-coordination-quality-control-patch-about"
 
-Runs an IfcPatch recipe: a script that changes a whole file at once, such as extracting part of a model, merging projects or changing its schema. [Chapter 89](../part-13-programming-bonsai/89-ifcpatch-recipes.md) covers the recipes.
+Runs an IfcPatch recipe: a script that changes a whole file at once, such as extracting part of a model, merging projects or changing its schema. [Chapter 139](../v1-5-part-17/139.md) covers the recipes.
 
 ![Screenshot qc-07 · Extracting elements from the open model](images/qc-07-patch.png){ width="610" }
 
@@ -2678,7 +2678,7 @@ Tools for finding out why something's wrong, mostly for bug reports. Most of the
 
 --8<-- "reference/quality-and-coordination.md:quality-and-coordination-clash-detection-clash-sets-about"
 
-Finds where elements clash: overlap, touch or come too close. A clash set compares two groups of elements, each read from an IFC file on disk, at the path its source names. It doesn't see unsaved changes in the model you have open, so save first, and check that each source path points at the file you mean. (*Debug › Validate IFC File* is the opposite: it checks only the model that's open.) [Chapter 40](../part-6-model-to-site/40-linking-and-coordinating/index.md) checks the KMU services against its structure.
+Finds where elements clash: overlap, touch or come too close. A clash set compares two groups of elements, each read from an IFC file on disk, at the path its source names. It doesn't see unsaved changes in the model you have open, so save first, and check that each source path points at the file you mean. (*Debug › Validate IFC File* is the opposite: it checks only the model that's open.) [Chapter 48](../v1-5-part-06/048.md) checks the KMU services against its structure.
 
 ![Screenshot qc-11 · No clash sets](images/qc-11-clash-sets.png){ width="610" }
 
@@ -2767,7 +2767,7 @@ Groups clashes that are close together, so twenty clashes along one duct are one
 
 --8<-- "reference/quality-and-coordination.md:quality-and-coordination-collaboration-bcf-project-about"
 
-Reads and writes BCF, the standard format for issues about a model: each issue, a *topic*, has a title, a description, viewpoints that show it, and comments. [Chapter 40](../part-6-model-to-site/40-linking-and-coordinating/index.md) raises the KMU building's first issues.
+Reads and writes BCF, the standard format for issues about a model: each issue, a *topic*, has a title, a description, viewpoints that show it, and comments. [Chapter 48](../v1-5-part-06/048.md) raises the KMU building's first issues.
 
 ![Screenshot qc-15 · No BCF project open](images/qc-15-bcf-project.png){ width="610" }
 
@@ -2880,7 +2880,7 @@ The discussion on the highlighted topic. Starts closed.
 
 --8<-- "reference/quality-and-coordination.md:quality-and-coordination-collaboration-spreadsheet-importexport-about"
 
-Exports element data as a spreadsheet, and imports changes made to it back into the model. [Chapter 33](../part-5-documentation/33-schedules.md) uses it for schedules, and [Chapter 34](../part-6-model-to-site/34-quantity-takeoff.md) for quantities.
+Exports element data as a spreadsheet, and imports changes made to it back into the model. [Chapter 39](../v1-5-part-05/039.md) uses it for schedules, and [Chapter 41](../v1-5-part-06/041.md) for quantities.
 
 ![Screenshot qc-20 · Before choosing anything](images/qc-20-spreadsheet.png){ width="610" }
 
@@ -3152,4 +3152,3 @@ Hides everything outside a box in the viewport, with the cut faces filled: a qui
 ??? info "Buttons and settings"
 
     --8<-- "reference/quality-and-coordination.md:quality-and-coordination-sandbox-clip-box"
-

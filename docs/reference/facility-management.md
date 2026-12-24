@@ -764,7 +764,7 @@ To open the tab, click its icon (a stack of boxes, eighth in the row) at the top
 
 ![Screenshot fm-01 · The tab, with no Brick project open](images/fm-01-facility-management-tab.png){ width="610" }
 
-The tab has two groups. **Handover** has one panel, for the spreadsheets. **Operations** has the **Brickschema Project** panel, with five panels inside it. [Chapter 39](../part-6-model-to-site/39-facility-management/index.md) prepares the KMU building's data and exports COBie with the first panel.
+The tab has two groups. **Handover** has one panel, for the spreadsheets. **Operations** has the **Brickschema Project** panel, with five panels inside it. [Chapter 47](../v1-5-part-06/047.md) prepares the KMU building's data and exports COBie with the first panel.
 
 ## Handover
 
@@ -972,4 +972,3 @@ Once the project is saved, the first message is *No IFC Libraries* with a + to m
 ??? info "Buttons and settings"
 
     --8<-- "reference/facility-management.md:facility-management-operations-brickschema-project-brickschema-references"
-

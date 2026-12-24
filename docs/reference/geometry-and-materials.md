@@ -2183,7 +2183,7 @@ An element can have several representations: its 3D **Body**, a 2D **Axis** line
 | 4 | **Switch Representation** | Shows that representation in the Viewport. The active one has a refresh icon instead, which reloads it from the IFC file |
 | 5 | **Remove Representation** (X) | Removes the representation |
 | 6 | Presentation layers | The layers the active representation is on. **+** picks a layer to add it to; with none, the row says *Representation Has No Presentation Layers* with a pencil to add one |
-| 7 | Layer | Each layer, with **Select Layer In Layers UI** (magnifying glass, which opens it in the [Presentation Layers](#presentation-layers) panel) and X to take the representation off it |
+| 7 | Layer | Each layer, with **Select Layer In Layers UI** (magnifying glass, which opens it in the [Presentation Layers](geometry-and-materials.md#presentation-layers) panel) and X to take the representation off it |
 
 ??? info "Buttons and settings"
 
@@ -2209,7 +2209,7 @@ A representation is made of items: an extrusion, a mesh, a curve. This panel sho
 | 1 | Close (X) | Closes the list |
 | 2 | **Select Representation Item** (arrow), **Remove Representation Item** (X) | Selects the highlighted item in the Viewport, or removes it. Greyed out for a representation with only one item |
 | 3 | Item list | Each item, by class, such as `IfcExtrudedAreaSolid` |
-| 4 | Surface style | The style on the highlighted item, or *No Surface Style*. The pencil picks one; a magnifying glass opens the style in the [Styles](#styles) panel and X removes it |
+| 4 | Surface style | The style on the highlighted item, or *No Surface Style*. The pencil picks one; a magnifying glass opens the style in the [Styles](geometry-and-materials.md#styles) panel and X removes it |
 | 5 | Presentation layer | The layer the item is on, or *No Presentation Layer*, with the same buttons |
 | 6 | Shape aspect | The shape aspect the item belongs to, or *No Shape Aspect*. Shape aspects name the parts of a shape, such as the frame and the glazing of a window, so each can have its own material. The pencil assigns one, or a **NEW** one with a name and description |
 
@@ -2271,7 +2271,7 @@ Options for how Bonsai writes meshes into the IFC file, for software that can't 
 
 --8<-- "reference/geometry-and-materials.md:geometry-and-materials-geometric-relationships-presentation-layers-about"
 
-Presentation layers group shapes, as CAD layers do, so they can be shown or hidden together in software that uses them. They belong to the project; representations are put on them in the [Representations](#representations) panel.
+Presentation layers group shapes, as CAD layers do, so they can be shown or hidden together in software that uses them. They belong to the project; representations are put on them in the [Representations](geometry-and-materials.md#representations) panel.
 
 ![Screenshot gm-09 · The project's layers](images/gm-09-presentation-layers.png){ width="610" }
 
@@ -2428,7 +2428,7 @@ For an arrayed element, the panel shows the original (with **Regenerate Array**,
 
 --8<-- "reference/geometry-and-materials.md:geometry-and-materials-parametric-geometry-stair-about"
 
-For stair flights. [Chapter 19](../part-3-building-elements/19-stairs-and-railings.md) builds one.
+For stair flights. [Chapter 22](../v1-5-part-03/022.md) builds one.
 
 ![Screenshot gm-17 · A concrete stair flight's parameters](images/gm-17-stair.png){ width="610" }
 
@@ -2504,7 +2504,7 @@ With Sverchok installed, the panel offers **Create New Sverchok Graph** for the 
 
 --8<-- "reference/geometry-and-materials.md:geometry-and-materials-parametric-geometry-window-about"
 
-For windows and window types. [Chapter 18](../part-3-building-elements/18-openings-doors-windows.md) builds them.
+For windows and window types. [Chapter 21](../v1-5-part-03/021.md) builds them.
 
 ![Screenshot gm-22 · A window's parameters](images/gm-22-window.png){ width="610" }
 
@@ -2602,7 +2602,7 @@ A wall-mounted handrail has other fields: **Railing Diameter**; **Clear Width** 
 
 --8<-- "reference/geometry-and-materials.md:geometry-and-materials-parametric-geometry-roof-about"
 
-For roofs and roof types. A roof is generated from a footprint path, with every edge sloping. [Chapter 16](../part-3-building-elements/16-roofs.md) builds one.
+For roofs and roof types. A roof is generated from a footprint path, with every edge sloping. [Chapter 19](../v1-5-part-03/019.md) builds one.
 
 ![Screenshot gm-28 · A roof's parameters](images/gm-28-roof.png){ width="610" }
 
@@ -2619,7 +2619,7 @@ For roofs and roof types. A roof is generated from a footprint path, with every 
 | # | Control | What it does |
 | --- | --- | --- |
 | 1 | **Finish Editing** (tick), Cancel (X) | Keep or discard the changes |
-| 2 | **Roof Type** | `HIP/GABLE ROOF`, the only type so far. Every edge of the footprint slopes, making hips; [Chapter 16](../part-3-building-elements/16-roofs.md#gables) shows how to turn an edge into a gable |
+| 2 | **Roof Type** | `HIP/GABLE ROOF`, the only type so far. Every edge of the footprint slopes, making hips; [Chapter 19](../v1-5-part-03/019.md#gables) shows how to turn an edge into a gable |
 | 3 | **Roof Generation Method** | **ANGLE**: the slope is set and the height follows. **HEIGHT**: the height is set (a **Height** field replaces the angle) and the slope follows |
 | 4 | **Roof Thickness**, **Rafter Edge Angle** | The roof's thickness, and the angle of its edges at the eaves (90° cuts them vertical) |
 | 5 | **Slope Angle**, **Slope %** | The slope, in degrees or as a percentage; change either |
@@ -2660,7 +2660,7 @@ The material of the selected element or type. A material can be a single materia
 | --- | --- | --- |
 | 1 | *Inherited Material* | The type's material set the element inherits. If the element has its own material instead, this says the type's material is overridden |
 | 2 | Material class | What the element holds: here `IfcMaterialLayerSetUsage`, the usage of the type's layer set |
-| 3 | **Select Material In Materials UI** (magnifying glass) | Opens the material in the [Materials](#materials) panel |
+| 3 | **Select Material In Materials UI** (magnifying glass) | Opens the material in the [Materials](geometry-and-materials.md#materials) panel |
 | 4 | **Enable Editing Assigned Material** (pencil) | Edits the material. For a usage, that's the usage's own settings; edit the type to change the layers |
 | 5 | **Unassign Material** (X) | Removes the material. For an element that inherits it, this unassigns it from the type, which affects every element of the type |
 | 6 | Set details | The set's **Name**, its **Total Thickness\*** (the sum of the layers, worked out by Bonsai), and the **Offset From Reference Line**: where the layers start relative to the wall's axis |
@@ -2755,7 +2755,7 @@ The project's materials and material sets.
 | 7 | **Enable Editing Material Style** (sphere) | Picks a style to show the material with, for a context: **Assign Style** (tick) to save |
 | 8 | **Remove Material** (X) | Deletes it |
 | 9 | Material list | The materials, grouped by **Category** (click a category to open it; ++shift++-click opens them all). A sphere on the right means the material has a style; the number is how many elements use it. Double-click a name to rename it |
-| 10 | Material styles | The styles the highlighted material uses, by context, with a button to open each in the [Styles](#styles) panel and X to unassign it |
+| 10 | Material styles | The styles the highlighted material uses, by context, with a button to open each in the [Styles](geometry-and-materials.md#styles) panel and X to unassign it |
 | 11 | **Material Property Sets** | Property sets of the highlighted material, such as `Pset_MaterialCommon` with its density. Pick a set and click **+**, as for an element |
 | 12 | **Material Classifications** | Classification references for the material, as for an element |
 
@@ -2903,4 +2903,3 @@ Named profiles: the cross-sections that beams, columns and members are extruded 
 ??? info "Buttons and settings"
 
     --8<-- "reference/geometry-and-materials.md:geometry-and-materials-profiles-profiles-profile-property-sets"
-

@@ -156,7 +156,12 @@ shots:
   kind: ui
   size: [1220, 1474]
   status: manual
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [2 · Installing, updating and recovering Bonsai](../v1-5-part-01/002.md).
+
 # 2. Installing and maintaining Bonsai
 
 --8<-- "tested-on.md"

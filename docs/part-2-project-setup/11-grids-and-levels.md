@@ -38,7 +38,12 @@ shots:
     C.view((9, 6, 0), azimuth=0, elevation=90, distance=30, overlays=True)
     win, area, region = C.v3()
     area.spaces[0].region_3d.view_perspective = "ORTHO"
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [12 · Grids, levels and reference geometry](../v1-5-part-02/012.md).
+
 # 11. Grids and levels
 
 --8<-- "tested-on.md"
