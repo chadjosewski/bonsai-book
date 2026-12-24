@@ -1,6 +1,6 @@
 # Contributing
 
-Corrections, tests on other platforms and whole chapters are all welcome. The source is in the [bonsai-book repository](https://github.com/cjosewski/bonsai-book).
+Corrections, tests on other platforms and whole chapters are all welcome. The source is in the [bonsai-book repository](https://github.com/chadjosewski/bonsai-book).
 
 ## Small fixes
 
@@ -8,7 +8,7 @@ Every page has an edit (pencil) icon at the top right. It opens the page's sourc
 
 ## Reporting a problem
 
-[Open an issue](https://github.com/cjosewski/bonsai-book/issues/new) and include:
+[Open an issue](https://github.com/chadjosewski/bonsai-book/issues/new) and include:
 
 - the page and the step number,
 - your Bonsai and Blender versions (shown in Blender's status bar, at the bottom right),
@@ -16,7 +16,7 @@ Every page has an edit (pencil) icon at the top right. It opens the page's sourc
 
 ## Writing or testing a chapter
 
-Read the [style guide](https://github.com/cjosewski/bonsai-book/blob/main/STYLE.md) first. In short:
+Read the [style guide](https://github.com/chadjosewski/bonsai-book/blob/main/STYLE.md) first. In short:
 
 1. Every step must be tested on the pinned versions in [This edition](edition.md) before it's merged.
 2. Write in your own words. The Bonsai documentation is GPL-licensed and this book is CC BY-NC-SA, so text can't be copied across. Check facts against it and link to it.

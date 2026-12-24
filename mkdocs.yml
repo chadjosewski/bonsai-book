@@ -1,8 +1,8 @@
 site_name: "Bonsai for Blender: In Practice"
 site_description: A comprehensive, versioned, openly licensed book on native IFC authoring with Bonsai for Blender.
 site_author: Chad Josewski
-repo_url: https://github.com/cjosewski/bonsai-book
-repo_name: cjosewski/bonsai-book
+repo_url: https://github.com/chadjosewski/bonsai-book
+repo_name: chadjosewski/bonsai-book
 edit_uri: edit/main/docs/
 copyright: >-
   Text © 2026 Chad Josewski and contributors, CC BY-NC-SA 4.0 ·
