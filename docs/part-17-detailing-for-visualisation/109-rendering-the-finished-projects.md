@@ -175,7 +175,7 @@ In this chapter you'll light and furnish the hall, take the camera out to Hafens
 
 Keep the proposed fit-out in a separate Blender collection. Turn it off and you should be looking at the same building. If you reproduce a concept alongside a render, give it the book's caption, *Illustration — not produced from the model*.
 
-Try each operation yourself, then give the shaded prompt to **GPT Astra 6.3** in **Codex CLI** with **Blender MCP Pro**. Once you know what to check, you can give Astra the whole chapter. You'll find that prompt near the end.
+Try each operation yourself, then give the shaded prompt to your LLM. The prompts were written for **GPT Astra 6.3** in **Codex CLI** with **Blender MCP Pro**. Another capable model with a Blender connection should be able to use them too, though its setup will differ. Once you know what to check, you can give your LLM the whole chapter. You'll find that prompt near the end.
 
 ## Start from the construction issue
 
@@ -216,7 +216,7 @@ Check a new issue for anything that only the omitted model has. The bridge betwe
 
 These are the nine C01 views as the supplied scenes and scripts render them, with nothing added: the control for everything that follows. Stills 109-01 to 109-07 use these cameras: switch off the dressing and the view should look like its control again. 109-08 and 109-09 change the lens or the position, and 109-10 to 109-15 have cameras of their own. For those, save a bare view from the new camera first and compare with that.
 
-The finished stills follow their briefs through the workshop, and the four finished moves are linked beside theirs. They were made from the same shot list with Claude Code instead of Astra, so your own results will look different.
+The finished stills follow their briefs through the workshop, and the four finished moves are linked beside theirs. They were made from the same shot list with Claude Code instead of GPT Astra, so your own results will look different.
 
 ![The Rheinhafen Quarter from the south-west at construction issue: the office and apartment block with its curtain wall, the 1928 warehouse beside it, the plane trees and the yard](images/109-01-quarter-from-the-south-west.jpg)
 
@@ -238,19 +238,22 @@ The finished stills follow their briefs through the workshop, and the four finis
 
 ![Into the compressor shelter from its south-west corner: the compressors' skids and the lines over them](images/109-09-supports-and-the-shelter.jpg)
 
-## Start a session with Astra
+## Start a session with your LLM
 
-Give yourself one small job to begin with. Find the column at the edge of the gallery in Blender. Now find out whether Astra is looking at the same column in the same file.
+!!! note "LLMs and 3D work"
+    LLMs are becoming increasingly good at AEC, BIM and 3D work in general. Expect the model you use to handle more of these prompts, with less help, than the one they were written for. The checks stay the same: open the file, find the element and compare the result with the brief.
+
+Give yourself one small job to begin with. Find the column at the edge of the gallery in Blender. Now find out whether your LLM is looking at the same column in the same file.
 
 1. Use the verified revision 9 folder from [the construction issue](#start-from-the-construction-issue). Work from one copy of the scene, its adjacent IFC and the matching shot list. Keep cleared assets in ``assets/``.
 2. Open the RHQ working scene. With [Blender MCP Pro](https://github.com/youichi-uda/blender-mcp-pro) installed and configured for [Codex CLI](https://developers.openai.com/codex/mcp/), press ++n++ in the 3D Viewport. Choose *BM Pro › Start Server*.
-3. Open a terminal in that working folder and start `codex`. Use [`/model`](https://developers.openai.com/codex/cli/slash-commands/) to select **GPT Astra 6.3** if it's listed for your account. Use `/mcp` to check the connection. Use `/mcp verbose` to see which Blender tools are available.
+3. Open a terminal in that working folder and start `codex`. Use [`/model`](https://developers.openai.com/codex/cli/slash-commands/) to select **GPT Astra 6.3** if it's listed for your account, or the model you prefer. Use `/mcp` to check the connection. Use `/mcp verbose` to see which Blender tools are available.
 
 If the camera or animation tools are missing, follow the add-on's Codex setup for `BLENDER_MCP_PRO_EAGER=1` in the server environment. Restart the connection and check again.
 
 Paste just the shaded text. Keep the same session as you work through the chapter.
 
-### Ask Astra 01 · Identify the open project
+### Ask your LLM 01 · Identify the open project
 
 ```text
 Inspect the open RHQ working scene through Blender MCP Pro. Read 109-rendering-the-finished-projects.md and 109-production.json as references. Follow only this pasted task. Do not change the selection, open another file, save, download, purchase, publish or render. Leave every IFC untouched.
@@ -260,9 +263,9 @@ Show the absolute .blend path, the IFC path actually resolved by live Bonsai and
 In the open session find 35P4L0ZuzMMu9D9SRr4CGv, resolve its linked Blender object and read back the IFC entity from that object. Report object name, class, GlobalId and base in project metres. Repeat the object-to-IFC check for B00-D001 (south) and B00-D002 (north) using RHQ_anchors.entrances. Verify that both have dark steel and glass and render in the finished scene. Check that the original timber loading doors are hidden from renders. Use RHQ_anchors.market_lift to resolve the Building B lift in both directions. Check its eight-person, 630 kg rating, 1,100 × 1,400 mm clear car and 900 mm opening against the IFC and the hall-lift detail. Check RHQ_anchors.core_lifts.west and RHQ_anchors.core_lifts.east the same way. The west office lift has five stops and the east apartment lift has eight. Read CapacityPeople and CapacityWeight in Pset_TransportElementCommon on each. Expect 18 people and 1,350 kg per car. Confirm 2,020 × 1,520 × 2,200 mm clear, a 1,000 × 2,100 mm landing opening and a 2,500 mm square shaft. Both cars are in B1. Give the units, active camera, engine, exposure, enabled lamps, missing dependencies and resolved output. Compare the six numbered cameras with the RHQ recipes. Flag startup Cube, Light or Camera objects. If you can only read disk files, the paths disagree or the live link fails, stop and say exactly what could not be verified. Return the findings only.
 ```
 
-**Check the answer.** Look for `35P4L0ZuzMMu9D9SRr4CGv` at (69, 7, 0) m. If Astra can only read the files on disk, it hasn't yet identified the open object. Resolve the connection before letting it work on the scene.
+**Check the answer.** Look for `35P4L0ZuzMMu9D9SRr4CGv` at (69, 7, 0) m. If your LLM can only read the files on disk, it hasn't yet identified the open object. Resolve the connection before letting it work on the scene.
 
-The JSON lists the shots, sources and proposed moves. Reading it starts no work. Each prompt says what Astra can do at that point. Use 01 to 16 for the exercises. Prompt 17 shows how to ask for a revision. Prompt 18 can take over the whole chapter. Prompts 19 and 20 cover production and handover.
+The JSON lists the shots, sources and proposed moves. Reading it starts no work. Each prompt says what your LLM can do at that point. Use 01 to 16 for the exercises. Prompt 17 shows how to ask for a revision. Prompt 18 can take over the whole chapter. Prompts 19 and 20 cover production and handover.
 
 ## Recover one view before you dress it
 
@@ -335,11 +338,11 @@ blender -b --python "$plant/views.py" -- `
   --blend "$c01/MBR-relief-test.blend"
 ```
 
-## Let Astra repeat the lighting test
+## Let your LLM repeat the lighting test
 
-The camera takes you back to the same place. Can Astra recover the lighting as well? If you've just set up the hall by hand, keep your version for comparison. Have Astra start from a fresh copy of the supplied scene.
+The camera takes you back to the same place. Can your LLM recover the lighting as well? If you've just set up the hall by hand, keep your version for comparison. Have your LLM start from a fresh copy of the supplied scene.
 
-### Ask Astra 02 · Restore the hall
+### Ask your LLM 02 · Restore the hall
 
 ```text
 In the RHQ working copy, use Blender MCP Pro to restore 04-market-hall from its C01 recipe. Set the level 16.5 mm camera at (88.14, 7.50, 1.60) m towards (62, −3, 1.60) with Shift Y +0.125. Start a new version under work-109/. Preserve the IFC link. Set the camera, lens, shift, Sun, sky, exposure, view lamps and visibility the same way render_views.py does. Reset the output to a new test folder. Leave the supplied scene and IFC untouched.
@@ -355,7 +358,7 @@ Use the existing view lamps. After each run expect four 400 W hall lamps, all 21
 
 Choose a patch of floor under the gallery and a patch in the sun before looking at the pair. Make a prediction about which will change more. Run the following test once.
 
-### Ask Astra 03 · Isolate the effect of the lamps
+### Ask your LLM 03 · Isolate the effect of the lamps
 
 ```text
 Use Blender MCP Pro to make two 640 by 360 Cycles tests at eight samples in the restored hall. Keep the camera, AgX, exposure, world, Sun and seed fixed. Save one PNG with all four view lamps on and one with just those four off. Use distinct names under work-109/tests/. Restore the lit setup and its output settings even if a test fails.
@@ -377,9 +380,9 @@ The top of `IfcSlab/Market hall floor` is at z = 0. The gallery edge is at x = 6
 2. Stand at the customer side, towards the middle of the hall. The stall faces +Y. Put three shallow trays on the counter and leave one half empty.
 3. In camera 04 check how much of the nearest tray you can see. Look in side view to find the board that cuts across the produce. Save this trial separately so that the two tests don't occupy the same space.
 
-Ask Astra to build the version you'll keep in a clean copy of the lit hall.
+Ask your LLM to build the version you'll keep in a clean copy of the lit hall.
 
-### Ask Astra 04 · Build one stall
+### Ask your LLM 04 · Build one stall
 
 ```text
 Use Blender MCP Pro in the working hall. Confirm the floor top at z = 0. Check x = 78 to 80, y = 2.7 to 3.6, z = 0 to 2 m for obstructions above the floor. If blocked, report the obstruction and stop. Otherwise, build a timber stall on that footprint in Dress-Hall. Put its origin at floor level in the centre, counter at 0.90 m and customer side towards +Y. Give it three removable crates with one partly empty.
@@ -397,7 +400,7 @@ Instance the master along the aisle and vary the stock separately. Turn the oppo
 
 Lay the two market illustrations beside the hall view. Ignore the stalls for a moment. In one illustration you can walk to the stair on the left. In the other it's on the right. From camera 04 you can settle the question in a moment. The first tread is on the right.
 
-Now cover up the building. Keep the angled light, the uneven stack of loaves, the space in front of a customer and the glimpses of the café. Each suggests work you can give to Astra.
+Now cover up the building. Keep the angled light, the uneven stack of loaves, the space in front of a customer and the glimpses of the café. Each suggests work you can give to your LLM.
 
 | Detail in the illustration | What to do in Blender |
 | --- | --- |
@@ -408,7 +411,7 @@ Now cover up the building. Keep the angled light, the uneven stack of loaves, th
 
 For the quay, compare `gpt-round2/harbour-quay.png` with `gpt-round1/harbour-quay.png` under `project/visual/`. The first looks back at the site. The second is useful for the foreground along the wall. Keep both views in mind when placing the trees and mooring rings.
 
-### Ask Astra 05 · Turn the concepts into an asset list
+### Ask your LLM 05 · Turn the concepts into an asset list
 
 ```text
 Read the concept references for Chapter 109. Use Blender MCP Pro to compare them with the working models. List what is already modelled, what you can build in Blender and what you would source from an asset library. Keep the architecture, openings, stair and survey fixed. Record any conflict with a concept.
@@ -420,7 +423,7 @@ Use 109-reference/asset-register.csv as a blank template. Treat the eight files 
 
 **Check.** A licensed bicycle can serve the bookshop and the harbour. A bench beside the quay needs a fixed location for all the views that share it.
 
-If Astra proposes a download, check the listing. A useful reply names the item and the use you've cleared. If you already have the asset, point Astra at the local file. Check that it has come in at the right scale before you instance it.
+If your LLM proposes a download, check the listing. A useful reply names the item and the use you've cleared. If you already have the asset, point your LLM at the local file. Check that it has come in at the right scale before you instance it.
 
 ## Make the hall feel occupied
 
@@ -451,7 +454,7 @@ Leave the brick and the curved reveals visible. Compare the four lights across e
 
 **Sources for the surroundings.** Building outlines, roads and track positions: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Terrain: Datenquelle: LGL, [www.lgl-bw.de](https://www.lgl-bw.de), [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0). Both were changed for the scene.
 
-### Ask Astra 06 · Finish the two hall views
+### Ask your LLM 06 · Finish the two hall views
 
 ```text
 Use Blender MCP Pro to dress 109-04 and 109-15 in the same working hall. Compare both market illustrations with the C01 floor and gallery. Keep the exposed brick, round-headed windows, column, steel stair, handrail, balustrade, glazed lift and actual gallery edge. Instance the stall, vary the stock, add bread, flowers and occupied tables from the asset register. Keep both glazed entrances visible from their approaches. Leave the door swings and the crossing between them at x = 83 m clear.
@@ -520,11 +523,11 @@ Back at the quarter, the gap runs from x = 48 to x = 57 m. Stand halfway across 
 
 Follow the bridge deck from the corridor at y = 8.40 m to the centre of the gable at y = 7.00 m. Keep the trusses, eight panes and both bearings in view. In a second view along the deck, check that the glazed pairs sit inside the posts. At both ends the 2.20 m opening leaves 400 mm to each deck edge. Check the gable from inside too. There should be brick above the new door head where the original arch rose to +8.00 m.
 
-## Give Astra a street to dress
+## Give your LLM a street to dress
 
 At Rheinhafen, line up the far edge of the curtain wall and a warehouse window. At KMU, mark the middle of the entrance. Those are the reference points you'll look for again once the pavement is occupied. The two projects need separate scenes.
 
-### Ask Astra 07 · Set the street and forecourt
+### Ask your LLM 07 · Set the street and forecourt
 
 ```text
 Use Blender MCP Pro on an RHQ exterior copy. Match the C01 street camera for 109-02. Inspect the existing warehouse brick mapping and verify eight courses over 600 mm on both faces. Use the actual curtain wall, opaque spandrel and window pattern. Add simple opposite façades, a desk, café seating and cycles at existing stands. Keep the south loading arch and glazed entrance clear. Keep an early autumn palette.
@@ -538,7 +541,7 @@ Make two distinct 2000 × 3000 portrait setups. Keep the passage in 109-13 and m
 
 Before changing files, save the street view. Check the file name again after switching. The camera number alone won't tell you which project you're in.
 
-### Ask Astra 08 · Return to the bookshop
+### Ask your LLM 08 · Return to the bookshop
 
 ```text
 Save the RHQ work before switching projects through Blender MCP Pro. If there are unrelated unsaved changes, leave that session alone. Open the working copy of KMU-109-start.blend. Verify the live link to the adjacent 42-render.ifc and the three styles in render/kmu-materials.blend. Check KMU Render, KMU Glass and KMU Concrete individually. Confirm that the External output is active for each material. Do not rerun render_scene.py on the prepared scene.
@@ -569,7 +572,7 @@ For a close view, tie a barge to a particular bollard. Place the hull at the wat
 
 Keep the [terrain and map credits](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/context/data/README.md) with the scene and its published views.
 
-### Ask Astra 09 · Expose the waterline
+### Ask your LLM 09 · Expose the waterline
 
 ```text
 Return to the RHQ exterior working copy through Blender MCP Pro. Isolate Ground in B1 and report its height against the quay coping. Hide only that temporary plane from renders. Reuse the terrain cut-out, water, roads and off-site buildings from site_views.py. Do not execute its batch or add Plot ground. Reconcile any temporary street context from 109-02.
@@ -651,7 +654,7 @@ A client needs to see the way in. The services engineer may need to see straight
 
 Choose the first plane tree and the nearest bench. Follow them from the water to the south-west aerial. Both cameras have to tell the same story about how far it is from the seat to the shade.
 
-### Ask Astra 10 · Share the quay between cameras
+### Ask your LLM 10 · Share the quay between cameras
 
 ```text
 Use Blender MCP Pro in the RHQ exterior copy. Match the four surveyed plane trees by GlobalId. Locate the root flare on each cleared asset. Check the scaled height and crown spread against the survey. Replace each proxy only in the presentation and keep the planted strip.
@@ -667,7 +670,7 @@ Use the clean round 2 quay image for the opposite bank, 109-11. Use round 1 for 
 
 The trees are useful in the aerial and a nuisance in the services view. Store the exclusions with that view. Ask for a return journey, so you can tell what the second view has left behind.
 
-### Ask Astra 11 · Separate aerial and technical views
+### Ask your LLM 11 · Separate aerial and technical views
 
 ```text
 Use Blender MCP Pro to prepare the remaining RHQ views from their C01 recipes. For 109-01 and 109-03 share the context, mooring and four tree replacements. Keep the actual roof plant and photovoltaic layout. For 109-05 restore the 21 car park lamps, exposure +0.8 and the view down the B1 aisle. For 109-06 apply the complete hide list, hide the ground and remove all dressing from that view.
@@ -710,7 +713,7 @@ Both scripts draw meshes. For a missing bend check the object type against [Chap
 
 *Still 109-09 at 1920 × 1080. The supplied camera stands off the south-west corner, with a corner column in the middle of the frame. This one stands off the south-east corner, at (65.8, 12.2, 3.0) m, looking at (56.5, 28.0, 4.3) m. Both valve runs on the near skid are in view.*
 
-### Ask Astra 12 · Trace the relief line
+### Ask your LLM 12 · Trace the relief line
 
 ```text
 Save the current working version without touching any IFC. In the MBR working copy, verify the live link to the adjacent MBR-federated-C01.ifc through Blender MCP Pro. Prepare 109-07, 109-08 and 109-09 with plant cameras 01, 06 and 07, the plant's own views-C01.json and its service colours.
@@ -741,7 +744,7 @@ In camera view use ++ctrl+b++ to draw a render region round the gallery rail, a 
 
 A full-width picture in this book is 6 inches wide. At 300 pixels per inch it needs 1,800 pixels **after** cropping. A 1,920-pixel image allows just 120 pixels of trimming in total. Crop 1,920 × 1,080 to 3:2 and only 1,620 pixels remain across the page. For the view from the opposite quay set 2,400 × 1,600 before you frame it. Reopen the saved file to check the colour before releasing it.
 
-### Ask Astra 13 · Make the still proofs
+### Ask your LLM 13 · Make the still proofs
 
 ```text
 Use Blender MCP Pro to verify each working scene against 109-production.json. Make one eight-sample Cycles proof for each ready still. Keep the final aspect. Use 640 by 360, 600 by 400 or 400 by 600 as appropriate. Under work-109/proofs/ save the images and a contact sheet labelled by ID and revision. Mark blocked shots with their reason. For RHQ check visible objects against 109-reference/RHQ-material-review.csv. Flag any default shading that affects the shot. Preserve the bare control and record presentation changes by GlobalId.
@@ -769,7 +772,7 @@ Start with a move you can judge against a person walking. Eight seconds at 25 fr
 
 *Walkthrough 109-F03 at 1920 × 1080 and 25 fps. Only the camera moves. The roof ties are in the IFC. The lamp cables, duct hangers and vent details are dressing, as in 109-04.* *Map data © OpenStreetMap contributors. Terrain: LGL, dl-de/by-2-0.*
 
-### Ask Astra 14 · Key the walk down the aisle
+### Ask your LLM 14 · Key the walk down the aisle
 
 ```text
 Use Blender MCP Pro in a new copy of the dressed hall. Duplicate 04 as 109-F03. Set the duplicate to look due west along y = 6 m with a level 20 mm lens and Shift Y +0.15. Keep the rotation fixed. Key location from (86, 6, 1.60) at frame 1 to (78, 6, 1.60) at frame 200. Use linear interpolation and 25 fps.
@@ -810,7 +813,7 @@ For a straight pass, key the camera's location at each end as in the hall. Add a
 
 Keep the sun and exposure fixed for each move. The numbered stills were lit individually. Interpolating their lighting with their cameras can make the shadows swing across the yard in seconds.
 
-### Ask Astra 15 · Build the three flyovers
+### Ask your LLM 15 · Build the three flyovers
 
 ```text
 Use Blender MCP Pro to rig 109-F01 and 109-F02 in the quarter, then 109-F04 in the plant. Read each motion record in 109-production.json. Use separate scene copies, fixed targets, the stated lenses, linear travel and inclusive frame ranges at 25 fps. Lock exposure and lighting per move.
@@ -835,7 +838,7 @@ Choose 25 frames where a tree crosses a bright window or the camera passes a sta
 
 Four moves at the proposed lengths give 1,050 frames, or 42 seconds before the edit. Time the one-second test on the machine that will do the work. At 30 seconds a frame the set takes about 8 hours 45 minutes, before retries.
 
-### Ask Astra 16 · Test each move at speed
+### Ask your LLM 16 · Test each move at speed
 
 ```text
 Use Blender MCP Pro to inspect the four motion rigs. For each clear path, pick the hardest consecutive second and explain why. Render only those 25 frames at delivery size and settings, plus small first, middle and last frames. Keep tests separate from final sequences. Restore the full frame ranges.
@@ -849,11 +852,11 @@ Use the listed 25 fps inclusive ranges. Keep review frames in a new test directo
 
 Lay 109-04 and 109-15 side by side. Find the stall you built. The wider view tells you where it stands. The closer view tells you whether anybody could choose an apple from it.
 
-Suppose the fruit disappears behind the front board. You could raise the camera. That would change your view of the column, all the tables upstairs and every other stall in the hall. You could also lower one board. Decide which change you want before asking Astra.
+Suppose the fruit disappears behind the front board. You could raise the camera. That would change your view of the column, all the tables upstairs and every other stall in the hall. You could also lower one board. Decide which change you want before asking your LLM.
 
 Use the next prompt only if the proof shows this fault. Otherwise substitute the fault you can see and the one thing you want changed.
 
-### Ask Astra 17 · Correct one view and check its neighbours
+### Ask your LLM 17 · Correct one view and check its neighbours
 
 ```text
 First check whether the nearest crate's front board actually hides the produce in proof 109-15. If the proof is unavailable or the problem is absent, report that and stop without changes. Use Blender MCP Pro to identify that crate in the working hall. Make a local variant for that instance only. Lower the front board by 60 mm if the remaining board still holds the produce. If the shorter board would fail, stop and report. Leave the counter, stock, other crates, framing, lights and IFC alone.
@@ -878,11 +881,11 @@ A change to a single board may affect three pictures. A change to exposure may a
 
 ## One prompt for the whole chapter
 
-Once you've been through the work, try it in one session. Use the same working folder and connection as before. The chapter tells Astra how to make and judge each view. The shot list supplies the names, dimensions, camera positions and references.
+Once you've been through the work, try it in one session. Use the same working folder and connection as before. The chapter tells your LLM how to make and judge each view. The shot list supplies the names, dimensions, camera positions and references.
 
-**Choose one route.** If you've completed the exercises, go straight to the release. To delegate the whole chapter, paste the contents of ``109-RUN-ALL-19.txt`` from the verified kit once. The block below is identical. Once you release the work in that session, Astra can also complete the last two prompts.
+**Choose one route.** If you've completed the exercises, go straight to the release. To delegate the whole chapter, paste the contents of ``109-RUN-ALL-19.txt`` from the verified kit once. The block below is identical. If you use another model or connection, change its first sentence. Once you release the work in that session, your LLM can also complete the last two prompts.
 
-### Ask Astra 18 · Give Astra the whole chapter
+### Ask your LLM 18 · Hand over the whole chapter
 
 ```text
 Run Prompt 18 for all 19 Chapter 109 shots through proof review. Use only the extracted package e0d5177c-kit-r9. Its 109-production.json defines the 15 stills and four moves.
@@ -908,11 +911,11 @@ Return a labelled contact sheet, test clips, review log for all 19 IDs, revision
 
 ## Release the pictures
 
-Tell Astra exactly which revisions you've reviewed. For instance, if the hall is the only picture you've accepted, you might write, *I approve 109-04 v03 for the print run. Keep every other shot in review.* Use the actual IDs and versions from your own review.
+Tell your LLM exactly which revisions you've reviewed. For instance, if the hall is the only picture you've accepted, you might write, *I approve 109-04 v03 for the print run. Keep every other shot in review.* Use the actual IDs and versions from your own review.
 
 If you're working step by step, use the two prompts below. If you used prompt 18, the same instructions apply automatically when you release the work. Don't start the same job twice.
 
-### Ask Astra 19 · Finish the approved work
+### Ask your LLM 19 · Finish the approved work
 
 ```text
 Use only shot IDs and revisions I have explicitly released in this session after reviewing their proofs. This block alone does not identify or approve a shot. If none are named, ask which reviewed versions to release and stop. Skip changed, blocked, unreviewed and unapproved work. Confirm each saved setup still matches its proof record. Avoid duplicate runs.
@@ -922,9 +925,9 @@ Use Blender MCP Pro to verify each approved camera and scene. Complete those job
 
 ### See whether it travels
 
-Have Astra assemble a copy that will open away from your machine. This last test is worth doing while the people who made the scene can still answer questions.
+Have your LLM assemble a copy that will open away from your machine. This last test is worth doing while the people who made the scene can still answer questions.
 
-### Ask Astra 20 · Prove someone else can reopen it
+### Ask your LLM 20 · Prove someone else can reopen it
 
 ```text
 Use Blender MCP Pro to prepare a clean handover of the released shots in a new folder under work-109/. Include scene copies, matching IFCs with relative links, camera and light settings, scripts, shot records, approved outputs and credits. Supply labelled stand-ins and source instructions for restricted assets. Check redistribution rights before including any mesh or texture.
