@@ -1,0 +1,578 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ns1="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" id="root" version="1.1" width="841.0mm" height="594.0mm" viewBox="0 0 841.0 594.0">
+    <g data-type="titleblock" ns1:insensitive="true">
+        <g transform="translate(0.0,0.0)" clip-path="url(#64fd5905-cb64-48ba-9bc4-3dcd02769555)"><style>
+    .frame { fill: none; stroke: black; stroke-width: 0.7; }
+    .rule { fill: none; stroke: black; stroke-width: 0.25; }
+    .label { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 2.5px; fill: #444444; }
+    .value { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 4.2px; fill: black; }
+    .big { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 9px; fill: black; }
+    .office { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 6px; fill: black; font-weight: bold; }
+    .date { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 3.4px; fill: black; }
+    .arrow { fill: black; stroke: none; }
+  </style>
+  <rect class="frame" x="20" y="10" width="811" height="574" />
+  
+  <g transform="translate(651,510)">
+    <rect class="frame" x="0" y="0" width="180" height="74" />
+    <line class="rule" x1="0" y1="12" x2="180" y2="12" />
+    <line class="rule" x1="0" y1="26" x2="180" y2="26" />
+    <line class="rule" x1="0" y1="44" x2="180" y2="44" />
+    <line class="rule" x1="0" y1="58" x2="180" y2="58" />
+    <line class="rule" x1="120" y1="44" x2="120" y2="74" />
+    <line class="rule" x1="60" y1="58" x2="60" y2="74" />
+    <line class="rule" x1="164" y1="58" x2="164" y2="74" />
+    <text class="office" x="4" y="8.5">KMU ARCHITEKTEN</text>
+    <text class="label" x="120" y="5">PROJECT</text>
+    <text class="value" x="120" y="10">RHEINHAFEN QUARTER</text>
+    <text class="label" x="4" y="16">DRAWING</text>
+    <text class="value" x="4" y="22.5">DRAWING REGISTER</text>
+    <text class="label" x="4" y="30">LATEST REVISION</text>
+    <text class="value" x="4" y="36">C01 Construction issue</text>
+    <text class="label" x="4" y="48">SHEET</text>
+    <text class="big" x="4" y="55.5">A-000</text>
+    <text class="label" x="124" y="48">REVISION</text>
+    <text class="big" x="124" y="55.5">C01</text>
+    <text class="label" x="4" y="62">STAGE</text>
+    <text class="value" x="4" y="69">Construction stage</text>
+    <text class="label" x="64" y="62">SUITABILITY</text>
+    <text class="value" x="64" y="69">A1 For construction</text>
+    <text class="label" x="124" y="62">PROJECT DATE</text>
+    <text class="date" x="124" y="69">2027-01-15</text>
+    <text class="label" x="166" y="62">NORTH</text>
+    <g transform="translate(172.5,68)">
+      <g data-type="true-north" transform="rotate(-1.7999999999999972)"><path class="arrow" d="M 0,-5 L 2,3 L 0,1.5 L -2,3 Z" /></g>
+    </g>
+  </g>
+  <text class="value" x="651" y="501" style="font-size:3.3px;fill:#80371e">TEACHING EXAMPLE  /  FICTIONAL PROJECT  /  NOT FOR CONSTRUCTION</text>
+  <text class="label" x="651" y="507">DO NOT SCALE. CHECK ALL DIMENSIONS ON SITE. THE REVISION REGISTER IS ON SHEET A-000.</text>
+</g></g>
+<g data-id="66394" data-type="schedule" data-document="66386"><g transform="translate(40.0,40.0)" clip-path="url(#d1225159-08d8-4f2a-ab7a-8b3dcc3d076a)"><defs>
+    <style type="text/css">/*
+ * Bonsai - OpenBIM Blender Add-on
+ * Copyright (C) 2020, 2021 Dion Moult &lt;dion@thinkmoult.com&gt;
+ *
+ * This file is part of Bonsai.
+ *
+ * Bonsai is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Bonsai is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY, without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * long with Bonsai.  If not, see &lt;http://www.gnu.org/licenses/&gt;.
+ */
+
+/**
+ * You may copy this `schedule.css` template alongside your input schedule
+ * document with the same filename. For example if you have a schedule called
+ * `door_types.ods`, you can create a `door_types.css` in the same folder to
+ * style that schedule.
+ */
+
+/**
+ * If you specify a font size in CSS, such as text { font-size: 5; }, all fonts
+ * will be overriden to match that size.
+ *
+ * If your CSS, ODS, XLSX does not specify a font size, the variables below
+ * will specify the default font size.
+ *
+ * If your ODS, XLSX does specify a font size, they will scale linearly based
+ * on the variables below.
+ */
+
+:root {
+    --font-size-pt: 12;
+    --font-size-px: 4.13;
+    --font-width: 0.45;
+}
+
+text, tspan { /* 2.5mm */ fill: black; stroke: none; font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Liberation Sans', 'Arial Narrow', 'Arial'; }
+
+.border {
+    stroke: #000000;
+    stroke-width:.125;
+    fill: none; /* will be overriden if background color is set in .ods, or .xlsx */
+}
+</style>
+  </defs>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="1" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="6">Sheet</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="1" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="6">Title</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="1" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="6">Revision</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="1" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="6">Date</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="1" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="6">Description</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="7" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="12">A-000</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="7" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="12">DRAWING REGISTER</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="7" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="12">P02</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="7" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="12">2026-12-22</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="7" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="12">Register updated for A-001</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="13" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="18">A-000</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="13" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="18">DRAWING REGISTER</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="13" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="18">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="13" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="18">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="13" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="18">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="19" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="24">A-001</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="19" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="24">SITE PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="19" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="24">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="19" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="24">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="19" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="24">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="25" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="30">A-001</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="25" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="30">SITE PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="25" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="30">P02</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="25" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="30">2026-12-22</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="25" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="30">Cycle parking increased to 12 stands, client comment C-07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="31" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="36">A-001</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="31" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="36">SITE PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="31" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="36">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="31" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="36">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="31" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="36">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="37" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="42">A-100</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="37" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="42">B1 PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="37" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="42">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="37" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="42">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="37" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="42">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="43" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="48">A-100</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="43" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="48">B1 PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="43" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="48">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="43" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="48">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="43" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="48">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="49" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="54">A-101</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="49" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="54">GROUND FLOOR PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="49" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="54">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="49" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="54">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="49" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="54">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="55" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="60">A-101</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="55" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="60">GROUND FLOOR PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="55" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="60">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="55" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="60">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="55" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="60">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="61" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="66">A-102</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="61" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="66">LEVEL 1 PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="61" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="66">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="61" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="66">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="61" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="66">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="67" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="72">A-102</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="67" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="72">LEVEL 1 PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="67" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="72">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="67" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="72">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="67" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="72">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="73" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="78">A-103</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="73" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="78">LEVEL 2 PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="73" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="78">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="73" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="78">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="73" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="78">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="79" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="84">A-103</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="79" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="84">LEVEL 2 PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="79" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="84">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="79" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="84">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="79" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="84">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="85" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="90">A-104</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="85" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="90">LEVEL 3 PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="85" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="90">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="85" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="90">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="85" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="90">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="91" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="96">A-104</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="91" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="96">LEVEL 3 PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="91" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="96">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="91" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="96">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="91" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="96">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="97" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="102">A-105</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="97" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="102">LEVEL 4 PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="97" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="102">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="97" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="102">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="97" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="102">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="103" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="108">A-105</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="103" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="108">LEVEL 4 PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="103" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="108">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="103" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="108">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="103" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="108">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="109" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="114">A-106</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="109" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="114">LEVEL 5 PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="109" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="114">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="109" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="114">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="109" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="114">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="115" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="120">A-106</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="115" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="120">LEVEL 5 PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="115" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="120">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="115" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="120">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="115" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="120">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="121" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="126">A-107</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="121" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="126">ROOF PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="121" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="126">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="121" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="126">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="121" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="126">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="127" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="132">A-107</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="127" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="132">ROOF PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="127" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="132">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="127" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="132">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="127" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="132">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="133" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="138">A-111</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="133" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="138">MARKET HALL PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="133" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="138">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="133" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="138">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="133" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="138">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="139" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="144">A-111</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="139" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="144">MARKET HALL PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="139" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="144">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="139" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="144">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="139" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="144">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="145" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="150">A-112</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="145" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="150">GALLERY PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="145" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="150">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="145" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="150">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="145" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="150">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="151" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="156">A-112</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="151" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="156">GALLERY PLAN</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="151" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="156">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="151" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="156">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="151" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="156">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="157" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="162">A-121</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="157" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="162">MARKET HALL EXISTING</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="157" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="162">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="157" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="162">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="157" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="162">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="163" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="168">A-121</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="163" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="168">MARKET HALL EXISTING</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="163" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="168">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="163" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="168">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="163" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="168">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="169" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="174">A-122</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="169" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="174">MARKET HALL DEMOLITION</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="169" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="174">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="169" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="174">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="169" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="174">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="175" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="180">A-122</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="175" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="180">MARKET HALL DEMOLITION</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="175" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="180">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="175" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="180">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="175" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="180">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="181" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="186">A-123</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="181" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="186">MARKET HALL NEW</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="181" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="186">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="181" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="186">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="181" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="186">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="187" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="192">A-123</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="187" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="192">MARKET HALL NEW</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="187" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="192">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="187" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="192">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="187" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="192">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="193" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="198">A-201</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="193" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="198">SOUTH AND NORTH ELEVATIONS</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="193" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="198">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="193" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="198">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="193" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="198">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="199" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="204">A-201</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="199" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="204">SOUTH AND NORTH ELEVATIONS</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="199" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="204">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="199" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="204">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="199" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="204">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="205" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="210">A-202</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="205" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="210">EAST AND WEST ELEVATIONS</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="205" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="210">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="205" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="210">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="205" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="210">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="211" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="216">A-202</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="211" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="216">EAST AND WEST ELEVATIONS</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="211" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="216">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="211" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="216">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="211" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="216">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="217" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="222">A-301</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="217" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="222">SECTION A-A</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="217" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="222">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="217" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="222">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="217" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="222">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="223" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="228">A-301</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="223" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="228">SECTION A-A</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="223" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="228">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="223" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="228">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="223" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="228">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="229" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="234">A-302</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="229" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="234">SECTION B-B</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="229" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="234">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="229" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="234">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="229" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="234">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="235" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="240">A-302</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="235" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="240">SECTION B-B</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="235" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="240">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="235" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="240">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="235" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="240">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="241" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="246">A-401</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="241" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="246">MARKET HALL NORTH WALL</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="241" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="246">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="241" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="246">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="241" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="246">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="247" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="252">A-401</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="247" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="252">MARKET HALL NORTH WALL</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="247" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="252">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="247" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="252">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="247" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="252">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="253" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="258">A-402</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="253" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="258">MARKET HALL SOUTH WALL</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="253" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="258">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="253" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="258">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="253" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="258">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="259" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="264">A-402</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="259" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="264">MARKET HALL SOUTH WALL</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="259" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="264">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="259" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="264">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="259" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="264">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="265" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="270">A-501</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="265" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="270">DETAILS</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="265" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="270">P01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="265" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="270">2026-12-18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="265" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="270">Design issue 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="271" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="276">A-501</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="271" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="276">DETAILS</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="271" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="276">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="271" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="276">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="271" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="276">Construction issue</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="17.0" x="1" y="277" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="282">A-601</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="71.6" x="18.0" y="277" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="19.0" y="282">SCHEDULES</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="89.6" y="277" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="90.6" y="282">C01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="114.39999999999999" y="277" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="115.39999999999999" y="282">2027-01-15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="152.2" x="144.39999999999998" y="277" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="145.39999999999998" y="282">Construction issue</text>
+</g><g transform="translate(40.0,463.0)" clip-path="url(#67e63b0c-b90b-4a49-8271-086545f6bd74)"><circle cx="5" cy="5" r="4.85" style="fill:none;stroke:#000000;stroke-width:0.3" />
+  <path d="M 9.85,5 H 138" style="fill:none;stroke:#000000;stroke-width:0.26" />
+  <text x="5" y="6.46" style="font-size:4.96px;font-family:'OpenGost Type B TT';text-anchor:middle">1</text>
+  <text x="11.3" y="3.54" style="font-size:3.54px;font-family:'OpenGost Type B TT'">RHQ DRAWING REGISTER</text>
+  <text x="11.46" y="8.41" style="font-size:3.54px;font-family:'OpenGost Type B TT'" />
+</g></g><defs><clipPath id="64fd5905-cb64-48ba-9bc4-3dcd02769555"><rect x="0" y="0" width="841.0" height="594.0" /></clipPath><clipPath id="d1225159-08d8-4f2a-ab7a-8b3dcc3d076a"><rect x="0" y="0" width="300.0" height="420.0" /></clipPath><clipPath id="67e63b0c-b90b-4a49-8271-086545f6bd74"><rect x="0" y="0" width="140.0" height="10.0" /></clipPath></defs></svg>

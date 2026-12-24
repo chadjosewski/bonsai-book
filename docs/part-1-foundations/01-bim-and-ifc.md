@@ -4,7 +4,12 @@ shots:
   file: images/01-00-wall-opening-door.svg
   kind: diagram
   status: manual
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [1 · BIM, IFC and native authoring](../v1-5-part-01/001.md).
+
 
 # 1. BIM and IFC: what Bonsai works with
 

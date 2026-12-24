@@ -86,7 +86,12 @@ shots:
     C.tab("QUALITY")
     C.properties_width(610)
     C.pscroll_end()
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [33 · Validating an IFC with IDS](../v1-5-part-04/033.md).
+
 # 28. Validating with IDS
 
 --8<-- "tested-on.md"

@@ -160,7 +160,12 @@ shots:
     area.spaces[0].shading.type = "SOLID"
     C.unsolo()
     C.restore_panels()
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [4 · Inspecting a building in plan, section and 3D](../../v1-5-part-01/004.md).
+
 
 # 7.1 Clip boxes and section cutaways
 

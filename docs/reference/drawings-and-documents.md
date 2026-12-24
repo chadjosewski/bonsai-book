@@ -882,7 +882,7 @@ Using a newer release? Panels move between versions; see [This edition](../about
 
 # Drawings and Documents
 
-The **Drawings and Documents** tab is where the model becomes paper: the drawing views cut through it, the sheets those views are placed on, the schedules that go on sheets with them, and outside SVG files used as references. This page covers every panel on the tab, in every state each panel can be in, with every button, field and list. [Part 5](../part-5-documentation/index.md) shows how to use them together, from the first plan to a printed set.
+The **Drawings and Documents** tab is where the model becomes paper: the drawing views cut through it, the sheets those views are placed on, the schedules that go on sheets with them, and outside SVG files used as references. This page covers every panel on the tab, in every state each panel can be in, with every button, field and list. [Part 5](../v1-5-part-05/index.md) shows how to use them together, from the first plan to a printed set.
 
 To open the tab, click its icon (a sheet of paper, fourth in the row) at the top of the Properties editor, or pick **Drawings and Documents** from the drop-down under the icons.
 
@@ -916,11 +916,11 @@ Unlike most of Bonsai, these panels don't depend on what's selected. They do dep
 | 4 | **Remove Sheet** (X) | Deletes the highlighted sheet and its layout file. With a drawing or schedule highlighted instead, it becomes **Remove Drawing From Sheet** |
 | 5 | **Duplicate Sheet** | Copies the highlighted sheet, with everything on it |
 | 6 | **Open Documentation Web UI** (globe) | Opens the documentation page of Bonsai's web UI in your browser, connecting to it first if needed |
-| 7 | **Activate Drawing** (camera) | Available when a drawing on the sheet is highlighted: makes it the active drawing, as in the [Drawings](#drawings) list |
+| 7 | **Activate Drawing** (camera) | Available when a drawing on the sheet is highlighted: makes it the active drawing, as in the [Drawings](drawings-and-documents.md#drawings) list |
 | 8 | **Edit Sheet / Drawing** (pencil) | Opens a dialog to change the highlighted row: a sheet's number and name, the number a drawing or schedule carries on the sheet, or which titleblock the sheet uses |
-| 9 | **Add Selected Drawing To Sheet** | Places the drawing highlighted in the [Drawings](#drawings) list on this sheet |
-| 10 | **Add Schedule To Sheet** | Places the schedule highlighted in the [Schedules](#schedules) list |
-| 11 | **Add Reference To Sheet** | Places the reference highlighted in the [References](#references) list |
+| 9 | **Add Selected Drawing To Sheet** | Places the drawing highlighted in the [Drawings](drawings-and-documents.md#drawings) list on this sheet |
+| 10 | **Add Schedule To Sheet** | Places the schedule highlighted in the [Schedules](drawings-and-documents.md#schedules) list |
+| 11 | **Add Reference To Sheet** | Places the reference highlighted in the [References](drawings-and-documents.md#references) list |
 | 12 | **Open Sheet Layout** | Opens the sheet's layout SVG, the file you arrange things in, in your default SVG program (or the layout command set in the Bonsai preferences) |
 | 13 | **Select All Sheets** (tick) | Ticks every sheet. ++shift++-click unticks them all |
 | 14 | **Create Sheets** (printer) | Builds the finished sheet from its layout and opens it. If the preferences set PDF and DXF commands, it makes those too. ++shift++-click builds every ticked sheet without opening them; add ++ctrl++ to open each as it's made |
@@ -934,7 +934,7 @@ Unlike most of Bonsai, these panels don't depend on what's selected. They do dep
 | 1 | **Remove Drawing From Sheet** (X) | Takes the highlighted drawing off the sheet. The drawing itself stays in the project |
 | 2 | **Activate Drawing** (camera) | Makes the drawing active, ready to edit, without hunting for it in the Drawings list |
 
-[Chapter 32](../part-5-documentation/32-sheets-and-titleblocks.md) builds a set of sheets and explains the layout and finished files.
+[Chapter 38](../v1-5-part-05/038.md) builds a set of sheets and explains the layout and finished files.
 
 ### Sheets
 
@@ -978,7 +978,7 @@ Unlike most of Bonsai, these panels don't depend on what's selected. They do dep
 | 15 | **Activate Drawing** (camera) | Makes this drawing active: the viewport looks through its camera, shows only what the drawing shows, and loads its annotations. A filled camera marks the one that's active. Hover for the ++alt++, ++shift++ and ++ctrl++ variations, such as keeping the viewport where it is |
 | 16 | **Show Only Drawings on Sheets** | Hides drawings that aren't on any sheet, and groups that would be empty |
 
-[Chapter 29](../part-5-documentation/29-drawings-and-views/index.md) makes each kind of drawing and generates it.
+[Chapter 35](../v1-5-part-05/035.md) makes each kind of drawing and generates it.
 
 ??? info "Buttons and settings"
 
@@ -1003,7 +1003,7 @@ The settings of the active drawing: the one the viewport is looking through. Mos
 | 1 | **Underlay**, **Linework**, **Annotation** | The three layers **Create Drawing** puts in the SVG. **Underlay** is a rendered image of the view, as a background; it's off by default and slow. **Linework** is the cut and projected lines of the model. **Annotation** is the drawing's dimensions, text, tags and other annotations |
 | 2 | Cache (circular arrows) | For each layer: reuse the file made last time, if it exists, instead of generating that layer again. Saves time when only another layer has changed. Applies to all drawings |
 | 3 | **Draw Linked Projects** | Includes linked IFC projects in the drawings. Applies to all drawings |
-| 4 | **Linked Projects to Draw** | Each loaded linked project, with a tick to leave it in or out. *No IFC projects linked and loaded* when there are none; [Chapter 40](../part-6-model-to-site/40-linking-and-coordinating/index.md) links them |
+| 4 | **Linked Projects to Draw** | Each loaded linked project, with a tick to leave it in or out. *No IFC projects linked and loaded* when there are none; [Chapter 48](../v1-5-part-06/048.md) links them |
 | 5 | **Target View** | The kind of drawing: plan, reflected plan, elevation, section or model view. For a model view, **Camera Type** appears below it: orthographic or perspective, and for perspective the camera's **Shift X/Y** |
 | 6 | **Linework Mode** | How the lines are made: **OpenCASCADE**, slower and more accurate, with fills; or **Freestyle**, Blender's line renderer, faster and less accurate, with no fills |
 | 7 | **Generate Material Layers** | Draws the lines between the layers of a layered wall or slab where it's cut |
@@ -1024,7 +1024,7 @@ The settings of the active drawing: the one the viewport is looking through. Mos
 | 3 | **Render Flush** | Draws edges between faces that turn by less than either angle, such as the seams of a curved surface. Off by default |
 | 4 | **DPI** | With **Underlay** on: the resolution of the rendered image. When the image would be over 50 megapixels with the Eevee render engine, a warning box appears here: the render may crash if the graphics card runs out of memory |
 
-[Chapter 29](../part-5-documentation/29-drawings-and-views/index.md#active-drawing) sets these for a plan; [Chapter 31](../part-5-documentation/31-drawing-styles.md#epset_drawing-in-full) lists every `EPset_Drawing` property they write.
+[Chapter 35](../v1-5-part-05/035.md#active-drawing) sets these for a plan; [Chapter 37](../v1-5-part-05/037.md#epset_drawing-in-full) lists every `EPset_Drawing` property they write.
 
 ??? info "Buttons and settings"
 
@@ -1086,7 +1086,7 @@ The drawing styles: named sets of render settings for the underlay, such as a fl
 | 8 | **Save Drawing Style** | Saves Blender's current render and viewport settings into the highlighted style |
 | 9 | **Activate Drawing Style** | Applies the style's settings to Blender, ready to render the underlay, and makes it the drawing's current style |
 
-[Chapter 31](../part-5-documentation/31-drawing-styles.md) makes a style and uses it.
+[Chapter 37](../v1-5-part-05/037.md) makes a style and uses it.
 
 ??? info "Buttons and settings"
 
@@ -1112,9 +1112,9 @@ Spreadsheets added to the project as documents, so they can go on sheets. Bonsai
 | 3 | **Open Schedule** | Opens the spreadsheet in your default program |
 | 4 | **Build Schedule** | Makes an SVG of the spreadsheet, the form it takes on a sheet, and opens it |
 | 5 | **Remove Schedule** (X) | Takes the schedule out of the project. The file stays on disk |
-| 6 | Schedule list | The schedules. Highlight one to place it with **Add Schedule To Sheet** in the [Sheets](#sheets) panel |
+| 6 | Schedule list | The schedules. Highlight one to place it with **Add Schedule To Sheet** in the [Sheets](drawings-and-documents.md#sheets) panel |
 
-[Chapter 33](../part-5-documentation/33-schedules.md) makes the door, window and room schedules shown here.
+[Chapter 39](../v1-5-part-05/039.md) makes the door, window and room schedules shown here.
 
 ### Schedules
 
@@ -1143,7 +1143,7 @@ Outside SVG files added to the project, so they can go on sheets: a location pla
 | 2 | Close (X) | Closes the list |
 | 3 | **Open Reference** | Opens the SVG in your default program |
 | 4 | **Remove Reference** (X) | Takes the reference out of the project. The file stays on disk |
-| 5 | Reference list | The references. Highlight one to place it with **Add Reference To Sheet** in the [Sheets](#sheets) panel |
+| 5 | Reference list | The references. Highlight one to place it with **Add Reference To Sheet** in the [Sheets](drawings-and-documents.md#sheets) panel |
 
 ### References
 
@@ -1152,4 +1152,3 @@ Outside SVG files added to the project, so they can go on sheets: a location pla
 ??? info "Buttons and settings"
 
     --8<-- "reference/drawings-and-documents.md:drawings-and-documents-references-references"
-

@@ -1,3 +1,10 @@
+---
+search:
+  exclude: true
+---
+
+**Earlier chapter numbering.** In this edition, see [Contents](../contents.md).
+
 # Part 2 · Setting up a project
 
 Part 2 sets up the reference project properly before any walls go in. You'll choose the schema and units, build a clean spatial structure, lay out a structural grid, place the building in real-world coordinates, and bring in the first reusable element types.

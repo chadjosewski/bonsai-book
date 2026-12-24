@@ -87,7 +87,7 @@ Described in [Chapter 7: Exploring an IFC model › Check the schema first](../p
 --8<-- [start:project-overview-project-info-git-about]
 *Project Overview › Project Info › Git* · starts closed
 
-Described in Chapter 71: Git and revision tracking › Git; Chapter 71: Git and revision tracking › Start a repository; [Chapter 7: Exploring an IFC model › Check the schema first](../part-1-foundations/07-exploring-a-model/index.md#check-the-schema-first).
+Described in [Chapter 71: Git and revision tracking › Git](../part-10-coordination-in-practice/71-git-and-revisions.md#git); [Chapter 71: Git and revision tracking › Start a repository](../part-10-coordination-in-practice/71-git-and-revisions.md#start-a-repository); [Chapter 7: Exploring an IFC model › Check the schema first](../part-1-foundations/07-exploring-a-model/index.md#check-the-schema-first).
 --8<-- [end:project-overview-project-info-git-about]
 
 --8<-- [start:project-overview-project-info-git]
@@ -134,7 +134,7 @@ Described in Chapter 71: Git and revision tracking › Git; Chapter 71: Git and 
 --8<-- [start:project-overview-project-info-git-git-history-about]
 *Project Overview › Project Info › Git › Git History* · starts closed
 
-Described in Chapter 71: Git and revision tracking › Git History; Chapter 71: Git and revision tracking › Browse the history.
+Described in [Chapter 71: Git and revision tracking › Git History](../part-10-coordination-in-practice/71-git-and-revisions.md#git-history); [Chapter 71: Git and revision tracking › Browse the history](../part-10-coordination-in-practice/71-git-and-revisions.md#browse-the-history).
 --8<-- [end:project-overview-project-info-git-git-history-about]
 
 --8<-- [start:project-overview-project-info-git-git-history]
@@ -409,7 +409,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 --8<-- [start:project-overview-project-setup-links-about]
 *Project Overview › Project Setup › Links* · starts closed
 
-Described in [Chapter 40: Linking and coordinating models › Links](../part-6-model-to-site/40-linking-and-coordinating/index.md#links); Chapter 57: Merging and patching › Merge the services model; [Chapter 40: Linking and coordinating models › Link it](../part-6-model-to-site/40-linking-and-coordinating/index.md#link-it).
+Described in [Chapter 40: Linking and coordinating models › Links](../part-6-model-to-site/40-linking-and-coordinating/index.md#links); [Chapter 57: Merging and patching › Merge the services model](../part-10-coordination-in-practice/67-patching-consultants-models/1-merging-extracting-optimising.md#merge-the-services-model); [Chapter 40: Linking and coordinating models › Link it](../part-6-model-to-site/40-linking-and-coordinating/index.md#link-it).
 --8<-- [end:project-overview-project-setup-links-about]
 
 --8<-- [start:project-overview-project-setup-links]

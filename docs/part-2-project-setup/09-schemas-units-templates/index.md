@@ -84,7 +84,12 @@ shots:
     C.open_panels(["BIM_PT_patch"], {"BIM_PT_patch"})
     C.tab("QUALITY")
     C.properties_width(610)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [9 · Schemas, templates, units and project records](../../v1-5-part-02/009.md).
+
 # 9. Schemas, units and templates
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->

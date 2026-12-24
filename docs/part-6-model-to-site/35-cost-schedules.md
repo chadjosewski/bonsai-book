@@ -33,7 +33,12 @@ shots:
     rows = [[r[0], r[1], num(r[2], 2), num(r[3], 0), num(r[4], 2)] for r in rows]
     C.table_png("shot-33-02", header, rows, [123, 463, 184, 155, 211], (1182, 324),
                 align="llrrr", font=31, header_font=32, row_h=41.5, margin=(20, 16))
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [42 · Cost schedules, rates and currency](../v1-5-part-06/042.md).
+
 # 35. Cost schedules
 
 --8<-- "tested-on.md"

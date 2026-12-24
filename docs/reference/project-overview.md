@@ -2435,7 +2435,7 @@ The tab has six groups of panels, each with a header you can fold away:
 - **Geometry**: units, georeferencing and representation contexts. Closed by default.
 - **Stakeholders**: people, organisations, owner history, actors and applications. Closed by default.
 
-With no project open, the tab shows the **New Project Wizard** instead ([below](#with-no-project-open)).
+With no project open, the tab shows the **New Project Wizard** instead ([below](project-overview.md#with-no-project-open)).
 
 ### New Project Wizard
 
@@ -2459,7 +2459,7 @@ The first panel, with no header of its own. It describes the open IFC file.
 | --- | --- | --- |
 | 1 | File name | The IFC file that's open |
 | 2 | **Enable Editing Header** (pencil) | Edits the file header (below) |
-| 3 | **IFC Schema** | The schema the file is written in: `IFC2X3`, `IFC4` or `IFC4X3_ADD2`. It can't be changed here; see [Chapter 9](../part-2-project-setup/09-schemas-units-templates/index.md) |
+| 3 | **IFC Schema** | The schema the file is written in: `IFC2X3`, `IFC4` or `IFC4X3_ADD2`. It can't be changed here; see [Chapter 9](../v1-5-part-02/009.md) |
 | 4 | **MVD** | The model view definition named in the header, such as `DesignTransferView` |
 | 5 | Header fields | Author, author email, organisation, organisation email and authoriser, each shown only when it has a value |
 | 6 | **Saved** | When the file was last saved. *Saved\** means there are changes since |
@@ -2547,7 +2547,7 @@ When the saved file differs from the last commit, the panel adds a warning, **Sh
 
 ### With no project open
 
-With no project open, the tab shows only the **New Project Wizard**. It's what **File › New IFC Project › New Project Wizard** opens, and [Chapter 9](../part-2-project-setup/09-schemas-units-templates/index.md) explains when to use it:
+With no project open, the tab shows only the **New Project Wizard**. It's what **File › New IFC Project › New Project Wizard** opens, and [Chapter 9](../v1-5-part-02/009.md) explains when to use it:
 
 ![Screenshot po-45 · The New Project Wizard](images/po-45-new-project-wizard.png){ width="610" }
 
@@ -2790,7 +2790,7 @@ A project library is another IFC file of reusable assets (types, materials, prof
 
 --8<-- "reference/project-overview.md:project-overview-project-setup-links-about"
 
-Linked IFC files: other models shown with this one, read-only, such as the services or structural model of the same building. [Chapter 40](../part-6-model-to-site/40-linking-and-coordinating/index.md) uses them.
+Linked IFC files: other models shown with this one, read-only, such as the services or structural model of the same building. [Chapter 48](../v1-5-part-06/048.md) uses them.
 
 ![Screenshot po-15 · A linked services model](images/po-15-links.png){ width="610" }
 
@@ -3040,7 +3040,7 @@ The project's units: what a length, an area, a volume, an angle and so on are me
 | 3 | Attributes | The unit's attributes, which depend on its class. For an SI unit: its **UnitType**, a **Prefix** such as `MILLI`, and its **Name** such as `METRE`. A prefix that's switched off (the round button highlighted, as here) isn't used, whatever the drop-down shows |
 
 !!! warning "Changing units in a project that has geometry"
-    Changing a unit here relabels the numbers, it doesn't convert them: a 6 m wall becomes a 6 mm wall. To convert a model to another length unit, see [Chapter 9](../part-2-project-setup/09-schemas-units-templates/index.md#convert-the-length-unit).
+    Changing a unit here relabels the numbers, it doesn't convert them: a 6 m wall becomes a 6 mm wall. To convert a model to another length unit, see [Chapter 9](../v1-5-part-02/009.md#convert-the-length-unit).
 
 ??? info "Buttons and settings"
 
@@ -3050,7 +3050,7 @@ The project's units: what a length, an area, a volume, an angle and so on are me
 
 --8<-- "reference/project-overview.md:project-overview-geometry-georeferencing-about"
 
-Where the model sits on the Earth: the map coordinate system, and the coordinates of the model's origin in it. [Chapter 12](../part-2-project-setup/12-georeferencing.md) sets it up step by step.
+Where the model sits on the Earth: the map coordinate system, and the coordinates of the model's origin in it. [Chapter 13](../v1-5-part-02/013.md) sets it up step by step.
 
 The **Visualise** button in the header (eye) draws the map axes and true north in the Viewport, with a **Size** slider when it's on.
 
@@ -3314,4 +3314,3 @@ The software that wrote the file, which owner history refers to. Bonsai adds its
 ??? info "Buttons and settings"
 
     --8<-- "reference/project-overview.md:project-overview-stakeholders-applications"
-

@@ -28,7 +28,12 @@ shots:
     C.tab("PROJECT")
     C.properties_width(610)
     C.pscroll_end()
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [14 · Libraries, reusable types and occurrences](../v1-5-part-02/014.md).
+
 # 13. Libraries and reusable types
 
 --8<-- "tested-on.md"

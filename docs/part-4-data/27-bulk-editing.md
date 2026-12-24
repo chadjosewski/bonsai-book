@@ -127,7 +127,12 @@ shots:
     C.tab("OBJECT")
     C.properties_width(610)
     C.pscroll_end()
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [32 · Editing many elements safely](../v1-5-part-04/032.md).
+
 # 27. Editing data in bulk
 
 --8<-- "tested-on.md"

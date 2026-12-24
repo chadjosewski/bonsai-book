@@ -40,7 +40,7 @@ Draws its content from other panels or from data only; it has no buttons of its 
 --8<-- [start:facility-management-operations-brickschema-project-project-info-about]
 *Facility Management › Operations › Brickschema Project › Project Info*
 
-Described in Chapter 71: Git and revision tracking › Start a repository; [Chapter 7: Exploring an IFC model › Advanced load settings](../part-1-foundations/07-exploring-a-model/index.md#advanced-load-settings); [Chapter 9: Schemas, units and templates › Fill in the file header](../part-2-project-setup/09-schemas-units-templates/index.md#fill-in-the-file-header).
+Described in [Chapter 71: Git and revision tracking › Start a repository](../part-10-coordination-in-practice/71-git-and-revisions.md#start-a-repository); [Chapter 7: Exploring an IFC model › Advanced load settings](../part-1-foundations/07-exploring-a-model/index.md#advanced-load-settings); [Chapter 9: Schemas, units and templates › Fill in the file header](../part-2-project-setup/09-schemas-units-templates/index.md#fill-in-the-file-header).
 --8<-- [end:facility-management-operations-brickschema-project-project-info-about]
 
 --8<-- [start:facility-management-operations-brickschema-project-project-info]

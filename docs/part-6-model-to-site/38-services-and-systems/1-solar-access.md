@@ -245,7 +245,12 @@ shots:
     C.restore_panels()
     # Leave a new, unsaved project open: the runner then reopens the checkpoint for the next shot.
     bpy.ops.bim.new_project(preset="metric_m")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [46 · Solar access and shadow studies](../../v1-5-part-06/046.md).
+
 
 # 38.1 Solar access
 

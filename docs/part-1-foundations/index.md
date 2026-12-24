@@ -1,3 +1,10 @@
+---
+search:
+  exclude: true
+---
+
+**Earlier chapter numbering.** In this edition, see [Contents](../contents.md).
+
 # Part 1 · Intro to Bonsai
 
 Part 1 gets you from nothing to a working setup and a correct mental model. By the end you'll have Bonsai installed, you'll know its three applications (Studio, Viewer and Web) and when to use each, you'll be able to find your way around an IFC model someone else made, and you'll have saved your first native IFC file.

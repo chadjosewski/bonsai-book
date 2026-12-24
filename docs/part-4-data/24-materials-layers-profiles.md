@@ -44,7 +44,12 @@ shots:
     p.active_material_index = idx
     bpy.ops.bim.enable_editing_material(material=mat.id())
     C.pscroll(-3000)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [15 · Materials, layers and profiles before the first wall](../v1-5-part-02/015.md) · [29 · Auditing types, occurrences and material assignments](../v1-5-part-04/029.md).
+
 # 24. Materials, layers and profiles
 
 --8<-- "tested-on.md"

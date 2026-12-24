@@ -55,7 +55,12 @@ shots:
     hide(lambda e, c, y: not ((e.is_a("IfcSlab") and c == "Level 1") or e.is_a("IfcStairFlight") or e.is_a("IfcRailing") or e.is_a("IfcBeam")))
     C.properties_width(610)
     C.view((14.5, 11, 3.5), azimuth=-165, elevation=38, distance=11, overlays=True)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [22 · Stairs, ramps and railings](../v1-5-part-03/022.md).
+
 # 19. Stairs, ramps and railings
 
 --8<-- "tested-on.md"

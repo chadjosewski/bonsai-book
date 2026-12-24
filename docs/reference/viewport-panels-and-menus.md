@@ -372,14 +372,14 @@ Bonsai 0.9.0post1 adds no panel of its own to the Viewport's sidebar (++n++): it
 
 | Item | What it does |
 | --- | --- |
-| **New IFC Project** | Starts a new project from a template: metric in metres or millimetres, imperial in feet, a small demo building, or the **New Project Wizard**, which asks for the schema, the units and a template first. The demo project is a small sample model; the templates supply types, not walls or slabs ([Chapter 9](../part-2-project-setup/09-schemas-units-templates/index.md)) |
+| **New IFC Project** | Starts a new project from a template: metric in metres or millimetres, imperial in feet, a small demo building, or the **New Project Wizard**, which asks for the schema, the units and a template first. The demo project is a small sample model; the templates supply types, not walls or slabs ([Chapter 9](../v1-5-part-02/009.md)) |
 | **Open IFC Project** | Opens an IFC file, starting a fresh session |
 | **Open Recent IFC Project** | The IFC files opened lately, below |
 | **Save IFC Project** | Saves the IFC file (++ctrl+s++ does the same while a project is open) |
 | **Save IFC Project As…** | Saves it under a new name |
 | **Revert IFC Project** | Reloads the file as last saved, throwing away unsaved changes |
 
-Blender's own **New**, **Open** and **Save** below them deal with `.blend` files, which hold none of the IFC data unless you save the IFC file too ([Chapter 5](../part-1-foundations/05-interface/index.md)).
+Blender's own **New**, **Open** and **Save** below them deal with `.blend` files, which hold none of the IFC data unless you save the IFC file too ([Chapter 3](../v1-5-part-01/003.md)).
 
 ![Screenshot vp-02 · Open Recent IFC Project](images/vp-02-open-recent.png){ width="309" }
 
@@ -393,8 +393,8 @@ Blender's own **New**, **Open** and **Save** below them deal with `.blend` files
 | Item | What it does |
 | --- | --- |
 | **IFC (Geometry Only)** | Brings an IFC file's shapes in as plain Blender objects, with no IFC data: for using a model as a backdrop or for rendering, not for editing as BIM |
-| **Cost Schedule (.csv)** | Imports a cost schedule from a spreadsheet ([Chapter 35](../part-6-model-to-site/35-cost-schedules.md)) |
-| **Work Schedule (.csv)**, **P6 (.xml)**, **P6 (.xer)**, **Powerproject (.pp)**, **Microsoft Project (.xml)** | Import a work schedule from those programs ([Chapter 36](../part-6-model-to-site/36-work-schedules-4d/index.md)). File › Export has **P6 (.xml)** and **Microsoft Project (.xml)** too |
+| **Cost Schedule (.csv)** | Imports a cost schedule from a spreadsheet ([Chapter 42](../v1-5-part-06/042.md)) |
+| **Work Schedule (.csv)**, **P6 (.xml)**, **P6 (.xer)**, **Powerproject (.pp)**, **Microsoft Project (.xml)** | Import a work schedule from those programs ([Chapter 43](../v1-5-part-06/043.md)). File › Export has **P6 (.xml)** and **Microsoft Project (.xml)** too |
 | **Alignment (.csv)** | Imports a road or rail alignment. Greyed out here: it needs an IFC4X3 project |
 
 ??? info "New IFC Project: buttons and settings"
@@ -421,7 +421,7 @@ Blender's own **New**, **Open** and **Save** below them deal with `.blend` files
 
 | Item | What it does |
 | --- | --- |
-| **IFC Element** | Opens Bonsai's **Add Element** dialog: any IFC element, type, spatial element and more, with its representation ([Chapter 22](../part-3-building-elements/22-custom-elements/index.md)) |
+| **IFC Element** | Opens Bonsai's **Add Element** dialog: any IFC element, type, spatial element and more, with its representation ([Chapter 26](../v1-5-part-03/026.md)) |
 
 ![Screenshot vp-05 · Add › Image](images/vp-05-add-image.png){ width="257" }
 
@@ -481,7 +481,7 @@ On the right of the header, next to the shading buttons, is a drop-down for how 
 | Mode | What it does |
 | --- | --- |
 | **IFC Object Mode** | The normal mode: select elements and move them by their placements |
-| **IFC Item Mode** | Shows the element's representation items as separate objects, to select, move, add or remove one at a time ([Chapter 22](../part-3-building-elements/22-custom-elements/index.md)). Offered for any IFC element |
+| **IFC Item Mode** | Shows the element's representation items as separate objects, to select, move, add or remove one at a time ([Chapter 26](../v1-5-part-03/026.md)). Offered for any IFC element |
 | **IFC Edit Mode** | Edits the mesh of a representation item, a profile or axis being edited, a grid axis, a space boundary, a roof or a railing. Appears in place of Item Mode for those |
 
 In Edit Mode a **Discard Changes** button appears to the left of the drop-down, to go back to Object Mode without keeping the edit.
@@ -513,13 +513,13 @@ At the bottom of the **Overlays** pop-over (the arrow beside the overlay button)
 
 | Item | What it does |
 | --- | --- |
-| **Georeference**, **Size** | Draws the project's coordinate axes and north directions at the origin, at the given size ([Chapter 12](../part-2-project-setup/12-georeferencing.md)) |
+| **Georeference**, **Size** | Draws the project's coordinate axes and north directions at the origin, at the given size ([Chapter 13](../v1-5-part-02/013.md)) |
 | **Aggregate** | Outlines the aggregate the selected element belongs to |
 | **Nest** | The same for the element a selected one is nested in |
 | **Wall Axis** | Draws the axis line of the selected walls, with their ends |
 | **Slab Direction** | Draws an arrow at the active slab or roof showing which way its local Y axis runs |
 | **Element Paths** | From the selected element, follows its connections, wall to wall or duct to fitting, and draws them |
-| **System Decorations** | Draws the flow direction and connections of distribution systems ([Chapter 38](../part-6-model-to-site/38-services-and-systems/index.md)) |
+| **System Decorations** | Draws the flow direction and connections of distribution systems ([Chapter 45](../v1-5-part-06/045.md)) |
 | **Bounding Box Dimensions** | Labels the width, depth and height of the selected elements |
 | **Cut Decorator**, **Fill Cut Decorator** | While a drawing is active, draws, and fills, where its cut plane passes through elements |
 | **Enable Clipping**, **Show Caps** | The [clip box](quality-and-coordination.md#clip-box) switches, greyed out until there's a clip box |
@@ -532,7 +532,7 @@ At the bottom of the **Overlays** pop-over (the arrow beside the overlay button)
 
 --8<-- "reference/viewport-panels-and-menus.md:the-3d-viewport-header-bonsai-snap-target-about"
 
-At the bottom of the **Snapping** pop-over (the arrow beside the magnet). These settings are for Bonsai's own tools, such as drawing walls and polylines, measuring and editing profiles; Blender's snapping above them is for moving objects ([Chapter 6](../part-1-foundations/06-blender-for-cad-users.md)).
+At the bottom of the **Snapping** pop-over (the arrow beside the magnet). These settings are for Bonsai's own tools, such as drawing walls and polylines, measuring and editing profiles; Blender's snapping above them is for moving objects ([Chapter 3](../v1-5-part-01/003.md)).
 
 ![Screenshot vp-10 · Bonsai Snap Target in the Snapping pop-over](images/vp-10-snapping.png){ width="321" }
 
@@ -548,7 +548,7 @@ At the bottom of the **Snapping** pop-over (the arrow beside the magnet). These 
 
 ## The Type Manager
 
-**Launch Type Manager** on an element tool, or the grid button beside a type, opens a dialog listing the types of that tool's class ([Chapter 23](../part-4-data/23-types-and-occurrences.md)).
+**Launch Type Manager** on an element tool, or the grid button beside a type, opens a dialog listing the types of that tool's class ([Chapter 14](../v1-5-part-02/014.md)).
 
 ![Screenshot vp-12 · The Type Manager for the Wall Tool](images/vp-12-type-manager.png){ width="848" }
 
@@ -633,4 +633,3 @@ Panels and menus not shown above, with what the source says about them.
 ??? info "Buttons and settings"
 
     --8<-- "reference/viewport-panels-and-menus.md:menu-ifc-patch-presets"
-

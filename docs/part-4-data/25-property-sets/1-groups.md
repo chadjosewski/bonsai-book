@@ -174,7 +174,12 @@ shots:
     C.restore_panels()
     # Leave a new, unsaved project open: the runner then reopens the checkpoint for the next shot.
     bpy.ops.bim.new_project(preset="metric_m")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [11 · Assemblies, nesting, groups and spatial membership](../../v1-5-part-02/011.md).
+
 
 # 25.1 Groups
 

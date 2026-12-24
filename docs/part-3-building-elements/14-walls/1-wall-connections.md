@@ -475,7 +475,12 @@ shots:
     C.restore_panels()
     # Leave a new, unsaved project open: the runner then reopens the checkpoint for the next shot.
     bpy.ops.bim.new_project(preset="metric_m")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [17 · Joining, extending and repairing walls](../../v1-5-part-03/017.md).
+
 
 # 14.1 Wall connections
 

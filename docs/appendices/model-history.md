@@ -1,86 +1,86 @@
 # Model history
 
-The Rheinhafen Quarter's models are built in a fixed order, by the build steps in each project's `build/` folder, but the chapters teach them in a different order. Part 11 takes the design forward to construction. Part 12 then returns to ARC-25 through ARC-28 for the tender exercises: keep the later files, as you'll need them again for the finished views and drawings. This page lists every checkpoint once, in build order, with the file it's made from, what else it uses, and the chapter that teaches it. Use it when a chapter opens a file you didn't make, or when a screen shows an older building than the one you last saw.
+Use the **Made from** column to find the preceding model and **Taught in** to find the exercise. Follow the [project sequence](../v1-5-part-07/index.md#project-sequence) when rebuilding the full Quarter. Checkpoints keep their original identifiers across editions.
 
-Every file is in the example files' [`project`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project) folder. Open the supplied file at a chapter's start rather than carrying on with your own: a file you've changed by hand may differ in ways a later step doesn't expect, and saving over a newer checkpoint loses its work.
+Find the matching issue in the [examples repository](https://github.com/chadjosewski/bonsai-book-v2-examples). Verify the revision against the chapter before opening a copy. Keep the supplied checkpoint intact for the next exercise.
 
 ## Architecture: `harbour/`
 
 | Checkpoint | Made from | Taught in | Notes |
 | --- | --- | --- | --- |
-| `ARC-01-setup` | Nothing | 44 | Buildings, storeys, grid and types; no geometry yet |
-| `ARC-02-basement` | ARC-01 | 48 | |
-| `ARC-03-frame` | ARC-02 | Build step only | Supplied: Chapter 49 starts from it |
-| `ARC-04-cores` | ARC-03 | 49 | |
-| `ARC-05-envelope` | ARC-04 | Build step only | |
-| `ARC-06-openings` | ARC-05 | Build step only | Supplied: Chapter 47 starts from it |
-| `ARC-07-interiors` | ARC-06 | 47 | |
-| `ARC-08-warehouse-existing` | ARC-07 | 45 | Checked against `SIT-01-survey` in the chapter |
-| `ARC-09-warehouse-phases` | ARC-08 | 46 | The warehouse's phases and the bridge between the buildings; Part 8 starts here |
-| `ARC-10-numbered` to `ARC-17-issue` | ARC-09, in turn | 50 to 57 | The design issue |
-| `ARC-18-views` to `ARC-24-schedules` | ARC-17, in turn | 58 to 64 | The design set's drawings |
-| `ARC-25-linked` | ARC-24 | 65 | The design and tender model: Part 10's federation uses it |
-| `ARC-26-costs` | ARC-25 | 78 | The tender branch: cost plan and programme |
-| `ARC-27-programme` | ARC-26 | 79 | |
-| `ARC-28-sustainability` | ARC-27 | 81 | Chapters 90 and 95 use it as a large example |
-| `ARC-29-fitout` | ARC-28 | Build step only | Levels 4 and 5's apartments split into rooms, each apartment an `IfcZone` |
-| `ARC-30-furniture` | ARC-29 | Build step only | The apartments' furniture and kitchens |
-| `ARC-31-basement-and-hall` | ARC-30 | Build step only | The basement's rooms and parking, Building B's spaces: the architecture the services lay out from in 75.1 to 77.1 |
-| `ARC-32-riser-shaft` | ARC-31 | 75.1 | The shaft for the office risers; the refuse store and meeting rooms lose area to it |
-| `ARC-33-construction-issue` | ARC-32 | 77.2 | The construction issue, C01; schedules written again from this model, every sheet's views at the largest standard scale that fits, centred |
+| `ARC-01-setup` | Nothing | [55](../v1-5-part-07/055.md) | Buildings, storeys, grid and types; no geometry yet |
+| `ARC-02-basement` | ARC-01 | [56](../v1-5-part-07/056.md) | |
+| `ARC-03-frame` | ARC-02 | [57](../v1-5-part-07/057.md) | Check one bay against the supplied frame. Use the full frame to start Chapter 58. |
+| `ARC-04-cores` | ARC-03 | [58](../v1-5-part-07/058.md) | |
+| `ARC-05-envelope` | ARC-04 | [59](../v1-5-part-07/059.md) | Read the supplied assembly before building a trial bay. |
+| `ARC-06-openings` | ARC-05 | [59](../v1-5-part-07/059.md) | Resume with the supplied openings in Chapter 60. |
+| `ARC-07-interiors` | ARC-06 | [60](../v1-5-part-07/060.md) | |
+| `ARC-08-warehouse-existing` | ARC-07 | [61](../v1-5-part-07/061.md) | Checked against `SIT-01-survey` in the chapter |
+| `ARC-09-warehouse-phases` | ARC-08 | [62](../v1-5-part-07/062.md) | The warehouse's phases and the bridge between the buildings; Part 8 starts here |
+| `ARC-10-numbered` to `ARC-17-issue` | ARC-09, in turn | [63](../v1-5-part-08/063.md)–[71](../v1-5-part-08/071.md) | The design issue |
+| `ARC-18-views` to `ARC-24-schedules` | ARC-17, in turn | [72](../v1-5-part-09/072.md)–[78](../v1-5-part-09/078.md) | The design set's drawings |
+| `ARC-25-linked` | ARC-24 | [79](../v1-5-part-09/079.md) | The design and tender model: Part 10's federation uses it |
+| `ARC-26-costs` | ARC-25 | [89](../v1-5-part-11/089.md) | The tender branch: cost plan and programme |
+| `ARC-27-programme` | ARC-26 | [90](../v1-5-part-11/090.md) | |
+| `ARC-28-sustainability` | ARC-27 | [91](../v1-5-part-11/091.md)–[92](../v1-5-part-11/092.md) | Chapters 133 and 140 use this checkpoint as a large example. |
+| `ARC-29-fitout` | ARC-28 | [95](../v1-5-part-11/095.md) | Levels 4 and 5's apartments split into rooms, each apartment an `IfcZone` |
+| `ARC-30-furniture` | ARC-29 | [95](../v1-5-part-11/095.md) | The apartments' furniture and kitchens |
+| `ARC-31-basement-and-hall` | ARC-30 | [95](../v1-5-part-11/095.md) | The rooms, parking and hall spaces provide the basis for the services models. |
+| `ARC-32-riser-shaft` | ARC-31 | [103](../v1-5-part-12/103.md) | The shaft for the office risers; the refuse store and meeting rooms lose area to it |
+| `ARC-33-construction-issue` | ARC-32 | [112](../v1-5-part-14/112.md) | The construction issue, C01; schedules written again from this model, every sheet's views at the largest standard scale that fits, centred |
 
-So the chain is one line, but the chapters visit it twice. Part 12 (Chapters 78 to 81) works on the tender branch, ARC-25 to ARC-28, after Part 11 has taught the construction issue, ARC-31 to ARC-33. That's why the building on screen in Chapter 78 has no riser shaft and no apartment rooms: it's the earlier stage, reopened.
+The tender exercises start from ARC-25. ARC-28 still has whole apartments. Their rooms appear in ARC-29 and the new riser shaft in ARC-32. Keep the tender files for comparisons when you reach the construction issue.
 
 ## Services, structure and site
 
 | Checkpoint | Made from | Taught in | Uses |
 | --- | --- | --- | --- |
-| `STR-01-structure` | Nothing (as received) | 66 | Includes the bridge's steel |
-| `STR-02-analysis` | STR-01 | 74 | |
-| `STR-03-drawings` | STR-02 | 77.2 | ARC-33 |
-| `MEC-01-mechanical` | Nothing (as received) | 66 | |
-| `MEC-02-systems` | MEC-01 | 75 | |
-| `MEC-03-handover` | MEC-02 | 80 | Asset data added for handover. Chapter 75.1 opens the supplied file: it's built before the construction stage, though Chapter 80 teaches it later |
-| `MEC-04-complete` | MEC-03 | 75.1 | ARC-31's rooms |
-| `MEC-05-coordinated` | MEC-04 | 75.1 | PLU-05 |
-| `MEC-06-riser-shaft` | MEC-05 | 75.1 | ARC-32 |
-| `MEC-07-drawings` | MEC-06 | 77.2 | ARC-33, linked |
-| `MEC-08-annotation` | MEC-07 | 77.3 | ARC-33, linked |
-| `PLU-01-plumbing` | Nothing (as received) | 66 | |
-| `PLU-02-plumbing` | PLU-01 (the consultant's reissue) | 66 | |
-| `PLU-03-systems` | PLU-02 | 76 | |
-| `PLU-04-complete` to `PLU-06-car-park-sprinklers` | PLU-03, in turn | 76.2 | ARC-31, then ARC-32 |
-| `PLU-07-drawings`, `PLU-08-annotation` | PLU-06, PLU-07 | 77.2, 77.3 | ARC-33, linked |
-| `ELE-01-electrical` | Nothing (as received) | 66 | |
-| `ELE-01-patched` | ELE-01 | 67 | |
-| `ELE-02-circuits` | ELE-01-patched | 77 | |
-| `ELE-03-construction` to `ELE-05-riser-shaft` | ELE-02, in turn | 77.1 | ARC-31; ELE-05 also ARC-32, MEC-06, PLU-06 and STR-02 |
-| `ELE-06-drawings`, `ELE-07-annotation` | ELE-05, ELE-06 | 77.2, 77.3 | ARC-33, linked |
-| `SIT-01-survey` | Nothing (as received) | 45 | |
-| `SIT-02-scan` | SIT-01 | 96 | ARC-08. The scan is one annotation; 76.1 doesn't need it |
-| `SIT-03-external-works` | SIT-02 | 76.1 | ARC-31, linked |
-| `SIT-04-drawings` | SIT-03 | 77.2 | |
+| `STR-01-structure` | Nothing (as received) | [80](../v1-5-part-10/080.md) | Includes the bridge's steel |
+| `STR-02-analysis` | STR-01 | [93](../v1-5-part-11/093.md)–[94](../v1-5-part-11/094.md) | |
+| `STR-03-drawings` | STR-02 | [112](../v1-5-part-14/112.md) | ARC-33 |
+| `MEC-01-mechanical` | Nothing (as received) | [80](../v1-5-part-10/080.md) | |
+| `MEC-02-systems` | MEC-01 | [96](../v1-5-part-12/096.md)–[99](../v1-5-part-12/099.md) | |
+| `MEC-03-handover` | MEC-02 | [100](../v1-5-part-12/100.md) | Keep the asset data with the supplied model when you move to the construction rooms in Chapter 101. |
+| `MEC-04-complete` | MEC-03 | [101](../v1-5-part-12/101.md) | ARC-31's rooms |
+| `MEC-05-coordinated` | MEC-04 | [103](../v1-5-part-12/103.md) | PLU-05 |
+| `MEC-06-riser-shaft` | MEC-05 | [103](../v1-5-part-12/103.md) | ARC-32 |
+| `MEC-07-drawings` | MEC-06 | [112](../v1-5-part-14/112.md) | ARC-33, linked |
+| `MEC-08-annotation` | MEC-07 | [113](../v1-5-part-14/113.md) | ARC-33, linked |
+| `PLU-01-plumbing` | Nothing (as received) | [80](../v1-5-part-10/080.md) | |
+| `PLU-02-plumbing` | PLU-01 (the consultant's reissue) | [80](../v1-5-part-10/080.md) | |
+| `PLU-03-systems` | PLU-02 | [105](../v1-5-part-13/105.md)–[107](../v1-5-part-13/107.md) | |
+| `PLU-04-complete` to `PLU-06-car-park-sprinklers` | PLU-03, in turn | [107](../v1-5-part-13/107.md) | ARC-31, then ARC-32 |
+| `PLU-07-drawings`, `PLU-08-annotation` | PLU-06, PLU-07 | [112](../v1-5-part-14/112.md)–[113](../v1-5-part-14/113.md) | ARC-33, linked |
+| `ELE-01-electrical` | Nothing (as received) | [80](../v1-5-part-10/080.md) | |
+| `ELE-01-patched` | ELE-01 | [81](../v1-5-part-10/081.md) | |
+| `ELE-02-circuits` | ELE-01-patched | [108](../v1-5-part-13/108.md)–[109](../v1-5-part-13/109.md) | |
+| `ELE-03-construction` to `ELE-05-riser-shaft` | ELE-02, in turn | [110](../v1-5-part-13/110.md) | ARC-31; ELE-05 also ARC-32, MEC-06, PLU-06 and STR-02 |
+| `ELE-06-drawings`, `ELE-07-annotation` | ELE-05, ELE-06 | [112](../v1-5-part-14/112.md)–[113](../v1-5-part-14/113.md) | ARC-33, linked |
+| `SIT-01-survey` | Nothing (as received) | [55](../v1-5-part-07/055.md) | |
+| `SIT-02-scan` | SIT-01 | [117](../v1-5-part-15/117.md) | Read ARC-08 with the scan. The yard exercise in Chapter 106 can use the supplied SIT-02. |
+| `SIT-03-external-works` | SIT-02 | [106](../v1-5-part-13/106.md) | ARC-31, linked |
+| `SIT-04-drawings` | SIT-03 | [112](../v1-5-part-14/112.md) | |
 
 The "Uses" column is what a step reads or links. When a chapter coordinates two models, it names both files and their revisions; the coordinated pair is the one to open, not the latest of each.
 
 ## Renders and the twin
 
-Chapter 109 renders the construction issue: ARC-33 with MEC-06, PLU-06, ELE-05 and SIT-03, the models as coordinated, without the drawing-only changes of 77.2 and 77.3 (cameras, sheets, tags, symbols), which change no element. Part 18's USD is exported from the same set. The gas plant's render and twin use `MBR-PIP-C01`; `MBR-PIP-C01-drawings` adds only drawings and annotations to it.
+Chapters [146](../v1-5-part-18/146.md)–[151](../v1-5-part-18/151.md) use ARC-33 with MEC-06, PLU-06, ELE-05 and SIT-03 for the construction render. Use the same models for [USD](../v1-5-part-19/154.md). The cameras, sheets, tags and symbols from Chapters 112 and 113 belong to the drawing set. For the plant, render `MBR-PIP-C01`. Its drawings issue adds annotations and sheets.
 
 ## The KMU building
 
-The Foundations tier's checkpoints are numbered by chapter, `14-walls.ifc` and so on, and are the same files the chapter packages contain. Two later files go back to the KMU building, in this order:
+The KMU filenames keep their original numbers. For example, [Chapter 16](../v1-5-part-03/016.md) works with `14-walls.ifc`. The repair and merge exercises use the following sequence.
 
-1. Chapter 67.1 validates and repairs a working copy of `validation/42-validation-exercise.ifc` and saves the architectural model alone as `58-validated.ifc`. It has no ductwork.
+1. Chapter 82 validates and repairs a working copy of `validation/42-validation-exercise.ifc` and saves the architectural model alone as `58-validated.ifc`. It has no ductwork.
 2. It then merges `58-validated.ifc` with `disciplines/kmu-mep.ifc` into `patches/kmu-merged.ifc`, a file of its own, which isn't in the repository.
 
 Four different files are involved, and they're easy to confuse:
 
 | File | What it is |
 | --- | --- |
-| `validation/42-validation-exercise.ifc` | The planted fixture: Chapter 42's model with two faults added on purpose. Leave it untouched |
+| `validation/42-validation-exercise.ifc` | The planted fixture: the model from Chapter 50 with two faults added on purpose. Leave it untouched |
 | `project/kmu/42-validation-exercise.ifc` | Your working copy, which you repair |
 | `58-validated.ifc` | The published answer. You can start the merge from it instead of your own repair: both give the same result |
 | `patches/kmu-merged.ifc` | The merged output, made by you; not in the repository |
 
-Part 13's scripting chapters go back to the KMU model too. The numbers in the file names are file names, not the chapters that make them: each chapter says which file it opens.
+The scripting exercises in Part 17 return to KMU. Check the filename given in each exercise.

@@ -696,7 +696,7 @@ To open the tab, click its icon (a beam with a load, sixth in the row) at the to
 
 ![Screenshot st-01 · The tab, with a beam member selected](images/st-01-structural-analysis-tab.png){ width="610" }
 
-The tab has one group, **Structural**, with five panels: analysis models, **Show Loads**, load cases, loads and boundary conditions. None of them appears in an IFC2X3 project. [Chapter 37](../part-6-model-to-site/37-structural-analysis.md) builds the frame, loads and supports shown on this page.
+The tab has one group, **Structural**, with five panels: analysis models, **Show Loads**, load cases, loads and boundary conditions. None of them appears in an IFC2X3 project. [Chapter 44](../v1-5-part-06/044.md) builds the frame, loads and supports shown on this page.
 
 ## Structural Analysis Models
 
@@ -722,7 +722,7 @@ An analysis model groups the members, connections and loads that are analysed to
 | 5 | **Remove Structural Analysis Model** (X) | Deletes the model. Its members and connections stay |
 | 6 | Model list | The analysis models |
 
-Here the diamond is filled: the selected beam member is one of the eleven structural items [Chapter 37](../part-6-model-to-site/37-structural-analysis.md#add-members-and-connections-with-a-script) puts in the model.
+Here the diamond is filled: the selected beam member is one of the eleven structural items [Chapter 44](../v1-5-part-06/044.md#add-members-and-connections-with-a-script) puts in the model.
 
 ![Screenshot st-04 · Editing the model](images/st-04-analysis-models-editing.png){ width="610" }
 
@@ -795,7 +795,7 @@ A load case is a set of loads analysed together, such as dead load or imposed lo
 | 4 | **Enable Editing Structural Load Group Activities** (ghost) | Opens its activities: the controls below |
 | 5 | **Remove Structural Load Group** (X) | Deletes the group |
 | 6 | Load class | The kind of load to apply. The list depends on what's selected: a temperature load always; a linear force for a curve member; a planar force for a surface member; a single force or displacement for a point connection |
-| 7 | Load | A load of that class from the [Structural Loads](#structural-loads) library |
+| 7 | Load | A load of that class from the [Structural Loads](structural-analysis.md#structural-loads) library |
 | 8 | **Add Structural Activity** (+) | Applies the load to each selected member, as an activity in this group |
 | 9 | Activity list | Each activity, with its member and load class |
 
@@ -889,4 +889,3 @@ A fixed support has all six ticked; a pinned one has the three translations only
 ??? info "Buttons and settings"
 
     --8<-- "reference/structural-analysis.md:structural-analysis-structural-boundary-conditions"
-

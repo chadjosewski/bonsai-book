@@ -59,7 +59,12 @@ shots:
     props.active_style_index = next(i for i, s in enumerate(props.styles) if s.ifc_definition_id == render.id())
     bpy.ops.bim.enable_editing_surface_style(style=render.id(), ifc_class="IfcExternallyDefinedSurfaceStyle")
     C.pscroll(-3000)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [50 · A first architectural image in Cycles](../../v1-5-part-06/050.md).
+
 # 42. Visualisation in Cycles
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->

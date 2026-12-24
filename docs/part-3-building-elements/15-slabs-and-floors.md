@@ -29,7 +29,12 @@ shots:
     C.select(tool.Ifc.get_object(tool.Ifc.get().by_type("IfcSlab")[0]))
     C.properties_width(610)
     C.tool_panel("bim.slab_tool")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [18 · Slabs and floors](../v1-5-part-03/018.md).
+
 # 15. Slabs and floors
 
 --8<-- "tested-on.md"

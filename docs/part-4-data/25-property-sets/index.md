@@ -148,7 +148,12 @@ shots:
     C.properties_width(610)
     bpy.ops.bim.enable_pset_editing(pset_id=own(w)["KMU_Handover"]["id"], obj=o.name, obj_type="Object")
     C.pscroll(-3000)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [30 · Property sets, templates and shared values](../../v1-5-part-04/030.md).
+
 # 25. Property sets and templates
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->

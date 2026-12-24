@@ -1,3 +1,10 @@
+---
+search:
+  exclude: true
+---
+
+**Earlier chapter numbering.** In this edition, see [7 · Bonsai Viewer and browser-based review](../v1-5-part-01/007.md).
+
 <div class="tested-on" markdown>
 **Status** Bonsai Web is announced but not released. This chapter describes the plans published on 2026-12-09 and the browser engine in the Bonsai Viewer 0.9.0post1 source. It's a preview, and it will be rewritten when the app is out.
 </div>

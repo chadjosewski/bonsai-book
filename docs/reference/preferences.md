@@ -399,7 +399,7 @@ Bonsai's own settings are in Blender's Preferences (**Edit › Preferences**), u
 
 ## Command Paths
 
-The programs Bonsai runs for drawings, sheets and spreadsheets ([Chapter 32](../part-5-documentation/32-sheets-and-titleblocks.md)). Leave a field blank to use your system's default program for the file type.
+The programs Bonsai runs for drawings, sheets and spreadsheets ([Chapter 38](../v1-5-part-05/038.md)). Leave a field blank to use your system's default program for the file type.
 
 ![Screenshot pr-03 · Command Paths](images/pr-03-command-paths.png){ width="610" }
 
@@ -450,13 +450,13 @@ The colours of Bonsai's decorations in the Viewport: the lines and points drawn 
 
 ## Drawing
 
-Where drawing files go and how drawings look, for projects that don't set their own ([Chapter 29](../part-5-documentation/29-drawings-and-views/index.md)). The folders and files are relative to the IFC file's folder.
+Where drawing files go and how drawings look, for projects that don't set their own ([Chapter 35](../v1-5-part-05/035.md)). The folders and files are relative to the IFC file's folder.
 
 ![Screenshot pr-07 · Drawing](images/pr-07-drawing.png){ width="610" }
 
 | Setting | What it does |
 | --- | --- |
-| **Default Psets Directory** | Property set templates ([Chapter 25](../part-4-data/25-property-sets/index.md)) |
+| **Default Psets Directory** | Property set templates ([Chapter 30](../v1-5-part-04/030.md)) |
 | **Default Sheets Directory**, **Layouts**, **Titleblocks**, **Drawings** | Where sheets, their layouts, title blocks and drawings are saved |
 | **Default Stylesheet**, **Default Stylesheet for Schedules** | The CSS files that style drawings and schedules |
 | **Default Markers**, **Symbols**, **Patterns** | The SVG files of arrowheads, symbols and hatch patterns |
@@ -477,7 +477,7 @@ Where drawing files go and how drawings look, for projects that don't set their 
 | **Disable Undo When Saving** | Faster saving, at the cost of the undo history |
 | **Enable IFC Autosave Timer** | Every so many minutes either asks you to save or saves a backup copy, `filename_autosaved.ifc`. Turned on, it shows **Autosave Interval (Minutes)**, 10 by default, and **Autosave Mode** |
 | **Stream Data From IFC-SPF** | Reads large files without loading them all into memory. For advanced users |
-| **Load Preview / Inactive / Test Dictionaries** | Which bSDD dictionaries besides the active ones to offer ([Chapter 26](../part-4-data/26-classification-and-bsdd.md)) |
+| **Load Preview / Inactive / Test Dictionaries** | Which bSDD dictionaries besides the active ones to offer ([Chapter 31](../v1-5-part-04/031.md)) |
 | **bSDD API Base URL** | The bSDD service to use |
 
 ## Extras

@@ -206,7 +206,12 @@ shots:
     C.restore_panels()
     # Leave a new, unsaved project open: the runner then reopens the checkpoint for the next shot.
     bpy.ops.bim.new_project(preset="metric_m")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [35 · Drawing cameras, views and presentation layers](../../v1-5-part-05/035.md).
+
 
 # 29.1 Presentation layers
 

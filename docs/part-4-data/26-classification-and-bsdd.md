@@ -115,7 +115,12 @@ shots:
     C.tab("OBJECT")
     C.properties_width(610)
     C.pscroll_end()
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [31 · Classification and the buildingSMART Data Dictionary](../v1-5-part-04/031.md).
+
 # 26. Classification and the bSDD
 
 --8<-- "tested-on.md"

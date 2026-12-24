@@ -1,0 +1,948 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ns1="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:ns2="http://www.ifcopenshell.org/ns" xmlns:xlink="http://www.w3.org/1999/xlink" id="root" version="1.1" width="841.0mm" height="594.0mm" viewBox="0 0 841.0 594.0">
+    <g data-type="titleblock" ns1:insensitive="true">
+        <g transform="translate(0.0,0.0)" clip-path="url(#93dfa96f-40d0-4334-9047-085ae2e8521c)"><style>
+    .frame { fill: none; stroke: black; stroke-width: 0.7; }
+    .rule { fill: none; stroke: black; stroke-width: 0.25; }
+    .label { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 2.5px; fill: #444444; }
+    .value { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 4.2px; fill: black; }
+    .big { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 9px; fill: black; }
+    .office { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 6px; fill: black; font-weight: bold; }
+    .date { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 3.4px; fill: black; }
+    .arrow { fill: black; stroke: none; }
+  </style>
+  <rect class="frame" x="20" y="10" width="811" height="574" />
+  
+  <g transform="translate(651,510)">
+    <rect class="frame" x="0" y="0" width="180" height="74" />
+    <line class="rule" x1="0" y1="12" x2="180" y2="12" />
+    <line class="rule" x1="0" y1="26" x2="180" y2="26" />
+    <line class="rule" x1="0" y1="44" x2="180" y2="44" />
+    <line class="rule" x1="0" y1="58" x2="180" y2="58" />
+    <line class="rule" x1="120" y1="44" x2="120" y2="74" />
+    <line class="rule" x1="60" y1="58" x2="60" y2="74" />
+    <line class="rule" x1="164" y1="58" x2="164" y2="74" />
+    <text class="office" x="4" y="8.5">KMU ARCHITEKTEN</text>
+    <text class="label" x="120" y="5">PROJECT</text>
+    <text class="value" x="120" y="10">RHEINHAFEN QUARTER</text>
+    <text class="label" x="4" y="16">DRAWING</text>
+    <text class="value" x="4" y="22.5">MARKET HALL DEMOLITION</text>
+    <text class="label" x="4" y="30">LATEST REVISION</text>
+    <text class="value" x="4" y="36">C01 Construction issue</text>
+    <text class="label" x="4" y="48">SHEET</text>
+    <text class="big" x="4" y="55.5">A-122</text>
+    <text class="label" x="124" y="48">REVISION</text>
+    <text class="big" x="124" y="55.5">C01</text>
+    <text class="label" x="4" y="62">STAGE</text>
+    <text class="value" x="4" y="69">Construction stage</text>
+    <text class="label" x="64" y="62">SUITABILITY</text>
+    <text class="value" x="64" y="69">A1 For construction</text>
+    <text class="label" x="124" y="62">PROJECT DATE</text>
+    <text class="date" x="124" y="69">2027-01-15</text>
+    <text class="label" x="166" y="62">NORTH</text>
+    <g transform="translate(172.5,68)">
+      <g data-type="true-north" transform="rotate(-1.7999999999999972)"><path class="arrow" d="M 0,-5 L 2,3 L 0,1.5 L -2,3 Z" /></g>
+    </g>
+  </g>
+  <text class="value" x="651" y="501" style="font-size:3.3px;fill:#80371e">TEACHING EXAMPLE  /  FICTIONAL PROJECT  /  NOT FOR CONSTRUCTION</text>
+  <text class="label" x="651" y="507">DO NOT SCALE. CHECK ALL DIMENSIONS ON SITE. THE REVISION REGISTER IS ON SHEET A-000.</text>
+</g></g>
+<g data-type="drawing" data-id="66460" data-drawing="3PbKLJ48TNwRr4Niw8yT_d"><g transform="translate(205.5,103.61500000208616)" clip-path="url(#82dbb531-1d1b-4318-9bb2-c025ac61c8b7)"><defs><style type="text/css">/*
+ * Bonsai - OpenBIM Blender Add-on
+ * Copyright (C) 2020.d66460, 2021 Dion Moult &lt;dion@thinkmoult.com&gt;
+ *
+ * This file is part of Bonsai.
+ *
+ * Bonsai is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation.d66460, either version 3 of the License.d66460, or
+ * (at your option) any later version.
+ *
+ * Bonsai is distributed in the hope that it will be useful.d66460, * but WITHOUT ANY WARRANTY.d66460, without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * long with Bonsai.  If not.d66460, see &lt;http://www.gnu.org/licenses/&gt;.
+ */
+
+*.d66460 { stroke-linecap: round; stroke-linejoin: round; }text.d66460, tspan.d66460 { /* 2.5mm */ fill: black; stroke: none; font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Liberation Sans', 'Arial Narrow', 'Arial'; font-size: 4.13px; }a text.d66460, a tspan.d66460 {  fill: blue !important;  text-decoration: underline;}a:hover.d66460 { cursor: pointer; }.cut.d66460 { fill: black; stroke: black; stroke-linecap: 'round'; stroke-width: 0.35; fill-rule: evenodd; }.projection.d66460 { fill: white; stroke: black; stroke-linecap: 'round'; stroke-width: 0.25; }/* SVG edge classification (issue #3668): see edge-classification.md. These select directly on
+   the &lt;path&gt; element (each classified projection edge carries its own class).d66460, so they win over
+   the inherited .projection rule above regardless of specificity. */
+path.outline.d66460 { stroke: black; stroke-width: 0.35; stroke-opacity: 1; }path.boundary.d66460 { stroke: black; stroke-width: 0.3; stroke-opacity: 0.9; }path.crease.d66460 { stroke: black; stroke-width: 0.25; stroke-opacity: 0.85; }path.sharp.d66460 { stroke: black; stroke-width: 0.18; stroke-opacity: 0.7; }path.flush.d66460 { stroke: black; stroke-width: 0.1; stroke-opacity: 0.4; }/* Debug CSS for troubleshooting edge classification */
+/*
+path.outline.d66460 { stroke: black; stroke-width: 0.35; stroke-opacity: 1; }path.boundary.d66460 { stroke: orange; stroke-width: 0.3; stroke-opacity: 0.9; }path.crease.d66460 { stroke: green; stroke-width: 0.25; stroke-opacity: 0.85; }path.sharp.d66460 { stroke: red; stroke-width: 0.18; stroke-opacity: 0.7; }path.flush.d66460 { stroke: blue; stroke-width: 0.1; stroke-opacity: 0.4; }*/
+
+.surface.d66460 {fill: white; stroke-width: 0.1;}.annotation.d66460 { fill: none; stroke: black; stroke-linecap: 'round'; stroke-width: 0.3; }.IfcAnnotation.d66460 { fill: none; stroke: black; stroke-linecap: 'round'; stroke-width: 0.3; }/* .IfcGeographicElement.d66460 { fill: none; stroke: rgb(150, 150, 150); stroke-linecap: 'round'; stroke-dasharray: 1, 2;}*/
+.PredefinedType-LINEWORK.d66460 { stroke: black; stroke-width: 0.25; }.PredefinedType-LINEWORK.dashed.d66460 { stroke-dasharray: 3, 2; }.PredefinedType-LINEWORK.fine.d66460 { stroke-width: 0.18; stroke: #777777; }.PredefinedType-LINEWORK.thin.d66460 { stroke-width: 0.25; }.PredefinedType-LINEWORK.medium.d66460 { stroke-width: 0.35; }.PredefinedType-LINEWORK.thick.d66460 { stroke-width: 0.5; }.PredefinedType-LINEWORK.strong.d66460 { stroke-width: 1; }.PredefinedType-BACKGROUND.d66460 { stroke: black; stroke-width: 0.18; }.PredefinedType-GRID.d66460 { marker-start: url(#d66460-grid-marker); marker-end: url(#d66460-grid-marker); }.PredefinedType-SECTION.d66460 { stroke-dasharray: 12.5, 3, 3, 3; }.PredefinedType-SECTIONLEVEL.d66460 { marker-start: url(#d66460-section-level-marker); stroke-dasharray: 12.5, 3, 3, 3; }.PredefinedType-PLANLEVEL.d66460 { marker-end: url(#d66460-plan-level-marker); }.PredefinedType-DIMENSION.d66460 { marker-start: url(#d66460-dimension-marker-start); marker-end: url(#d66460-dimension-marker-end); }.PredefinedType-ANGLE.d66460 { marker-start: url(#d66460-angle-marker-start); marker-end: url(#d66460-angle-marker-end); }.PredefinedType-RADIUS.d66460 { marker-end: url(#d66460-fall-marker-end); }.PredefinedType-FALL.d66460 { marker-end: url(#d66460-radius-marker-end); }.PredefinedType-SLOPEANGLE.d66460 { marker-end: url(#d66460-radius-marker-end); }.PredefinedType-SLOPEPERCENT.d66460 { marker-end: url(#d66460-radius-marker-end); }.PredefinedType-SLOPEFRACTION.d66460 { marker-end: url(#d66460-radius-marker-end); }.PredefinedType-DIAMETER.d66460 { marker-start: url(#d66460-diameter-marker-start); marker-end: url(#d66460-diameter-marker-end); }.PredefinedType-STAIRARROW.d66460 { marker-start: url(#d66460-stair-marker-start); marker-end: url(#d66460-stair-marker-end); }.PredefinedType-BOUNDARY.d66460 { fill: none; stroke: red; stroke-width: 1; stroke-dasharray: 12, 4, 3, 4, 3, 4; }.PredefinedType-SEALANT.d66460 { fill: url(#d66460-crosshatch1); stroke-width: 0.25; }.PredefinedType-FILLAREA.d66460 { fill: white; stroke: black; }.PredefinedType-BREAKLINE.d66460 { fill: none; stroke: black; stroke-width: 0.25; marker-mid: url(#d66460-breakline-marker); }.PredefinedType-TEXT.d66460 { fill: black; stroke: none; }path.PredefinedType-TEXTLEADER.d66460 { marker-end: url(#d66460-leader-marker); }text.PredefinedType-TEXTLEADER.d66460, tspan.PredefinedType-TEXTLEADER.d66460 { fill: black; stroke: none; }text.title.d66460, tspan.title.d66460 { /* 7mm */ font-size: 11.55px; }text.header.d66460, tspan.header.d66460 { /* 5mm */ font-size: 8.25px; }text.large.d66460, tspan.large.d66460 { /* 3.5mm */ font-size: 5.78px; }text.regular.d66460, tspan.regular.d66460 { /* 2.5mm */ font-size: 4.13px; }text.small.d66460, tspan.small.d66460 { /* 1.8mm */ font-size: 2.97px; }text.GRID.d66460, tspan.GRID.d66460 { /* 5mm */ font-size: 8.25px; }.material-blank.d66460 { fill: white; }.material-diagonal1.d66460 { fill: url(#d66460-diagonal1); }.material-diagonal2.d66460 { fill: url(#d66460-diagonal2); }.material-diagonal3.d66460 { fill: url(#d66460-diagonal3); }.material-crosshatch1.d66460 { fill: url(#d66460-crosshatch1); }.material-crosshatch2.d66460 { fill: url(#d66460-crosshatch2); }.material-crosshatch3.d66460 { fill: url(#d66460-crosshatch3); }.material-brick.d66460 { fill: url(#d66460-brick); }.material-earth.d66460 { fill: url(#d66460-earth); }.material-glass.d66460 { fill: url(#d66460-glass); }.material-liquid.d66460 { fill: url(#d66460-liquid); }.material-grass.d66460 { fill: url(#d66460-grass); }.material-honeycomb.d66460 { fill: url(#d66460-honeycomb); }.material-sand.d66460 { fill: url(#d66460-sand); }.material-concrete.d66460 { fill: url(#d66460-concrete); stroke-width: 0.5; }.IfcSpace.d66460 { fill: none; stroke: none; }.PredefinedType-STUD.d66460 { stroke: black; stroke-width: 1; }.PredefinedType-WOOD.d66460 { fill: url(#d66460-wood); stroke: black; stroke-width: 0.5; }.PredefinedType-STEEL.d66460 { fill: url(#d66460-steel); stroke: black; stroke-width: 0.5; }.PredefinedType-CONCRETE.d66460 { fill: url(#d66460-concrete); stroke: black; stroke-width: 0.5; }.PredefinedType-PLASTERBOARD.d66460 { fill: url(#d66460-sand); stroke: black; stroke-width: 0.25; }/* ------------------------------------------------------------------
+ * KMU office drawing standard (Bonsai for Blender.d66460, Chapter 29)
+ * Appended to Bonsai's default.css. Later rules win.
+ * ------------------------------------------------------------------ */
+
+/* Line hierarchy: heavy cut outlines.d66460, light projection */
+.cut.d66460 { fill: white; stroke: black; stroke-width: 0.5; }.projection.d66460 { stroke: #444444; stroke-width: 0.18; }/* Spaces are volumes.d66460, so a plan cuts them too. Keep them invisible:
+   without this.d66460, the white .cut fill above would cover the whole room. */
+.IfcSpace.cut.d66460 { fill: none; stroke: none; }/* Layers inside a cut element: thin dividing lines */
+.IfcMaterialLayer.cut.d66460 { stroke-width: 0.13; }/* Material hatches.d66460, by material name (spaces removed) */
+.layer-material-Render.d66460, .layer-material-Gypsumplaster.d66460 { fill: #eeeeee; }.layer-material-Mineralwool.d66460, .layer-material-EPSinsulation.d66460 { fill: url(#d66460-diagonal3); }.layer-material-Calciumsilicatemasonry.d66460 { fill: url(#d66460-diagonal1); }.layer-material-Reinforcedconcrete.d66460 { fill: url(#d66460-concrete); }.layer-material-Cementscreed.d66460 { fill: url(#d66460-sand); }.layer-material-Ceramictiles.d66460 { fill: #dddddd; }.layer-material-Bituminousmembrane.d66460 { fill: black; }.layer-material-Gravel.d66460 { fill: url(#d66460-earth); }/* Columns and beams use profile sets.d66460, not layers: style by class */
+.IfcColumn.cut.d66460, .IfcBeam.cut.d66460 { fill: url(#d66460-concrete); }/* Doors and windows in projection: a touch heavier than other projection */
+.IfcDoor.projection.d66460, .IfcWindow.projection.d66460 { stroke: black; stroke-width: 0.25; }/* Grids lighter than the building. Don't change their stroke-width:
+   the grid bubbles are SVG markers.d66460, and markers scale with it. */
+.PredefinedType-GRID.d66460 { stroke: #666666; }/* ------------------------------------------------------------------
+ * KMU office drawing standard.d66460, per scale and per phase (Chapter 61)
+ * Bonsai adds scale-&lt;n&gt; and target-view-&lt;view&gt; to each drawing's
+ * top group.d66460, so these rules apply to the drawings at that scale.
+ * ------------------------------------------------------------------ */
+
+/* 1:200 and smaller: solid cut fills.d66460, no hatches.d66460, lighter projection */
+.scale-200 .cut.d66460, .scale-500 .cut.d66460 { fill: black; stroke-width: 0.35; }.scale-200 .IfcMaterialLayer.cut.d66460, .scale-500 .IfcMaterialLayer.cut.d66460 { stroke: none; }.scale-200 .projection.d66460 { stroke-width: 0.13; }.scale-500 .projection.d66460 { stroke-width: 0.1; stroke: #555555; }.scale-500 .IfcDoor.d66460, .scale-500 .IfcWindow.d66460 { display: none; }/* 1:50: heavier outlines and every layer's dividing line */
+.scale-50 .cut.d66460 { stroke-width: 0.7; }.scale-50 .IfcMaterialLayer.cut.d66460 { stroke-width: 0.18; }/* 1:20 and 1:10 details: full line weights */
+.scale-10 .cut.d66460, .scale-20 .cut.d66460 { stroke-width: 1.0; }.scale-10 .IfcMaterialLayer.cut.d66460, .scale-20 .IfcMaterialLayer.cut.d66460 { stroke-width: 0.35; }.scale-10 .projection.d66460, .scale-20 .projection.d66460 { stroke-width: 0.25; }/* Railings of upright bars: two lines per bar.d66460, 110 mm apart.d66460, close up to solid black at 1:200 */
+.scale-100 .IfcRailing.projection.d66460 { stroke: #666666; stroke-width: 0.1; }.scale-200 .IfcRailing.projection.d66460 { stroke: #888888; stroke-width: 0.05; }/* The Rheinhafen Quarter's own material names (Chapter 61): the office's
+   hatches.d66460, for the names this project's materials have. */
+.layer-material-Concrete.d66460, .layer-material-Waterproofconcrete.d66460 { fill: url(#d66460-concrete); }.layer-material-Brick.d66460 { fill: url(#d66460-brick); }.layer-material-Calciumsilicate.d66460 { fill: url(#d66460-diagonal1); }.layer-material-Screed.d66460 { fill: url(#d66460-sand); }.layer-material-XPSinsulation.d66460 { fill: url(#d66460-diagonal3); }.layer-material-Metalstudwithgypsumboard.d66460 { fill: #eeeeee; }.layer-material-Claytiles.d66460 { fill: #dddddd; }.layer-material-Glass.d66460 { fill: url(#d66460-glass); }/* Phases: EPset_Drawing.Metadata "/Pset_.*Common/.Status" adds
+   PsetCommonStatus-&lt;value&gt; to each element. German convention:
+   existing grey.d66460, demolition yellow.d66460, new red. */
+.PsetCommonStatus-EXISTING.cut.d66460 { fill: #a0a0a0; }.PsetCommonStatus-DEMOLISH.cut.d66460 { fill: #ffd400; stroke-dasharray: 2, 1; }.PsetCommonStatus-DEMOLISH.projection.d66460 { stroke: #b39500; stroke-dasharray: 2, 1; }.PsetCommonStatus-NEW.cut.d66460 { fill: #e2001a; }
+</style><marker id="d66460-eng-dimension-marker-start" markerHeight="14" markerWidth="11" orient="auto" refX="1" refY="7">
+        <g>
+            <path d="M 11 3.5 L 11 10.5 L 1 7" class="annotation d66460" style="fill:black;" />
+            <path d="M 1 0 L 1 14" class="annotation d66460" style="stroke-width:1;" />
+        </g>
+    </marker>
+    <marker id="d66460-eng-dimension-marker-end" markerHeight="14" markerWidth="11" orient="auto" refX="10" refY="7">
+        <g>
+            <path d="M 0 3.5 L 0 10.5 L 10 7" class="annotation d66460" style="fill:black;" />
+            <path d="M 10 0 L 10 14" class="annotation d66460" style="stroke-width:1;" />
+        </g>
+    </marker>
+    <marker id="d66460-radius-marker-end" markerHeight="14" markerWidth="11" orient="auto" refX="10" refY="7">
+        <g>
+            <path d="M 0 3.5 L 0 10.5 L 10 7" class="annotation d66460" style="fill:black;" />
+        </g>
+    </marker>
+    
+    <marker id="d66460-fall-marker-end" markerHeight="14" markerWidth="11" orient="auto" refX="10" refY="7">
+        <g>
+            <path d="M 0 3.5 L 0 10.5 L 10 7" class="annotation d66460" style="fill:black;" />
+        </g>
+    </marker>
+    <marker id="d66460-angle-marker-start" markerHeight="14" markerWidth="11" orient="auto" refX="1" refY="7">
+        <g>
+            <path d="M 11 3.5 L 11 10.5 L 1 7" class="annotation d66460" style="fill:black;" />
+            <path d="M 1 0 L 1 14" class="annotation d66460" style="stroke-width:1;" />
+        </g>
+    </marker>
+    <marker id="d66460-angle-marker-end" markerHeight="14" markerWidth="11" orient="auto" refX="10" refY="7">
+        <g>
+            <path d="M 0 3.5 L 0 10.5 L 10 7" class="annotation d66460" style="fill:black;" />
+            <path d="M 10 0 L 10 14" class="annotation d66460" style="stroke-width:1;" />
+        </g>
+    </marker>
+    <marker id="d66460-diameter-marker-start" markerHeight="14" markerWidth="11" orient="auto" refX="1" refY="7">
+        <g>
+            <path d="M 11 3.5 L 11 10.5 L 1 7" class="annotation d66460" style="fill:black;" />
+            <path d="M 1 0 L 1 14" class="annotation d66460" style="stroke-width:1;" />
+        </g>
+    </marker>
+    <marker id="d66460-diameter-marker-end" markerHeight="14" markerWidth="11" orient="auto" refX="10" refY="7">
+        <g>
+            <path d="M 0 3.5 L 0 10.5 L 10 7" class="annotation d66460" style="fill:black;" />
+            <path d="M 10 0 L 10 14" class="annotation d66460" style="stroke-width:1;" />
+        </g>
+    </marker>
+    <marker id="d66460-dimension-marker-start" markerHeight="30" markerWidth="20" refX="10" refY="15" orient="auto">
+        <g>
+            <path d="M 0 15 L 20 15" class="annotation d66460" style="stroke-width:1;" />
+            <path d="M 10 0 L 10 30" class="annotation d66460" style="stroke-width:1;" />
+            <path d="M 5 20 L 15 10" class="annotation d66460" style="stroke-width:3;" />
+        </g>
+    </marker>
+    <marker id="d66460-dimension-marker-end" markerHeight="30" markerWidth="20" refX="10" refY="15" orient="auto">
+        <g>
+            <path d="M 0 15 L 20 15" class="annotation d66460" style="stroke-width:1;" />
+            <path d="M 10 0 L 10 30" class="annotation d66460" style="stroke-width:1;" />
+            <path d="M 5 20 L 15 10" class="annotation d66460" style="stroke-width:3;" />
+        </g>
+    </marker>
+    <marker id="d66460-grid-marker" markerHeight="40" markerWidth="40" orient="auto" refX="20" refY="20">
+        <circle cx="20" cy="20" fill="white" stroke="black" r="17" style="stroke-width: 2" />
+    </marker>
+    <marker id="d66460-leader-marker" markerHeight="7" markerWidth="10" orient="auto" refX="10" refY="3.5">
+        <path d="M 0 0 L 0 7 L 10 3.5" class="annotation d66460" style="fill:black;" />
+    </marker>
+    <marker id="d66460-stair-marker-start" markerHeight="10" markerWidth="10" orient="auto" refX="5" refY="5">
+        <circle cx="5" cy="5" fill="black" stroke="none" r="5" />
+    </marker>
+    <marker id="d66460-stair-marker-end" markerHeight="42" markerWidth="21" orient="auto" refX="21" refY="21">
+        <path d="M 0 0 L 21 21 L 0 42" class="annotation stair d66460" style="stroke-width:2; marker-start: none; marker-end: none;" />
+    </marker>
+    <marker id="d66460-plan-level-marker" markerHeight="30" markerWidth="30" refX="15" refY="15" orient="auto">
+        <g>
+            <path d="M 15 0 L 15 30" class="annotation d66460" style="stroke-width:1;" />
+            <path d="M 0 15 L 30 15" class="annotation d66460" style="stroke-width:1;" />
+            <circle cx="15" cy="15" fill="white" stroke="black" r="7.5" style="stroke-width: 2" />
+            <path d="M 15 15 L 7.5 15 A 7.5 7.5 0 0 1 15 7.5 Z" fill="black" />
+            <path d="M 15 15 L 22.5 15 A 7.5 7.5 0 0 1 15 22.5 Z" fill="black" />
+        </g>
+    </marker>
+    <marker id="d66460-section-level-marker" markerHeight="11" markerWidth="90" refX="20" refY="10" orient="auto-start-reverse">
+        <g>
+            <path d="M 0 1 L 20 1 L 10 11 Z" fill="black" />
+            <path d="M 0 1 L 90 1" class="annotation d66460" style="stroke-width:1;" />
+        </g>
+    </marker>
+    <marker id="d66460-breakline-marker" markerHeight="20" markerWidth="15" refX="7.5" refY="10" orient="auto">
+        <g>
+            <path d="M 0 10 L 5 20 L 7.5 10" class="annotation d66460" style="stroke-width:1; fill: white;" />
+            <path d="M 7.5 10 L 10 0 L 15 10" class="annotation d66460" style="stroke-width:1; fill: white;" />
+        </g>
+    </marker>
+    <filter x="0" y="0" width="1" height="1" id="d66460-fill-background">
+      <feFlood flood-color="white" result="bg" />
+      <feMerge>
+        <feMergeNode in="bg" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+<g id="d66460-rectangle-tag">
+        <rect x="-6" y="-2.5" width="12" height="5" fill="white" stroke="black" style="stroke-width: 0.25;" />
+    </g>
+    <g id="d66460-triangle-tag">
+        <path style="fill: white; stroke: black; stroke-width: 0.25;" d="M 3.1409425e-7,-7.1069207 5.7650623,2.8784603 l -11.5301246,-6e-7 z" />
+    </g>
+    <g id="d66460-hexagon-tag">
+        <path style="fill: white; stroke: black; stroke-width: 0.25;" d="m 0.0161133,-6.0583333 5.2339915,3.8366023 -2.031433,6.1633977 c 0,0 -6.4894866,-0.027414 -6.4894866,-0.027414 l -1.97929,-6.1803395 5.2662181,-3.7922467" />
+    </g>
+    <g id="d66460-capsule-tag">
+        <rect x="-6" y="-2.5" width="12" height="5" rx="2.5" ry="2.5" fill="white" stroke="black" style="stroke-width: 0.25;" />
+    </g>
+    <g id="d66460-circle-tag">
+        <circle r="5" fill="white" stroke="black" style="stroke-width: 0.25;" />
+    </g>
+    <g id="d66460-door-tag">
+        <circle r="5" fill="white" stroke="black" style="stroke-width: 0.25;" />
+        <text y="-1.75" class="regular d66460" text-anchor="middle" dominant-baseline="middle" data-type="text-template" />
+        <line x1="-5" x2="5" style="stroke: black; stroke-width: 0.25;" />
+        <text y="2.5" class="regular d66460" text-anchor="middle" dominant-baseline="middle" data-type="text-template" />
+    </g>
+    <g id="d66460-window-tag">
+        <path style="fill: white; stroke: black; stroke-width: 0.25;" d="m 0.0161133,-6.0583333 5.2339915,3.8366023 -2.031433,6.1633977 c 0,0 -6.4894866,-0.027414 -6.4894866,-0.027414 l -1.97929,-6.1803395 5.2662181,-3.7922467" />
+    </g>
+    <g id="d66460-space-tag">
+        <text y="-5" class="large d66460" text-anchor="middle" dominant-baseline="middle" data-type="text-template" />
+        <rect x="-6" y="-2.5" width="12" height="5" fill="white" stroke="black" style="stroke-width: 0.25;" />
+        <text class="regular d66460" text-anchor="middle" dominant-baseline="middle" data-type="text-template" />
+        <text y="5" class="regular d66460" text-anchor="middle" dominant-baseline="middle" data-type="text-template" />
+    </g>
+    <g id="d66460-elevation-arrow">
+        <path style="fill: black;" d="M -7.07106 0 0 -7.07106 7.07106 0" />
+    </g>
+    <g id="d66460-elevation-tag">
+        <circle r="5" fill="white" stroke="black" style="stroke-width: 0.25;" />
+        <line x1="-5" y1="0" x2="5" y2="0" style="stroke: black; stroke-width: 0.25;" />
+    </g>
+    <g id="d66460-section-arrow">
+        <path style="fill: black;" d="M -7.07106 0 0 -7.07106 7.07106 0" />
+    </g>
+    <g id="d66460-section-tag">
+        <circle r="5" fill="white" stroke="black" style="stroke-width: 0.25;" />
+        <line x1="-5" y1="0" x2="5" y2="0" style="stroke: black; stroke-width: 0.25;" />
+    </g>
+    <g id="d66460-dot">
+        <circle r="1" fill="black" stroke="black" style="stroke-width: 0.25;" />
+    </g>
+    <g id="d66460-setout-tag">
+        <circle fill="white" stroke="black" r="2.5" style="stroke-width: 0.5" />
+        <path d="M 0 0 L -2.5 0 A 2.5 2.5 0 0 1 0 -2.5 Z" fill="black" />
+        <path d="M 0 0 L 2.5 0 A 2.5 2.5 0 0 1 0 2.5 Z" fill="black" />
+        <text x="3" y="-8" class="regular d66460" text-anchor="start" dominant-baseline="auto" data-type="text-template" />
+        <text x="3" y="-4" class="regular d66460" text-anchor="start" dominant-baseline="auto" data-type="text-template" />
+    </g>
+    <g id="d66460-setout-point">
+        <circle fill="white" stroke="black" r="2.5" style="stroke-width: 0.5" />
+        <path d="M 0 0 L -2.5 0 A 2.5 2.5 0 0 1 0 -2.5 Z" fill="black" />
+        <path d="M 0 0 L 2.5 0 A 2.5 2.5 0 0 1 0 2.5 Z" fill="black" />
+    </g>
+    <g id="d66460-control-point">
+        <path style="fill: white; stroke: black; stroke-width: 0.5;" d="M 2.286165,1.4798666 H -1.0000316e-7 -2.2861651 L -1.1430826,-0.5000101 -1.0000316e-7,-2.479888 1.1430827,-0.5000101 Z" />
+        <circle r="0.5" fill="black" stroke="black" style="stroke-width: 0.25;" />
+    </g>
+    <g id="d66460-traverse-point">
+        <path style="fill: white; stroke: black; stroke-width: 0.5;" d="M -2,-2 2,2 M -2,2 2,-2" />
+    </g>
+    <g id="d66460-spot-elevation">
+        <path style="fill: white; stroke: black; stroke-width: 0.5;" d="M 0,-2 0,2 M -2,0 2,0" />
+    </g>
+<pattern id="d66460-demolish" width="1" height="1" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <rect width="1" height="1" fill="white" />
+    <line x1="0" y1="0" x2="0" y2="1" style="stroke:red; stroke-width:0.25" />
+</pattern>
+<pattern id="d66460-steel" width="3" height="1" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <rect width="3" height="1" fill="white" />
+    <line x1="0" y1="0" x2="0" y2="1" style="stroke:black; stroke-width:0.25" />
+    <line x1="1" y1="0" x2="1" y2="1" style="stroke:black; stroke-width:0.25" />
+</pattern>
+<pattern id="d66460-diagonal1" width="1" height="1" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <rect width="1" height="1" fill="white" />
+    <line x1="0" y1="0" x2="0" y2="1" style="stroke:black; stroke-width:0.25" />
+</pattern>
+<pattern id="d66460-diagonal2" width="2" height="2" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <rect width="2" height="2" fill="white" />
+    <line x1="0" y1="0" x2="0" y2="2" style="stroke:black; stroke-width:0.25" />
+</pattern>
+<pattern id="d66460-diagonal3" width="3" height="3" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <rect width="3" height="3" fill="white" />
+    <line x1="0" y1="0" x2="0" y2="3" style="stroke:black; stroke-width:0.25" />
+</pattern>
+<pattern id="d66460-square1" width="1" height="1" patternUnits="userSpaceOnUse">
+    <rect width="1" height="1" fill="white" />
+    <path style="stroke: black; stroke-width: 0.25; fill: none;" d="M 0 0 1 0 1 1" />
+</pattern>
+<pattern id="d66460-square2" width="2" height="2" patternUnits="userSpaceOnUse">
+    <rect width="2" height="2" fill="white" />
+    <path style="stroke: black; stroke-width: 0.25; fill: none;" d="M 0 0 2 0 2 2" />
+</pattern>
+<pattern id="d66460-square3" width="3" height="3" patternUnits="userSpaceOnUse">
+    <rect width="3" height="3" fill="white" />
+    <path style="stroke: black; stroke-width: 0.25; fill: none;" d="M 0 0 3 0 3 3" />
+</pattern>
+<pattern id="d66460-recth1" width="2" height="1" patternUnits="userSpaceOnUse">
+    <rect width="2" height="1" fill="white" />
+    <path style="stroke: black; stroke-width: 0.25; fill: none;" d="M 0 0 2 0 2 1" />
+</pattern>
+<pattern id="d66460-recth2" width="4" height="2" patternUnits="userSpaceOnUse">
+    <rect width="4" height="2" fill="white" />
+    <path style="stroke: black; stroke-width: 0.25; fill: none;" d="M 0 0 4 0 4 2" />
+</pattern>
+<pattern id="d66460-recth3" width="6" height="3" patternUnits="userSpaceOnUse">
+    <rect width="6" height="3" fill="white" />
+    <path style="stroke: black; stroke-width: 0.25; fill: none;" d="M 0 0 6 0 6 3" />
+</pattern>
+<pattern id="d66460-rectv1" width="1" height="2" patternUnits="userSpaceOnUse">
+    <rect width="1" height="2" fill="white" />
+    <path style="stroke: black; stroke-width: 0.25; fill: none;" d="M 0 0 1 0 1 2" />
+</pattern>
+<pattern id="d66460-rectv2" width="2" height="4" patternUnits="userSpaceOnUse">
+    <rect width="2" height="4" fill="white" />
+    <path style="stroke: black; stroke-width: 0.25; fill: none;" d="M 0 0 2 0 2 4" />
+</pattern>
+<pattern id="d66460-rectv3" width="3" height="6" patternUnits="userSpaceOnUse">
+    <rect width="3" height="6" fill="white" />
+    <path style="stroke: black; stroke-width: 0.25; fill: none;" d="M 0 0 3 0 3 6" />
+</pattern>
+<pattern id="d66460-tile1" width="2" height="2" patternUnits="userSpaceOnUse">
+    <rect width="2" height="2" fill="white" />
+    <path style="stroke: black; stroke-width: 0.15; fill: none;" d="M 0 0 2 0 2 1 0 1 M 1 1 1 2" />
+</pattern>
+<pattern id="d66460-tile2" width="4" height="4" patternUnits="userSpaceOnUse">
+    <rect width="4" height="4" fill="white" />
+    <path style="stroke: black; stroke-width: 0.15; fill: none;" d="M 0 0 4 0 4 2 0 2 M 2 2 2 4" />
+</pattern>
+<pattern id="d66460-tile3" width="6" height="6" patternUnits="userSpaceOnUse">
+    <rect width="6" height="6" fill="white" />
+    <path style="stroke: black; stroke-width: 0.15; fill: none;" d="M 0 0 6 0 6 3 0 3 M 3 3 3 6" />
+</pattern>
+<pattern id="d66460-board1" width="4" height="2" patternUnits="userSpaceOnUse">
+    <rect width="4" height="2" fill="white" />
+    <path style="stroke: black; stroke-width: 0.15; fill: none;" d="M 0 0 4 0 4 1 0 1 M 2 1 2 2" />
+</pattern>
+<pattern id="d66460-board2" width="8" height="4" patternUnits="userSpaceOnUse">
+    <rect width="8" height="4" fill="white" />
+    <path style="stroke: black; stroke-width: 0.15; fill: none;" d="M 0 0 8 0 8 2 0 2 M 4 2 4 4" />
+</pattern>
+<pattern id="d66460-board3" width="12" height="6" patternUnits="userSpaceOnUse">
+    <rect width="12" height="6" fill="white" />
+    <path style="stroke: black; stroke-width: 0.15; fill: none;" d="M 0 0 12 0 12 3 0 3 M 6 3 6 6" />
+</pattern>
+<pattern id="d66460-crosshatch1" width="1" height="1" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <rect width="1" height="1" fill="white" />
+    <line x1="0" y1="0" x2="0" y2="1" style="stroke:black; stroke-width:0.25" />
+    <line x1="0" y1="0" x2="1" y2="0" style="stroke:black; stroke-width:0.25" />
+</pattern>
+<pattern id="d66460-crosshatch2" width="2" height="2" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <rect width="2" height="2" fill="white" />
+    <line x1="0" y1="0" x2="0" y2="2" style="stroke:black; stroke-width:0.25" />
+    <line x1="0" y1="0" x2="2" y2="0" style="stroke:black; stroke-width:0.25" />
+</pattern>
+<pattern id="d66460-crosshatch3" width="3" height="3" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <rect width="3" height="3" fill="white" />
+    <line x1="0" y1="0" x2="0" y2="3" style="stroke:black; stroke-width:0.25" />
+    <line x1="0" y1="0" x2="3" y2="0" style="stroke:black; stroke-width:0.25" />
+</pattern>
+<pattern id="d66460-brick" width="3" height="3" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <rect width="3" height="3" fill="white" />
+    <line x1="1" y1="0" x2="1" y2="3" style="stroke:black; stroke-width:0.25" />
+    <line x1="2" y1="0" x2="2" y2="3" style="stroke:black; stroke-width:0.25" />
+</pattern>
+<pattern id="d66460-earth" width="6" height="6" patternUnits="userSpaceOnUse">
+    <rect width="6" height="6" fill="white" />
+    <line x1="0" y1="0" x2="0" y2="2" style="stroke:black; stroke-width:0.25" />
+    <line x1="1" y1="0" x2="1" y2="2" style="stroke:black; stroke-width:0.25" />
+    <line x1="2" y1="0" x2="2" y2="2" style="stroke:black; stroke-width:0.25" />
+    <line x1="3" y1="0" x2="5" y2="0" style="stroke:black; stroke-width:0.25" />
+    <line x1="3" y1="1" x2="5" y2="1" style="stroke:black; stroke-width:0.25" />
+    <line x1="3" y1="2" x2="5" y2="2" style="stroke:black; stroke-width:0.25" />
+    <line x1="0" y1="3" x2="2" y2="3" style="stroke:black; stroke-width:0.25" />
+    <line x1="0" y1="4" x2="2" y2="4" style="stroke:black; stroke-width:0.25" />
+    <line x1="0" y1="5" x2="2" y2="5" style="stroke:black; stroke-width:0.25" />
+    <line x1="3" y1="3" x2="3" y2="5" style="stroke:black; stroke-width:0.25" />
+    <line x1="4" y1="3" x2="4" y2="5" style="stroke:black; stroke-width:0.25" />
+    <line x1="5" y1="3" x2="5" y2="5" style="stroke:black; stroke-width:0.25" />
+</pattern>
+<pattern id="d66460-glass" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="white" />
+    <line x1="1" y1="1" x2="1" y2="3" style="stroke:black; stroke-width:0.25" />
+    <line x1="2" y1="0" x2="2" y2="5" style="stroke:black; stroke-width:0.25" />
+    <line x1="3" y1="2" x2="3" y2="4" style="stroke:black; stroke-width:0.25" />
+</pattern>
+<pattern id="d66460-liquid" width="6" height="3" patternUnits="userSpaceOnUse">
+    <rect width="6" height="3" fill="white" />
+    <line x1="0" y1="0.5" x2="4" y2="0.5" style="stroke:black; stroke-width:0.25" />
+    <line x1="0" y1="2" x2="1" y2="2" style="stroke:black; stroke-width:0.25" />
+    <line x1="3" y1="2" x2="6" y2="2" style="stroke:black; stroke-width:0.25" />
+</pattern>
+<pattern id="d66460-grass" width="6" height="12" patternUnits="userSpaceOnUse">
+    <rect width="6" height="12" fill="white" />
+    <line x1="1.5" y1="1.5" x2="1.5" y2="0" style="stroke:black; stroke-width:0.25" />
+    <line x1="1.5" y1="1.5" x2="0" y2="0" style="stroke:black; stroke-width:0.25" />
+    <line x1="1.5" y1="1.5" x2="3" y2="0" style="stroke:black; stroke-width:0.25" />
+    <line x1="4.5" y1="7.5" x2="4.5" y2="6" style="stroke:black; stroke-width:0.25" />
+    <line x1="4.5" y1="7.5" x2="3" y2="6" style="stroke:black; stroke-width:0.25" />
+    <line x1="4.5" y1="7.5" x2="6" y2="6" style="stroke:black; stroke-width:0.25" />
+</pattern>
+<pattern id="d66460-honeycomb" width="7.5" height="4.33" patternUnits="userSpaceOnUse">
+    <rect width="7.5" height="4.33" fill="white" />
+    <path d="M 0,2.165 L 1.25,2.165" style="stroke:black;stroke-width:0.25;stroke-linecap:round" />
+    <path d="M 1.25,2.165 L 2.5,4.33 L 5,4.33 L 6.25,2.165 L 5,0 L 2.5,0 L 1.25,2.165" style="stroke:black;stroke-width:0.25;stroke-linecap:round;fill:none" />
+    <path d="M 6.25,2.165 L 7.5,2.165" style="stroke:black;stroke-width:0.25;stroke-linecap:round" />
+</pattern>
+<pattern id="d66460-wood" width="50" height="50" patternUnits="userSpaceOnUse">
+    <rect width="50" height="50" fill="white" />
+    <path style="fill:none; stroke: black; stroke-width:0.25;" d="M 49.649999,1.3460737 A 69.019995,69.019995 0 0 0 48.653938,0.34999949 M 49.649999,4.9389583 A 66.554994,66.554994 0 0 0 45.06105,0.34999949 M 49.649999,8.6983527 A 64.089999,64.089999 0 0 0 41.301656,0.34999949 M 49.649999,12.675003 A 61.624998,61.624998 0 0 0 37.325,0.34999949 M 49.649999,16.948067 A 59.159997,59.159997 0 0 0 33.05192,0.34999949 M 49.649999,21.652972 A 56.694997,56.694997 0 0 0 28.347017,0.34999949 M 49.649999,27.057906 A 54.229999,54.229999 0 0 0 22.942096,0.34999949 M 49.649999,33.866298 A 51.764998,51.764998 0 0 0 16.1337,0.34999949 M 49.649999,49.649989 A 49.299997,49.299997 0 0 0 0.34999949,0.34999949 M 47.185,49.649989 A 46.834999,46.834999 0 0 0 0.34999949,2.8149951 M 44.72,49.649989 A 44.369998,44.369998 0 0 0 0.34999949,5.2799906 M 42.254999,49.649989 A 41.904997,41.904997 0 0 0 0.34999949,7.7450123 M 39.790001,49.649989 A 39.439999,39.439999 0 0 0 0.34999949,10.210008 M 37.325,49.649989 A 36.974998,36.974998 0 0 0 0.34999949,12.675003 M 34.859999,49.649989 A 34.509998,34.509998 0 0 0 0.34999949,15.139998 M 32.395001,49.649989 A 32.044999,32.044999 0 0 0 0.34999949,17.604994 M 29.93,49.649989 A 29.579999,29.579999 0 0 0 0.34999949,20.069989 M 27.465,49.649989 A 27.114998,27.114998 0 0 0 0.34999949,22.535011 M 24.999997,49.649989 A 24.649999,24.649999 0 0 0 0.34999949,25.000007 M 22.534998,49.649989 A 22.184999,22.184999 0 0 0 0.34999949,27.465003 M 20.069998,49.649989 A 19.719999,19.719999 0 0 0 0.34999949,29.929999 M 17.604998,49.649989 A 17.254999,17.254999 0 0 0 0.34999949,32.394994 M 15.139998,49.649989 A 14.789999,14.789999 0 0 0 0.34999949,34.85999 M 12.674999,49.649989 A 12.325,12.325 0 0 0 0.34999949,37.325011 M 10.209999,49.649989 A 9.8599994,9.8599994 0 0 0 0.34999949,39.790007 M 7.7449994,49.649989 A 7.3949999,7.3949999 0 0 0 0.34999949,42.255002 M 5.2799992,49.649989 A 4.9299997,4.9299997 0 0 0 0.34999949,44.719998 M 2.8149995,49.649989 A 2.4649999,2.4649999 0 0 0 0.34999949,47.184993 M 0.34999949,49.649989 H 3.8010003 M 0.34999949,49.649989 H 3.8010003 M 0.34999949,49.649989 H 3.8010003" />
+</pattern>
+<pattern id="d66460-sand" width="50" height="50" patternUnits="userSpaceOnUse">
+    <rect width="50" height="50" fill="white" />
+    <path d="m 43.601202,-0.71150489 0.05043,0.05043 m 2.579708,2.03554199 0.05043,0.05043 m 3.577341,0.04026 0.05043,0.05043 m -6.399027,7.114424 0.05043,0.05043 m 5.844703,-2.861954 0.05043,0.05043 m -6.580415,-3.950282 0.05043,0.05043 m 4.212203,1.309987 0.05043,0.05043 m -0.957369,2.398321 0.05043,0.05043 m -5.40139,-3.678199 0.05043,0.05043 m 0.221655,3.940122 0.05043,0.05043 m 2.398317,-0.503897 0.05043,0.05043 m 3.395956,-6.12694199 0.05043,0.05043 m 1.400683,9.01900499 0.05043,0.05043 m 1.672766,-9.11985699 0.05043,0.05043 m -0.413206,4.57498099 0.05043,0.05043 m -5.220003,3.033175 0.05043,0.05043 m 3.305259,-0.32251 0.05043,0.05043 m -6.036248,0.403045 0.05043,0.05043 m 2.670401,-3.587503 0.05043,0.05043 m -2.499172,-0.05043 0.05043,0.05043 m 5.754005,-1.955001 0.05043,0.05043 m -3.496813,-1.13875999 0.05043,0.05043 m -11.224016,-1.682987 0.05043,0.05043 m 2.579708,2.03554199 0.05043,0.05043 m 3.577341,0.04026 0.05043,0.05043 m -6.399028,7.114424 0.05043,0.05043 m 5.844703,-2.861954 0.05043,0.05043 m -6.580415,-3.950282 0.05043,0.05043 m 4.212203,1.309987 0.05043,0.05043 m -0.957369,2.398321 0.05043,0.05043 m -5.401389,-3.678199 0.05043,0.05043 m 0.221656,3.940122 0.05043,0.05043 m 2.398316,-0.503897 0.05043,0.05043 m 3.395957,-6.12694199 0.05043,0.05043 m 1.400683,9.01900499 0.05043,0.05043 m 1.672765,-9.11985699 0.05043,0.05043 m -0.413205,4.57498099 0.05043,0.05043 m -5.220003,3.033175 0.05043,0.05043 m 3.30526,-0.32251 0.05043,0.05043 m -6.03625,0.403045 0.05043,0.05043 m 2.670403,-3.587503 0.05043,0.05043 m -2.499172,-0.05043 0.05043,0.05043 m 5.754005,-1.955001 0.05043,0.05043 m -3.496811,-1.13875999 0.05043,0.05043 m -11.224018,-1.682987 0.05043,0.05043 m 2.579706,2.03554199 0.05043,0.05043 m 3.577343,0.04026 0.05043,0.05043 m -6.399026,7.114424 0.05043,0.05043 m 5.844702,-2.861954 0.05043,0.05043 m -6.580413,-3.950282 0.05043,0.05043 m 4.212203,1.309987 0.05043,0.05043 m -0.95737,2.398321 0.05043,0.05043 m -5.401387,-3.678199 0.05043,0.05043 m 0.221656,3.940122 0.05043,0.05043 m 2.398318,-0.503897 0.05043,0.05043 m 3.395955,-6.12694199 0.05043,0.05043 m 1.400684,9.01900499 0.05043,0.05043 m 1.672765,-9.11985699 0.05043,0.05043 m -0.413205,4.57498099 0.05043,0.05043 m -5.219999,3.033175 0.05043,0.05043 m 3.305261,-0.32251 0.05043,0.05043 m -6.036248,0.403045 0.05043,0.05043 m 2.6704,-3.587503 0.05043,0.05043 m -2.49917,-0.05043 0.05043,0.05043 m 5.754006,-1.955001 0.05043,0.05043 m -3.496808,-1.13875999 0.05043,0.05043 m -11.22396,-1.682923 0.05043,0.05043 m 2.579707,2.03554199 0.05043,0.05043 m 3.577343,0.04026 0.05043,0.05043 m -6.399024,7.114424 0.05043,0.05043 m 5.844702,-2.861954 0.05043,0.05043 m -6.580414,-3.950282 0.05043,0.05043 m 4.212202,1.309987 0.05043,0.05043 m -0.95737,2.398321 0.05043,0.05043 m -5.401388,-3.678199 0.05043,0.05043 m 0.221656,3.940122 0.05043,0.05043 m 2.398319,-0.503897 0.05043,0.05043 m 3.395956,-6.12694199 0.05043,0.05043 m 1.400683,9.01900499 0.05043,0.05043 m 1.672765,-9.11985699 0.05043,0.05043 m -0.413205,4.57498099 0.05043,0.05043 m -5.219999,3.033175 0.05043,0.05043 m 3.30526,-0.32251 0.05043,0.05043 m -6.036248,0.403045 0.05043,0.05043 m 2.670402,-3.587503 0.05043,0.05043 m -2.499171,-0.05043 0.05043,0.05043 m 5.754007,-1.955001 0.05043,0.05043 m -3.496809,-1.13875999 0.05043,0.05043 m -11.2239599,-1.682923 0.050426,0.05043 m 2.5797074,2.03554199 0.050426,0.05043 m 3.5773441,0.04026 0.050426,0.05043 m -6.3990242,7.114424 0.050426,0.05043 m 5.8447007,-2.861954 0.050426,0.05043 m -6.5804127,-3.950282 0.050426,0.05043 m 4.212204,1.309987 0.050427,0.05043 m -0.957369,2.398321 0.050426,0.05043 m -5.40138804,-3.678199 0.050426,0.05043 m 0.22165709,3.940122 0.0504261,0.05043 m 2.39831895,-0.503897 0.050426,0.05043 m 3.3959557,-6.12694199 0.050426,0.05043 m 1.4006823,9.01900499 0.050426,0.05043 m 1.6727653,-9.11985699 0.050426,0.05043 m -0.4132033,4.57498099 0.050426,0.05043 m -5.2199991,3.033175 0.050426,0.05043 m 3.3052614,-0.32251 0.050426,0.05043 m -6.0362474,0.403045 0.050426,0.05043 m 2.6704014,-3.587503 0.050426,0.05043 m -2.499171,-0.05043 0.050426,0.05043 m 5.754007,-1.955001 0.050426,0.05043 m -3.4968082,-1.13875999 0.050426,0.05043 m 39.2020484,8.40227899 0.05043,0.05043 m 2.579708,2.0355409 0.05043,0.05043 m 3.577341,0.04027 0.05043,0.05043 m -6.399027,7.114425 0.05043,0.05043 m 5.844703,-2.861954 0.05043,0.05043 m -6.580415,-3.950283 0.05043,0.05043 m 4.212203,1.309988 0.05043,0.05043 m -0.957369,2.398316 0.05043,0.05043 m -5.40139,-3.678199 0.05043,0.05043 m 0.221655,3.940122 0.05043,0.05043 m 2.398317,-0.503897 0.05043,0.05043 m 3.395956,-6.1269419 0.05043,0.05043 m 1.400683,9.0190049 0.05043,0.05043 m 1.672766,-9.1198569 0.05043,0.05043 m -0.413206,4.5749809 0.05043,0.05043 m -5.220003,3.033174 0.05043,0.05043 m 3.305259,-0.322504 0.05043,0.05043 m -6.036248,0.40304 0.05043,0.05043 m 2.670401,-3.587508 0.05043,0.05043 m -2.499172,-0.05043 0.05043,0.05043 m 5.754005,-1.955001 0.05043,0.05043 m -3.496813,-1.138761 0.05043,0.05043 M 33.516,9.3736971 l 0.05043,0.05043 m 2.579708,2.0355409 0.05043,0.05043 m 3.577341,0.04027 0.05043,0.05043 m -6.399028,7.114425 0.05043,0.05043 m 5.844703,-2.861954 0.05043,0.05043 m -6.580415,-3.950283 0.05043,0.05043 m 4.212203,1.309988 0.05043,0.05043 m -0.957369,2.398316 0.05043,0.05043 m -5.401389,-3.678199 0.05043,0.05043 m 0.221656,3.940122 0.05043,0.05043 m 2.398316,-0.503897 0.05043,0.05043 m 3.395957,-6.1269419 0.05043,0.05043 m 1.400683,9.0190049 0.05043,0.05043 m 1.672765,-9.1198569 0.05043,0.05043 m -0.413205,4.5749809 0.05043,0.05043 m -5.220003,3.033174 0.05043,0.05043 m 3.30526,-0.322504 0.05043,0.05043 m -6.03625,0.40304 0.05043,0.05043 m 2.670403,-3.587508 0.05043,0.05043 m -2.499172,-0.05043 0.05043,0.05043 m 5.754005,-1.955001 0.05043,0.05043 m -3.496811,-1.138761 0.05043,0.05043 M 23.4308,9.3736971 l 0.05043,0.05043 m 2.579706,2.0355409 0.05043,0.05043 m 3.577343,0.04027 0.05043,0.05043 m -6.399026,7.114425 0.05043,0.05043 m 5.844702,-2.861954 0.05043,0.05043 m -6.580413,-3.950283 0.05043,0.05043 m 4.212203,1.309988 0.05043,0.05043 m -0.95737,2.398316 0.05043,0.05043 m -5.401387,-3.678199 0.05043,0.05043 m 0.221656,3.940122 0.05043,0.05043 m 2.398318,-0.503897 0.05043,0.05043 m 3.395955,-6.1269419 0.05043,0.05043 m 1.400684,9.0190049 0.05043,0.05043 m 1.672765,-9.1198569 0.05043,0.05043 m -0.413205,4.5749809 0.05043,0.05043 m -5.219999,3.033174 0.05043,0.05043 m 3.305261,-0.322504 0.05043,0.05043 m -6.036248,0.40304 0.05043,0.05043 m 2.6704,-3.587508 0.05043,0.05043 m -2.49917,-0.05043 0.05043,0.05043 m 5.754006,-1.955001 0.05043,0.05043 m -3.496808,-1.138761 0.05043,0.05043 m -11.22396,-1.6829219 0.05043,0.05043 m 2.579707,2.0355409 0.05043,0.05043 m 3.577343,0.04027 0.05043,0.05043 m -6.399024,7.114425 0.05043,0.05043 m 5.844702,-2.861954 0.05043,0.05043 m -6.580414,-3.950283 0.05043,0.05043 m 4.212202,1.309988 0.05043,0.05043 m -0.95737,2.398316 0.05043,0.05043 m -5.401388,-3.678199 0.05043,0.05043 m 0.221656,3.940122 0.05043,0.05043 m 2.398319,-0.503897 0.05043,0.05043 m 3.395956,-6.1269419 0.05043,0.05043 m 1.400683,9.0190049 0.05043,0.05043 m 1.672765,-9.1198569 0.05043,0.05043 m -0.413205,4.5749809 0.05043,0.05043 m -5.219999,3.033174 0.05043,0.05043 m 3.30526,-0.322504 0.05043,0.05043 m -6.036248,0.40304 0.05043,0.05043 m 2.670402,-3.587508 0.05043,0.05043 m -2.499171,-0.05043 0.05043,0.05043 m 5.754007,-1.955001 0.05043,0.05043 m -3.496809,-1.138761 0.05043,0.05043 M 3.2605471,9.3738251 l 0.050426,0.05043 m 2.5797074,2.0355409 0.050426,0.05043 m 3.5773441,0.04027 0.050426,0.05043 m -6.3990242,7.114425 0.050426,0.05043 m 5.8447007,-2.861954 0.050426,0.05043 m -6.5804127,-3.950283 0.050426,0.05043 m 4.212204,1.309988 0.050427,0.05043 m -0.957369,2.398316 0.050426,0.05043 m -5.40138804,-3.678199 0.050426,0.05043 m 0.22165709,3.940122 0.0504261,0.05043 m 2.39831895,-0.503897 0.050426,0.05043 m 3.3959557,-6.1269419 0.050426,0.05043 m 1.4006823,9.0190049 0.050426,0.05043 m 1.6727653,-9.1198569 0.050426,0.05043 m -0.4132033,4.5749809 0.050426,0.05043 m -5.2199991,3.033174 0.050426,0.05043 m 3.3052614,-0.322504 0.050426,0.05043 m -6.0362474,0.40304 0.050426,0.05043 m 2.6704014,-3.587508 0.050426,0.05043 m -2.499171,-0.05043 0.050426,0.05043 m 5.754007,-1.955001 0.050426,0.05043 m -3.4968082,-1.138761 0.050426,0.05043 m 39.2020484,8.402279 0.05043,0.05043 m 2.579708,2.035547 0.05043,0.05043 m 3.577341,0.04027 0.05043,0.05043 m -6.399027,7.114419 0.05043,0.05043 m 5.844703,-2.861953 0.05043,0.05043 m -6.580415,-3.950278 0.05043,0.05043 m 4.212203,1.309987 0.05043,0.05043 m -0.957369,2.398322 0.05043,0.05043 m -5.40139,-3.678199 0.05043,0.05043 m 0.221655,3.940122 0.05043,0.05043 m 2.398317,-0.503897 0.05043,0.05043 m 3.395956,-6.126942 0.05043,0.05043 m 1.400683,9.018999 0.05043,0.05043 m 1.672766,-9.119856 0.05043,0.05043 m -0.413206,4.57498 0.05043,0.05043 m -5.220003,3.033175 0.05043,0.05043 m 3.305259,-0.322509 0.05043,0.05043 m -6.036248,0.403045 0.05043,0.05043 m 2.670401,-3.587508 0.05043,0.05043 m -2.499172,-0.05043 0.05043,0.05043 m 5.754005,-1.955007 0.05043,0.05043 m -3.496813,-1.138761 0.05043,0.05043 M 33.516,19.458898 l 0.05043,0.05043 m 2.579708,2.035547 0.05043,0.05043 m 3.577341,0.04027 0.05043,0.05043 m -6.399028,7.114419 0.05043,0.05043 m 5.844703,-2.861953 0.05043,0.05043 m -6.580415,-3.950278 0.05043,0.05043 m 4.212203,1.309987 0.05043,0.05043 m -0.957369,2.398322 0.05043,0.05043 m -5.401389,-3.678199 0.05043,0.05043 m 0.221656,3.940122 0.05043,0.05043 m 2.398316,-0.503897 0.05043,0.05043 m 3.395957,-6.126942 0.05043,0.05043 m 1.400683,9.018999 0.05043,0.05043 m 1.672765,-9.119856 0.05043,0.05043 m -0.413205,4.57498 0.05043,0.05043 m -5.220003,3.033175 0.05043,0.05043 m 3.30526,-0.322509 0.05043,0.05043 m -6.03625,0.403045 0.05043,0.05043 m 2.670403,-3.587508 0.05043,0.05043 m -2.499172,-0.05043 0.05043,0.05043 m 5.754005,-1.955007 0.05043,0.05043 m -3.496811,-1.138761 0.05043,0.05043 M 23.4308,19.458898 l 0.05043,0.05043 m 2.579706,2.035547 0.05043,0.05043 m 3.577343,0.04027 0.05043,0.05043 m -6.399026,7.114419 0.05043,0.05043 m 5.844702,-2.861953 0.05043,0.05043 m -6.580413,-3.950278 0.05043,0.05043 m 4.212203,1.309987 0.05043,0.05043 m -0.95737,2.398322 0.05043,0.05043 m -5.401387,-3.678199 0.05043,0.05043 m 0.221656,3.940122 0.05043,0.05043 m 2.398318,-0.503897 0.05043,0.05043 m 3.395955,-6.126942 0.05043,0.05043 m 1.400684,9.018999 0.05043,0.05043 m 1.672765,-9.119856 0.05043,0.05043 m -0.413205,4.57498 0.05043,0.05043 m -5.219999,3.033175 0.05043,0.05043 m 3.305261,-0.322509 0.05043,0.05043 m -6.036248,0.403045 0.05043,0.05043 m 2.6704,-3.587508 0.05043,0.05043 m -2.49917,-0.05043 0.05043,0.05043 m 5.754006,-1.955007 0.05043,0.05043 m -3.496808,-1.138761 0.05043,0.05043 m -11.22396,-1.682923 0.05043,0.05043 m 2.579707,2.035547 0.05043,0.05043 m 3.577343,0.04027 0.05043,0.05043 m -6.399024,7.114419 0.05043,0.05043 m 5.844702,-2.861953 0.05043,0.05043 m -6.580414,-3.950278 0.05043,0.05043 m 4.212202,1.309987 0.05043,0.05043 m -0.95737,2.398322 0.05043,0.05043 m -5.401388,-3.678199 0.05043,0.05043 m 0.221656,3.940122 0.05043,0.05043 m 2.398319,-0.503897 0.05043,0.05043 m 3.395956,-6.126942 0.05043,0.05043 m 1.400683,9.018999 0.05043,0.05043 m 1.672765,-9.119856 0.05043,0.05043 m -0.413205,4.57498 0.05043,0.05043 m -5.219999,3.033175 0.05043,0.05043 m 3.30526,-0.322509 0.05043,0.05043 m -6.036248,0.403045 0.05043,0.05043 m 2.670402,-3.587508 0.05043,0.05043 m -2.499171,-0.05043 0.05043,0.05043 m 5.754007,-1.955007 0.05043,0.05043 m -3.496809,-1.138761 0.05043,0.05043 m -11.2239599,-1.682923 0.050426,0.05043 m 2.5797074,2.035547 0.050426,0.05043 m 3.5773441,0.04027 0.050426,0.05043 m -6.3990242,7.114419 0.050426,0.05043 m 5.8447007,-2.861953 0.050426,0.05043 m -6.5804127,-3.950278 0.050426,0.05043 m 4.212204,1.309987 0.050427,0.05043 m -0.957369,2.398322 0.050426,0.05043 m -5.40138804,-3.678199 0.050426,0.05043 m 0.22165709,3.940122 0.0504261,0.05043 m 2.39831895,-0.503897 0.050426,0.05043 m 3.3959557,-6.126942 0.050426,0.05043 m 1.4006823,9.018999 0.050426,0.05043 m 1.6727653,-9.119856 0.050426,0.05043 m -0.4132033,4.57498 0.050426,0.05043 m -5.2199991,3.033175 0.050426,0.05043 m 3.3052614,-0.322509 0.050426,0.05043 m -6.0362474,0.403045 0.050426,0.05043 m 2.6704014,-3.587508 0.050426,0.05043 m -2.499171,-0.05043 0.050426,0.05043 m 5.754007,-1.955007 0.050426,0.05043 m -3.4968082,-1.138761 0.050426,0.05043 m 39.2020484,8.402279 0.05043,0.05043 m 2.579708,2.035547 0.05043,0.05043 m 3.577341,0.04027 0.05043,0.05043 m -6.399027,7.114419 0.05043,0.05043 m 5.844703,-2.861953 0.05043,0.05044 m -6.580415,-3.950288 0.05043,0.05043 m 4.212203,1.309987 0.05043,0.05043 m -0.957369,2.398312 0.05043,0.05043 m -5.40139,-3.6782 0.05043,0.05043 m 0.221655,3.940122 0.05043,0.05043 m 2.398317,-0.503897 0.05043,0.05043 m 3.395956,-6.126946 0.05043,0.05043 m 1.400683,9.018999 0.05043,0.05043 m 1.672766,-9.119856 0.05043,0.05043 m -0.413206,4.57498 0.05043,0.05043 m -5.220003,3.03317 0.05043,0.05043 m 3.305259,-0.32251 0.05043,0.05043 m -6.036248,0.403046 0.05043,0.05043 m 2.670401,-3.587508 0.05043,0.05044 m -2.499172,-0.05044 0.05043,0.05044 m 5.754005,-1.955012 0.05043,0.05043 m -3.496813,-1.138755 0.05043,0.05043 M 33.516,29.5441 l 0.05043,0.05043 m 2.579708,2.035547 0.05043,0.05043 m 3.577341,0.04027 0.05043,0.05043 m -6.399028,7.114419 0.05043,0.05043 m 5.844703,-2.861953 0.05043,0.05044 m -6.580415,-3.950288 0.05043,0.05043 m 4.212203,1.309987 0.05043,0.05043 m -0.957369,2.398312 0.05043,0.05043 m -5.401389,-3.6782 0.05043,0.05043 m 0.221656,3.940122 0.05043,0.05043 m 2.398316,-0.503897 0.05043,0.05043 m 3.395957,-6.126946 0.05043,0.05043 m 1.400683,9.018999 0.05043,0.05043 m 1.672765,-9.119856 0.05043,0.05043 m -0.413205,4.57498 0.05043,0.05043 m -5.220003,3.03317 0.05043,0.05043 m 3.30526,-0.32251 0.05043,0.05043 m -6.03625,0.403046 0.05043,0.05043 m 2.670403,-3.587508 0.05043,0.05044 m -2.499172,-0.05044 0.05043,0.05044 m 5.754005,-1.955012 0.05043,0.05043 m -3.496811,-1.138755 0.05043,0.05043 M 23.4308,29.5441 l 0.05043,0.05043 m 2.579706,2.035547 0.05043,0.05043 m 3.577343,0.04027 0.05043,0.05043 m -6.399026,7.114419 0.05043,0.05043 m 5.844702,-2.861953 0.05043,0.05044 m -6.580413,-3.950288 0.05043,0.05043 m 4.212203,1.309987 0.05043,0.05043 m -0.95737,2.398312 0.05043,0.05043 m -5.401387,-3.6782 0.05043,0.05043 m 0.221656,3.940122 0.05043,0.05043 m 2.398318,-0.503897 0.05043,0.05043 m 3.395955,-6.126946 0.05043,0.05043 m 1.400684,9.018999 0.05043,0.05043 m 1.672765,-9.119856 0.05043,0.05043 m -0.413205,4.57498 0.05043,0.05043 m -5.219999,3.03317 0.05043,0.05043 m 3.305261,-0.32251 0.05043,0.05043 m -6.036248,0.403046 0.05043,0.05043 m 2.6704,-3.587508 0.05043,0.05044 m -2.49917,-0.05044 0.05043,0.05044 m 5.754006,-1.955012 0.05043,0.05043 m -3.496808,-1.138755 0.05043,0.05043 m -11.22396,-1.682928 0.05043,0.05043 m 2.579707,2.035547 0.05043,0.05043 m 3.577343,0.04027 0.05043,0.05043 m -6.399024,7.114419 0.05043,0.05043 m 5.844702,-2.861953 0.05043,0.05044 m -6.580414,-3.950288 0.05043,0.05043 m 4.212202,1.309987 0.05043,0.05043 m -0.95737,2.398312 0.05043,0.05043 m -5.401388,-3.6782 0.05043,0.05043 m 0.221656,3.940122 0.05043,0.05043 m 2.398319,-0.503897 0.05043,0.05043 m 3.395956,-6.126946 0.05043,0.05043 m 1.400683,9.018999 0.05043,0.05043 m 1.672765,-9.119856 0.05043,0.05043 m -0.413205,4.57498 0.05043,0.05043 m -5.219999,3.03317 0.05043,0.05043 m 3.30526,-0.32251 0.05043,0.05043 m -6.036248,0.403046 0.05043,0.05043 m 2.670402,-3.587508 0.05043,0.05044 m -2.499171,-0.05044 0.05043,0.05044 m 5.754007,-1.955012 0.05043,0.05043 m -3.496809,-1.138755 0.05043,0.05043 M 3.2603961,29.5441 l 0.050426,0.05043 m 2.5797074,2.035547 0.050426,0.05043 m 3.5773441,0.04027 0.050426,0.05043 m -6.3990242,7.114419 0.050426,0.05043 m 5.8447007,-2.861953 0.050426,0.05044 m -6.5804127,-3.950288 0.050426,0.05043 m 4.212204,1.309987 0.050427,0.05043 m -0.957369,2.398312 0.050426,0.05043 m -5.40138804,-3.6782 0.050426,0.05043 m 0.22165709,3.940122 0.0504261,0.05043 m 2.39831895,-0.503897 0.050426,0.05043 m 3.3959557,-6.126946 0.050426,0.05043 m 1.4006823,9.018999 0.050426,0.05043 m 1.6727653,-9.119856 0.050426,0.05043 m -0.4132033,4.57498 0.050426,0.05043 m -5.2199991,3.03317 0.050426,0.05043 m 3.3052614,-0.32251 0.050426,0.05043 m -6.0362474,0.403046 0.050426,0.05043 m 2.6704014,-3.587508 0.050426,0.05044 m -2.499171,-0.05044 0.050426,0.05044 m 5.754007,-1.955012 0.050426,0.05043 m -3.4968082,-1.138755 0.050426,0.05043 m 39.2020484,8.402274 0.05043,0.05043 m 2.579708,2.035542 0.05043,0.05043 m 3.577341,0.04026 0.05043,0.05043 m -6.399027,7.114424 0.05043,0.05043 m 5.844703,-2.861943 0.05043,0.05043 m -6.580415,-3.950288 0.05043,0.05043 m 4.212203,1.309992 0.05043,0.05043 m -0.957369,2.398316 0.05043,0.05043 m -5.40139,-3.678204 0.05043,0.05044 m 0.221655,3.940122 0.05043,0.05043 m 2.398317,-0.503902 0.05043,0.05043 m 3.395956,-6.126951 0.05043,0.05043 m 1.400683,9.019004 0.05043,0.05043 m 1.672766,-9.119861 0.05043,0.05043 m -0.413206,4.574985 0.05043,0.05043 m -5.220003,3.033175 0.05043,0.05043 m 3.305259,-0.322505 0.05043,0.05043 m -6.036248,0.40304 0.05043,0.05043 m 2.670401,-3.587498 0.05043,0.05043 m -2.499172,-0.05043 0.05043,0.05043 m 5.754005,-1.955006 0.05043,0.05043 m -3.496813,-1.138765 0.05043,0.05043 M 33.516,39.629302 l 0.05043,0.05043 m 2.579708,2.035542 0.05043,0.05043 m 3.577341,0.04026 0.05043,0.05043 m -6.399028,7.114424 0.05043,0.05043 m 5.844703,-2.861943 0.05043,0.05043 m -6.580415,-3.950288 0.05043,0.05043 m 4.212203,1.309992 0.05043,0.05043 m -0.957369,2.398316 0.05043,0.05043 m -5.401389,-3.678204 0.05043,0.05044 m 0.221656,3.940122 0.05043,0.05043 m 2.398316,-0.503902 0.05043,0.05043 m 3.395957,-6.126951 0.05043,0.05043 m 1.400683,9.019004 0.05043,0.05043 m 1.672765,-9.119861 0.05043,0.05043 m -0.413205,4.574985 0.05043,0.05043 m -5.220003,3.033175 0.05043,0.05043 m 3.30526,-0.322505 0.05043,0.05043 m -6.03625,0.40304 0.05043,0.05043 m 2.670403,-3.587498 0.05043,0.05043 m -2.499172,-0.05043 0.05043,0.05043 m 5.754005,-1.955006 0.05043,0.05043 m -3.496811,-1.138765 0.05043,0.05043 M 23.4308,39.629302 l 0.05043,0.05043 m 2.579706,2.035542 0.05043,0.05043 m 3.577343,0.04026 0.05043,0.05043 m -6.399026,7.114424 0.05043,0.05043 m 5.844702,-2.861943 0.05043,0.05043 m -6.580413,-3.950288 0.05043,0.05043 m 4.212203,1.309992 0.05043,0.05043 m -0.95737,2.398316 0.05043,0.05043 m -5.401387,-3.678204 0.05043,0.05044 m 0.221656,3.940122 0.05043,0.05043 m 2.398318,-0.503902 0.05043,0.05043 m 3.395955,-6.126951 0.05043,0.05043 m 1.400684,9.019004 0.05043,0.05043 m 1.672765,-9.119861 0.05043,0.05043 m -0.413205,4.574985 0.05043,0.05043 m -5.219999,3.033175 0.05043,0.05043 m 3.305261,-0.322505 0.05043,0.05043 m -6.036248,0.40304 0.05043,0.05043 m 2.6704,-3.587498 0.05043,0.05043 m -2.49917,-0.05043 0.05043,0.05043 m 5.754006,-1.955006 0.05043,0.05043 m -3.496808,-1.138765 0.05043,0.05043 m -11.22396,-1.682928 0.05043,0.05043 m 2.579707,2.035542 0.05043,0.05043 m 3.577343,0.04026 0.05043,0.05043 m -6.399024,7.114424 0.05043,0.05043 m 5.844702,-2.861943 0.05043,0.05043 m -6.580414,-3.950288 0.05043,0.05043 m 4.212202,1.309992 0.05043,0.05043 m -0.95737,2.398316 0.05043,0.05043 m -5.401388,-3.678204 0.05043,0.05044 m 0.221656,3.940122 0.05043,0.05043 m 2.398319,-0.503902 0.05043,0.05043 m 3.395956,-6.126951 0.05043,0.05043 m 1.400683,9.019004 0.05043,0.05043 m 1.672765,-9.119861 0.05043,0.05043 m -0.413205,4.574985 0.05043,0.05043 m -5.219999,3.033175 0.05043,0.05043 m 3.30526,-0.322505 0.05043,0.05043 m -6.036248,0.40304 0.05043,0.05043 m 2.670402,-3.587498 0.05043,0.05043 m -2.499171,-0.05043 0.05043,0.05043 m 5.754007,-1.955006 0.05043,0.05043 m -3.496809,-1.138765 0.05043,0.05043 M 3.2605471,39.6294 l 0.050426,0.05043 m 2.5797074,2.035542 0.050426,0.05043 m 3.5773441,0.04026 0.050426,0.05043 m -6.3990242,7.114424 0.050426,0.05043 m 5.8447007,-2.861943 0.050426,0.05043 m -6.5804127,-3.950288 0.050426,0.05043 m 4.212204,1.309992 0.050427,0.05043 m -0.957369,2.398316 0.050426,0.05043 m -5.40138804,-3.678204 0.050426,0.05044 m 0.22165709,3.940122 0.0504261,0.05043 m 2.39831895,-0.503902 0.050426,0.05043 m 3.3959557,-6.126951 0.050426,0.05043 m 1.4006823,9.019004 0.050426,0.05043 m 1.6727653,-9.119861 0.050426,0.05043 m -0.4132033,4.574985 0.050426,0.05043 m -5.2199991,3.033175 0.050426,0.05043 m 3.3052614,-0.322505 0.050426,0.05043 m -6.0362474,0.40304 0.050426,0.05043 m 2.6704014,-3.587498 0.050426,0.05043 m -2.499171,-0.05043 0.050426,0.05043 m 5.754007,-1.955006 0.050426,0.05043 m -3.4968082,-1.138765 0.050426,0.05043" style="stroke:#000000;stroke-width:0.35;stroke-linecap:round" />
+</pattern>
+<pattern id="d66460-concrete" width="50" height="50" patternUnits="userSpaceOnUse">
+    <rect width="50" height="50" fill="white" />
+<path style="stroke:#000000;stroke-width:0.25;stroke-linecap:round" d="M 0.12435638,40.161126 0.0392849,39.927396 m 1.3611443,3.73971 -0.085071,-0.23373 m 1.3611438,3.73972 -0.085072,-0.23373 m -2.34247071,-16.61734 -0.0850716,-0.23373 m 1.36114441,3.73971 -0.085072,-0.23372 m 1.3611447,3.73971 -0.085071,-0.23373 m 1.3611438,3.73971 -0.085071,-0.23373 m 1.3611439,3.73972 -0.085071,-0.23373 m 1.3611443,3.73971 -0.085072,-0.23374 m -6.17068923,-27.13528 -0.0850715,-0.23373 m 1.36114443,3.73972 -0.085072,-0.23374 m 1.3611448,3.73972 -0.085072,-0.23373 m 1.3611447,3.73972 -0.085071,-0.23374 m 1.3611446,3.73973 -0.085072,-0.23374 m 1.3611447,3.73971 -0.085071,-0.23373 m 1.3611437,3.73973 -0.085071,-0.23374 m 1.3611438,3.73971 -0.085071,-0.23373 m 1.3611432,3.73972 -0.08507,-0.23373 M 0.49816496,10.643836 0.4130935,10.410096 m 1.3611443,3.73972 -0.085072,-0.23373 m 1.3611449,3.73972 -0.085072,-0.23374 m 1.3611448,3.73972 -0.085072,-0.23373 m 1.3611446,3.73972 -0.085072,-0.23374 m 1.3611447,3.73972 -0.085071,-0.23374 m 1.3611438,3.73972 -0.085071,-0.23373 m 1.3611437,3.73971 -0.085072,-0.23373 m 1.3611447,3.73972 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361142,3.73971 -0.08507,-0.23372 M 0.62276789,0.8047364 0.53769639,0.5710064 m 1.36114431,3.73971 -0.085071,-0.23373 m 1.3611437,3.73972 -0.085071,-0.23373 m 1.3611442,3.7397096 -0.085071,-0.23373 m 1.3611439,3.73971 -0.085071,-0.23372 m 1.3611438,3.73971 -0.085071,-0.23373 m 1.3611437,3.73971 -0.085071,-0.23372 m 1.3611437,3.73971 -0.085071,-0.23373 m 1.3611437,3.73971 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361142,3.73972 -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23373 M 4.5755891,1.4835864 4.4905181,1.2498564 m 1.3611441,3.73972 -0.085071,-0.23373 m 1.3611437,3.73971 -0.085071,-0.23373 m 1.3611437,3.7397196 -0.085071,-0.23374 m 1.3611438,3.73972 -0.085071,-0.23373 m 1.3611436,3.73972 -0.08507,-0.23374 m 1.361142,3.73972 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23374 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361143,3.73973 -0.08507,-0.23374 m 1.361142,3.73971 -0.08507,-0.23373 m 1.361144,3.73972 -0.08507,-0.23373 M 8.5284107,2.1624464 8.4433387,1.9287164 m 1.3611447,3.73972 -0.085071,-0.23374 m 1.3611436,3.73972 -0.08507,-0.23373 m 1.361142,3.7397196 -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23374 m 1.361142,3.73972 -0.08507,-0.23373 m 1.361142,3.73972 -0.08507,-0.23373 m 1.361143,3.7397 -0.08507,-0.23373 m 1.361143,3.73973 -0.08507,-0.23374 m 1.361143,3.73973 -0.08507,-0.23374 M 12.481231,2.8412964 l -0.08507,-0.23372 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361143,3.7397196 -0.08507,-0.23373 m 1.361142,3.73971 -0.08507,-0.23373 m 1.361144,3.73972 -0.08507,-0.23373 m 1.361142,3.73971 -0.08507,-0.23373 m 1.361142,3.73972 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23372 m 1.361142,3.73972 -0.08507,-0.23374 m 1.361143,3.73971 -0.08507,-0.23373 M 16.434053,3.5201564 l -0.08507,-0.23373 m 1.361142,3.73972 -0.08507,-0.23374 m 1.361143,3.7397196 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361142,3.73972 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23373 m -1.796367,0.9289 -0.06438,-0.24025 m 1.5358,-1.95656 -0.06438,-0.24026 m 1.888167,1.919 0.06307,-0.13526 m -3.386081,0.17745 0.013,-0.14867 m 4.572989,-2.89775 -0.08507,-0.23373 m 4.037892,0.91258 -0.08507,-0.23372 m -5.483097,-1.31646 -0.06438,-0.24026 m 4.616637,1.85306 -0.06438,-0.24026 m -5.338602,-0.80246 0.06307,-0.13525 m 3.305472,-1.20309 0.06307,-0.13526 m 1.140023,3.44073 0.06307,-0.13526 m -1.655827,0.31399 0.013,-0.14868 m -1.926484,4.63718 -0.08507,-0.23373 m 1.361144,3.73972 -0.08507,-0.23374 m 1.361142,3.73972 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23374 m 1.361143,3.73973 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23374 m 1.361143,3.73973 -0.08507,-0.23374 M 19.110801,0.6930264 l -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23374 m 1.361142,3.73972 -0.08507,-0.23373 m 1.361142,3.7397196 -0.08507,-0.23374 m 1.361144,3.73972 -0.08507,-0.23373 m 1.361142,3.73972 -0.08507,-0.23374 m 2.637216,7.24571 -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23374 m 1.361142,3.73973 -0.08507,-0.23373 m 1.361142,3.73971 -0.08507,-0.23374 M 23.063621,1.3718864 l -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.7397096 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 2.637216,7.2457 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23372 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361142,3.73971 -0.08507,-0.23372 m 1.361142,3.73971 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23374 M 27.016443,2.0507464 l -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361143,3.7397196 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361142,3.73972 -0.08507,-0.23374 m 1.361144,3.73972 -0.08507,-0.23373 m 1.361141,3.73972 -0.08507,-0.23374 m 1.361144,3.73972 -0.08507,-0.23373 m 1.361142,3.73972 -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361142,3.73972 -0.08507,-0.23373 m 1.361144,3.73971 -0.08507,-0.23373 m 1.361142,3.73972 -0.08507,-0.23373 M 30.969264,2.7295964 l -0.08507,-0.23373 m 1.361144,3.73972 -0.08507,-0.23374 m 1.361142,3.73972 -0.08507,-0.23373 m 1.361143,3.7397196 -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361142,3.73971 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361142,3.73972 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23374 M 34.922086,3.4084464 l -0.08507,-0.23372 m 1.361142,3.73971 -0.08507,-0.23373 m 1.361143,3.7397196 -0.08507,-0.23373 m 1.361142,3.73971 -0.08507,-0.23373 m 1.361144,3.73971 -0.08507,-0.23373 m 1.361142,3.73972 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361143,3.73973 -0.08507,-0.23374 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23373 M 37.598834,0.5813264 l -0.08507,-0.23374 m 1.361142,3.73973 -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23374 m 1.361143,3.7397196 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23374 m 1.361142,3.73972 -0.08507,-0.23373 m -7.446764,-30.6412696 -0.08507,-0.23374 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361143,3.7397196 -0.08507,-0.23373 m 1.361143,3.73971 -0.08507,-0.23373 m 1.361143,3.73972 -0.08507,-0.23373 m 1.361142,3.73971 -0.08507,-0.23373 m -3.618545,-20.1233196 -0.08507,-0.23373 m 1.361142,3.73971 -0.08507,-0.23373 m 1.361144,3.73972 -0.08507,-0.23373 m 1.361142,3.7397096 -0.08507,-0.23373 m 0.209673,-9.6053596 -0.08507,-0.23374 M 1.4711736,47.803406 1.4067966,47.563156 m -0.073621,-7.96299 -0.064377,-0.24027 m 1.6737946,6.2467 -0.064377,-0.24026 m -1.683038,-13.96943 -0.064377,-0.24026 m 1.6737943,6.24669 -0.064377,-0.24025 m 1.6737944,6.24669 -0.064376,-0.24026 m 1.6737936,6.24669 -0.064376,-0.24026 M 1.0571811,23.193656 0.9928044,22.953396 m 1.6737944,6.2467 -0.064377,-0.24026 m 1.6737945,6.2467 -0.064377,-0.24026 m 1.6737948,6.24669 -0.064377,-0.24026 m 1.6737945,6.2467 -0.064377,-0.24026 m -6.51129097,-31.98874 -0.0643767,-0.24026 m 1.67379427,6.24669 -0.064377,-0.24025 m 1.6737946,6.24669 -0.064377,-0.24026 m 1.6737945,6.24669 -0.064377,-0.24025 m 1.673795,6.24669 -0.064377,-0.24026 m 1.6737946,6.24669 -0.064377,-0.24026 M 0.7811862,6.7871564 0.7168095,6.5468964 m 1.6737943,6.2466996 -0.064377,-0.24026 m 1.6737943,6.24669 -0.064377,-0.24026 m 1.6737947,6.24669 -0.064377,-0.24025 m 1.6737946,6.24669 -0.064377,-0.24026 m 1.6737945,6.24668 -0.064376,-0.24024 m 1.6737929,6.24668 -0.06438,-0.24024 m 1.673798,6.24667 -0.06438,-0.24024 M 2.2526063,4.5903464 2.1882293,4.3500864 m 1.6737945,6.2466896 -0.064377,-0.24025 m 1.6737949,6.24668 -0.064377,-0.24025 m 1.6737946,6.24669 -0.064377,-0.24026 m 1.6737945,6.24669 -0.064377,-0.24025 m 1.6737942,6.24669 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673798,6.2467 -0.06438,-0.24026 M 3.7240264,2.3935264 3.6596494,2.1532664 m 1.6737946,6.24669 -0.064376,-0.24025 m 1.6737935,6.2466896 -0.064376,-0.24026 m 1.6737935,6.24669 -0.064376,-0.24025 m 1.673793,6.24669 -0.06438,-0.24026 m 1.673798,6.24669 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24024 m 1.673798,6.24668 -0.06438,-0.24027 M 6.8048642,6.2031464 6.7404872,5.9628864 m 1.6737946,6.2466896 -0.064377,-0.24025 m 1.6737942,6.24669 -0.064377,-0.24026 m 1.673794,6.24669 -0.06438,-0.24026 m 1.673798,6.2467 -0.06438,-0.24026 m 1.673798,6.24669 -0.06438,-0.24026 m 1.673797,6.2467 -0.06438,-0.24026 m 1.673798,6.24669 -0.06438,-0.24026 M 8.2762845,4.0063264 8.2119075,3.7660764 M 9.885702,10.012766 9.821325,9.7725064 m 1.673794,6.2466896 -0.06438,-0.24026 m 1.673798,6.2467 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24025 m 1.673798,6.24669 -0.06438,-0.24027 m 1.673798,6.2467 -0.06438,-0.24026 M 9.7477043,1.8095164 9.6833283,1.5692564 m 1.6737927,6.24669 -0.06438,-0.24026 m 1.673798,6.2466996 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673798,6.24669 -0.06438,-0.24025 m 1.673798,6.24669 -0.06438,-0.24026 m 1.673798,6.24669 -0.06438,-0.24025 m 1.673797,6.24668 -0.06438,-0.24025 m 1.673797,6.24669 -0.06438,-0.24025 m -9.730122,-44.0015996 -0.06438,-0.24026 m 1.673797,6.2466896 -0.06438,-0.24026 m 1.673798,6.2467 -0.06438,-0.24026 m 1.673794,6.24669 -0.06438,-0.24026 m 1.673797,6.24669 -0.06437,-0.24025 m 1.673788,6.24669 -0.06438,-0.24026 m 1.673798,6.24669 -0.06438,-0.24026 m 1.673798,6.2467 -0.06438,-0.24026 m -9.730124,-44.0015996 -0.06438,-0.24026 m 1.673798,6.2467 -0.06438,-0.24026 m 1.673798,6.2466896 -0.06438,-0.24026 m 1.673798,6.24669 -0.06438,-0.24025 m 1.673797,6.24668 -0.06438,-0.24025 m 1.673798,6.24669 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24025 m 1.673797,6.24669 -0.06438,-0.24026 m -9.730122,-44.0015896 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673798,6.2466896 -0.06438,-0.24025 m 1.673797,6.24669 -0.06438,-0.24026 m 3.283215,12.25313 -0.06438,-0.24026 m 1.673799,6.24669 -0.06438,-0.24026 m 1.673797,6.2467 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m -9.730123,-44.0015996 -0.06438,-0.24025 m 1.673797,6.2466896 -0.06438,-0.24026 m 1.673799,6.24669 -0.06438,-0.24025 m 3.283215,12.25312 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673798,6.2467 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 M 20.32364,2.8383064 20.25926,2.5980464 m 1.673797,6.24669 -0.06438,-0.24025 m 1.673797,6.2466896 -0.06438,-0.24026 m 3.283215,12.25313 -0.06438,-0.24027 m 1.673799,6.2467 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24025 m 1.673797,6.24668 -0.06438,-0.24025 m -9.730123,-44.0015996 -0.06438,-0.24025 m 1.673798,6.24669 -0.06438,-0.24026 m 1.673798,6.2466896 -0.06438,-0.24026 m 1.673798,6.2467 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673798,6.2467 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673799,6.2467 -0.06438,-0.24026 m -9.730124,-44.0015996 -0.06438,-0.24026 m 1.673797,6.2466996 -0.06438,-0.24026 m 1.673798,6.24669 -0.06438,-0.24026 m 3.283216,12.25313 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24025 m 1.673797,6.24668 -0.06438,-0.24025 m 1.673798,6.24669 -0.06438,-0.24026 m -9.730122,-44.0015896 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673798,6.2466996 -0.06438,-0.24027 m 1.673797,6.2467 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24025 m 1.673798,6.24668 -0.06438,-0.24025 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673799,6.2467 -0.06438,-0.24026 m -8.120706,-37.9951596 -0.06438,-0.24027 m 1.673797,6.2466996 -0.06438,-0.24026 m 1.673799,6.24669 -0.06438,-0.24025 m 1.673797,6.24668 -0.06438,-0.24025 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673798,6.24669 -0.06438,-0.24026 m 1.673797,6.2467 -0.06438,-0.24026 m 1.673798,6.24669 -0.06438,-0.24026 m -9.730123,-44.0015896 -0.06438,-0.24026 m 1.673798,6.24669 -0.06438,-0.24026 m 1.673797,6.2466896 -0.06438,-0.24025 m 1.673798,6.24669 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24025 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673799,6.24668 -0.06438,-0.24024 m 1.673797,6.24668 -0.06438,-0.24025 m -9.730123,-44.0015996 -0.06438,-0.24026 m 1.673797,6.2467 -0.06438,-0.24026 m 1.673799,6.2466896 -0.06438,-0.24025 m 1.673797,6.24668 -0.06438,-0.24025 m 1.673798,6.24669 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673798,6.2467 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673797,6.2467 -0.06438,-0.24026 m -9.730122,-44.0015996 -0.06438,-0.24025 m 1.673797,6.2466796 -0.06438,-0.24025 m 1.673798,6.24669 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673797,6.2467 -0.06438,-0.24026 m 1.673799,6.24668 -0.06438,-0.24024 m 1.673797,6.24668 -0.06438,-0.24025 m 1.673798,6.24668 -0.06438,-0.24026 m -9.730124,-44.0015896 -0.06438,-0.24025 m 1.673799,6.24669 -0.06438,-0.24026 m 1.673798,6.2466896 -0.06438,-0.24026 m 1.673797,6.2467 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673798,6.2467 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673797,6.2467 -0.06438,-0.24026 m -9.730122,-44.0015996 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24025 m 1.673798,6.2466896 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673797,6.2467 -0.06437,-0.24026 m 1.673789,6.24669 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673798,6.24669 -0.06438,-0.24026 m -8.120705,-37.9951496 -0.06438,-0.24026 m 1.673798,6.2466896 -0.06438,-0.24026 m 1.673797,6.2467 -0.06438,-0.24026 m 1.673797,6.24669 -0.06438,-0.24026 m 1.673798,6.24669 -0.06438,-0.24025 m 1.673797,6.24669 -0.06438,-0.24026 m -6.511287,-31.9887296 -0.06438,-0.24026 m 1.673797,6.2467 -0.06438,-0.24026 m 1.673797,6.2466896 -0.06438,-0.24026 m 1.673799,6.24669 -0.06438,-0.24025 m 1.673797,6.24669 -0.06438,-0.24026 m -4.90187,-25.9822896 -0.06438,-0.24026 m 1.673798,6.24669 -0.06438,-0.24026 m 1.673797,6.2466896 -0.06438,-0.24025 m 1.673798,6.24669 -0.06438,-0.24026 m -1.683036,-13.9694296 -0.06438,-0.24025 m 1.673797,6.2466896 -0.06438,-0.24026 m -0.07362,-7.9629896 -0.06438,-0.24026 m -47.7039735,-1.53749 0.038996,-0.0836 m 1.164097,3.38907 0.063071,-0.13525 m -2.2285202,4.77908 0.0630714,-0.13526 m 5.4709198,-5.84692 0.063072,-0.13526 m -2.228521,4.77908 0.063071,-0.13525 m -2.2285201,4.7790796 0.063071,-0.13526 m 7.6363693,-10.4907396 0.063072,-0.13526 m -2.2285211,4.77909 0.063071,-0.13526 m -2.2285202,4.7790796 0.063071,-0.13526 m -2.2285201,4.77908 0.063071,-0.13525 m -2.22852021,4.77908 0.0630713,-0.13526 M 10.345525,4.2715464 l 0.06307,-0.13525 m -2.2285187,4.77908 0.063071,-0.13526 m -2.2285201,4.7790896 0.063072,-0.13526 m -2.228521,4.77908 0.063071,-0.13526 m -2.2285201,4.77908 0.063071,-0.13525 M 13.714068,2.9331964 l 0.06307,-0.13525 m -2.22852,4.77908 0.06307,-0.13526 m -2.2285186,4.7790796 0.063072,-0.13525 m -2.2285211,4.77908 0.063072,-0.13526 m -2.228521,4.77909 0.063071,-0.13526 m -2.2285202,4.77908 0.063071,-0.13526 m -2.22852019,4.77908 0.0630713,-0.13525 M 17.08261,1.5948464 l 0.06307,-0.13526 m -2.22852,4.77909 0.06307,-0.13526 m -2.228519,4.7790896 0.06307,-0.13527 m -2.228519,4.77909 0.06307,-0.13526 m -2.2285185,4.77908 0.063071,-0.13526 m -2.2285201,4.77909 0.063071,-0.13526 m -2.2285204,4.77909 0.063071,-0.13527 m -2.2285202,4.77909 0.063071,-0.13526 M 20.451151,0.2564964 l 0.0013,-0.003 m -2.166749,4.64683 0.06307,-0.13526 m -2.22852,4.77908 0.06307,-0.13526 m -2.228518,4.7790796 0.06307,-0.13525 m -2.228519,4.77908 0.06307,-0.13526 m -2.2285189,4.77909 0.063072,-0.13526 m -2.228521,4.77908 0.063071,-0.13526 m -2.2285201,4.77909 0.063071,-0.13526 m -2.2285202,4.77908 0.063071,-0.13526 m -2.22852027,4.77908 0.0630715,-0.13525 m 20.565992,-38.2184396 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13526 m -2.22852,4.7790796 0.06307,-0.13525 m -2.228519,4.77908 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13526 m -2.2285184,4.77908 0.063072,-0.13525 m -2.228521,4.77908 0.063072,-0.13525 m -2.2285211,4.77908 0.063071,-0.13527 m -2.2285201,4.77908 0.063071,-0.13525 M 25.022786,2.2236164 l 0.06307,-0.13525 m -2.228519,4.77908 0.06307,-0.13526 m -2.228518,4.7790796 0.06307,-0.13525 m -2.22852,4.77908 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13526 m -2.22852,4.77908 0.06307,-0.13525 m -2.2285182,4.77908 0.063072,-0.13526 m -2.228521,4.77908 0.063072,-0.13525 m -2.2285211,4.77908 0.063071,-0.13525 m -2.2285202,4.77908 0.063071,-0.13527 M 28.391328,0.8852664 l 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13526 m -2.228519,4.7790896 0.06307,-0.13527 m -2.22852,4.77909 0.06307,-0.13526 m -2.228518,4.77908 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13527 m -2.22852,4.77909 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13526 m -2.2285181,4.77908 0.063071,-0.13525 m -2.22852,4.77908 0.063071,-0.13526 M 29.594421,4.1907464 l 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13526 m -2.228519,4.7790796 0.06307,-0.13525 m -2.22852,4.77908 0.06307,-0.13526 m -2.228518,4.77909 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13526 m -2.22852,4.77908 0.06307,-0.13525 m -2.228518,4.77908 0.06307,-0.13527 m -2.228519,4.77909 0.06307,-0.13526 m 22.794514,-42.9975196 0.06307,-0.13525 m -2.22852,4.77908 0.06307,-0.13526 m -2.228519,4.7790896 0.06307,-0.13526 m -2.228518,4.77908 0.06307,-0.13526 m -4.39397,9.42291 0.06307,-0.13526 m -2.228518,4.77909 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13526 m -2.22852,4.77909 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13526 m 24.959963,-47.6413396 0.06307,-0.13526 m -2.228518,4.77908 0.06307,-0.13526 m -2.22852,4.7790796 0.06307,-0.13525 m -2.228519,4.77908 0.06307,-0.13526 m -6.559417,14.06674 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13527 m -2.228519,4.77908 0.06307,-0.13525 m -2.22852,4.77908 0.06307,-0.13525 m -2.228519,4.77908 0.06307,-0.13526 m 22.794515,-42.9975196 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13527 m -2.22852,4.7790896 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13526 m -4.393969,9.42292 0.06307,-0.13526 m -2.228518,4.77908 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13525 m -2.22852,4.77908 0.06307,-0.13525 m -2.228519,4.77908 0.06307,-0.13525 M 40.90314,3.4811664 l 0.06307,-0.13526 m -2.228518,4.77908 0.06307,-0.13526 m -2.22852,4.7790796 0.06307,-0.13525 m -2.228519,4.77908 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13525 m -2.228519,4.77908 0.06307,-0.13526 m -2.22852,4.77909 0.06307,-0.13526 m -2.228518,4.77908 0.06307,-0.13525 m -2.228519,4.77908 0.06307,-0.13526 m -2.22852,4.77909 0.06307,-0.13527 m -2.228519,4.77909 0.06307,-0.13526 m 24.959963,-47.6413496 0.06307,-0.13525 m -2.228519,4.77908 0.06307,-0.13526 m -2.228518,4.7790896 0.06307,-0.13526 m -2.22852,4.77908 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13525 m -2.228519,4.77908 0.06307,-0.13526 m -2.228518,4.77908 0.06307,-0.13525 m -2.22852,4.77908 0.06307,-0.13525 m -2.228519,4.77908 0.06307,-0.13527 m -2.228519,4.77908 0.06307,-0.13525 m -2.22852,4.77908 0.06307,-0.13525 m 24.959964,-47.6413396 0.06307,-0.13526 m -2.22852,4.77908 0.06307,-0.13526 m -2.228518,4.7790796 0.06307,-0.1352496 m -2.22852,4.7790796 0.06307,-0.13526 m -2.22852,4.77909 0.06307,-0.13526 m -2.228518,4.77908 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13526 m -2.22852,4.77909 0.06307,-0.13526 m -2.228518,4.77908 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13525 m 22.794514,-42.9975196 0.06307,-0.13526 m -2.22852,4.77909 0.06307,-0.13526 m -2.228518,4.7790796 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13525 m -2.22852,4.77908 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13525 m -2.22852,4.77908 0.06307,-0.13525 m -2.228518,4.77908 0.06307,-0.13526 m 18.463615,-33.70988 0.06307,-0.13525 m -2.228519,4.77908 0.06307,-0.13526 m -2.228518,4.77908 0.06307,-0.13525 m -2.22852,4.77908 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13526 m -2.22852,4.77909 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13526 m -2.228518,4.77909 0.06307,-0.13527 m 18.463615,-33.70987 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13525 m -2.228518,4.77908 0.06307,-0.13526 m -2.22852,4.77908 0.06307,-0.13525 m -2.228519,4.77908 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13526 m -2.22852,4.77908 0.06307,-0.13526 m -2.228518,4.77908 0.06307,-0.13525 m 14.132718,-24.42222 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13526 m -2.22852,4.77908 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13527 m -2.228519,4.7791 0.06307,-0.13527 m -2.22852,4.77908 0.06307,-0.13525 m 11.96727,-19.77839 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13526 m -2.22852,4.77909 0.06307,-0.13527 m -2.228519,4.77909 0.06307,-0.13526 m -2.228518,4.77908 0.06307,-0.13525 m -2.228521,4.77908 0.06307,-0.13525 m 9.801819,-15.13458 0.06307,-0.13526 m -2.228518,4.77909 0.06307,-0.13526 m -2.228519,4.77909 0.06307,-0.13526 m -2.228519,4.77908 0.06307,-0.13525 m 7.636371,-10.49076 0.06307,-0.13525 m -2.22852,4.77908 0.06307,-0.13525 m -2.228519,4.77908 0.06307,-0.13527 m 3.305472,-1.20309 0.06307,-0.13525 M 4.0059337,4.2093264 l 0.013007,-0.14867 m -0.4595834,5.25307 0.013007,-0.14867 M 3.112781,14.418126 3.125788,14.269446 m -0.4595834,5.25307 0.013007,-0.14867 m -0.4595833,5.25307 0.013007,-0.14867 m -0.4595834,5.25306 0.013007,-0.14867 m -0.4595834,5.25307 0.013007,-0.14867 m -0.45958338,5.25306 0.0130072,-0.14866 m -0.4595836,5.25306 0.0130072,-0.14867 M 9.1177385,2.8588364 l 0.013009,-0.14867 m -0.4595853,5.25307 0.013009,-0.14867 m -0.4595858,5.2530596 0.013009,-0.14867 m -0.4595852,5.25307 0.013009,-0.14867 m -0.4595853,5.25307 0.013009,-0.14868 m -0.4595853,5.25307 0.013009,-0.14867 m -0.4595853,5.25307 0.013009,-0.14867 m -0.4595858,5.25306 0.013009,-0.14867 m -0.4595853,5.25307 0.013009,-0.14867 m -0.4595852,5.25307 0.013009,-0.14868 m 9.104974,-46.9927096 0.013,-0.14867 m -0.459575,5.25307 0.013,-0.14867 m -0.459577,5.2530696 0.013,-0.14868 m -0.459576,5.25307 0.01301,-0.14867 m -0.459586,5.25307 0.01301,-0.14868 m -0.459586,5.25307 0.01301,-0.14867 m -0.459587,5.25307 0.01301,-0.14867 m -0.459587,5.25307 0.01301,-0.14868 m -0.459586,5.25308 0.01301,-0.14869 m -0.459586,5.25308 0.01301,-0.14868 m 9.104974,-46.9927096 0.013,-0.14867 m -0.459576,5.25307 0.013,-0.14867 m -0.459576,5.2530596 0.013,-0.14866 m -0.459576,5.25306 0.013,-0.14867 m -0.459577,5.25307 0.013,-0.14868 m -0.459577,5.25307 0.013,-0.14867 m -0.459575,5.25307 0.013,-0.14867 m -0.459577,5.25307 0.013,-0.14868 m -0.459576,5.25307 0.013,-0.14867 m -0.459577,5.25307 0.013,-0.14867 m 8.658408,-41.8883196 0.013,-0.14867 m -0.459576,5.25307 0.013,-0.14868 m -0.459575,5.2530696 0.013,-0.14867 m -0.459577,5.25307 0.013,-0.14867 m -0.906154,10.35746 0.013,-0.14867 m -0.459575,5.25307 0.013,-0.14868 m -0.459577,5.25308 0.013,-0.14868 m -0.459577,5.25307 0.013,-0.14868 m 8.658409,-41.8883096 0.013,-0.14867 m -0.459577,5.25306 0.013,-0.14867 m -0.459575,5.2530696 0.013,-0.14867 m -0.459577,5.25307 0.013,-0.14868 m -0.906153,10.35747 0.013,-0.14867 m -0.459577,5.25307 0.013,-0.14868 m -0.459575,5.25308 0.013,-0.14868 m -0.459577,5.25307 0.013,-0.14867 m -0.459577,5.25307 0.013,-0.14868 m 9.104985,-46.9927096 0.013,-0.14867 m -0.459576,5.25307 0.013,-0.14867 m -0.459577,5.2530596 0.013,-0.14867 m -0.459575,5.25307 0.013,-0.14867 m -0.459577,5.25306 0.013,-0.14866 m -0.459576,5.25306 0.013,-0.14867 m -0.459577,5.25307 0.013,-0.14867 m -0.459576,5.25307 0.013,-0.14868 m -0.459576,5.25308 0.013,-0.14869 m -0.459577,5.25308 0.013,-0.14868 m 9.104985,-46.9927096 0.013,-0.14867 m -0.459576,5.25307 0.013,-0.14868 m -0.459577,5.2530696 0.013,-0.14867 m -0.459577,5.25307 0.013,-0.14867 m -0.459575,5.25307 0.013,-0.14868 m -0.459576,5.25307 0.013,-0.14867 m -0.459577,5.25307 0.013,-0.14867 m -0.459577,5.25307 0.013,-0.14868 m -0.459575,5.25308 0.013,-0.14868 m -0.459577,5.25306 0.013,-0.14866 m 8.658409,-41.8883196 0.013,-0.14867 m -0.459577,5.25306 0.013,-0.14867 m -0.459577,5.2530696 0.013,-0.14867 m -0.459577,5.25306 0.013,-0.14866 m -0.459575,5.25306 0.013,-0.14867 m -0.459577,5.25307 0.013,-0.14867 m -0.459577,5.25307 0.013,-0.14868 m -0.459576,5.25306 0.013,-0.14866 m -0.459576,5.25306 0.013,-0.14867 m 8.658409,-41.8883096 0.013,-0.14867 m -0.459577,5.25307 0.013,-0.14868 m -0.459577,5.2530696 0.013,-0.14867 m -0.459576,5.25307 0.013,-0.14867 m -0.459577,5.25306 0.013,-0.14867 m -0.459575,5.25307 0.013,-0.14867 m -0.459577,5.25306 0.013,-0.14866 m -0.459576,5.25306 0.013,-0.14867 m -0.459577,5.25306 0.013,-0.14866 m -0.459575,5.25306 0.013,-0.14867 M 0.61291371,42.991776 0.31563741,42.354266 M 3.335483,35.512586 3.0382067,34.875076 m 5.0543262,10.83906 -0.2972761,-0.63751 M 1.3010021,17.831886 1.0037257,17.194376 m 5.0543262,10.83904 -0.2972761,-0.63751 m 5.0543262,10.83905 -0.297277,-0.63752 m 5.054326,10.83905 -0.297276,-0.63751 M 4.0235713,10.352706 3.726295,9.7151964 M 8.7806214,20.554246 8.4833453,19.916736 m 5.0543257,10.83904 -0.297277,-0.63751 m 5.054327,10.83905 -0.297276,-0.63751 M 6.7461405,2.8735364 6.4488644,2.2360164 M 11.50319,13.075066 11.205914,12.437556 m 5.054326,10.83905 -0.297276,-0.63751 m 5.054326,10.83905 -0.297277,-0.63751 m 5.054327,10.83904 -0.297276,-0.63751 M 14.22576,5.5958964 13.928483,4.9583864 m 5.054326,10.8390396 -0.297276,-0.63751 m 5.054326,10.83905 -0.297276,-0.63751 m 5.054326,10.83905 -0.297275,-0.63752 m 5.054325,10.83906 -0.297276,-0.63752 M 21.705379,8.3182564 21.408103,7.6807464 m 5.054325,10.8390396 -0.297276,-0.63751 m 5.054327,10.83905 -0.297277,-0.63751 m 5.054327,10.83905 -0.297276,-0.63751 m 5.054325,10.83905 -0.297276,-0.63752 M 24.427947,0.8390864 24.154971,0.2536764 m 5.030027,10.7869396 -0.297276,-0.63751 m 5.054325,10.83905 -0.297275,-0.63751 m 5.054326,10.83904 -0.297277,-0.63751 m 5.054327,10.83905 -0.297276,-0.63751 M 31.907566,3.5614464 31.61029,2.9239264 m 5.054327,10.8390496 -0.297276,-0.63751 m 5.054327,10.83905 -0.297277,-0.63751 m 5.054326,10.83905 -0.297277,-0.63751 M 39.387187,6.2838064 39.089911,5.6462864 m 5.054325,10.8390496 -0.297276,-0.63751 m 5.054327,10.83905 -0.297277,-0.63751 M 46.866806,9.0061664 46.56953,8.3686564 m 3.019844,-6.84167 -0.297276,-0.63751 M 0.78304652,42.524316 0.31558226,42.354166 m 7.94689064,2.89243 -0.4674639,-0.17013 m 7.94689,2.89242 -0.467464,-0.17013 m -11.7691,-12.75389 -0.4674641,-0.17013 m 7.9468901,2.89243 -0.467464,-0.17013 m 7.94689,2.89242 -0.467464,-0.17013 m 7.946891,2.89243 -0.467464,-0.17014 m 7.946891,2.89243 -0.467465,-0.17015 m 7.946891,2.89244 -0.467464,-0.17015 M 6.2276238,27.565446 5.7601595,27.395306 m 7.9468905,2.89243 -0.467464,-0.17014 m 7.946891,2.89243 -0.467465,-0.17014 m 7.94689,2.89243 -0.467463,-0.17015 m 7.94689,2.89244 -0.467465,-0.17015 m 7.946892,2.89244 -0.467465,-0.17014 M 1.4704859,17.363716 1.0030217,17.193576 m 7.9468905,2.89243 -0.4674638,-0.17014 m 7.9468896,2.89244 -0.467464,-0.17015 m 7.946891,2.89244 -0.467465,-0.17014 m 7.946892,2.89243 -0.467465,-0.17014 m 7.94689,2.89243 -0.467463,-0.17014 m 7.94689,2.89243 -0.467465,-0.17014 M 4.1927745,9.8842864 3.7253104,9.7141464 m 7.9468906,2.8924296 -0.467465,-0.17014 m 7.946892,2.89243 -0.467466,-0.17014 m 7.946891,2.89244 -0.467464,-0.17015 m 7.946891,2.89244 -0.467465,-0.17015 m 7.946891,2.89244 -0.467464,-0.17015 m 7.946891,2.89244 -0.467464,-0.17015 M 6.9150632,2.4048564 6.4475988,2.2347164 m 7.9468902,2.89243 -0.467464,-0.17014 m 7.946891,2.89243 -0.467465,-0.17014 m 7.94689,2.8924296 -0.467463,-0.17014 m 7.94689,2.89243 -0.467463,-0.17014 m 7.94689,2.89243 -0.467465,-0.17014 M 24.596204,0.3700064 24.276606,0.2536764 m 7.799025,2.83862 -0.467465,-0.17015 m 7.94689,2.89244 -0.467463,-0.17015 m 7.94689,2.89244 -0.467463,-0.17014 m 3.179228,-7.31312 -0.45694,-0.16632 m -42.5443784,1.98501 0.170143,-0.46746 M 4.022641,10.351746 4.1927841,9.8842764 M 1.3003524,17.831176 1.4704955,17.363706 M 14.224356,5.5946064 l 0.170143,-0.46747 m -2.892432,7.9468996 0.170143,-0.46746 m -2.8924308,7.94689 0.170143,-0.46746 m -2.8924319,7.9469 0.1701429,-0.46747 m -2.8924315,7.9469 0.1701429,-0.46747 m -2.89243159,7.94691 0.17014311,-0.46747 M 24.426071,0.8374564 l 0.170142,-0.46746 m -2.89243,7.9469 0.170142,-0.46747 m -2.892432,7.9468996 0.170144,-0.46746 m -2.892432,7.94689 0.170144,-0.46746 m -2.892432,7.9469 0.170142,-0.46747 m -2.892431,7.9469 0.170143,-0.46746 m -2.8924311,7.9469 0.1701429,-0.46747 M 31.905497,3.5597464 32.07564,3.0922864 m -2.892432,7.9468996 0.170144,-0.46747 m -2.892432,7.9469 0.170142,-0.46746 m -2.89243,7.9469 0.170142,-0.46747 m -2.892432,7.9469 0.170144,-0.46747 m -2.892432,7.94691 0.170144,-0.46747 m -2.892432,7.9469 0.170142,-0.46747 m 23.643015,-41.6868496 0.170144,-0.46746 m -2.892432,7.9468996 0.170142,-0.46747 m -2.89243,7.9469 0.170142,-0.46746 m -2.892432,7.9469 0.170144,-0.46747 m -2.892432,7.94691 0.170144,-0.46747 m -2.892432,7.9469 0.170142,-0.46746 m 23.643015,-41.6868596 0.15961,-0.43852 m -2.881898,7.91795 0.170142,-0.46746 m -2.89243,7.9468996 0.170142,-0.46747 m -2.892431,7.94691 0.170143,-0.46747 m -2.892432,7.9469 0.170143,-0.46747 m -2.892431,7.9469 0.170142,-0.46746 m -2.892432,7.9469 0.170144,-0.46746 m 15.476149,-19.24855 0.170144,-0.46747 m -2.892432,7.94689 0.170143,-0.46746 m -2.892432,7.9469 0.170143,-0.46747 m -2.892432,7.9469 0.170144,-0.46745 M 4.9452336,47.243176 4.3690295,46.839706 m -0.8055656,-7.43498 -0.5762043,-0.40347 m 9.7966934,6.85974 -0.576204,-0.40348 M 2.181694,31.566286 1.6054898,31.162816 m 9.7966932,6.85973 -0.576204,-0.40347 m 9.796694,6.85973 -0.576205,-0.40346 M 0.79992402,23.727836 0.2237198,23.324376 m 9.7966932,6.85973 -0.5762037,-0.40346 m 9.7966927,6.85973 -0.576204,-0.40348 m 9.796694,6.85974 -0.576205,-0.40347 m 9.796696,6.85973 -0.576205,-0.40347 M 8.6386439,22.345666 8.0624397,21.942206 m 9.7966923,6.85972 -0.576203,-0.40346 m 9.796693,6.85972 -0.576204,-0.40347 m 9.796693,6.85974 -0.576203,-0.40347 m 9.796694,6.85973 -0.576205,-0.40347 M 7.2568738,14.507226 6.6806696,14.103756 m 9.7966924,6.85973 -0.576203,-0.40347 m 9.796694,6.85973 -0.576205,-0.40346 m 9.796694,6.85972 -0.576204,-0.40346 m 9.796694,6.85973 -0.576205,-0.40347 M 5.8751042,6.6687764 5.2989,6.2653164 m 9.796693,6.8597196 -0.576204,-0.40345 m 9.796694,6.85972 -0.576205,-0.40346 m 9.796694,6.85972 -0.576204,-0.40346 m 9.796694,6.85972 -0.576205,-0.40346 M 13.713823,5.2866064 13.13762,4.8831364 m 9.796693,6.8597296 -0.576205,-0.40347 m 9.796694,6.85973 -0.576204,-0.40346 m 9.796694,6.85972 -0.576205,-0.40346 M 21.552543,3.9044264 20.976339,3.5009564 m 9.796693,6.8597296 -0.576203,-0.4034696 m 9.796694,6.8597296 -0.576205,-0.40346 m 9.796693,6.85973 -0.576203,-0.40347 M 29.391262,2.5222464 28.815059,2.1187864 m 9.796694,6.85972 -0.576205,-0.40346 m 9.796694,6.8597196 -0.576204,-0.40346 M 37.229983,1.1400664 36.653778,0.7365964 m 9.796694,6.85973 -0.576204,-0.40346 m -8.27997,41.8703496 -0.489908,0.0864 m 8.328426,-1.46856 -0.489908,0.0864 m -40.0848223,-1.0142 -0.4899075,0.0864 m 8.3284248,-1.46855 -0.489908,0.0864 m 8.328425,-1.46853 -0.489907,0.0864 m 8.328425,-1.46854 -0.489908,0.0864 m 8.328426,-1.46856 -0.489908,0.0864 m 8.328426,-1.46853 -0.489908,0.0864 m -40.0848226,-1.01422 -0.4899073,0.0864 m 8.3284249,-1.46854 -0.489908,0.0864 m 8.328425,-1.46854 -0.489908,0.0864 m 8.328426,-1.46855 -0.489908,0.0864 m 8.328425,-1.46854 -0.489907,0.0864 m 8.328425,-1.46854 -0.489908,0.0864 m -40.0848217,-1.01421 -0.4899073,0.0864 m 8.328425,-1.46854 -0.4899075,0.0864 m 8.3284245,-1.46855 -0.489906,0.0864 m 8.328424,-1.46854 -0.489908,0.0864 m 8.328425,-1.46854 -0.489907,0.0864 m 8.328425,-1.46855 -0.489908,0.0864 m 8.328426,-1.46854 -0.489908,0.0864 m -47.92333989,0.36794 -0.48990731,0.0864 m 8.328425,-1.46855 -0.489907,0.0864 m 8.3284232,-1.46854 -0.489906,0.0864 m 8.328424,-1.46855 -0.489908,0.0864 m 8.328426,-1.46854 -0.489908,0.0864 m 8.328426,-1.46854 -0.489908,0.0864 m 8.328426,-1.46855 -0.489908,0.0864 m -40.084822,-1.0142 -0.4899074,0.0864 m 8.3284254,-1.46855 -0.489908,0.0864 m 8.328424,-1.46854 -0.489906,0.0864 m 8.328424,-1.4685396 -0.489908,0.0864 m 8.328425,-1.46855 -0.489907,0.0864 m 8.328425,-1.46854 -0.489908,0.0864 m -40.0848217,-1.01421 -0.489907,0.0864 m 8.3284247,-1.46854 -0.489908,0.0864 m 8.328424,-1.46854 -0.489906,0.0864 m 8.328425,-1.46855 -0.489908,0.0864 m 8.328425,-1.46855 -0.489907,0.0864 M 0.79803484,23.727576 l -0.0863839,-0.4899 m 1.46852616,8.32843 -0.086384,-0.48991 m 1.4685262,8.32843 -0.086384,-0.48991 m 1.4685263,8.32844 -0.086384,-0.4899 M 5.8722687,6.6683864 5.7858847,6.1784764 m 1.4685257,8.3284296 -0.086384,-0.4899 m 1.4685262,8.32843 -0.086384,-0.48991 m 1.4685254,8.32844 -0.086383,-0.48991 m 1.468526,8.32843 -0.08638,-0.48991 m 1.468522,8.32843 -0.08639,-0.48991 m 1.014196,-40.0848496 -0.08638,-0.48991 m 1.468522,8.3284296 -0.08638,-0.48991 m 1.468523,8.32843 -0.08638,-0.4899 m 1.468522,8.32843 -0.08638,-0.48991 m 1.468522,8.32844 -0.08638,-0.48991 m 1.468522,8.32843 -0.08638,-0.48991 m 1.014187,-40.0848596 -0.08638,-0.4899 m 1.468522,8.3284296 -0.08638,-0.48991 m 1.468522,8.32843 -0.08638,-0.48991 m 1.468522,8.32844 -0.08638,-0.48991 m 1.468523,8.32844 -0.08638,-0.48991 m 1.468522,8.32843 -0.08638,-0.48991 m 1.014187,-40.0848596 -0.08638,-0.48991 m 1.468522,8.3284296 -0.08638,-0.4898996 m 1.468522,8.3284296 -0.08638,-0.48991 m 1.468523,8.32843 -0.08638,-0.4899 m 1.468522,8.32842 -0.08638,-0.4899 m 1.468522,8.32844 -0.08638,-0.48991 m 1.468521,8.32843 -0.08638,-0.4899 m -0.367955,-47.9233996 -0.08638,-0.4899 m 1.468523,8.32843 -0.08638,-0.48991 m 1.468522,8.3284396 -0.08638,-0.48991 m 1.468522,8.32843 -0.08638,-0.48991 m 1.468521,8.32844 -0.08638,-0.48991 m 1.468523,8.32842 -0.08638,-0.4899 m 1.468522,8.32844 -0.08638,-0.48991 m 1.014187,-40.0848596 -0.08638,-0.48991 m 1.468523,8.3284296 -0.08638,-0.48991 m 1.468521,8.32844 -0.08638,-0.48991 m -40.74138,20.18207 -0.6051935,-0.86432 m 2.8943265,-12.11801 -0.605194,-0.86431 m 11.298378,16.13577 -0.605194,-0.8643 M 2.2686052,1.7292864 1.6634114,0.8649664 M 12.961789,17.000746 12.356595,16.136436 m 11.298377,16.13577 -0.605195,-0.86431 m 11.298379,16.13578 -0.605195,-0.86432 M 15.250921,4.0184164 14.645728,3.1541064 m 11.298377,16.1357696 -0.605193,-0.86431 m 11.298377,16.13577 -0.605193,-0.8643 m 11.298377,16.13577 -0.605195,-0.86431 M 28.233239,6.3075464 l -0.605194,-0.8643 m 11.298378,16.1357696 -0.605195,-0.86431 m 11.298377,16.13577 -0.605193,-0.8643 M 41.215557,8.5966864 40.610363,7.7323764 M 8.5131281,42.230636 7.7782668,42.101046 m 13.7174062,2.41876 -0.734863,-0.12957 m 13.717407,2.41874 -0.734861,-0.12958 m 13.717405,2.41876 -0.734861,-0.12958 m -35.923599,-19.72051 -0.734862,-0.12957 m 13.717406,2.41875 -0.734861,-0.12957 m 13.717405,2.41875 -0.734861,-0.12958 m 13.71372,2.41811 -0.731173,-0.12894 M 0.10892896,13.976336 -2.4653463e-4,13.957136 M 13.091473,16.265516 12.356612,16.135936 m 13.717405,2.41875 -0.73486,-0.12957 m 13.717406,2.41875 -0.73486,-0.12958 M 2.398102,0.9937864 1.663241,0.8642064 m 13.717406,2.41875 -0.734862,-0.12958 m 13.717406,2.41876 -0.73486,-0.12958 m 13.717404,2.41875 -0.73486,-0.12958 M 2.2684935,1.7285564 2.3980693,0.9936864 M -2.4653463e-4,14.595226 0.10889632,13.976246 M 15.251038,4.0177264 l 0.129576,-0.73486 m -2.418749,13.7174196 0.129576,-0.73486 m -2.418749,13.71742 0.129576,-0.73487 m -2.4187485,13.71742 0.1295757,-0.73486 M 28.233583,6.3069064 l 0.129575,-0.73486 m -2.418749,13.7174196 0.129577,-0.73487 m -2.418749,13.71742 0.129575,-0.73486 m -2.418748,13.71742 0.129576,-0.73485 m 19.720487,-35.9236496 0.129575,-0.73486 m -2.418747,13.7174196 0.129575,-0.73486 m -2.418749,13.71741 0.129577,-0.73486 m -2.418749,13.71743 0.129575,-0.73487 m 15.142143,-9.95851 0.125921,-0.71416 m -2.415095,13.69671 0.129575,-0.73486 M 4.5727168,46.163046 4.2086022,44.804156 M 6.7054036,10.631926 6.3412891,9.2730264 M 12.53201,32.377136 12.167895,31.018246 m 8.323409,-12.42702 -0.364115,-1.3589 m 6.190721,23.10411 -0.364115,-1.3589 m 2.496802,-34.1722296 -0.364115,-1.35889 m 6.190721,23.1041096 -0.364115,-1.3589 m 6.190721,23.10411 -0.364115,-1.3589 m 2.496802,-34.17222 -0.364115,-1.3589 m 6.190721,23.10411 -0.364113,-1.3589 M 5.0700477,45.301546 4.208413,44.804086 m 8.821074,-13.2887 -0.861635,-0.49747 m 14.647787,8.45691 -0.861634,-0.49746 m 14.647788,8.45691 -0.861634,-0.49746 M 7.202773,9.7697664 6.3411383,9.2723064 m 14.6477867,8.4569096 -0.861634,-0.49746 m 14.647788,8.45691 -0.861634,-0.49747 m 14.647787,8.45692 -0.861634,-0.49747 M 28.948365,3.9430464 28.086731,3.4455864 m 14.647788,8.4569096 -0.861635,-0.49746 M 6.7054424,10.631266 7.2029073,9.7696364 m 21.2481277,-4.96509 0.497464,-0.86163 m -8.456905,14.6477996 0.497466,-0.86164 m -8.456904,14.6478 0.497465,-0.86163 m -8.4569042,14.6478 0.4974652,-0.86164 m 37.167007,-32.53741 0.497464,-0.86164 m -8.456904,14.6478 0.497464,-0.86163 m -8.456905,14.64781 0.497466,-0.86164 m 21.248127,-4.96509 0.497466,-0.86163 m -8.456905,14.6478 0.497465,-0.86164 M 7.7347048,1.9493064 7.8573185,0.5478264 M 5.7726309,24.375946 5.8952441,22.974466 m -2.0846879,23.82812 0.1226134,-1.40149 m 14.0338054,-31.25744 0.122612,-1.40147 m -2.084687,23.82811 0.122614,-1.40148 m 14.033805,-31.2574296 0.122612,-1.40148 m -2.084687,23.8281196 0.122613,-1.40148 m -2.084688,23.82811 0.122614,-1.40149 m 14.033805,-31.25743 0.122613,-1.40147 m -2.084687,23.82811 0.122614,-1.40148 m 10.173216,12.86933 0.05905,-0.67497 M 4.5727168,46.163046 3.9331881,45.400886 m 2.6016392,-21.66489 -0.6395285,-0.76216 m 10.8719862,12.95674 -0.639529,-0.76216 m 10.871987,12.95675 -0.639529,-0.76217 M 8.4969381,1.3089464 7.8574095,0.5467864 M 18.729395,13.503526 18.089866,12.741366 m 10.871987,12.95675 -0.639529,-0.76217 m 10.871987,12.95675 -0.639528,-0.76217 m 10.798943,12.8697 -0.566485,-0.67511 M 30.923965,3.2710564 30.284436,2.5088964 M 41.156423,15.465636 40.516894,14.703486 M 7.7347775,1.9484764 8.4969381,1.3089464 m 21.6648649,2.60165 0.762162,-0.63954 m -12.95673,10.8719996 0.76216,-0.63953 m -12.9567283,10.872 0.7621606,-0.63953 m 33.8594337,-7.63082 0.762162,-0.63954 m -12.95673,10.872 0.76216,-0.63952 m -12.956728,10.87199 0.76216,-0.63953 m -12.9567288,10.87201 0.7621606,-0.63954 m 33.8594342,-7.63082 0.76216,-0.63953 m -12.956728,10.87199 0.76216,-0.63952" />
+</pattern>
+</defs>    <g ns2:name="Elevation B MARKET HALL DEMOLITION" class="section target-view-PLANVIEW scale-100 d66460" ns2:plane="[[1.000000,0.000000,0.000000,0.000000],[0.000000,1.000000,0.000000,0.000000],[0.000000,0.000000,1.000000,1.600000],[0.000000,0.000000,0.000000,1.000000]]" ns2:matrix3="[[10.000000,0.000000,-509.999988],[0.000000,10.000000,219.999996],[0.000000,0.000000,1.000000]]">
+        <g id="d66460-product-fbf67e63-8555-5e87-9c69-abc087fe7d51" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 1" ns2:guid="3xzdvZXLLUXvnfgy27$drH">
+            <path d="M87.99999903304672,217.49999613849616 L71.999999390674589,217.49999613849616" />
+            <path d="M71.999999390674589,218.29999612061476 L87.99999903304672,218.29999612061476" />
+        </g>
+        <g id="d66460-product-8c3e476c-8e83-558a-aa5b-71fbcb9d53e2" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 2" ns2:guid="2CFaTiZeDLYgfRSVlBdLFY">
+            <path d="M127.99999813897705,217.49999613849616 L111.99999849660492,217.49999613849616" />
+            <path d="M111.99999849660492,218.29999612061476 L127.99999813897705,218.29999612061476" />
+        </g>
+        <g id="d66460-product-a24a09af-438a-5bda-a53b-677de69413d2" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 3" ns2:guid="2YIWclGufRsgKxPttcb1FI">
+            <path d="M167.99999724490738,217.49999613849616 L151.99999760253525,217.49999613849616" />
+            <path d="M151.99999760253525,218.29999612061476 L167.99999724490738,218.29999612061476" />
+        </g>
+        <g id="d66460-product-5c57fee1-92dd-5e1a-9bf6-5cd8756ca50a" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 4" ns2:guid="1SL$xXajrU6flsNDXrRAKA">
+            <path d="M207.9999963508377,217.49999613849616 L191.99999670846557,217.49999613849616" />
+            <path d="M191.99999670846557,218.29999612061476 L207.9999963508377,218.29999612061476" />
+        </g>
+        <g id="d66460-product-56167479-0d4f-5c25-b1d0-3b5369669633" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 5" ns2:guid="1M5dHv3KzS9R7GErDfPfOp">
+            <path d="M247.99999545676803,217.49999613849616 L231.9999958143959,217.49999613849616" />
+            <path d="M231.9999958143959,218.29999612061476 L247.99999545676803,218.29999612061476" />
+        </g>
+        <g id="d66460-product-94ea19a0-04a2-5b02-9452-b282f448ce8b" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 6" ns2:guid="2KwXcW1A9R0fHIieBqICwB">
+            <path d="M287.99999456269836,217.49999613849616 L271.99999492032623,217.49999613849616" />
+            <path d="M271.99999492032623,218.29999612061476 L287.99999456269836,218.29999612061476" />
+        </g>
+        <g id="d66460-product-f4b9059d-e1a0-506d-8b0b-301a8733b69f" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 8" ns2:guid="3qkGMTuQ1GROiBC1g7CxQV">
+            <path d="M367.99999277455902,217.49999613849616 L351.99999313218689,217.49999613849616" />
+            <path d="M351.99999313218689,218.29999612061476 L367.99999277455902,218.29999612061476" />
+        </g>
+        <g id="d66460-product-e10f57c7-da59-59a3-8f57-6920c058e669" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 9" ns2:guid="3X3rV7sbbPeuzNQI30MEPf">
+            <path d="M71.999999390674589,82.4999991559813 L87.99999903304672,82.4999991559813" />
+            <path d="M87.99999903304672,81.699999173862693 L71.999999390674589,81.699999173862693" />
+        </g>
+        <g id="d66460-product-1b697326-ac4f-53cf-af72-d4563a7ad721" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 10" ns2:guid="0RQNCch4zJpwzor5OwUjSX">
+            <path d="M111.99999849660492,82.4999991559813 L127.99999813897705,82.4999991559813" />
+            <path d="M127.99999813897705,81.699999173862693 L111.99999849660492,81.699999173862693" />
+        </g>
+        <g id="d66460-product-80c11c0b-9e52-53bd-afe0-7d3d3b6012e8" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 11" ns2:guid="20mHmBdb9JlQ$WVJqxO1Be">
+            <path d="M151.99999760253525,82.4999991559813 L167.99999724490738,82.4999991559813" />
+            <path d="M167.99999724490738,81.699999173862693 L151.99999760253525,81.699999173862693" />
+        </g>
+        <g id="d66460-product-3c5aa384-21bf-5ee2-b3ac-d955e52d8679" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 12" ns2:guid="0yMgE48RzUuhEisLNbBOPv">
+            <path d="M191.99999670846557,82.4999991559813 L207.9999963508377,82.4999991559813" />
+            <path d="M207.9999963508377,81.699999173862693 L191.99999670846557,81.699999173862693" />
+        </g>
+        <g id="d66460-product-39ac0c8e-c045-513d-8bf0-f77ac8ee9343" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 13" ns2:guid="0vh0oEm4LHFOlmzth8xfD3">
+            <path d="M231.9999958143959,82.4999991559813 L247.99999545676803,82.4999991559813" />
+            <path d="M247.99999545676803,81.699999173862693 L231.9999958143959,81.699999173862693" />
+        </g>
+        <g id="d66460-product-ee05ceea-c920-5185-a38c-e869797e6101" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 14" ns2:guid="3k1SxgoI1HXQECw6bvVc41">
+            <path d="M271.99999492032623,82.4999991559813 L287.99999456269836,82.4999991559813" />
+            <path d="M287.99999456269836,81.699999173862693 L271.99999492032623,81.699999173862693" />
+        </g>
+        <g id="d66460-product-67696d35-e37d-53b2-bde2-7ad906b65263" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 16" ns2:guid="1dQMqrutrJihtYUja6jb9Z">
+            <path d="M351.99999313218689,82.4999991559813 L367.99999277455902,82.4999991559813" />
+            <path d="M367.99999277455902,81.699999173862693 L351.99999313218689,81.699999173862693" />
+        </g>
+        <g id="d66460-product-34f02bce-9500-51a3-acea-4769a9f57f3d" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 17" ns2:guid="0qy2lEbG1HewpgHscfzNyz">
+            <path d="M377.49999256221747,176.9999970437417 L377.49999256221747,192.99999668611383" />
+            <path d="M378.29999254433608,192.99999668611383 L378.29999254433608,176.9999970437417" />
+        </g>
+        <g id="d66460-product-330e5c4c-b032-5ab8-976d-eb487e35b720" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 18" ns2:guid="0p3bnCi39Qk9TjwqX_DRSW">
+            <path d="M377.49999256221747,106.99999860836364 L377.49999256221747,122.99999825073576" />
+            <path d="M378.29999254433608,122.99999825073576 L378.29999254433608,106.99999860836364" />
+        </g>
+        <g id="d66460-product-c200288a-021c-5542-a154-3c50ab9ea0de" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 19" ns2:guid="3202YA0XnLGg5KF52hdg3U">
+            <path d="M62.499999603016136,192.99999668611383 L62.499999603016136,176.9999970437417" />
+            <path d="M61.699999620897529,176.9999970437417 L61.699999620897529,192.99999668611383" />
+        </g>
+        <g id="d66460-product-289cf936-5ecd-58d6-b7ea-b3e7eabdcc13" class="IfcWindow material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse window ground floor 20" ns2:guid="0edFasNirOrhVgi_VglSmJ">
+            <path d="M62.499999603016136,122.99999825073574 L62.499999603016136,106.99999860836363" />
+            <path d="M61.699999620897529,106.99999860836363 L61.699999620897529,122.99999825073574" />
+        </g>
+        <g id="d66460-product-51514202-0bea-5fd7-a5ff-9084d76d6d0b" class="IfcDoor material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse loading door south" ns2:guid="1HKK822_fVrwN$a8JNRMqB">
+            <path d="M333.48925534179205,235.21499501888971 L337.3499934596399,235.64999573281204" />
+            <path d="M329.82211075421162,233.93180562932355 L333.48925534179205,235.21499501888971" />
+            <path d="M326.5324456391819,231.8647720382387 L329.82211075421162,233.93180562932355" />
+            <path d="M323.78521754201586,229.11754394107274 L326.5324456391819,231.8647720382387" />
+            <path d="M321.71818395093101,225.8278788260431 L323.78521754201586,229.11754394107274" />
+            <path d="M320.43499456136499,222.1607342384626 L321.71818395093101,225.8278788260431" />
+            <path d="M319.99999384744262,218.29999612061476 L320.43499456136499,222.1607342384626" />
+            <path d="M337.3499934596399,218.29999612061476 L337.3499934596399,235.64999573281204" />
+            <path d="M306.5107323530932,235.21499501888971 L302.64999423524534,235.64999573281204" />
+            <path d="M310.17787694067363,233.93180562932355 L306.5107323530932,235.21499501888971" />
+            <path d="M313.46754205570335,231.8647720382387 L310.17787694067363,233.93180562932355" />
+            <path d="M316.21477015286939,229.11754394107274 L313.46754205570335,231.8647720382387" />
+            <path d="M318.28180374395424,225.8278788260431 L316.21477015286939,229.11754394107274" />
+            <path d="M319.56499313352026,222.1607342384626 L318.28180374395424,225.8278788260431" />
+            <path d="M319.99999384744262,218.29999612061476 L319.56499313352026,222.1607342384626" />
+            <path d="M302.64999423524534,218.29999612061476 L302.64999423524534,235.64999573281204" />
+        </g>
+        <g id="d66460-product-00689290-65db-58c9-a9b1-549bc53b4dea" class="IfcDoor material-null PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse loading door north" ns2:guid="00Q9AGPTjOoQcnL9l5Eqtg">
+            <path d="M306.5107323530932,64.785000275587748 L302.64999423524534,64.349999561665413" />
+            <path d="M310.17787694067363,66.068189665153881 L306.5107323530932,64.785000275587748" />
+            <path d="M313.46754205570335,68.13522325623876 L310.17787694067363,66.068189665153881" />
+            <path d="M316.21477015286939,70.882451353404718 L313.46754205570335,68.13522325623876" />
+            <path d="M318.28180374395424,74.172116468434353 L316.21477015286939,70.882451353404718" />
+            <path d="M319.56499313352026,77.839261056014863 L318.28180374395424,74.172116468434353" />
+            <path d="M319.99999384744262,81.699999173862693 L319.56499313352026,77.839261056014863" />
+            <path d="M302.64999423524534,81.699999173862693 L302.64999423524534,64.349999561665413" />
+            <path d="M333.48925534179205,64.785000275587748 L337.3499934596399,64.349999561665413" />
+            <path d="M329.82211075421162,66.068189665153881 L333.48925534179205,64.785000275587748" />
+            <path d="M326.5324456391819,68.13522325623876 L329.82211075421162,66.068189665153881" />
+            <path d="M323.78521754201586,70.882451353404718 L326.5324456391819,68.13522325623876" />
+            <path d="M321.71818395093101,74.172116468434353 L323.78521754201586,70.882451353404718" />
+            <path d="M320.43499456136499,77.839261056014863 L321.71818395093101,74.172116468434353" />
+            <path d="M319.99999384744262,81.699999173862693 L320.43499456136499,77.839261056014863" />
+            <path d="M337.3499934596399,81.699999173862693 L337.3499934596399,64.349999561665413" />
+        </g>
+        <g id="d66460-product-916ff1c4-4b84-50a4-be87-9acd02f516a6" class="IfcRampFlight material-RP250 projection d66460" ns2:name="Outbound ramp main" ns2:guid="2HR$74IuHGfBw7ciq2zHQc">
+            <path d="M-60.833330973602358,11.000000754130838 L-60.833330973602358,-43.999998016523364" />
+            <path d="M-29.999998329447465,11.000000754130838 L-60.833330973602358,11.000000754130838" />
+            <path d="M-60.833330973602358,-43.999998016523364 L145.83333107370436,-43.999998016523364" />
+            <path d="M145.83333107370436,-43.999998016523364 L145.83333107370436,11.000000754130838" />
+        </g>
+        <g id="d66460-product-83a20c0e-91c3-512a-ae53-e2ba48e46413" class="IfcWall material-BW300 projection d66460" ns2:name="Ramp cut wall south" ns2:guid="23eWmEaSDHAgvJuhf8v6GJ">
+            <path d="M160.83333073842823,14.000000687075641 L-29.999998329447749,14.000000687075641" />
+            <path d="M160.83333073842823,11.000000754130838 L160.83333073842823,14.000000687075641" />
+            <path d="M-29.999998329447749,11.000000754130838 L160.83333073842823,11.000000754130838" />
+            <path d="M-29.999998329447749,14.000000687075641 L-29.999998329447749,11.000000754130838" />
+        </g>
+        <g id="d66460-product-59683520-8394-5d9b-ba8a-345f1b44db11" class="IfcRampFlight material-RP250 projection d66460" ns2:name="Outbound ramp crest" ns2:guid="1PQ3KWWvHTcxgAD5yRHDiH">
+            <path d="M145.83333107370436,11.000000754130838 L145.83333107370436,-43.999998016523364" />
+            <path d="M145.83333107370436,-43.999998016523364 L160.83333073842823,-43.999998016523364" />
+            <path d="M161.02030560485309,-43.999998016523364 L161.02030560485309,11.000000754130838" />
+            <path d="M160.83333073842823,-43.999998016523364 L160.83333073842823,11.000000754130838" />
+            <path d="M160.83333073842823,11.000000754130838 L161.02030560485309,11.000000754130838" />
+            <path d="M160.83333073842823,-43.999998016523364 L161.02030560485309,-43.999998016523364" />
+        </g>
+        <g id="d66460-product-7b386cd9-bb6c-5990-bcce-ed74dda5d0a3" class="IfcSlab material-GS150 PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse ground slab" ns2:guid="1xE6pPksnPaBpExNJTfT2Z">
+            <path d="M65.099999544901607,106.99999860836363 L65.099999544901607,192.99999668611383" />
+            <path d="M367.99999277455902,85.099999097866771 L71.999999390674589,85.099999097866771" />
+            <path d="M374.899992620332,192.99999668611383 L374.899992620332,106.99999860836365" />
+            <path d="M71.999999390674589,214.89999619661069 L367.99999277455913,214.89999619661069" />
+        </g>
+        <g id="d66460-product-d6b59a0f-516f-517f-b5aa-ab8e4a72140e" class="IfcColumn material-CI200 PsetCommonStatus-EXISTING projection d66460" ns2:name="Warehouse column 1" ns2:guid="3MjPeFKMzHVxMgguvASXGE">
+            <path d="M98.99999878717756,150.99999762488699 L100.99999874247408,150.99999762488699" />
+            <path d="M100.99999874247408,150.99999762488699 L100.99999874247408,148.99999766959047" />
+            <path d="M100.99999874247408,148.99999766959047 L98.99999878717756,148.99999766959047" />
+            <path d="M98.99999878717756,148.99999766959047 L98.99999878717756,150.99999762488699" />
+        </g>
+        <g id="d66460-product-9d1df7c8-c941-5f9e-8144-ce221231e7cb" class="IfcColumn material-CI200 PsetCommonStatus-EXISTING projection d66460" ns2:name="Warehouse column 2" ns2:guid="2T7VV8oK5Vde54pY8ICUVB">
+            <path d="M138.99999789310789,150.99999762488699 L140.9999978484044,150.99999762488699" />
+            <path d="M140.9999978484044,150.99999762488699 L140.9999978484044,148.99999766959047" />
+            <path d="M140.9999978484044,148.99999766959047 L138.99999789310789,148.99999766959047" />
+            <path d="M138.99999789310789,148.99999766959047 L138.99999789310789,150.99999762488699" />
+        </g>
+        <g id="d66460-product-9af8b12e-350e-526f-ac29-55a5d0b0539e" class="IfcColumn material-CI200 PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse column 4" ns2:guid="2Q_B4kDGvIRwmfLQNGi5EU">
+            <path d="M218.99999610496855,150.99999762488699 L220.99999606026506,150.99999762488699" />
+            <path d="M220.99999606026506,150.99999762488699 L220.99999606026506,148.99999766959047" />
+            <path d="M220.99999606026506,148.99999766959047 L218.99999610496855,148.99999766959047" />
+            <path d="M218.99999610496855,148.99999766959047 L218.99999610496855,150.99999762488699" />
+        </g>
+        <g id="d66460-product-9d8cc3e0-2e46-5e77-9592-c110c880999e" class="IfcColumn material-CI200 PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse column 5" ns2:guid="2TZCFWBaPUTvMImH38W9cU">
+            <path d="M258.99999521089887,150.99999762488699 L260.99999516619539,150.99999762488699" />
+            <path d="M260.99999516619539,150.99999762488699 L260.99999516619539,148.99999766959047" />
+            <path d="M260.99999516619539,148.99999766959047 L258.99999521089887,148.99999766959047" />
+            <path d="M258.99999521089887,148.99999766959047 L258.99999521089887,150.99999762488699" />
+        </g>
+        <g id="d66460-product-c215c0bb-d416-541f-a000-64d33008dbb5" class="IfcColumn material-CI200 PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse column 7" ns2:guid="325S2xr1PK7w00PDCm2Dkr">
+            <path d="M338.99999342275953,150.99999762488699 L340.99999337805605,150.99999762488699" />
+            <path d="M340.99999337805605,150.99999762488699 L340.99999337805605,148.99999766959047" />
+            <path d="M340.99999337805605,148.99999766959047 L338.99999342275953,148.99999766959047" />
+            <path d="M338.99999342275953,148.99999766959047 L338.99999342275953,150.99999762488699" />
+        </g>
+        <g id="d66460-product-c7da308a-538c-51f9-a8c4-4c160df44586" class="IfcWall material-MW240 PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse cross wall 1" ns2:guid="37sZ2AKunH_QZ4J1ODz4M6">
+            <path d="M181.19999694986438,85.099999097866771 L181.19999694986438,214.89999619661069" />
+            <path d="M178.79999700350868,85.099999097866771 L181.19999694986438,85.099999097866771" />
+            <path d="M178.79999700350868,214.89999619661069 L178.79999700350868,85.099999097866771" />
+            <path d="M181.19999694986438,214.89999619661069 L178.79999700350868,214.89999619661069" />
+        </g>
+        <g id="d66460-product-60f66cb9-f5da-5831-98ed-cecfcd491f05" class="IfcWall material-MW240 PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Warehouse cross wall 2" ns2:guid="1WzcovzTfOCPZjpi$DIHy5">
+            <path d="M301.19999426765537,85.099999097866771 L301.19999426765537,214.89999619661069" />
+            <path d="M298.79999432129966,85.099999097866771 L301.19999426765537,85.099999097866771" />
+            <path d="M298.79999432129966,214.89999619661069 L298.79999432129966,85.099999097866771" />
+            <path d="M301.19999426765537,214.89999619661069 L298.79999432129966,214.89999619661069" />
+        </g>
+        <g id="d66460-product-0ce84a48-3d70-59fd-8164-09ba45a7014f" class="IfcWall material-MW240 PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Shed wall north" ns2:guid="0Cw4f8FN1P$O5a2Rf5fm5F">
+            <path d="M259.99999518854713,25.000000441206453 L379.99999250633812,25.000000441206453" />
+            <path d="M262.39999513490295,27.400000387562244 L259.99999518854713,25.000000441206453" />
+            <path d="M377.5999925599823,27.400000387562244 L262.39999513490295,27.400000387562244" />
+            <path d="M379.99999250633812,25.000000441206453 L377.5999925599823,27.400000387562244" />
+        </g>
+        <g id="d66460-product-6a91c813-0be3-52d5-8112-ec2a0c16d5ac" class="IfcWall material-MW240 PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Shed wall west" ns2:guid="1gaSWJ2_DIrO4Ix2eC5jMi">
+            <path d="M259.99999518854713,79.999999211860654 L259.99999518854713,25.000000441206453" />
+            <path d="M262.39999513490295,79.999999211860654 L259.99999518854713,79.999999211860654" />
+            <path d="M262.39999513490295,27.400000387562244 L262.39999513490295,79.999999211860654" />
+            <path d="M259.99999518854713,25.000000441206453 L262.39999513490295,27.400000387562244" />
+        </g>
+        <g id="d66460-product-d0453a2b-f323-5e61-8f1c-94b23271adcf" class="IfcWall material-MW510 PsetCommonStatus-EXISTING projection d66460" ns2:name="Warehouse wall east ground floor" ns2:guid="3GHJehyoDUOOySbB8oSQtF">
+            <path d="M374.899992620332,176.9999970437417 L374.899992620332,192.99999668611383" />
+            <path d="M379.99999250633812,192.99999668611383 L379.99999250633812,176.9999970437417" />
+            <path d="M379.99999250633812,122.99999825073576 L374.899992620332,122.99999825073576" />
+            <path d="M374.899992620332,176.9999970437417 L374.899992620332,122.99999825073576" />
+            <path d="M374.899992620332,176.9999970437417 L379.99999250633812,176.9999970437417" />
+            <path d="M379.99999250633812,122.99999825073576 L379.99999250633812,176.9999970437417" />
+            <path d="M374.899992620332,106.99999860836364 L374.899992620332,122.99999825073576" />
+            <path d="M379.99999250633812,122.99999825073576 L379.99999250633812,106.99999860836364" />
+            <path d="M374.899992620332,85.099999097866771 L379.99999250633812,79.999999211860654" />
+            <path d="M374.899992620332,106.99999860836364 L374.899992620332,85.099999097866771" />
+            <path d="M374.899992620332,106.99999860836364 L379.99999250633812,106.99999860836364" />
+            <path d="M379.99999250633812,79.999999211860654 L379.99999250633812,106.99999860836364" />
+            <path d="M379.99999250633812,192.99999668611383 L379.99999250633812,219.9999960826168" />
+            <path d="M379.99999250633812,192.99999668611383 L374.899992620332,192.99999668611383" />
+            <path d="M374.899992620332,214.89999619661069 L374.899992620332,192.99999668611383" />
+            <path d="M379.99999250633812,219.9999960826168 L374.899992620332,214.89999619661069" />
+        </g>
+        <g id="d66460-product-1c971249-ed6d-55b4-8b09-68ebcf2fd130" class="IfcWall material-MW240 PsetCommonStatus-DEMOLISH projection d66460" ns2:name="Shed wall east" ns2:guid="0Sbn99xMrLj8i9QElFBz4m">
+            <path d="M377.5999925599823,27.400000387562301 L379.99999250633812,25.000000441206453" />
+            <path d="M377.5999925599823,37.50000016180968 L377.5999925599823,27.400000387562301" />
+            <path d="M379.99999250633812,37.50000016180968 L377.5999925599823,37.50000016180968" />
+            <path d="M379.99999250633812,25.000000441206453 L379.99999250633812,37.50000016180968" />
+            <path d="M379.99999250633812,67.499999491257427 L379.99999250633812,79.999999211860654" />
+            <path d="M377.5999925599823,67.499999491257427 L379.99999250633812,67.499999491257427" />
+            <path d="M377.5999925599823,79.999999211860654 L377.5999925599823,67.499999491257427" />
+            <path d="M379.99999250633812,79.999999211860654 L377.5999925599823,79.999999211860654" />
+        </g>
+        <g id="d66460-product-96898204-c822-5d56-8db0-f49c2c8ba77c" class="IfcWall material-MW510 PsetCommonStatus-EXISTING projection d66460" ns2:name="Warehouse wall west ground floor" ns2:guid="2MYO84o29TLesmz9miYwTy">
+            <path d="M65.099999544901607,122.99999825073574 L65.099999544901607,106.99999860836363" />
+            <path d="M59.99999965889549,106.99999860836363 L59.99999965889549,122.99999825073574" />
+            <path d="M59.99999965889549,176.9999970437417 L65.099999544901607,176.9999970437417" />
+            <path d="M65.099999544901607,122.99999825073574 L65.099999544901607,176.9999970437417" />
+            <path d="M65.099999544901607,122.99999825073574 L59.99999965889549,122.99999825073574" />
+            <path d="M59.99999965889549,176.9999970437417 L59.99999965889549,122.99999825073574" />
+            <path d="M65.099999544901607,192.99999668611383 L65.099999544901607,176.9999970437417" />
+            <path d="M59.99999965889549,176.9999970437417 L59.99999965889549,192.99999668611383" />
+            <path d="M65.099999544901607,214.89999619661069 L59.99999965889549,219.9999960826168" />
+            <path d="M65.099999544901607,192.99999668611383 L65.099999544901607,214.89999619661069" />
+            <path d="M65.099999544901607,192.99999668611383 L59.99999965889549,192.99999668611383" />
+            <path d="M59.99999965889549,219.9999960826168 L59.99999965889549,192.99999668611383" />
+            <path d="M59.99999965889549,106.99999860836363 L59.99999965889549,79.999999211860654" />
+            <path d="M59.99999965889549,106.99999860836363 L65.099999544901607,106.99999860836363" />
+            <path d="M65.099999544901607,85.099999097866771 L65.099999544901607,106.99999860836363" />
+            <path d="M59.99999965889549,79.999999211860654 L65.099999544901607,85.099999097866771" />
+        </g>
+        <g id="d66460-product-b93bd9ae-b897-5945-b0fc-523983d14287" class="IfcWall material-MW510 PsetCommonStatus-EXISTING projection d66460" ns2:name="Warehouse wall south ground floor" ns2:guid="2vEzckk9TPHR3yKZc3qKA7">
+            <path d="M374.899992620332,214.89999619661069 L379.99999250633812,219.9999960826168" />
+            <path d="M367.99999277455913,214.89999619661069 L374.899992620332,214.89999619661069" />
+            <path d="M367.99999277455913,214.89999619661069 L367.99999277455913,219.9999960826168" />
+            <path d="M379.99999250633812,219.9999960826168 L367.99999277455913,219.9999960826168" />
+            <path d="M367.99999277455913,214.89999619661069 L351.99999313218689,214.89999619661069" />
+            <path d="M351.99999313218689,219.9999960826168 L367.99999277455913,219.9999960826168" />
+            <path d="M351.99999313218689,219.9999960826168 L351.99999313218689,214.89999619661069" />
+            <path d="M337.99999344511139,214.89999619661069 L351.99999313218689,214.89999619661069" />
+            <path d="M337.99999344511139,214.89999619661069 L337.99999344511139,219.9999960826168" />
+            <path d="M351.99999313218689,219.9999960826168 L337.99999344511139,219.9999960826168" />
+            <path d="M87.99999903304672,214.89999619661069 L71.999999390674589,214.89999619661069" />
+            <path d="M71.999999390674589,219.9999960826168 L87.99999903304672,219.9999960826168" />
+            <path d="M111.99999849660492,219.9999960826168 L111.99999849660492,214.89999619661069" />
+            <path d="M87.99999903304672,214.89999619661069 L111.99999849660492,214.89999619661069" />
+            <path d="M87.99999903304672,214.89999619661069 L87.99999903304672,219.9999960826168" />
+            <path d="M111.99999849660492,219.9999960826168 L87.99999903304672,219.9999960826168" />
+            <path d="M127.99999813897705,214.89999619661069 L111.99999849660492,214.89999619661069" />
+            <path d="M111.99999849660492,219.9999960826168 L127.99999813897705,219.9999960826168" />
+            <path d="M151.99999760253525,219.9999960826168 L151.99999760253525,214.89999619661069" />
+            <path d="M127.99999813897705,214.89999619661069 L151.99999760253525,214.89999619661069" />
+            <path d="M127.99999813897705,214.89999619661069 L127.99999813897705,219.9999960826168" />
+            <path d="M151.99999760253525,219.9999960826168 L127.99999813897705,219.9999960826168" />
+            <path d="M167.99999724490738,214.89999619661069 L151.99999760253525,214.89999619661069" />
+            <path d="M151.99999760253525,219.9999960826168 L167.99999724490738,219.9999960826168" />
+            <path d="M191.99999670846557,219.9999960826168 L191.99999670846557,214.89999619661069" />
+            <path d="M167.99999724490738,214.89999619661069 L191.99999670846557,214.89999619661069" />
+            <path d="M167.99999724490738,214.89999619661069 L167.99999724490749,219.9999960826168" />
+            <path d="M191.99999670846557,219.9999960826168 L167.99999724490749,219.9999960826168" />
+            <path d="M207.9999963508377,214.89999619661069 L191.99999670846557,214.89999619661069" />
+            <path d="M191.99999670846557,219.9999960826168 L207.9999963508377,219.9999960826168" />
+            <path d="M231.9999958143959,219.9999960826168 L231.9999958143959,214.89999619661069" />
+            <path d="M207.9999963508377,214.89999619661069 L231.9999958143959,214.89999619661069" />
+            <path d="M207.9999963508377,214.89999619661069 L207.99999635083782,219.9999960826168" />
+            <path d="M231.9999958143959,219.9999960826168 L207.99999635083782,219.9999960826168" />
+            <path d="M247.99999545676815,214.89999619661069 L231.9999958143959,214.89999619661069" />
+            <path d="M231.9999958143959,219.9999960826168 L247.99999545676815,219.9999960826168" />
+            <path d="M271.99999492032623,219.9999960826168 L271.99999492032623,214.89999619661069" />
+            <path d="M247.99999545676815,214.89999619661069 L271.99999492032623,214.89999619661069" />
+            <path d="M247.99999545676815,214.89999619661069 L247.99999545676815,219.9999960826168" />
+            <path d="M271.99999492032623,219.9999960826168 L247.99999545676815,219.9999960826168" />
+            <path d="M287.99999456269848,214.89999619661069 L271.99999492032623,214.89999619661069" />
+            <path d="M271.99999492032623,219.9999960826168 L287.99999456269848,219.9999960826168" />
+            <path d="M301.99999424977398,219.9999960826168 L301.99999424977398,214.89999619661069" />
+            <path d="M287.99999456269848,214.89999619661069 L301.99999424977398,214.89999619661069" />
+            <path d="M287.99999456269848,214.89999619661069 L287.99999456269848,219.9999960826168" />
+            <path d="M301.99999424977398,219.9999960826168 L287.99999456269848,219.9999960826168" />
+            <path d="M71.999999390674589,219.9999960826168 L59.99999965889549,219.9999960826168" />
+            <path d="M71.999999390674589,219.9999960826168 L71.999999390674589,214.89999619661069" />
+            <path d="M65.099999544901607,214.89999619661069 L71.999999390674589,214.89999619661069" />
+            <path d="M59.99999965889549,219.9999960826168 L65.099999544901607,214.89999619661069" />
+        </g>
+        <g id="d66460-product-02999e41-2eac-5a35-97b3-2bef1705b194" class="IfcWall material-MW510 PsetCommonStatus-EXISTING projection d66460" ns2:name="Warehouse wall north ground floor" ns2:guid="02cPv1BgnQDPUpA_yN1R6K">
+            <path d="M65.099999544901607,85.099999097866771 L59.99999965889549,79.999999211860654" />
+            <path d="M71.999999390674589,85.099999097866771 L65.099999544901607,85.099999097866771" />
+            <path d="M71.999999390674589,85.099999097866771 L71.999999390674589,79.999999211860654" />
+            <path d="M59.99999965889549,79.999999211860654 L71.999999390674589,79.999999211860654" />
+            <path d="M71.999999390674589,85.099999097866771 L87.99999903304672,85.099999097866771" />
+            <path d="M87.99999903304672,79.999999211860654 L71.999999390674589,79.999999211860654" />
+            <path d="M87.99999903304672,79.999999211860654 L87.99999903304672,85.099999097866771" />
+            <path d="M111.99999849660492,85.099999097866771 L87.99999903304672,85.099999097866771" />
+            <path d="M111.99999849660492,85.099999097866771 L111.99999849660492,79.999999211860654" />
+            <path d="M87.99999903304672,79.999999211860654 L111.99999849660492,79.999999211860654" />
+            <path d="M111.99999849660492,85.099999097866771 L127.99999813897705,85.099999097866771" />
+            <path d="M127.99999813897705,79.999999211860654 L111.99999849660492,79.999999211860654" />
+            <path d="M127.99999813897705,79.999999211860654 L127.99999813897705,85.099999097866771" />
+            <path d="M151.99999760253513,85.099999097866771 L127.99999813897705,85.099999097866771" />
+            <path d="M151.99999760253513,85.099999097866771 L151.99999760253513,79.999999211860654" />
+            <path d="M127.99999813897705,79.999999211860654 L151.99999760253513,79.999999211860654" />
+            <path d="M151.99999760253513,85.099999097866771 L167.99999724490738,85.099999097866771" />
+            <path d="M167.99999724490738,79.999999211860654 L151.99999760253513,79.999999211860654" />
+            <path d="M167.99999724490738,79.999999211860654 L167.99999724490738,85.099999097866771" />
+            <path d="M191.99999670846546,85.099999097866771 L167.99999724490738,85.099999097866771" />
+            <path d="M191.99999670846546,85.099999097866771 L191.99999670846546,79.999999211860654" />
+            <path d="M167.99999724490738,79.999999211860654 L191.99999670846546,79.999999211860654" />
+            <path d="M191.99999670846546,85.099999097866771 L207.9999963508377,85.099999097866771" />
+            <path d="M207.9999963508377,79.999999211860654 L191.99999670846546,79.999999211860654" />
+            <path d="M207.9999963508377,79.999999211860654 L207.9999963508377,85.099999097866771" />
+            <path d="M231.9999958143959,85.099999097866771 L207.9999963508377,85.099999097866771" />
+            <path d="M231.9999958143959,85.099999097866771 L231.99999581439579,79.999999211860654" />
+            <path d="M207.9999963508377,79.999999211860654 L231.99999581439579,79.999999211860654" />
+            <path d="M231.9999958143959,85.099999097866771 L247.99999545676803,85.099999097866771" />
+            <path d="M247.99999545676803,79.999999211860654 L231.9999958143959,79.999999211860654" />
+            <path d="M247.99999545676803,79.999999211860654 L247.99999545676803,85.099999097866771" />
+            <path d="M271.99999492032623,85.099999097866771 L247.99999545676803,85.099999097866771" />
+            <path d="M271.99999492032623,85.099999097866771 L271.99999492032612,79.999999211860654" />
+            <path d="M247.99999545676803,79.999999211860654 L271.99999492032612,79.999999211860654" />
+            <path d="M271.99999492032623,85.099999097866771 L287.99999456269836,85.099999097866771" />
+            <path d="M287.99999456269836,79.999999211860654 L271.99999492032623,79.999999211860654" />
+            <path d="M287.99999456269836,79.999999211860654 L287.99999456269836,85.099999097866771" />
+            <path d="M301.99999424977398,85.099999097866771 L287.99999456269836,85.099999097866771" />
+            <path d="M301.99999424977398,85.099999097866771 L301.99999424977398,79.999999211860654" />
+            <path d="M287.99999456269836,79.999999211860654 L301.99999424977398,79.999999211860654" />
+            <path d="M351.99999313218689,85.099999097866771 L367.99999277455902,85.099999097866771" />
+            <path d="M367.99999277455902,79.999999211860654 L351.99999313218689,79.999999211860654" />
+            <path d="M337.99999344511127,79.999999211860654 L337.99999344511127,85.099999097866771" />
+            <path d="M351.99999313218689,85.099999097866771 L337.99999344511127,85.099999097866771" />
+            <path d="M351.99999313218689,85.099999097866771 L351.99999313218689,79.999999211860654" />
+            <path d="M337.99999344511127,79.999999211860654 L351.99999313218689,79.999999211860654" />
+            <path d="M367.99999277455902,79.999999211860654 L379.99999250633812,79.999999211860654" />
+            <path d="M367.99999277455902,79.999999211860654 L367.99999277455902,85.099999097866771" />
+            <path d="M374.899992620332,85.099999097866771 L367.99999277455902,85.099999097866771" />
+            <path d="M379.99999250633812,79.999999211860654 L374.899992620332,85.099999097866771" />
+        </g>
+        <g id="d66460-product-da8037f2-c371-57c8-a723-d6364d6ec964" class="IfcBuildingElementProxy material-Granitekerb150mm projection d66460" ns2:name="Kerb at the frontage" ns2:guid="3QW3Vomt5NoASZrZPDRiba">
+            <path d="M444.99999105318386,219.24999609938061 L454.99999082966644,219.24999609938061" />
+            <path d="M444.99999105318386,220.749996065853 L454.99999082966644,219.24999609938061" />
+            <path d="M454.99999082966644,220.749996065853 L454.99999082966644,219.24999609938061" />
+            <path d="M444.99999105318386,220.749996065853 L454.99999082966644,220.749996065853" />
+            <path d="M-524.9999872656266,220.749996065853 L-524.9999872656266,219.24999609938061" />
+            <path d="M-514.99998748914402,219.24999609938061 L-524.9999872656266,219.24999609938061" />
+            <path d="M-524.9999872656266,220.749996065853 L-514.99998748914402,219.24999609938061" />
+            <path d="M444.99999105318386,219.24999609938061 L379.99999250633812,219.24999609938061" />
+            <path d="M337.99999344511139,219.24999609938061 L301.99999424977398,219.24999609938061" />
+            <path d="M59.99999965889549,219.24999609938061 L-514.99998748914402,219.24999609938061" />
+            <path d="M444.99999105318386,220.749996065853 L444.99999105318386,219.24999609938061" />
+            <path d="M-524.9999872656266,220.749996065853 L444.99999105318386,220.749996065853" />
+        </g>
+        <g id="d66460-product-ed23a756-b3a2-50c6-ab5e-bea6024e1f42" class="IfcBuildingElementProxy material-Granitekerb150mm projection d66460" ns2:name="Kerb south of the driveway" ns2:guid="3j8wTMiw9GngjUlgO2JXz2">
+            <path d="M454.99999082966644,13.250000703839419 L435.38665793472535,13.250000703839419" />
+            <path d="M454.99999082966644,14.750000670311778 L454.99999082966644,13.250000703839419" />
+            <path d="M435.38665793472535,14.750000670311778 L454.99999082966644,14.750000670311778" />
+            <path d="M415.77332503978403,13.250000703839419 L396.15999214484293,13.250000703839419" />
+            <path d="M415.77332503978403,13.250000703839419 L425.57999148725457,13.250000703839419" />
+            <path d="M425.57999148725457,13.250000703839419 L435.38665793472535,13.250000703839419" />
+            <path d="M435.38665793472535,14.750000670311778 L435.38665793472535,13.250000703839419" />
+            <path d="M425.57999148725457,14.750000670311778 L435.38665793472535,14.750000670311778" />
+            <path d="M415.77332503978403,14.750000670311778 L425.57999148725457,14.750000670311778" />
+            <path d="M396.15999214484293,14.750000670311778 L415.77332503978403,14.750000670311778" />
+            <path d="M386.35332569737238,13.250000703839419 L396.15999214484293,13.250000703839419" />
+            <path d="M386.35332569737238,14.750000670311778 L396.15999214484293,13.250000703839419" />
+            <path d="M396.15999214484293,14.750000670311778 L396.15999214484293,13.250000703839419" />
+            <path d="M386.35332569737238,14.750000670311778 L396.15999214484293,14.750000670311778" />
+            <path d="M376.54665924990161,13.250000703839419 L229.44666253784294,13.250000703839419" />
+            <path d="M376.54665924990161,13.250000703839419 L386.35332569737238,13.250000703839419" />
+            <path d="M386.35332569737238,14.750000670311778 L386.35332569737238,13.250000703839419" />
+            <path d="M376.54665924990161,14.750000670311778 L386.35332569737238,14.750000670311778" />
+            <path d="M229.44666253784294,14.750000670311778 L376.54665924990161,14.750000670311778" />
+            <path d="M219.63999609037239,13.250000703839419 L229.44666253784294,13.250000703839419" />
+            <path d="M219.63999609037239,14.750000670311778 L229.44666253784294,13.250000703839419" />
+            <path d="M229.44666253784294,14.750000670311778 L229.44666253784294,13.250000703839419" />
+            <path d="M219.63999609037239,14.750000670311778 L229.44666253784294,14.750000670311778" />
+            <path d="M190.21999674796052,13.250000703839419 L170.60666385301943,13.250000703839419" />
+            <path d="M190.21999674796052,13.250000703839419 L200.0266631954313,13.250000703839419" />
+            <path d="M219.63999609037239,13.250000703839419 L200.0266631954313,13.250000703839419" />
+            <path d="M219.63999609037239,14.750000670311778 L219.63999609037239,13.250000703839419" />
+            <path d="M170.60666385301943,14.750000670311778 L219.63999609037239,14.750000670311778" />
+            <path d="M160.79999740554888,14.750000670311778 L160.79999740554888,14.000000687075641" />
+            <path d="M170.60666385301943,13.250000703839419 L160.83333073842823,13.250000703839419" />
+            <path d="M160.79999740554888,14.750000670311778 L170.60666385301943,13.250000703839419" />
+            <path d="M170.60666385301943,14.750000670311778 L170.60666385301943,13.250000703839419" />
+            <path d="M160.79999740554888,14.750000670311778 L170.60666385301943,14.750000670311778" />
+        </g>
+        <g id="d66460-product-9578d85f-7def-55b5-9718-1522e38aaaf4" class="IfcBuildingElementProxy material-Granitekerb150mm projection d66460" ns2:name="Kerb west of the parking bays" ns2:guid="2LUDXVVUzLjPSO5IBZYghq">
+            <path d="M405.74999193048973,189.99999675316906 L405.74999193048973,79.999999211860654" />
+            <path d="M405.74999193048973,79.999999211860654 L404.24999196401734,79.999999211860654" />
+            <path d="M404.24999196401734,79.999999211860654 L404.24999196401734,189.99999675316906" />
+            <path d="M404.24999196401734,199.99999652965164 L404.24999196401734,189.99999675316906" />
+            <path d="M405.74999193048973,189.99999675316906 L404.24999196401734,189.99999675316906" />
+            <path d="M404.24999196401734,199.99999652965164 L405.74999193048973,189.99999675316906" />
+            <path d="M405.74999193048973,199.99999652965164 L405.74999193048973,189.99999675316906" />
+            <path d="M404.24999196401734,199.99999652965164 L404.24999196401734,219.9999960826168" />
+            <path d="M405.74999193048973,199.99999652965164 L404.24999196401734,199.99999652965164" />
+            <path d="M405.74999193048973,219.9999960826168 L405.74999193048973,199.99999652965164" />
+            <path d="M404.24999196401734,219.9999960826168 L405.74999193048973,219.9999960826168" />
+        </g>
+        <g id="d66460-product-7f6f0bfb-ac30-5402-9bff-5a1276f73301" class="IfcBuildingElementProxy material-Granitekerb150mm projection d66460" ns2:name="Kerb north of the parking bays" ns2:guid="1$Rmlxh31K0fl$MX9szpC1">
+            <path d="M445.62499103921402,79.249999228624461 L454.99999082966644,79.249999228624461" />
+            <path d="M454.99999082966644,80.749999195096848 L454.99999082966644,79.249999228624461" />
+            <path d="M445.62499103921402,80.749999195096848 L454.99999082966644,80.749999195096848" />
+            <path d="M417.49999166785676,79.249999228624461 L426.87499145830918,79.249999228624461" />
+            <path d="M445.62499103921402,79.249999228624461 L426.87499145830918,79.249999228624461" />
+            <path d="M445.62499103921402,80.749999195096848 L445.62499103921402,79.249999228624461" />
+            <path d="M426.87499145830918,80.749999195096848 L445.62499103921402,80.749999195096848" />
+            <path d="M417.49999166785676,80.749999195096848 L426.87499145830918,80.749999195096848" />
+            <path d="M389.3749922964995,79.249999228624461 L379.99999250604708,79.249999228624461" />
+            <path d="M379.99999250604708,80.749999195096848 L389.3749922964995,79.249999228624461" />
+            <path d="M389.3749922964995,79.249999228624461 L398.74999208695192,79.249999228624461" />
+            <path d="M398.74999208695192,79.249999228624461 L408.12499187740434,79.249999228624461" />
+            <path d="M408.12499187740434,79.249999228624461 L417.49999166785676,79.249999228624461" />
+            <path d="M417.49999166785676,80.749999195096848 L417.49999166785676,79.249999228624461" />
+            <path d="M408.12499187740434,80.749999195096848 L417.49999166785676,80.749999195096848" />
+            <path d="M379.99999250604708,80.749999195096848 L404.24999196401734,80.749999195096848" />
+            <path d="M405.74999193048973,80.749999195096848 L408.12499187740434,80.749999195096848" />
+        </g>
+        <g id="d66460-product-f39aea75-2674-5b16-9420-3c5fc8ea7549" class="IfcBuildingElementProxy material-Precastconcrete projection d66460" ns2:name="P.01 wheel stop" ns2:guid="3pckfr9dHR5fGWF5$8wdL9">
+            <path d="M410.99999181314308,190.99999673081732 L410.99999181314308,208.99999632848596" />
+            <path d="M412.49999177961547,190.99999673081732 L410.99999181314308,190.99999673081732" />
+            <path d="M412.49999177961547,208.99999632848596 L412.49999177961547,190.99999673081732" />
+            <path d="M410.99999181314308,208.99999632848596 L412.49999177961547,208.99999632848596" />
+        </g>
+        <g id="d66460-product-ccafc5b3-eafa-5b80-83bd-df2ea2d5971e" class="IfcBuildingElementProxy material-Precastconcrete projection d66460" ns2:name="P.02 wheel stop" ns2:guid="3ChyMpwlfRW8EztowYrPSU">
+            <path d="M410.99999181314308,160.99999740136957 L410.99999181314308,178.99999699903822" />
+            <path d="M412.49999177961547,160.99999740136957 L410.99999181314308,160.99999740136957" />
+            <path d="M412.49999177961547,178.99999699903822 L412.49999177961547,160.99999740136957" />
+            <path d="M410.99999181314308,178.99999699903822 L412.49999177961547,178.99999699903822" />
+        </g>
+        <g id="d66460-product-f0e16425-9fd8-5464-8d7b-7430dd6e4514" class="IfcBuildingElementProxy material-Precastconcrete projection d66460" ns2:name="P.03 wheel stop" ns2:guid="3muMGbdzXKP8rxT33TRaKK">
+            <path d="M410.99999181314308,135.99999796016311 L410.99999181314308,153.99999755783176" />
+            <path d="M412.49999177961547,135.99999796016311 L410.99999181314308,135.99999796016311" />
+            <path d="M412.49999177961547,153.99999755783176 L412.49999177961547,135.99999796016311" />
+            <path d="M410.99999181314308,153.99999755783176 L412.49999177961547,153.99999755783176" />
+        </g>
+        <g id="d66460-product-7fa481f3-deb4-5520-aaed-98c9024211cd" class="IfcBuildingElementProxy material-Precastconcrete projection d66460" ns2:name="P.04 wheel stop" ns2:guid="1$f87pthHL8AhjcCa2GX7D">
+            <path d="M410.99999181314308,110.99999851895666 L410.99999181314308,128.99999811662531" />
+            <path d="M412.49999177961547,110.99999851895666 L410.99999181314308,110.99999851895666" />
+            <path d="M412.49999177961547,128.99999811662531 L412.49999177961547,110.99999851895666" />
+            <path d="M410.99999181314308,128.99999811662531 L412.49999177961547,128.99999811662531" />
+        </g>
+        <g id="d66460-product-4e9c625f-8972-5ef3-b5c7-388afc2989e9" class="IfcBuildingElementProxy material-Precastconcrete projection d66460" ns2:name="P.05 wheel stop" ns2:guid="1Ed69VYN9UyxN7E8hyAOdf">
+            <path d="M410.99999181314308,85.999999077750203 L410.99999181314308,103.99999867541885" />
+            <path d="M412.49999177961547,85.999999077750203 L410.99999181314308,85.999999077750203" />
+            <path d="M412.49999177961547,103.99999867541885 L412.49999177961547,85.999999077750203" />
+            <path d="M410.99999181314308,103.99999867541885 L412.49999177961547,103.99999867541885" />
+        </g>
+        <g id="d66460-product-7656abf3-d557-5683-ae23-0721de8ac238" class="IfcPipeSegment material-null projection d66460" ns2:name="Forecourt channel drain" ns2:guid="1sLglprLTMWwuZ1o7UYi8u">
+            <path d="M14.250000681196639,47.999999927116392 L15.750000647669026,47.999999927116392" />
+            <path d="M14.250000681196639,185.99999684257602 L15.750000647669026,185.99999684257602" />
+            <path d="M15.750000647669026,185.99999684257602 L15.750000647669026,66.249999519197104" />
+            <path d="M15.750000647669026,61.749999619779942 L15.750000647669026,47.999999927116392" />
+            <path d="M14.250000681196639,185.99999684257602 L14.250000681196639,66.249999519197104" />
+            <path d="M14.250000681196639,61.749999619779942 L14.250000681196639,47.999999927116392" />
+        </g>
+        <g id="d66460-product-d4d88860-9766-5ad0-8b3d-bdf6232a2efa" class="IfcWasteTerminal material-null projection d66460" ns2:name="Forecourt gully" ns2:guid="3Ks8XWbsPQq8izlVOZAYxw">
+            <path d="M12.750000714724251,61.749999619779942 L12.750000714724251,66.249999519197104" />
+            <path d="M17.250000614141413,61.749999619779942 L12.750000714724251,61.749999619779942" />
+            <path d="M17.250000614141413,66.249999519197104 L17.250000614141413,61.749999619779942" />
+            <path d="M12.750000714724251,66.249999519197104 L17.250000614141413,66.249999519197104" />
+        </g>
+        <g id="d66460-product-8bcbb933-b0aa-503a-be7e-0cde84b8eb8d" class="IfcPipeSegment material-null projection d66460" ns2:name="Forecourt drain to the street sewer" ns2:guid="2BoxapiAfGEhv_3Dw4kEkD">
+            <path d="M14.260897054944053,270.00305627935836 L14.200000682314226,269.99999496502977" />
+            <path d="M14.200000682314226,66.249999519197104 L14.200000682314226,219.24999609938061" />
+            <path d="M14.200000682314226,220.74999606585297 L14.200000682314226,269.99999496502977" />
+            <path d="M14.434315252127703,270.00565153633136 L14.260897054944053,270.00305627935836" />
+            <path d="M14.260897054944053,185.99999684257602 L14.260897054944053,219.24999609938061" />
+            <path d="M14.260897054944053,220.749996065853 L14.260897054944053,270.00305627935842" />
+            <path d="M14.693853925383678,270.00738563160058 L14.434315252127703,270.00565153633136" />
+            <path d="M14.434315252127703,185.99999684257602 L14.434315252127703,219.24999609938061" />
+            <path d="M14.434315252127703,220.749996065853 L14.434315252127703,270.00565153633136" />
+            <path d="M15.000000664432832,270.00799456488096 L14.693853925383678,270.00738563160058" />
+            <path d="M14.693853925383678,185.99999684257602 L14.693853925383678,219.24999609938061" />
+            <path d="M14.693853925383678,220.749996065853 L14.693853925383678,270.00738563160058" />
+            <path d="M15.306147403481987,270.00738563160058 L15.000000664432832,270.00799456488096" />
+            <path d="M15.000000664432832,185.99999684257602 L15.000000664432832,219.24999609938061" />
+            <path d="M15.000000664432832,220.749996065853 L15.000000664432832,270.00799456488096" />
+            <path d="M15.565686076737961,270.00565153633136 L15.306147403481987,270.00738563160058" />
+            <path d="M15.306147403481987,185.99999684257602 L15.306147403481987,219.24999609938061" />
+            <path d="M15.306147403481987,220.749996065853 L15.306147403481987,270.00738563160058" />
+            <path d="M15.739104273921612,270.00305627935836 L15.565686076737961,270.00565153633136" />
+            <path d="M15.565686076737961,185.99999684257602 L15.565686076737961,219.24999609938061" />
+            <path d="M15.565686076737961,220.749996065853 L15.565686076737961,270.00565153633136" />
+            <path d="M15.800000646551439,269.99999496502977 L15.739104273921612,270.00305627935836" />
+            <path d="M15.739104273921612,185.99999684257602 L15.739104273921612,219.24999609938061" />
+            <path d="M15.739104273921612,220.749996065853 L15.739104273921612,270.00305627935842" />
+            <path d="M15.800000646551439,66.249999519197104 L15.800000646551439,219.24999609938061" />
+            <path d="M15.800000646551439,220.74999606585297 L15.800000646551439,269.99999496502977" />
+        </g>
+    <g ns2:guid="3MjPeFKMzHVxMgguvASXGE" ns2:name="Warehouse column 1" class="IfcColumn material-CI200 PsetCommonStatus-EXISTING cut d66460"><path d="M99.00001525878906,148.88452751256577 L99.00001525878906,150.00781280614487 L99.00001525878906,150.88452560521714 L100.123291015625,150.88452560521714 L100.99998474121094,150.88452560521714 L100.99998474121094,149.76124031163803 L100.99998474121094,148.88452751256577 L99.876708984375,148.88452751256577 Z" /></g><g ns2:guid="2T7VV8oK5Vde54pY8ICUVB" ns2:name="Warehouse column 2" class="IfcColumn material-CI200 PsetCommonStatus-EXISTING cut d66460"><path d="M139.00001525878906,148.88452751256577 L139.00001525878906,150.00781280614487 L139.00001525878906,150.88452560521714 L140.123291015625,150.88452560521714 L140.99998474121094,150.88452560521714 L140.99998474121094,149.76124031163803 L140.99998474121094,148.88452751256577 L139.876708984375,148.88452751256577 Z" /></g><g ns2:guid="2Q_B4kDGvIRwmfLQNGi5EU" ns2:name="Warehouse column 4" class="IfcColumn material-CI200 PsetCommonStatus-DEMOLISH cut d66460"><path d="M219.00001525878906,148.88452751256577 L219.00001525878906,150.00781280614487 L219.00001525878906,150.88452560521714 L220.123291015625,150.88452560521714 L220.99998474121094,150.88452560521714 L220.99998474121094,149.76124031163803 L220.99998474121094,148.88452751256577 L219.876708984375,148.88452751256577 Z" /></g><g ns2:guid="2TZCFWBaPUTvMImH38W9cU" ns2:name="Warehouse column 5" class="IfcColumn material-CI200 PsetCommonStatus-DEMOLISH cut d66460"><path d="M259.00001525878906,148.88452751256577 L259.00001525878906,150.00781280614487 L259.00001525878906,150.88452560521714 L260.123291015625,150.88452560521714 L260.99998474121094,150.88452560521714 L260.99998474121094,149.76124031163803 L260.99998474121094,148.88452751256577 L259.876708984375,148.88452751256577 Z" /></g><g ns2:guid="325S2xr1PK7w00PDCm2Dkr" ns2:name="Warehouse column 7" class="IfcColumn material-CI200 PsetCommonStatus-DEMOLISH cut d66460"><path d="M339.00001525878906,148.88452751256577 L339.00001525878906,150.00781280614487 L339.00001525878906,150.88452560521714 L340.123291015625,150.88452560521714 L340.99998474121094,150.88452560521714 L340.99998474121094,149.76124031163803 L340.99998474121094,148.88452751256577 L339.876708984375,148.88452751256577 Z" /></g><g class="cut material-MW240 0Sbn99xMrLj8i9QElFBz4m PsetCommonStatus-DEMOLISH IfcWall d66460"><path d="M378.72,67.385 L377.6,67.385 L377.6,73.218 L377.6,79.885 L378.56,79.885 L380.0,79.885 L380.0,73.218 L380.0,67.385 Z" /></g><g class="cut material-MW240 0Cw4f8FN1P$O5a2Rf5fm5F 1gaSWJ2_DIrO4Ix2eC5jMi 0Sbn99xMrLj8i9QElFBz4m PsetCommonStatus-DEMOLISH IfcWall d66460"><path d="M377.6,37.385 L378.88,37.385 L380.0,37.385 L380.0,30.718 L380.0,24.885 L324.0,24.885 L260.0,24.885 L260.0,50.551 L260.0,79.885 L260.96,79.885 L262.4,79.885 L262.4,52.233 L262.4,27.285 L316.16,27.285 L377.6,27.285 L377.6,32.671 Z" /></g><g class="cut material-MW240 IfcWall PsetCommonStatus-DEMOLISH 1WzcovzTfOCPZjpi$DIHy5 d66460"><path d="M301.2,141.883 L301.2,84.985 L299.852,84.985 L298.8,84.985 L298.8,157.886 L298.8,214.785 L300.148,214.785 L301.2,214.785 Z" /></g><g class="cut material-MW240 37sZ2AKunH_QZ4J1ODz4M6 PsetCommonStatus-DEMOLISH IfcWall d66460"><path d="M181.2,141.883 L181.2,84.985 L179.852,84.985 L178.8,84.985 L178.8,157.886 L178.8,214.785 L180.148,214.785 L181.2,214.785 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcWall d66460"><path d="M368.0,84.985 L371.093,84.985 L374.9,84.985 L374.9,97.067 L374.9,106.885 L376.685,106.885 L380.0,106.885 L380.0,94.781 L380.0,79.885 L373.379,79.885 L368.0,79.885 L368.0,81.67 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcWall d66460"><path d="M338.0,82.999 L338.0,84.985 L346.302,84.985 L352.0,84.985 L352.0,83.2 L352.0,79.885 L346.302,79.885 L338.0,79.885 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcWall d66460"><path d="M288.0,81.67 L288.0,84.985 L293.698,84.985 L302.0,84.985 L302.0,81.87 L302.0,79.885 L293.698,79.885 L288.0,79.885 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcWall d66460"><path d="M272.0,84.985 L272.0,83.2 L272.0,79.885 L256.4,79.885 L248.0,79.885 L248.0,81.67 L248.0,84.985 L256.4,84.985 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcWall d66460"><path d="M232.0,84.985 L232.0,83.2 L232.0,79.885 L223.6,79.885 L208.0,79.885 L208.0,81.67 L208.0,84.985 L216.4,84.985 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcWall d66460"><path d="M168.0,81.67 L168.0,84.985 L183.6,84.985 L192.0,84.985 L192.0,83.2 L192.0,79.885 L183.6,79.885 L168.0,79.885 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcWall d66460"><path d="M128.0,81.67 L128.0,84.985 L143.6,84.985 L152.0,84.985 L152.0,83.2 L152.0,79.885 L143.6,79.885 L128.0,79.885 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcWall d66460"><path d="M112.0,84.985 L112.0,83.2 L112.0,79.885 L96.4,79.885 L88.0,79.885 L88.0,81.67 L88.0,84.985 L96.4,84.985 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcWall d66460"><path d="M61.943,81.827 L65.1,84.985 L68.907,84.985 L72.0,84.985 L72.0,83.2 L72.0,79.885 L66.621,79.885 L60.0,79.885 Z" /></g><g class="2MYO84o29TLesmz9miYwTy material-MW510 cut PsetCommonStatus-EXISTING IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M72.0,214.785 L68.907,214.785 L65.1,214.785 L65.1,202.702 L65.1,192.885 L63.315,192.885 L60.0,192.885 L60.0,204.988 L60.0,219.885 L66.621,219.885 L72.0,219.885 L72.0,218.1 Z" /></g><g class="2MYO84o29TLesmz9miYwTy material-MW510 cut PsetCommonStatus-EXISTING IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M112.0,218.1 L112.0,214.785 L103.6,214.785 L88.0,214.785 L88.0,216.57 L88.0,219.885 L96.4,219.885 L112.0,219.885 Z" /></g><g class="2MYO84o29TLesmz9miYwTy material-MW510 cut PsetCommonStatus-EXISTING IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M128.0,214.785 L128.0,216.57 L128.0,219.885 L143.6,219.885 L152.0,219.885 L152.0,218.1 L152.0,214.785 L143.6,214.785 Z" /></g><g class="2MYO84o29TLesmz9miYwTy material-MW510 cut PsetCommonStatus-EXISTING IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M168.0,214.785 L168.0,216.57 L168.0,219.885 L183.6,219.885 L192.0,219.885 L192.0,218.1 L192.0,214.785 L183.6,214.785 Z" /></g><g class="2MYO84o29TLesmz9miYwTy material-MW510 cut PsetCommonStatus-EXISTING IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M208.0,214.785 L208.0,216.57 L208.0,219.885 L216.4,219.885 L232.0,219.885 L232.0,218.1 L232.0,214.785 L223.6,214.785 Z" /></g><g class="2MYO84o29TLesmz9miYwTy material-MW510 cut PsetCommonStatus-EXISTING IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M272.0,218.1 L272.0,214.785 L256.4,214.785 L248.0,214.785 L248.0,216.57 L248.0,219.885 L256.4,219.885 L272.0,219.885 Z" /></g><g class="2MYO84o29TLesmz9miYwTy material-MW510 cut PsetCommonStatus-EXISTING IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M302.0,216.77 L302.0,214.785 L293.698,214.785 L288.0,214.785 L288.0,216.57 L288.0,219.885 L293.698,219.885 L302.0,219.885 Z" /></g><g class="2MYO84o29TLesmz9miYwTy material-MW510 cut PsetCommonStatus-EXISTING IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M352.0,218.1 L352.0,214.785 L346.302,214.785 L338.0,214.785 L338.0,217.899 L338.0,219.885 L346.302,219.885 L352.0,219.885 Z" /></g><g class="2MYO84o29TLesmz9miYwTy material-MW510 cut PsetCommonStatus-EXISTING IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M378.057,217.942 L374.9,214.785 L371.093,214.785 L368.0,214.785 L368.0,216.57 L368.0,219.885 L373.379,219.885 L380.0,219.885 Z" /></g><g class="2MYO84o29TLesmz9miYwTy material-MW510 cut PsetCommonStatus-EXISTING IfcWall d66460"><path d="M61.785,106.885 L65.1,106.885 L65.1,97.067 L65.1,84.985 L63.157,83.042 L60.0,79.885 L60.0,94.781 L60.0,106.885 Z" /></g><g class="2MYO84o29TLesmz9miYwTy material-MW510 cut PsetCommonStatus-EXISTING IfcWall d66460"><path d="M65.1,173.358 L65.1,167.401 L65.1,126.805 L65.1,122.885 L63.315,122.885 L60.0,122.885 L60.0,126.608 L60.0,132.565 L60.0,173.161 L60.0,176.885 L61.785,176.885 L65.1,176.885 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF material-MW510 cut PsetCommonStatus-EXISTING IfcWall d66460"><path d="M378.215,192.885 L374.9,192.885 L374.9,202.702 L374.9,214.785 L376.843,216.727 L380.0,219.885 L380.0,204.988 L380.0,192.885 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF material-MW510 cut PsetCommonStatus-EXISTING IfcWall d66460"><path d="M378.215,122.885 L374.9,122.885 L374.9,141.785 L374.9,176.885 L376.685,176.885 L380.0,176.885 L380.0,141.785 L380.0,122.885 Z" /></g><g class="layer-material-category-brick cut material-MW240 0Sbn99xMrLj8i9QElFBz4m IfcMaterialLayer layer-material-Brick PsetCommonStatus-DEMOLISH IfcWall d66460"><path d="M378.72,67.385 L377.6,67.385 L377.6,73.218 L377.6,79.885 L378.56,79.885 L380.0,79.885 L380.0,73.218 L380.0,67.385 Z" /></g><g class="layer-material-category-brick cut material-MW240 0Cw4f8FN1P$O5a2Rf5fm5F 1gaSWJ2_DIrO4Ix2eC5jMi 0Sbn99xMrLj8i9QElFBz4m IfcMaterialLayer layer-material-Brick PsetCommonStatus-DEMOLISH IfcWall d66460"><path d="M377.6,37.385 L378.88,37.385 L380.0,37.385 L380.0,30.718 L380.0,24.885 L324.0,24.885 L260.0,24.885 L260.0,50.551 L260.0,79.885 L260.96,79.885 L262.4,79.885 L262.4,52.233 L262.4,27.285 L316.16,27.285 L377.6,27.285 L377.6,32.671 Z" /></g><g class="1WzcovzTfOCPZjpi$DIHy5 layer-material-category-brick cut material-MW240 IfcMaterialLayer layer-material-Brick PsetCommonStatus-DEMOLISH IfcWall d66460"><path d="M301.2,141.883 L301.2,84.985 L299.852,84.985 L298.8,84.985 L298.8,157.886 L298.8,214.785 L300.148,214.785 L301.2,214.785 Z" /></g><g class="layer-material-category-brick cut material-MW240 37sZ2AKunH_QZ4J1ODz4M6 IfcMaterialLayer layer-material-Brick PsetCommonStatus-DEMOLISH IfcWall d66460"><path d="M181.2,141.883 L181.2,84.985 L179.852,84.985 L178.8,84.985 L178.8,157.886 L178.8,214.785 L180.148,214.785 L181.2,214.785 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcMaterialLayer layer-material-Brick IfcWall d66460"><path d="M368.0,84.985 L371.093,84.985 L374.9,84.985 L374.9,97.067 L374.9,106.885 L376.685,106.885 L380.0,106.885 L380.0,94.781 L380.0,79.885 L373.379,79.885 L368.0,79.885 L368.0,81.67 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcMaterialLayer layer-material-Brick IfcWall d66460"><path d="M338.0,82.999 L338.0,84.985 L346.302,84.985 L352.0,84.985 L352.0,83.2 L352.0,79.885 L346.302,79.885 L338.0,79.885 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcMaterialLayer layer-material-Brick IfcWall d66460"><path d="M288.0,81.67 L288.0,84.985 L293.698,84.985 L302.0,84.985 L302.0,81.87 L302.0,79.885 L293.698,79.885 L288.0,79.885 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcMaterialLayer layer-material-Brick IfcWall d66460"><path d="M272.0,84.985 L272.0,83.2 L272.0,79.885 L256.4,79.885 L248.0,79.885 L248.0,81.67 L248.0,84.985 L256.4,84.985 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcMaterialLayer layer-material-Brick IfcWall d66460"><path d="M232.0,84.985 L232.0,83.2 L232.0,79.885 L223.6,79.885 L208.0,79.885 L208.0,81.67 L208.0,84.985 L216.4,84.985 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcMaterialLayer layer-material-Brick IfcWall d66460"><path d="M168.0,81.67 L168.0,84.985 L183.6,84.985 L192.0,84.985 L192.0,83.2 L192.0,79.885 L183.6,79.885 L168.0,79.885 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcMaterialLayer layer-material-Brick IfcWall d66460"><path d="M128.0,81.67 L128.0,84.985 L143.6,84.985 L152.0,84.985 L152.0,83.2 L152.0,79.885 L143.6,79.885 L128.0,79.885 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcMaterialLayer layer-material-Brick IfcWall d66460"><path d="M112.0,84.985 L112.0,83.2 L112.0,79.885 L96.4,79.885 L88.0,79.885 L88.0,81.67 L88.0,84.985 L96.4,84.985 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING 02cPv1BgnQDPUpA_yN1R6K IfcMaterialLayer layer-material-Brick IfcWall d66460"><path d="M61.943,81.827 L65.1,84.985 L68.907,84.985 L72.0,84.985 L72.0,83.2 L72.0,79.885 L66.621,79.885 L60.0,79.885 Z" /></g><g class="2MYO84o29TLesmz9miYwTy layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING IfcMaterialLayer layer-material-Brick IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M72.0,214.785 L68.907,214.785 L65.1,214.785 L65.1,202.702 L65.1,192.885 L63.315,192.885 L60.0,192.885 L60.0,204.988 L60.0,219.885 L66.621,219.885 L72.0,219.885 L72.0,218.1 Z" /></g><g class="2MYO84o29TLesmz9miYwTy layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING IfcMaterialLayer layer-material-Brick IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M112.0,218.1 L112.0,214.785 L103.6,214.785 L88.0,214.785 L88.0,216.57 L88.0,219.885 L96.4,219.885 L112.0,219.885 Z" /></g><g class="2MYO84o29TLesmz9miYwTy layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING IfcMaterialLayer layer-material-Brick IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M128.0,214.785 L128.0,216.57 L128.0,219.885 L143.6,219.885 L152.0,219.885 L152.0,218.1 L152.0,214.785 L143.6,214.785 Z" /></g><g class="2MYO84o29TLesmz9miYwTy layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING IfcMaterialLayer layer-material-Brick IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M168.0,214.785 L168.0,216.57 L168.0,219.885 L183.6,219.885 L192.0,219.885 L192.0,218.1 L192.0,214.785 L183.6,214.785 Z" /></g><g class="2MYO84o29TLesmz9miYwTy layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING IfcMaterialLayer layer-material-Brick IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M208.0,214.785 L208.0,216.57 L208.0,219.885 L216.4,219.885 L232.0,219.885 L232.0,218.1 L232.0,214.785 L223.6,214.785 Z" /></g><g class="2MYO84o29TLesmz9miYwTy layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING IfcMaterialLayer layer-material-Brick IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M272.0,218.1 L272.0,214.785 L256.4,214.785 L248.0,214.785 L248.0,216.57 L248.0,219.885 L256.4,219.885 L272.0,219.885 Z" /></g><g class="2MYO84o29TLesmz9miYwTy layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING IfcMaterialLayer layer-material-Brick IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M302.0,216.77 L302.0,214.785 L293.698,214.785 L288.0,214.785 L288.0,216.57 L288.0,219.885 L293.698,219.885 L302.0,219.885 Z" /></g><g class="2MYO84o29TLesmz9miYwTy layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING IfcMaterialLayer layer-material-Brick IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M352.0,218.1 L352.0,214.785 L346.302,214.785 L338.0,214.785 L338.0,217.899 L338.0,219.885 L346.302,219.885 L352.0,219.885 Z" /></g><g class="2MYO84o29TLesmz9miYwTy layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING IfcMaterialLayer layer-material-Brick IfcWall 2vEzckk9TPHR3yKZc3qKA7 d66460"><path d="M378.057,217.942 L374.9,214.785 L371.093,214.785 L368.0,214.785 L368.0,216.57 L368.0,219.885 L373.379,219.885 L380.0,219.885 Z" /></g><g class="2MYO84o29TLesmz9miYwTy layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING IfcMaterialLayer layer-material-Brick IfcWall d66460"><path d="M61.785,106.885 L65.1,106.885 L65.1,97.067 L65.1,84.985 L63.157,83.042 L60.0,79.885 L60.0,94.781 L60.0,106.885 Z" /></g><g class="2MYO84o29TLesmz9miYwTy layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING IfcMaterialLayer layer-material-Brick IfcWall d66460"><path d="M65.1,173.358 L65.1,167.401 L65.1,126.805 L65.1,122.885 L63.315,122.885 L60.0,122.885 L60.0,126.608 L60.0,132.565 L60.0,173.161 L60.0,176.885 L61.785,176.885 L65.1,176.885 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING IfcMaterialLayer layer-material-Brick IfcWall d66460"><path d="M378.215,192.885 L374.9,192.885 L374.9,202.702 L374.9,214.785 L376.843,216.727 L380.0,219.885 L380.0,204.988 L380.0,192.885 Z" /></g><g class="3GHJehyoDUOOySbB8oSQtF layer-material-category-brick material-MW510 cut PsetCommonStatus-EXISTING IfcMaterialLayer layer-material-Brick IfcWall d66460"><path d="M378.215,122.885 L374.9,122.885 L374.9,141.785 L374.9,176.885 L376.685,176.885 L380.0,176.885 L380.0,141.785 L380.0,122.885 Z" /></g></g>
+  <defs />
+  <line class="GlobalId-1qIblwOz9TpwWJ3HKLfg0V IfcAnnotation PredefinedType-SECTION d66460" x1="15.0" x2="425.0" y1="135.88453674316406" y2="135.88453674316406" />
+  <use transform="rotate(0.0, 15.0, 135.88453674316406)" x="15.0" xlink:href="#d66460-section-arrow" y="135.88453674316406" />
+  <use x="15.0" xlink:href="#d66460-section-tag" y="135.88453674316406" />
+  <text class="SECTION d66460" dominant-baseline="middle" text-anchor="middle" x="15.0" y="133.38453674316406">1</text>
+  <text class="SECTION d66460" dominant-baseline="middle" text-anchor="middle" x="15.0" y="138.38453674316406">A-302</text>
+  <use transform="rotate(0.0, 425.0, 135.88453674316406)" x="425.0" xlink:href="#d66460-section-arrow" y="135.88453674316406" />
+  <use x="425.0" xlink:href="#d66460-section-tag" y="135.88453674316406" />
+  <text class="SECTION d66460" dominant-baseline="middle" text-anchor="middle" x="425.0" y="133.38453674316406">1</text>
+  <text class="SECTION d66460" dominant-baseline="middle" text-anchor="middle" x="425.0" y="138.38453674316406">A-302</text>
+  <use transform="rotate(-0.0, 220.0, 209.36453247070312)" x="220.0" xlink:href="#d66460-elevation-arrow" y="209.36453247070312" />
+  <use x="220.0" xlink:href="#d66460-elevation-tag" y="209.36453247070312" />
+  <text class="ELEVATION d66460" dominant-baseline="middle" text-anchor="middle" x="220.0" y="206.86453247070312">1</text>
+  <text class="ELEVATION d66460" dominant-baseline="middle" text-anchor="middle" x="220.0" y="211.86453247070312">A-401</text>
+  <use transform="rotate(180.00000500895632, 220.0, 90.40452575683594)" x="220.0" xlink:href="#d66460-elevation-arrow" y="90.40452575683594" />
+  <use x="220.0" xlink:href="#d66460-elevation-tag" y="90.40452575683594" />
+  <text class="ELEVATION d66460" dominant-baseline="middle" text-anchor="middle" x="220.0" y="87.90452575683594">1</text>
+  <text class="ELEVATION d66460" dominant-baseline="middle" text-anchor="middle" x="220.0" y="92.90452575683594">A-402</text>
+</g><g transform="translate(205.5,406.38499999791384)" clip-path="url(#6da829a7-3769-4fd2-a7ca-42024a0e8759)"><circle cx="5" cy="5" r="4.85" style="fill:none;stroke:#000000;stroke-width:0.3" />
+  <path d="M 9.85,5 H 138" style="fill:none;stroke:#000000;stroke-width:0.26" />
+  <text x="5" y="6.46" style="font-size:4.96px;font-family:'OpenGost Type B TT';text-anchor:middle">1</text>
+  <text x="11.3" y="3.54" style="font-size:3.54px;font-family:'OpenGost Type B TT'">B MARKET HALL DEMOLITION</text>
+  <text x="11.46" y="8.41" style="font-size:3.54px;font-family:'OpenGost Type B TT'">1:100</text>
+</g></g><defs><clipPath id="93dfa96f-40d0-4334-9047-085ae2e8521c"><rect x="0" y="0" width="841.0" height="594.0" /></clipPath><clipPath id="82dbb531-1d1b-4318-9bb2-c025ac61c8b7"><rect x="0" y="0" width="440.0" height="299.77" /></clipPath><clipPath id="6da829a7-3769-4fd2-a7ca-42024a0e8759"><rect x="0" y="0" width="140.0" height="10.0" /></clipPath></defs></svg>

@@ -68,7 +68,12 @@ shots:
   drawing: EAST SECTION
   setup: |
     C.create_drawing("EAST SECTION")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [35 · Drawing cameras, views and presentation layers](../../v1-5-part-05/035.md).
+
 # 29. Drawings and views
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->

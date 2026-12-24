@@ -31,7 +31,12 @@ shots:
     hide(lambda e, c, y: e.is_a("IfcWall") and y < 1.0)
     C.properties_width(610)
     C.view((9, 6, 4.5), azimuth=-8, elevation=13, distance=24, overlays=True)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [19 · Roofs and their supporting walls](../v1-5-part-03/019.md).
+
 # 16. Roofs
 
 --8<-- "tested-on.md"

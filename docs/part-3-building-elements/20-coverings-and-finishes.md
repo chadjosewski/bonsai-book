@@ -33,7 +33,12 @@ shots:
         ys = [(o.matrix_world @ Vector(c)).y for c in o.bound_box]
         o.hide_set(max(ys) < 1.0)
     C.view((4, 5, 8.2), azimuth=20, elevation=12, distance=13, overlays=True)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [23 · Coverings and finishes](../v1-5-part-03/023.md).
+
 # 20. Coverings and finishes
 
 --8<-- "tested-on.md"

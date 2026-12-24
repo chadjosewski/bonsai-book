@@ -198,7 +198,12 @@ shots:
     C.restore_panels()
     # Leave a new, unsaved project open: the runner then reopens the checkpoint for the next shot.
     bpy.ops.bim.new_project(preset="metric_m")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [25 · Space boundaries and adjoining elements](../../v1-5-part-03/025.md).
+
 
 # 21.1 Space boundaries
 

@@ -243,7 +243,12 @@ shots:
     C.restore_panels()
     # Leave a new, unsaved project open: the runner then reopens the checkpoint for the next shot.
     bpy.ops.bim.new_project(preset="metric_m")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [43 · Work schedules, crews, resources and 4D](../../v1-5-part-06/043.md).
+
 
 # 36.1 Resources and crews
 

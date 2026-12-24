@@ -35,7 +35,12 @@ shots:
 
 
     bpy.app.timers.register(show_loads, first_interval=0.3)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [44 · Physical members and structural analysis](../v1-5-part-06/044.md).
+
 # 37. Structural analysis models
 
 --8<-- "tested-on.md"

@@ -56,7 +56,12 @@ shots:
   drawing: SOUTH ELEVATION
   setup: |
     C.create_drawing("SOUTH ELEVATION")
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [36 · Dimensions, tags, symbols and notes](../v1-5-part-05/036.md).
+
 # 30. Annotation
 
 --8<-- "tested-on.md"

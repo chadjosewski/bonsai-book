@@ -28,7 +28,12 @@ shots:
     schedules = os.path.join(C._project_dir(), "schedules")
     scheduler.Scheduler().schedule(os.path.join(schedules, "quantities-by-type.ods"),
                                    os.path.join(schedules, "quantities-by-type.svg"))
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [41 · Quantity take-off and measurement rules](../v1-5-part-06/041.md).
+
 # 34. Quantity take-off
 
 --8<-- "tested-on.md"

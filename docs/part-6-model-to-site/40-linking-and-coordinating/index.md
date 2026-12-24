@@ -155,7 +155,12 @@ shots:
     C.open_panels(["BIM_PT_bcf"], {"BIM_PT_bcf", "BIM_PT_bcf_metadata"})
     C.tab("QUALITY")
     C.properties_width(1200)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [48 · Linking models and grouping clashes](../../v1-5-part-06/048.md).
+
 # 40. Linking and coordinating models
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->

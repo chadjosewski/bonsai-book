@@ -1,3 +1,10 @@
+---
+search:
+  exclude: true
+---
+
+**Earlier chapter numbering.** In this edition, see [Contents](../contents.md).
+
 # Part 6 · From model to site
 
 Use the model beyond the drawings: quantities, cost, time, structure, services and handover, then coordination with the rest of the team, exchange with other software, and renders. Several of these areas are where Bonsai is youngest: some panels are rough at this version, and the chapters say plainly where you'll need a workaround or a few lines of Python.

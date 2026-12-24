@@ -37,7 +37,12 @@ shots:
     props.active_zone_index = [i for i, z in enumerate(props.zones) if z.name == "Shop tenancy"][0]
     C.tab("SERVICES")
     C.properties_width(610)
+search:
+  exclude: true
 ---
+
+**Earlier chapter numbering.** In this edition, see [24 · Spaces, zones and room geometry](../../v1-5-part-03/024.md).
+
 # 21. Spaces and zones
 
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
