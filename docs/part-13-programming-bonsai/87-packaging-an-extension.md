@@ -39,7 +39,7 @@ name = "Corner Curtain Wall"
 tagline = "Curtain walls that turn their corners in glass, for Bonsai"
 maintainer = "KMU Architekten <coordination@kmu-architekten.example>"
 type = "add-on"
-website = "https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/tools/corner_curtain_wall"
+website = "https://github.com/chadjosewski/bonsai-book-development/tree/main/project/tools/corner_curtain_wall"
 tags = ["Object", "Modeling"]
 
 blender_version_min = "5.2.0"
@@ -60,6 +60,8 @@ The extension asks for no **permissions**. It doesn't use the network, run other
 ## Pinning to Bonsai
 
 The check goes at the top of `register`:
+
+*Blender Python · extension initializer · check the loaded version before registering*
 
 ```python
 BONSAI = (0, 9)         # the major and minor release this was tested with
@@ -90,7 +92,9 @@ def register():
 
 Blender turns extensions on in its own order, not in dependency order. `import bonsai` works anyway, because importing a module doesn't need it registered, and `bonsai.bbim_semver` is filled in as Bonsai's module is imported: it's what Bonsai's own debug information reports. Comparing only the major and minor numbers accepts 0.9.1 and refuses 0.10.0. If a new Bonsai release comes out, run the tests against it, and if they pass, release a new version of the extension with the new pin.
 
-The refusal is tested like everything else, outside Blender, with stand-ins for `bpy` and `bonsai` ([`tests/test_register.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/corner_curtain_wall/tests/test_register.py)):
+The refusal is tested like everything else, outside Blender, with stand-ins for `bpy` and `bonsai` ([`tests/test_register.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/corner_curtain_wall/tests/test_register.py)):
+
+*External Python · pytest · stand-in version checks only*
 
 ```python
 def test_refuses_another_minor_release(fake_blender):
@@ -102,6 +106,8 @@ def test_refuses_another_minor_release(fake_blender):
 ## Validate, build and install
 
 Blender's own command line does all three. Run it with the Blender you test on, from the folder above the source:
+
+*Terminal · project/tools · Blender extension CLI, isolated profile and dist folder*
 
 ```text
 blender --command extension validate corner_curtain_wall
@@ -142,6 +148,8 @@ That's the difference between "works on my machine" and a package: it was instal
 
 A zip on a shared drive works, but nobody's told when there's a new one. Blender can follow a **remote repository** instead: a folder on a web server with the zips and an `index.json` listing them. Blender generates the index:
 
+*Terminal · Blender extension CLI · build a local index for the trial folder*
+
 ```text
 blender --command extension server-generate --repo-dir office-extensions
 ```
@@ -172,6 +180,8 @@ blender --command extension server-generate --repo-dir office-extensions
 Blender treats every repository with a URL as remote, even a `file:///` one pointing at a shared drive, and it won't check a remote repository until **Online Access** is allowed (*Edit › Preferences › System › Network*). Without it, the first sync stops with "Online access required to check for updates". Allowing it also lets Blender check `extensions.blender.org`. An office that wants only its own repository can remove that one under *Get Extensions › Repositories*, or with `blender --command extension repo-remove blender_org`. On the command line, `--online-mode` allows it for that run only.
 
 Tested with a folder repository and a fresh Blender profile, the office's side of it is three commands:
+
+*Terminal · Blender extension CLI · trial profile only, remove the trial repository afterwards*
 
 ```text
 blender --command extension repo-add --name "Office" --url file:///S:/office-extensions/index.json office

@@ -154,7 +154,7 @@ Open the sheet to look before it goes. Four columns: GlobalId, Room, Use and Ten
 
 ## Bring the answers back
 
-The agent's reply is in the repository as [`exchange/RHQ-tenancies-from-agent.xlsx`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/harbour/exchange/RHQ-tenancies-from-agent.xlsx): Rhein Energie AG takes Level 1, a law firm half of Level 2, a lab Level 3; one office is vacant, and the lobbies are common parts.
+The agent's reply is in the repository as [`exchange/RHQ-tenancies-from-agent.xlsx`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/harbour/exchange/RHQ-tenancies-from-agent.xlsx): Rhein Energie AG takes Level 1, a law firm half of Level 2, a lab Level 3; one office is vacant, and the lobbies are common parts.
 
 1. Save a copy of the agent's file as `RHQ-tenancies-import.xlsx`, and keep the original as it arrived.
 2. In the copy, delete the **Room** and **Use** columns. Two columns are left: GlobalId and Tenant. Check every Tenant cell has a value; type `N/A` in any that should have none. Save.

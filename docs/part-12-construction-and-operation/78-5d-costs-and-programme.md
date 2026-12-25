@@ -154,7 +154,7 @@ Then set *Site set-up*'s **ScheduleStart** to 5 April 2027, and in the schedule'
 
 ![Screenshot 78-01 · The tender programme open for editing in the Work Schedules panel: the first of its fifteen tasks, by identification and name, with the schedule's and the tasks' tools above](images/78-01-tender-programme.png){ width="800" }
 
-The build step for this chapter, [`project/harbour/build/s26_costs.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/build/s26_costs.py), makes the same programme and the cost plan below from `ARC-25-linked.ifc`, and is the checkpoint's source. A curtain wall's panels and mullions aren't outputs of their own: they're parts of the curtain wall, and built with it.
+The build step for this chapter, [`project/harbour/build/s26_costs.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/build/s26_costs.py), makes the same programme and the cost plan below from `ARC-25-linked.ifc`, and is the checkpoint's source. A curtain wall's panels and mullions aren't outputs of their own: they're parts of the curtain wall, and built with it.
 
 ## The cost plan
 
@@ -334,7 +334,7 @@ The fit-out months look cheap because the plan stops at group 300: the services,
 
 ## The sequence, seen
 
-A cash flow is the programme in money. The same links show it in space: on any date, each element is built, being built or not started, by its task's dates. Bonsai's own 4D animation does this in the Viewport, frame by frame ([Chapter 36](../part-6-model-to-site/36-work-schedules-4d/index.md)); for a report you want four stills, rendered the same way every time. [`programme/sequence_stills.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/programme/sequence_stills.py) does it in a background Blender with Bonsai, with EEVEE:
+A cash flow is the programme in money. The same links show it in space: on any date, each element is built, being built or not started, by its task's dates. Bonsai's own 4D animation does this in the Viewport, frame by frame ([Chapter 36](../part-6-model-to-site/36-work-schedules-4d/index.md)); for a report you want four stills, rendered the same way every time. [`programme/sequence_stills.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/programme/sequence_stills.py) does it in a background Blender with Bonsai, with EEVEE:
 
 ```text
 $ blender -b --python sequence_stills.py -- ARC-26-costs.ifc renders/
@@ -346,7 +346,7 @@ DATE 2027-11-15 {'built': 969, 'building': 102, 'existing': 14, 'demolish': 0}
 DONE, model unchanged
 ```
 
-For each element it finds the task the cash flow found, through its own assignment or its whole's, and the phasing status of [Chapter 46](../part-7-a-larger-project/46-phasing.md): existing elements are always shown, those to be demolished until the strip-out finishes, and new ones by their task. Each class gets a flat colour, nothing else is restyled, and [`sequence_sheet.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/programme/sequence_sheet.py) sets the four renders on one sheet with a key:
+For each element it finds the task the cash flow found, through its own assignment or its whole's, and the phasing status of [Chapter 46](../part-7-a-larger-project/46-phasing.md): existing elements are always shown, those to be demolished until the strip-out finishes, and new ones by their task. Each class gets a flat colour, nothing else is restyled, and [`sequence_sheet.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/programme/sequence_sheet.py) sets the four renders on one sheet with a key:
 
 ![Render 78-03 · The site on four dates of the tender programme, from the south-east: in May the basement being built and the warehouse's roof and windows red, to be demolished; in July Building A's ground floor going up and Building B's new windows going in; in September Building A's frame and its whole envelope orange; in November everything built](images/78-03-sequence.jpg)
 

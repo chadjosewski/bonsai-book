@@ -36,7 +36,7 @@ The consultants' models arrive with this part: structure from Statik Rhein, mech
 | Electrical | Elektroplan KA | `harbour-ele/ELE-01-electrical.ifc`, patched as `ELE-01-patched` | Proxies, duplicated types, shared property sets | Chapter 67 |
 | Site | Vermessung Weber | `harbour-site/SIT-01-survey.ifc` | | |
 
-All are in the repository's [`project`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project) folder, each firm's in its own. Chapter 67.1 still uses the Foundations tier's KMU building and its checkpoint [`58-validated.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/58-validated.ifc).
+All are in the repository's [`project`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project) folder, each firm's in its own. Chapter 67.1 still uses the Foundations tier's KMU building and its checkpoint [`58-validated.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/58-validated.ifc).
 
 ## What you need
 

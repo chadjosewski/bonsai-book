@@ -37,7 +37,7 @@ Every chapter works on the Rheinhafen Quarter's architecture model, continuing f
 | 56 | `ARC-16-areas.ifc` | `standard/classification/KMU-DIN277.ifc` |
 | 57 | `ARC-17-issue.ifc` | `standard/check_issue.py`, `issue-checks.json` |
 
-All are in the repository's [`project/harbour`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/harbour) folder.
+All are in the repository's [`project/harbour`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/harbour) folder.
 
 ## What you need
 

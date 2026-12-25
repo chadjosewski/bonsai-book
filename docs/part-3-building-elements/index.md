@@ -35,17 +35,17 @@ Each chapter starts from the previous chapter's checkpoint and ends with its own
 
 | After chapter | Checkpoint |
 | --- | --- |
-| 14 | [`14-walls.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/14-walls.ifc) |
-| 15 | [`15-slabs.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/15-slabs.ifc) |
-| 16 | [`16-roofs.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/16-roofs.ifc) |
-| 17 | [`17-structure.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/17-structure.ifc) |
-| 18 | [`18-openings.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/18-openings.ifc) |
-| 19 | [`19-stair.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/19-stair.ifc) |
-| 20 | [`20-coverings.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/20-coverings.ifc) |
-| 21 | [`21-spaces.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/21-spaces.ifc) |
-| 22 | [`22-custom-elements.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/22-custom-elements.ifc) |
+| 14 | [`14-walls.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/14-walls.ifc) |
+| 15 | [`15-slabs.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/15-slabs.ifc) |
+| 16 | [`16-roofs.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/16-roofs.ifc) |
+| 17 | [`17-structure.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/17-structure.ifc) |
+| 18 | [`18-openings.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/18-openings.ifc) |
+| 19 | [`19-stair.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/19-stair.ifc) |
+| 20 | [`20-coverings.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/20-coverings.ifc) |
+| 21 | [`21-spaces.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/21-spaces.ifc) |
+| 22 | [`22-custom-elements.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/22-custom-elements.ifc) |
 
 ## What you need
 
-- Part 2 finished, or [`13-libraries.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/13-libraries.ifc).
+- Part 2 finished, or [`13-libraries.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/13-libraries.ifc).
 - About five hours for the whole part.

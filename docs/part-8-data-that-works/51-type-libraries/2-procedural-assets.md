@@ -176,7 +176,7 @@ Two choices in it are worth copying:
 
 ## A plan symbol for the bollard
 
-The bollard has a body and nothing else. In a plan, it's drawn by cutting its body, which gives a circle and no more: a 1:100 site plan wants a recognisable symbol. A type can carry its own, as a second representation in the **Plan** context. [`library/scripts/add_plan_symbol.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/library/scripts/add_plan_symbol.py) gives `BL-150` its outline and a cross:
+The bollard has a body and nothing else. In a plan, it's drawn by cutting its body, which gives a circle and no more: a 1:100 site plan wants a recognisable symbol. A type can carry its own, as a second representation in the **Plan** context. [`library/scripts/add_plan_symbol.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/library/scripts/add_plan_symbol.py) gives `BL-150` its outline and a cross:
 
 ```python
 plan = ifcopenshell.util.representation.get_context(library, "Plan", "Body", "PLAN_VIEW")
@@ -196,7 +196,7 @@ The type now has two representation maps: the 3D body and the 2D symbol. Tested 
 
 ## Check the library before you publish it
 
-A library is used by people who didn't make it, so check it as they'll rely on it. [`library/scripts/check_library.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/library/scripts/check_library.py) goes through every type and reports what's missing: a declaration in the library, a description, a material, a body (unless a layer or profile set, or Bonsai's door and window parameters, make one), a plan symbol for the kinds of type drawn as symbols, and the class's common property set, such as `Pset_WallCommon`, which IFC4 lets a type carry too:
+A library is used by people who didn't make it, so check it as they'll rely on it. [`library/scripts/check_library.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/library/scripts/check_library.py) goes through every type and reports what's missing: a declaration in the library, a description, a material, a body (unless a layer or profile set, or Bonsai's door and window parameters, make one), a plan symbol for the kinds of type drawn as symbols, and the class's common property set, such as `Pset_WallCommon`, which IFC4 lets a type carry too:
 
 ```text
 $ python check_library.py KMU-Library.ifc
@@ -218,7 +218,7 @@ Every type is declared and described. Three findings, each a decision rather tha
 
 ### Move what belongs to the type
 
-The second finding can be fixed from the project itself. If a value is the same on every occurrence of a type, it describes the type: `EW-385` is external wherever it's placed. [`library/scripts/type_psets.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/library/scripts/type_psets.py) reads each library type's common property set on all its occurrences in a project model, writes the values that agree everywhere to the type, in a copy of the library, and lists any that differ, which stay where they are:
+The second finding can be fixed from the project itself. If a value is the same on every occurrence of a type, it describes the type: `EW-385` is external wherever it's placed. [`library/scripts/type_psets.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/library/scripts/type_psets.py) reads each library type's common property set on all its occurrences in a project model, writes the values that agree everywhere to the type, in a copy of the library, and lists any that differ, which stay where they are:
 
 ```text
 $ python type_psets.py ../ARC-28-sustainability.ifc KMU-Library.ifc KMU-Library-psets.ifc

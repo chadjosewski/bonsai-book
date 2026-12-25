@@ -48,7 +48,7 @@ An electrical plan doesn't draw a socket outlet as a box 80 mm across; it draws 
 
 ## Place and check the size tags
 
-A plan has hundreds of segments; it needs one tag per run, not per segment, and none on top of another. [`project/build/annotate_sets.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/build/annotate_sets.py) does it for each plan camera:
+A plan has hundreds of segments; it needs one tag per run, not per segment, and none on top of another. [`project/build/annotate_sets.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/build/annotate_sets.py) does it for each plan camera:
 
 1. **Find the runs.** Each segment's geometry gives its extent; a segment much longer one way than the other, and level, runs that way. Segments of one type at one height on one line, with gaps of less than 1.5 m (a fitting or a tee), are one run.
 2. **Try one tag beside each run.** Start in the middle and turn the text to read along the run. Skip horizontal runs with less than 2.5 m visible on that plan.
@@ -120,7 +120,7 @@ The original text starts at the drawing’s right crop. The [teaching export](2-
 
 ## Create the sets again
 
-The drawings change, so this is a full run of [`create_set.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/scripts/drawings/create_set.py), with the architect's model linked:
+The drawings change, so this is a full run of [`create_set.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/scripts/drawings/create_set.py), with the architect's model linked:
 
 ```bash
 python scripts/sync_layouts.py quarter --check
@@ -160,7 +160,7 @@ One thing went wrong in testing. After the tags were changed and the model rebui
 
 `MEC-08-annotation.ifc`, `PLU-08-annotation.ifc` and `ELE-07-annotation.ifc`, with the sets' new layouts, the electrical set's `symbols.svg`, and 12 sheets in each of the three sets.
 
-The files are in the example files' repository, each set in its consultant's folder: [`harbour-mec`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/harbour-mec), [`harbour-plu`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/harbour-plu) and [`harbour-ele`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/harbour-ele) (the checkpoint, `layouts/` and `drawings/assets/`, where the electrical set has its `symbols.svg`). The sheets are generated: run `create_set.py` as above to make them, or take them from the appendix's PDFs.
+The files are in the example files' repository, each set in its consultant's folder: [`harbour-mec`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/harbour-mec), [`harbour-plu`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/harbour-plu) and [`harbour-ele`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/harbour-ele) (the checkpoint, `layouts/` and `drawings/assets/`, where the electrical set has its `symbols.svg`). The sheets are generated: run `create_set.py` as above to make them, or take them from the appendix's PDFs.
 
 ## Next
 

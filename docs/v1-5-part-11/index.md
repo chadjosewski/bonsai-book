@@ -17,7 +17,7 @@ Follow an apartment from the tender estimate to construction rooms. Record the m
 | 77.2 | The construction issues of 75.1 to 77.1 | `ARC-33`, `STR-03`, `MEC-07`, `PLU-07`, `ELE-06`, `SIT-04` |
 | 77.3 | `MEC-07`, `PLU-07`, `ELE-06` and the sets of 77.2 | `MEC-08-annotation`, `PLU-08-annotation`, `ELE-07-annotation` |
 
-The [model history](../appendices/model-history.md) lists every checkpoint in build order, with what each is made from. All are in the repository's [`project`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project) folder, each with the build step that makes its checkpoint, so every chapter can be checked against a script.
+The [model history](../appendices/model-history.md) lists every checkpoint in build order, with what each is made from. All are in the repository's [`project`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project) folder, each with the build step that makes its checkpoint, so every chapter can be checked against a script.
 
 
 <div class="reading-list" markdown>

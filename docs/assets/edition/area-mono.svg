@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 405" width="760" height="405" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#15354a">
+<title>area-mono</title>
+<rect x="1" y="1" width="758" height="403" fill="#f6f8fa" stroke="#bccbd3"/>
+<text x="20" y="32">T-03   /   ARC-33 · 04.05 on Level 4, north up</text>
+<text x="24" y="61">Repeat at 05.05. Outline of member rooms shown at left.</text>
+<rect x="30" y="105" width="452" height="209" fill="#e2eaf1"/>
+<rect x="323" y="105" width="155" height="54" fill="#d7c7be"/>
+<rect x="332" y="105" width="137" height="44" fill="white"/>
+<path d="M30 242H296V315 M203 105V242 M142 242V315" stroke="#fff" fill="none" stroke-width="5" />
+<path d="M30.00 314.57L482.20 314.57L482.20 105.00L30.00 105.00Z" stroke="#152026" fill="none" stroke-width="6" stroke-dasharray="20 6"/>
+<path d="M510 130h56" stroke="#152026" fill="none" stroke-width="4" stroke-dasharray="20 6"/>
+<text x="575" y="136">Zone extent</text>
+<path d="M482.20 105.00L478.40 105.00L478.40 158.77L322.60 158.77L322.60 105.00L204.80 105.00L204.80 240.47L294.10 240.47L294.10 242.37L296.00 242.37L296.00 314.57L482.20 314.57Z" stroke="#152026" fill="none" stroke-width="3" />
+<path d="M510 173h56" stroke="#152026" fill="none" stroke-width="4" />
+<text x="575" y="179">04.54 net</text>
+<path d="M322.60 105.00L322.60 158.77L478.40 158.77L478.40 105.00Z" stroke="#152026" fill="none" stroke-width="3" stroke-dasharray="7 4"/>
+<path d="M510 216h56" stroke="#152026" fill="none" stroke-width="4" stroke-dasharray="7 4"/>
+<text x="575" y="222">Outer walls</text>
+<path d="M332.10 105.00L332.10 149.27L468.90 149.27L468.90 105.00Z" stroke="#152026" fill="none" stroke-width="3" stroke-dasharray="2 4"/>
+<path d="M510 259h56" stroke="#152026" fill="none" stroke-width="4" stroke-dasharray="2 4"/>
+<text x="575" y="265">Clear shaft</text>
+<text x="66" y="179">04.53</text>
+<text x="58" y="282">04.51</text>
+<text x="180" y="282">04.52</text>
+<text x="326" y="224">04.54</text>
+<text x="351" y="137">3.60 m</text>
+<text x="20" y="357">The dashed extent encloses the group. Sum the four clear room areas.</text>
+<text x="20" y="386">The shaft replaces a strip 4.10 × 1.415 m including its enclosing walls.</text>
+
+</svg>

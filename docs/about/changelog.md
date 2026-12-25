@@ -7,6 +7,13 @@ hide:
 
 What changed in each update of this edition, newest first.
 
+## 2026-12-25 · Revised chapters and workshop files
+
+- Start with [the first ten minutes](../v1-5-part-01/003.md), then practise [recovering a saved IFC](../v1-5-part-01/006.md). The wall exercise now starts with library types and introduces the audit after you have placed the walls.
+- Build [a two-terminal branch](../v1-5-part-12/097.md), trace [a hydronic circuit](../v1-5-part-12/102.md) and check [the warehouse ceiling](../v1-5-part-14/113.md) against its lights and lift equipment.
+- Compare the [six teaching plates](../appendices/teaching-plates.md) with the construction sheets. The revised exercises also cover survey controls, GIS exchange, rendering, asset identity and sensor replay.
+- The 19 workshop starters now include versioned inputs, reset instructions and an evidence form. Use the [workshop manifest](../downloads/workshops/MANIFEST.json) to check the files you received.
+
 ## 2026-12-24 · Prompts for any LLM
 
 - The 20 rendering prompts in Part 18 are headed "Ask your LLM" instead of naming one model, with a note on how quickly LLMs are improving at AEC, BIM and 3D work. The prompts themselves are unchanged. The kit's files keep their earlier headings and the same prompt numbers.
@@ -19,7 +26,7 @@ What changed in each update of this edition, newest first.
 ## 2026-12-24 · The design catches up with the pictures
 
 - The balconies and the French windows without one have steel railings of upright bars instead of frameless glass.
-- Seven steel ties cross the market hall under the rafters, in the models from ARC-09 on. The structural designer has approved them. The structural engineer's check is pending.
+- Seven steel ties cross the market hall under the rafters, in the models from ARC-09 on. They show design intent. Sizes, connections and welds still need structural review.
 - The four plane trees are smaller, in proportion to their trunks: 13.3 to 16.8 m high, with crowns of 8.6 to 12.0 m. The root protection check changes with them.
 - The warehouse roof and the bridge steel are dark brown, and the steel in the hall is black. The ridge beam's web now stands upright.
 - The checkpoints, the structural and site models, the drawing sets, the figures and the counts follow. The [rendering workshop](../v1-5-part-18/151.md) moves to revision 9.
@@ -110,7 +117,7 @@ The decisions made while rendering Chapter 109 are now in the models, drawings, 
 
 ## Version 1.5, 2026-12-18: corrections from a fourth review (Chapters 1, 8, 57, 66, 67.1, 71, 75.1, 77.2, 77.3, 78, 79, 80, 83, 88, 90, 105.1, 109 to 112; Volume 4)
 
-- **Fixed: the B1 plan stopped short of the basement.** A-100's view ended at y = 26.4 m, and the basement runs to 32 m: the electrical room, its door `AU1-D008` and nine bays were off the sheet, though every tag was in the model. The view now covers the whole basement, and [`checks/marks_on_sheets.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/checks/marks_on_sheets.py) checks every mark against its plan's view ([Chapter 77.2](../part-11-building-disciplines/77-electrical/2-drawing-sets.md)).
+- **Fixed: the B1 plan stopped short of the basement.** A-100's view ended at y = 26.4 m, and the basement runs to 32 m: the electrical room, its door `AU1-D008` and nine bays were off the sheet, though every tag was in the model. The view now covers the whole basement, and [`checks/marks_on_sheets.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/checks/marks_on_sheets.py) checks every mark against its plan's view ([Chapter 77.2](../part-11-building-disciplines/77-electrical/2-drawing-sets.md)).
 - **Fixed: the apartments' ventilation.** The valves balanced, but the intake and exhaust louvres kept their old flows, 10 to 50 m³/h out. All four flows now agree. `apartments.py` starts from the architect's apartments and needs all four, and `airflow.py` resolves a duct's size once and stops on a stale type name ([Chapter 75.1](../part-11-building-disciplines/75-hvac/1-construction-issue.md)).
 - **Fixed: the validation exercise's identity.** The exercise, the clean model and the answer now come from one build, and the services model shares their spatial GlobalIds, so repairing the exercise and starting from the answer give the same merge: 6 errors, 7 after Optimise. Both routes are run and logged ([Chapter 67.1](../part-10-coordination-in-practice/67-patching-consultants-models/1-merging-extracting-optimising.md)). Chapter 83 finds door D01 by name rather than by a number from another file.
 - **Fixed: the planner's file.** Chapter 79 imported a file name the example files don't have. It now opens `programme/RHQ-programme-contractor-1.xml`, stops on duplicate task names, and expects 649 outputs, not 650 ([Chapter 79](../part-12-construction-and-operation/79-programmes-p6-msproject.md)).
@@ -129,7 +136,7 @@ The decisions made while rendering Chapter 109 are now in the models, drawings, 
 - **Fixed in [Chapter 75](../part-11-building-disciplines/75-hvac/index.md): the airflow check.** It now stops at junctions with two inlets and fails on loops, on unknown sections and on sizes beyond the catalogue. It reports what it left out, and nine tests come with it. The chapter's network steps, port table and comparison command were checked step by step.
 - **Fixed in the drawing sets:** every door is tagged, and each fitting's symbol appears only on its own storey's plan. Section heads sit inside the crops. A-601's room schedule is now checked against the model by `checks/room_schedule.py`. The isometrics have joints per pipe class, caps and loose pipe, so the spool lists reconcile with the PCFs ([Chapter 105](../part-16-process-piping/105-deliverables-and-exchange/index.md)).
 - **Fixed:** the Brick model now links to its IFC file ([Chapter 80](../part-12-construction-and-operation/80-handover-brick-digital-twins.md)). The cost workbook tells measured quantities from counted ones (Chapter 78). The federation script fails when georeferencing is missing (Chapter 66). The Unreal capture script checks each image and writes a manifest (Chapter 112). The Tested-on banners now say what was run on which system.
-- **New: `MANIFEST.json` and the drawing set PDFs** in the [example files repository](https://github.com/chadjosewski/bonsai-book-v2-examples). The manifest lists each file's checksum against the book build.
+- **New: `MANIFEST.json` and the drawing set PDFs** in the [example files repository](https://github.com/chadjosewski/bonsai-book-development). The manifest lists each file's checksum against the book build.
 - **PDF:** tables now break between rows and repeat their headers, and codes such as DN40/0 no longer break mid-token. Wide listings print smaller instead of wrapping.
 
 ## 2026-12-18: Corrections from an adversarial review (Chapters 9, 43 to 49, 57, 67, 75, 77.2, 77.3, 78, 80, 87, 105, 105.2, 108, 110; Volume 4)
@@ -138,7 +145,7 @@ The decisions made while rendering Chapter 109 are now in the models, drawings, 
 - **Fixed: six isometrics printed "None, None"** for their pipe class; the class now comes from every pipe segment of the line, and the title block is checked against the line list ([Chapter 105.1](../part-16-process-piping/105-deliverables-and-exchange/1-construction-issue.md)).
 - **Fixed: schedules cut short.** Bonsai takes each column's width from the spreadsheet, which pandas leaves out; the schedules are written with fitted columns and long lists on continuation rows (A-000, A-601).
 - **Fixed in the drawing sets:** section and grid bubbles cut by the crop on the services sections, two rainwater tags on P-101's edge, C-301's coordinates split between two layouts, PS-3's note cut off, and five supports without a mark (66 marks now, one per support). [Chapter 105.2](../part-16-process-piping/105-deliverables-and-exchange/2-construction-drawings.md) now gives the correct label counts and why nine lines have none; [Chapter 77.3](../part-11-building-disciplines/77-electrical/3-tags-symbols-sections.md) says why the Market Hall's and the Gallery's plans have no section marks.
-- **New: the example files' source.** The project files and scripts the chapters link to are in the public [example files repository](https://github.com/chadjosewski/bonsai-book-v2-examples), and the chapters' links go there.
+- **New: the example files' source.** The project files and scripts the chapters link to are in the public [example files repository](https://github.com/chadjosewski/bonsai-book-development), and the chapters' links go there.
 - **New: [Model history](../appendices/model-history.md)**, every Rheinhafen Quarter checkpoint in build order, and an "Open this file now" box in each Part 7 chapter.
 - **Fixed in [Chapter 75](../part-11-building-disciplines/75-hvac/index.md):** the network is 45 elements, not 44; the airflow is entered as `250/3600`, so the totals are exact; one table of velocity limits for the check and the sizing; the airflow walk reports unknown airflow, ducts with no ports, loops and ambiguous inlets.
 - **Fixed:** the cash flow's allocation treats a measured zero as zero and reconciles every item ([Chapter 78](../part-12-construction-and-operation/78-5d-costs-and-programme.md)); the pre-commit hook checks what's staged, names with spaces and deletions ([Chapter 57](../part-8-data-that-works/57-model-quality.md)); the federated gas plant's spatial census by exact class, and MergeProjects' part in joining spatial structure ([Chapter 105](../part-16-process-piping/105-deliverables-and-exchange/index.md)); the twin's readings labelled as a replay ([Chapter 110](../part-18-digital-twins/110-usd-and-the-state-layer.md)); cross-references in Chapters 44, 55, 57, 67.1, 87 and 108; Chapter 9's numbered steps.

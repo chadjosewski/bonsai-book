@@ -333,10 +333,10 @@ The Moorbrück gas plant's construction issue, C01, from [Chapter 128](../v1-5-p
 
 | Set | Drawings | PDF |
 | --- | --- | --- |
-| Plot plan, piping layouts, sections and support details | 10: the plot plan on A3, then PL-101 to PL-109 on A1 | [MBR-PL-construction-C01.pdf](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/drawings/C01/MBR-PL-construction-C01.pdf) |
-| Isometrics | 55, one per line, with 136 spools | [MBR-ISO-construction-C01.pdf](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/drawings/C01/MBR-ISO-construction-C01.pdf) |
+| Plot plan, piping layouts, sections and support details | 10: the plot plan on A3, then PL-101 to PL-109 on A1 | [MBR-PL-construction-C01.pdf](https://github.com/chadjosewski/bonsai-book-development/raw/main/drawings/C01/MBR-PL-construction-C01.pdf) |
+| Isometrics | 55, one per line, with 136 spools | [MBR-ISO-construction-C01.pdf](https://github.com/chadjosewski/bonsai-book-development/raw/main/drawings/C01/MBR-ISO-construction-C01.pdf) |
 
-The PCF files of the isometrics, for a plant design tool or an isometric generator, and the spool list, `MBR-spool-list-C01.csv`, are in [`project/gasplant/deliverables/C01/`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/gasplant/deliverables/C01).
+The PCF files of the isometrics, for a plant design tool or an isometric generator, and the spool list, `MBR-spool-list-C01.csv`, are in [`project/gasplant/deliverables/C01/`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/gasplant/deliverables/C01).
 
 ## Plot plan
 

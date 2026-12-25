@@ -36,9 +36,11 @@ None of them replaces the IFC file. They're views of it, made when needed and th
 
 ## The model as a database
 
-IfcPatch's **Ifc2Sql** recipe writes a model to SQLite. The script below is [`project/harbour/analysis/to_sqlite.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/analysis/to_sqlite.py), run as `python to_sqlite.py ARC-28-sustainability.ifc ARC-28.sqlite`. Each IFC class used in the model becomes a table, its attributes the columns, and each entity a row keyed by its step ID. A reference to another entity is stored as that entity's ID, and a list of references as JSON.
+IfcPatch's **Ifc2Sql** recipe writes a model to SQLite. The script below is [`project/harbour/analysis/to_sqlite.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/analysis/to_sqlite.py), run as `python to_sqlite.py ARC-28-sustainability.ifc ARC-28.sqlite`. Each IFC class used in the model becomes a table, its attributes the columns, and each entity a row keyed by its step ID. A reference to another entity is stored as that entity's ID, and a list of references as JSON.
 
 On 0.9.0post1, the recipe's own property table fails on the Rheinhafen Quarter: the property sets of [Chapter 52](../part-8-data-that-works/52-advanced-property-sets.md) have complex, table and bounded properties, which the recipe tries to write into SQLite as Python dictionaries ([E-36](../appendices/upstream-errata.md)). So turn that part off and write the property table yourself:
+
+*External Python · working folder with ARC-28 · create the scratch SQLite database*
 
 ```python
 import json
@@ -80,6 +82,8 @@ That takes about a second and makes a 7 MB file with 139 tables: one per class, 
 
 Doors per storey, by fire rating:
 
+*SQLite · query the scratch database without modifying it*
+
 ```sql
 SELECT storey.Name AS storey, COALESCE(fire.value, '(none)') AS fire_rating, COUNT(*) AS doors
 FROM IfcDoor AS door
@@ -108,7 +112,9 @@ It runs in a few milliseconds. `json_each` unpacks a relationship's list of rela
 
 Add up the doors, though, and there are 59, while the model has 65. The six missing are the entrance doors in the ground floor curtain wall. They're parts of the curtain wall, not contained in the storey themselves ([Chapter 60](../part-9-documentation-at-scale/60-annotation-at-scale.md)), so this query, like a naive script, misses them. In SQL as in Python, "where is it?" means following containment *or* aggregation.
 
-[`doors.sql`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/analysis/doors.sql) does both. It first finds each door's storey in either of two ways, then counts:
+[`doors.sql`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/analysis/doors.sql) does both. It first finds each door's storey in either of two ways, then counts:
+
+*SQLite · same database · inspect duplicate joins*
 
 ```sql
 WITH located AS (
@@ -140,6 +146,8 @@ Hand the file to anyone with an SQLite client, a reporting tool or a spreadsheet
 ## Tables in pandas, across models
 
 pandas is better when the question needs more than one model. The mechanical model knows how much air each terminal supplies; only the architecture model knows the rooms. [Chapter 83](83-ifcopenshell-python.md#across-models-whats-in-which-room) put a terminal in its room with a spatial tree. Do that for every terminal, make both into tables, and join them:
+
+*External Python · same folder with MEC-03 beside ARC-28 · pandas analysis*
 
 ```python
 import multiprocessing
@@ -201,7 +209,7 @@ Level 3  03.04  Office east 338.3          8 2000.0     5.9          1.9
 Level 3  03.06    East core  40.2          2  500.0    12.4          3.9
 ```
 
-[`analysis/airflow_chart.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/analysis/airflow_chart.py) makes the same join and draws the last column of the table:
+[`analysis/airflow_chart.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/analysis/airflow_chart.py) makes the same join and draws the last column of the table:
 
 ![Diagram 91-01 · Supply air per square metre in each room with air terminals: the three west offices well below the others](images/91-01-supply-air-per-room.svg)
 
@@ -211,7 +219,9 @@ None of the earlier checks could see this. Clash detection finds things in the w
 
 ### A spreadsheet for the cost planner
 
-The cost planner asked for a spreadsheet, and pandas writes Excel files directly (it needs `openpyxl`). [`quantities_to_excel.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/analysis/quantities_to_excel.py) reads the SQLite database, not the IFC file, so it runs anywhere the database is. It takes every wall and slab with its type's name, through `IfcRelDefinesByType`, and their quantities from the `psets` table. Then it turns the quantities from rows into columns, sums them by type, and writes two sheets, a summary and every element:
+The cost planner asked for a spreadsheet, and pandas writes Excel files directly (it needs `openpyxl`). [`quantities_to_excel.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/analysis/quantities_to_excel.py) reads the SQLite database, not the IFC file, so it runs anywhere the database is. It takes every wall and slab with its type's name, through `IfcRelDefinesByType`, and their quantities from the `psets` table. Then it turns the quantities from rows into columns, sums them by type, and writes two sheets, a summary and every element:
+
+*External Python · same notebook or interpreter · read the generated SQL tables*
 
 ```python
 quantities = pd.read_sql("""
@@ -245,7 +255,9 @@ The same tables can come out of SQLite: `pd.read_sql("SELECT * FROM IfcSpace", d
 
 ## A model's history, across 28 files
 
-"Across models" can also mean across time. The architecture model has a checkpoint for every chapter that changed it, 28 files from `ARC-01-setup.ifc` to `ARC-28-sustainability.ifc`, so its whole history is on disk, and one loop turns it into one table. [`analysis/history.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/analysis/history.py) takes the latest checkpoint, opens it and each one before it in turn, counts what each holds, and closes it again. From `project/harbour`:
+"Across models" can also mean across time. The architecture model has a checkpoint for every chapter that changed it, 28 files from `ARC-01-setup.ifc` to `ARC-28-sustainability.ifc`, so its whole history is on disk, and one loop turns it into one table. [`analysis/history.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/analysis/history.py) takes the latest checkpoint, opens it and each one before it in turn, counts what each holds, and closes it again. From `project/harbour`:
+
+*Terminal · project/harbour · external Python against copied checkpoints*
 
 ```text
 $ python analysis/history.py ARC-28-sustainability.ifc history.csv history.svg
@@ -280,7 +292,7 @@ Read as a history, the table answers questions about the project that no single 
 
 ## Notebooks
 
-A notebook keeps the question, the code and the answer in one document. In JupyterLab (`pip install jupyterlab`, then `jupyter lab`), the airflow analysis above becomes [`airflow.ipynb`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/analysis/airflow.ipynb), with five code cells:
+A notebook keeps the question, the code and the answer in one document. In JupyterLab (`pip install jupyterlab`, then `jupyter lab`), the airflow analysis above becomes [`airflow.ipynb`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/analysis/airflow.ipynb), with five code cells:
 
 1. Open the two models, and show how many rooms and terminals there are: 45 and 42.
 2. Build the spaces table, and show its first rows.
@@ -299,6 +311,8 @@ That's the "more than a third" from the start of the chapter: the three west off
 The third cell is worth a second look. "How many terminals found no room?" is a check on the method, not a result. If it said 6 instead of 0, the table below it would quietly leave out six terminals' air. Show checks like that as you go, so the reader sees them too.
 
 To run every cell from the top without opening JupyterLab, which is also how a check runs in CI:
+
+*Terminal · working notebook directory · Jupyter, write a new executed copy*
 
 ```text
 jupyter nbconvert --to notebook --execute airflow.ipynb --output airflow-run.ipynb

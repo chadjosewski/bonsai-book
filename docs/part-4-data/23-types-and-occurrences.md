@@ -45,9 +45,9 @@ search:
 
 --8<-- "tested-on.md"
 
-Part 3 built every element from a type. Part 4 is about the information on those elements, and most of it should live on the types. In this chapter you'll see what a type carries and what each occurrence keeps for itself, give the reference building's elements sensible names, and clear out the types it no longer uses.
+WAL200 is a recipe for a wall. It has a thickness, but no length, position or storey. You can check it in the **Wall Tool** under **Launch Type Manager** without drawing anything. Leave the type as it is.
 
-## Concepts
+## A type and its occurrences
 
 ### Who holds what
 
@@ -65,7 +65,13 @@ An occurrence inherits the type's property sets. If the occurrence has a propert
 
 The practical rule for modelling: put information on the type unless it really differs between occurrences. A fire rating that's the same for every wall of a type belongs on the type. A wall's position in a fire compartment boundary, which varies, belongs on the occurrence.
 
-## The Type panel
+Keep `13-libraries.ifc` open for the [layer diagram](24-materials-layers-profiles.md#read-a-section-before-you-draw). You’ll draw the first wall in [Chapter 14](../part-3-building-elements/14-walls/index.md) and return to [the twelve-wall audit](#audit-the-completed-walls) when the building is complete.
+
+## Audit the completed walls
+
+Continue with your completed KMU building. If you start here, open [`22-custom-elements.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/22-custom-elements.ifc). Use **Save IFC Project As** to work in `23-types.ifc`. Check for four exterior walls on each of Ground Floor, Level 1 and Level 2. If the only wall type is WAL200 and the plan is empty, you’re still at the library checkpoint.
+
+### The Type panel
 
 Select any wall and open *Properties › Object Information*. The **Type** sub-panel shows the wall's type, **IfcWallType/EW-340**, with five buttons:
 
@@ -89,6 +95,13 @@ Click **Select Type**. The Properties editor now shows the type, `IfcWallType[NO
 
 Types live in the Outliner's `IfcTypeProduct` collection, which is hidden in the Viewport. Selecting one with **Select Type** works even so.
 
+### Test one change without altering the building
+
+1. Use **Save IFC Project As** to make `wall-test.ifc`. Record the **GlobalId**, storey and type of two neighbouring walls. Under *Geometry and Materials › Object Materials*, check that both inherit the four layers of EW-340.
+2. Select only the first wall. In **Type**, click **Duplicate Type**. Change the proposed name to `EW-test` in the dialog. Leave **Assign 1 Selected Object(s) to New Type** checked and confirm. Reselect the wall and check its type. One wall should use EW-test and the other eleven should still use EW-340. If the count differs, close the trial and start again from `23-types.ifc`.
+3. On the copy, change the mineral wool from 140 to 160 mm and confirm both edits as you did in [the wall lesson](../part-3-building-elements/14-walls/index.md#give-the-type-its-real-layers). The copy should total 360 mm and its neighbour 340 mm. If both change, check whether you edited a shared set. The two wall GlobalIds should be unchanged.
+4. Close the trial and reopen `23-types.ifc`. Select one wall and use **Select Similar Type**. All twelve should still share EW-340. Do the cleanup in this file.
+
 ## Give the occurrences useful names
 
 Every wall in the model is called *Wall*, every window *Window*. Those names show up in schedules, in clash reports and in other people's software, and they tell nobody anything. A common convention is to name occurrences after their type.
@@ -111,7 +124,7 @@ The project still holds the types it was built from but no longer uses: WAL200, 
 
 Bonsai reports *6 unused types were purged*.
 
-The same operator purges other unused data. Bonsai offers **profiles**, **styles**, **materials**, and **organizations, applications and people** (from the file header). On this model, purging materials removed the demo library's placeholder *Unknown* material and the material sets of the purged types.
+Open *Quality and Coordination › Quality Control › Purge Data*. For **Material**, run **Purge Unused** to clear the discarded sets and their unused `Unknown` placeholder. Then run **Purge Unused** for **Style**. Stop if a material you need still refers to a style you planned to remove. Leave the ten construction materials in place.
 
 ### The Purge Data panel
 
@@ -127,7 +140,7 @@ The Type Manager's gear only purges types. *Quality and Coordination › Quality
 | Class field, **Purge Orphaned** | Deletes elements of that class that nothing refers to. With the field empty, it purges a safe list of classes. ++alt++-click also saves what was removed to a file first. Use it very carefully |
 | Info icon (**Print Unused Elements Stats**) | Lists every unused element in the system console, without deleting anything. Run it before **Purge Orphaned** |
 
-!!! warning "Purging is not undoable across saves"
+!!! warning "Keep a checkpoint before purging"
     Purged types are deleted from the file. If another project or a library depends on one, append it again from the library. Purge before you share a model, not in the middle of designing.
 
 ## Change an occurrence's type
@@ -149,11 +162,13 @@ Layered and profiled elements get their material set from the new type. Check th
 : **Occurrence Name Style** is still **By Class**. Change the preference before renaming.
 
 **A type I need was purged.**
-: Undo with ++ctrl+z++ if you haven't saved. Otherwise append it again from its library.
+: Reopen the pre-purge copy or append the type again from its library.
 
 ## Checkpoint
 
-[`23-types.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/23-types.ifc): everything from Chapter 22, with occurrences named after their types, and the unused types, materials and styles purged.
+[`23-types.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/23-types.ifc): everything from Chapter 22, with occurrences named after their types, and the unused types, materials and styles purged.
+
+Save and reopen `23-types.ifc`. Confirm twelve `EW-340` walls, eleven used element types, ten materials and no surface styles. Keep that checkpoint intact. The next exercise adds colour and physical properties.
 
 ## Next
 

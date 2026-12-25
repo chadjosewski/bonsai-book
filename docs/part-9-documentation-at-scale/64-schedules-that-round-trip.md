@@ -291,7 +291,7 @@ The hardware sets so far are placeholders, `HS-D-100-210` and the like. The iron
 2. Columns `Name` (Type), `KMU_Door.SecurityClass` (Security), `KMU_Door.HardwareItems` (Items) and `KMU_Door.HardwareSet` (Hardware set). Grouping off.
 3. Format **ods**, **Include GlobalId** ticked. Export as `exchange/RHQ-hardware-to-ironmonger.ods`.
 
-Their reply is in the repository as [`exchange/RHQ-hardware-from-ironmonger.ods`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/harbour/exchange/RHQ-hardware-from-ironmonger.ods): the seven active types with their sets, `HS-01` to `HS-07`. Bring back only the hardware set:
+Their reply is in the repository as [`exchange/RHQ-hardware-from-ironmonger.ods`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/harbour/exchange/RHQ-hardware-from-ironmonger.ods): the seven active types with their sets, `HS-01` to `HS-07`. Bring back only the hardware set:
 
 4. Save a copy of their file, and in the copy delete every column but **GlobalId** and **Hardware set**.
 5. In the panel, remove every row but `KMU_Door.HardwareSet`, so one row matches one column.
@@ -345,7 +345,7 @@ Run it on the model before the import, `ARC-23-sheet-set.ifc`, and it lists the 
 
 A schedule gives one line per room. A client's fit-out team, a facilities manager or a building control officer often wants the opposite: one page per room, with the room drawn and everything about it beside the drawing. That's a room data sheet, and every line of it is in the model already: the space's quantities and classifications, the doors and windows round it, and the walls they sit in.
 
-[`schedules/room_sheet.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/schedules/room_sheet.py) makes one. It finds what bounds a room by geometry, not by relationships: it cuts the space, the walls, the doors and the windows of its storey in plan, and keeps whatever lies within 0.4 m of the room's outline, about the thickness of the thickest wall. Bonsai's space boundaries ([21.1](../part-3-building-elements/21-spaces-and-zones/1-space-boundaries.md)) would say the same more precisely, but the Rheinhafen Quarter's model has none yet, and most models received from others don't either.
+[`schedules/room_sheet.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/schedules/room_sheet.py) makes one. It finds what bounds a room by geometry, not by relationships: it cuts the space, the walls, the doors and the windows of its storey in plan, and keeps whatever lies within 0.4 m of the room's outline, about the thickness of the thickest wall. Bonsai's space boundaries ([21.1](../part-3-building-elements/21-spaces-and-zones/1-space-boundaries.md)) would say the same more precisely, but the Rheinhafen Quarter's model has none yet, and most models received from others don't either.
 
 ```text
 $ python schedules/room_sheet.py ARC-24-schedules.ifc 05.01 room-05.01.svg

@@ -1,5 +1,10 @@
 ---
 shots:
+- id: ew340-section
+  file: images/ew340-section.svg
+  kind: diagram
+  status: manual
+  note: EW-340 layer order and nominal thicknesses in project/kmu/14-walls.ifc
 - id: 24-01
   file: images/24-01-coloured-model.png
   kind: ui
@@ -54,9 +59,9 @@ search:
 
 --8<-- "tested-on.md"
 
-Part 3 gave the reference building ten materials, but so far they're only names. In this chapter you'll give each one a colour that other software can show, and the physical properties an energy or structural engineer would ask for. Along the way you'll see how IFC materials differ from the Blender materials you may already know.
+Stay in `13-libraries.ifc`. WAL200 has one layer, 200 mm thick, with the placeholder material `Unknown`. C1 has a 500 × 600 mm rectangular profile. Neither needs a placed object for you to read its definition.
 
-## Concepts
+## Read a section before you draw
 
 ### IFC materials and Blender materials
 
@@ -70,19 +75,25 @@ Bonsai links the two. An IFC material can have a *surface style* (`IfcSurfaceSty
 
 ### Material sets
 
-You've used all three kinds of material set:
+Compare the two library types with the assemblies you’ll make later.
 
-| Set | Used for | In the reference building |
+| Set | What the type gives you | What a placed element adds |
 | --- | --- | --- |
-| `IfcMaterialLayerSet` | Elements built up in layers: walls, slabs, coverings | EW-340, SL-220, FL-80, RF-260 |
-| `IfcMaterialProfileSet` | Elements swept along an axis: columns, beams, members | CO-300, BE-300x500 |
-| `IfcMaterialConstituentSet` | Elements made of named parts: a window's frame and glazing | Not used yet |
+| `IfcMaterialLayerSet` | WAL200 gives you one layer. EW-340 will have four. | The side of the line, direction and starting offset |
+| `IfcMaterialProfileSet` | C1 defines a rectangular cross-section. | A length and a cardinal point locating the section against the axis |
+| `IfcMaterialConstituentSet` | Named parts such as frame and glazing | The shape in which those parts occur |
 
-Each layer, profile or constituent points to an `IfcMaterial`. The colour and the properties belong to that material, so they're shared by everything made of it.
+![From the exterior reference face, render occupies 0–10 mm, mineral wool 10–150, masonry 150–325 and plaster 325–340.](images/ew340-section.svg){ width="850" }
+
+Read from the exterior face towards the room. Render takes the first 10 mm. Add 140 mm of wool and the masonry starts at 150 mm. The 175 mm masonry ends at 325 mm. The last 15 mm is plaster. The line stays fixed while the wall grows towards the room. These are the proposed EW-340 layers. **Leave WAL200 at 200 mm.**
+
+Now imagine looking down C1’s axis. With the centre as the cardinal point, the two pairs of faces lie 250 and 300 mm either side of the axis. Anchor a corner instead and two faces run through the axis. Changing the anchor shifts the section while its dimensions stay the same.
+
+Keep the library checkpoint for [the first wall](../part-3-building-elements/14-walls/index.md). The [material audit](#add-surface-styles) comes after the building is modelled.
 
 ## Add surface styles
 
-If you're starting here, open [`23-types.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/23-types.ifc).
+Continue from the checked [`23-types.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/23-types.ifc). Use **Save IFC Project As** to create `24-materials.ifc`. The ten named materials are ready for styles.
 
 1. Open *Geometry and Materials › Styles* and click the **load** icon. The style type drop-down should read `IfcSurfaceStyle`.
 2. Click **+**. Enter a **Name**, pick a **Colour**, and click **Save New Style**.
@@ -238,7 +249,9 @@ Sometimes a property belongs to one *use* of a material, not to the material in 
 
 ## Checkpoint
 
-[`24-materials.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/24-materials.ifc): everything from Chapter 23 plus ten surface styles, one per material, and `Pset_MaterialCommon` and `Pset_MaterialThermal` on every material.
+[`24-materials.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/24-materials.ifc): the audited `23-types.ifc` model plus ten surface styles, one per material, and `Pset_MaterialCommon` and `Pset_MaterialThermal` on every material.
+
+Reopen `24-materials.ifc`. Check that the same twelve walls remain on their three storeys. Pick one and follow its material usage to EW-340. Find the 140 mm mineral wool and read its conductivity of 0.035 W/(m·K). A colour in the Viewport alone cannot confirm the thermal data.
 
 ## Next
 

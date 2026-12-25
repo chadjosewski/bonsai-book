@@ -133,7 +133,7 @@ As CSS:
 
 The last two rules are for one kind of element. A balcony railing has a 12 mm bar every 110 mm, which is 0.55 mm on paper at 1:200, and each bar is two lines. At the projection weight the railings merge into black bands and read as cut. Drawn lighter, they read as railings. Look for the same effect wherever a design repeats something small: louvres, gratings, slats.
 
-The 1:100 weights are the stylesheet's own, so they need no rule. The finished file is [`project/harbour/drawings/assets/kmu.css`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/drawings/assets/kmu.css); keep the office's copy in the standard's `drawings` folder ([Chapter 50](../part-8-data-that-works/50-office-standard.md)).
+The 1:100 weights are the stylesheet's own, so they need no rule. The finished file is [`project/harbour/drawings/assets/kmu.css`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/drawings/assets/kmu.css); keep the office's copy in the standard's `drawings` folder ([Chapter 50](../part-8-data-that-works/50-office-standard.md)).
 
 !!! warning "Rules for a scale need its exact value"
     `scale-200` comes from `1/200`. A drawing at a custom scale such as `1/250` gets `scale-250`, which no rule mentions, and falls back to the default weights. Add a rule for every scale the office uses, or stick to the standard ones.

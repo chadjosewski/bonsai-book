@@ -39,7 +39,7 @@ USD's stage is in metres, Z up, right-handed; Unreal works in centimetres, Z up,
 
 ## The project
 
-A twin project needs very little: the [`BonsaiTwin.uproject`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/twin/unreal/BonsaiTwin.uproject) file, with three plugins enabled (USD Importer, Python Editor Script Plugin, Editor Scripting Utilities), and a `Config/DefaultEngine.ini` whose startup script line points at your copy of the capture script. That line, as supplied, is the author's path; change it to yours before you open the project:
+A twin project needs very little: the [`BonsaiTwin.uproject`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/twin/unreal/BonsaiTwin.uproject) file, with three plugins enabled (USD Importer, Python Editor Script Plugin, Editor Scripting Utilities), and a `Config/DefaultEngine.ini` whose startup script line points at your copy of the capture script. That line, as supplied, is the author's path; change it to yours before you open the project:
 
 ```ini
 [/Script/PythonScriptPlugin.PythonScriptPluginSettings]
@@ -50,7 +50,7 @@ Open it with Unreal Engine 5.8, and it creates the rest the first time. Keep the
 
 ## Capture the views from a script
 
-[`scripts/twin/unreal_capture.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/scripts/twin/unreal_capture.py) opens an empty level, spawns a USD Stage Actor on the twin's stage, waits for it to load, and for each view takes a 1920 × 1080 high-resolution screenshot:
+[`scripts/twin/unreal_capture.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/scripts/twin/unreal_capture.py) opens an empty level, spawns a USD Stage Actor on the twin's stage, waits for it to load, and for each view takes a 1920 × 1080 high-resolution screenshot:
 
 In a Windows Command Prompt (not PowerShell: `set` works differently there), in the folder with `BonsaiTwin.uproject`:
 
@@ -65,7 +65,7 @@ UnrealEditor.exe BonsaiTwin.uproject -nosplash -RenderOffscreen
 
 The views file is the gas plant's, `project/gasplant/deliverables/C01/views-C01.json` (the Rheinhafen Quarter has one of the same name). Give each run and each moment a folder of its own: the images are named by camera, so a second run into the same folder would replace the first's evidence.
 
-The `set` lines are also in [`scripts/twin/capture-1445.bat`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/scripts/twin/capture-1445.bat), to copy from rather than this page: the camera list is one line, and split across two it asks for different cameras.
+The `set` lines are also in [`scripts/twin/capture-1445.bat`](https://github.com/chadjosewski/bonsai-book-development/blob/main/scripts/twin/capture-1445.bat), to copy from rather than this page: the camera list is one line, and split across two it asks for different cameras.
 
 The editor starts, runs the script, writes the screenshots and quits: about a minute a moment, after the first time. Before it captures anything, it checks what it was asked to do, and refuses with `TWIN: FAILED, nothing captured` if any of the five variables is missing, if a camera is named twice, if the output folder already has files in it, or if the stage's state layer holds a different moment from `TWIN_TIME`. `twin_state.py` writes the moment into the layer, so a noon stage can't be captured and labelled 14:45.
 

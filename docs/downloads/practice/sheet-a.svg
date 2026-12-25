@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="355" viewBox="0 0 800 355">
+<title>Front door   /   south elevation line</title>
+<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2 M0 8L8 0 M6 10L10 6" stroke="#455962" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="800" height="355" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="20" y="26" fill="#086759" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700">KMU     33    /    TRAINING ISSUE A    /    DIMENSIONS IN mm</text>
+<text x="20" y="59" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700">Front door   /   south elevation line</text>
+<path d="M20 73H780" stroke="#566673" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="24" y="100" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Plan   ·   datum to opening</text>
+<text x="491" y="100" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Section at 9000</text>
+<rect x="27" y="200" width="108" height="26" fill="url(#h)" stroke="#132f41" stroke-width="1.5"/>
+<rect x="315" y="200" width="130" height="26" fill="url(#h)" stroke="#132f41" stroke-width="1.5"/>
+<path d="M135 200v-90 M315 200v-90 M135 110a90 90 0 0 1 90 90a90 90 0 0 1 90 -90" stroke="#086759" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="205" y="222" fill="#086759" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">D01</text>
+<path d="M28 234v22m0 -11H135m0 -11v22 M135 245h180m0 -11v22" stroke="#132f41" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="45" y="271" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">8100</text>
+<text x="200" y="271" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">1,800</text>
+<rect x="522" y="108" width="24" height="24" fill="url(#h)" stroke="#132f41" stroke-width="1.5"/>
+<path d="M476 248H755M524 132V248H537V132Z M570 132H600M585 132V248" stroke="#132f41" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="605" y="194" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">2,300</text>
+<text x="609" y="242" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">D01</text>
+<rect x="20" y="286" width="760" height="49" fill="#e7f0ed" stroke="#132f41" stroke-width="1.5"/>
+<text x="35" y="316" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700">A-601    /    ONE ROW       D01      opening 1,800 × 2,300      ID …7SstZs</text>
+</svg>

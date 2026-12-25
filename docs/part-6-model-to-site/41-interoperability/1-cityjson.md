@@ -105,7 +105,7 @@ This sub-chapter converts three neighbouring buildings and links them to the ref
 
 ## The example file
 
-The book's project folder has [`city/kmu-neighbours.city.json`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/city/kmu-neighbours.city.json): three made-up buildings around the reference building, in the same coordinate system as Chapter 12 (EPSG:25832, with its origin at 456 500 E, 5 428 500 N, 115 m).
+The book's project folder has [`city/kmu-neighbours.city.json`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/city/kmu-neighbours.city.json): three made-up buildings around the reference building, in the same coordinate system as Chapter 12 (EPSG:25832, with its origin at 456 500 E, 5 428 500 N, 115 m).
 
 | Building | Name attribute | Levels of detail |
 | --- | --- | --- |
@@ -156,11 +156,11 @@ converter.configuration(file_destination=r"C:\path\to\kmu-neighbours.ifc",
 converter.convert(city_model)
 ```
 
-`lod="1"` keeps the LoD 2.2 geometry out, because of the second bug. The result has three `IfcBuilding`s named from their `name` attributes, on a site, with the map conversion of the CityJSON file. The book's project folder has it too: [`city/kmu-neighbours.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/city/kmu-neighbours.ifc).
+`lod="1"` keeps the LoD 2.2 geometry out, because of the second bug. The result has three `IfcBuilding`s named from their `name` attributes, on a site, with the map conversion of the CityJSON file. The book's project folder has it too: [`city/kmu-neighbours.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/city/kmu-neighbours.ifc).
 
 ## Link the neighbours
 
-1. Open the reference building, [`40-federated.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/40-federated.ifc).
+1. Open the reference building, [`40-federated.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/40-federated.ifc).
 2. In *Project Overview › Links*, click **Link IFC**, choose `kmu-neighbours.ifc`, and click **Link IFC**.
 
 Both files have the same map conversion, so the neighbours land in place without any moving ([Chapter 40](../40-linking-and-coordinating/index.md) explains how links are positioned).

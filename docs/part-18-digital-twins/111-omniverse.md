@@ -69,7 +69,7 @@ Open `MBR-twin-1445.usda` with **File › Open**. The plant loads in the model l
 
 ## Capture the views from a script
 
-[`scripts/twin/omniverse_capture.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/scripts/twin/omniverse_capture.py) opens a stage, waits for it to load and for RTX to be ready, and for each camera it's given, makes it the viewport's camera, lets the renderer settle, and writes a PNG:
+[`scripts/twin/omniverse_capture.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/scripts/twin/omniverse_capture.py) opens a stage, waits for it to load and for RTX to be ready, and for each camera it's given, makes it the viewport's camera, lets the renderer settle, and writes a PNG:
 
 ```bat
 bonsai_book.usd_composer.kit.bat --no-window --exec "omniverse_capture.py MBR-twin-1445.usda ov\1445 01-plant-from-the-south-west 02-compression-and-the-rack 06-slug-catcher-relief"

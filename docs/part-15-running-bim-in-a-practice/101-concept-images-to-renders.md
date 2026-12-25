@@ -35,7 +35,7 @@ Image models can make a convincing picture of a building that doesn't exist yet 
 
 ### Images propose, the brief decides
 
-The design brief, [`project/harbour/BRIEF.md`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/BRIEF.md), was written before any image existed, and it stays the source of truth. An image can do three things to it:
+The design brief, [`project/harbour/BRIEF.md`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/BRIEF.md), was written before any image existed, and it stays the source of truth. An image can do three things to it:
 
 - **Show an error**, which you correct in the next prompt.
 - **Suggest an idea worth adopting**, which you write into the brief, dated, so every later image and the model follow it.
@@ -63,15 +63,15 @@ The second half of the loop gives an agent a render to match to a concept. It's 
 8. **Repeat** until the images and the brief agree, or the image model stops improving.
 9. **Model from the brief, render from the model**, and match the renders to the concepts.
 
-The whole record of the Rheinhafen Quarter's rounds, with every prompt as first written and as revised, is in [`project/visual/CONCEPT-LOOP-GUIDE.md`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/CONCEPT-LOOP-GUIDE.md); the images of each round and their review notes are in `project/visual/gpt-round1/` to `gpt-round3/`. What follows is what it taught.
+The whole record of the Rheinhafen Quarter's rounds, with every prompt as first written and as revised, is in [`project/visual/CONCEPT-LOOP-GUIDE.md`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/visual/CONCEPT-LOOP-GUIDE.md); the images of each round and their review notes are in `project/visual/gpt-round1/` to `gpt-round3/`. What follows is what it taught.
 
 ### Sketches first, and check them
 
-[`project/visual/sketches.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/sketches.py) draws six reference sketches with matplotlib, every dimension from the brief: the site plan, Building A's south and north elevations, the warehouse's south elevation, a massing view and the KMU office. They're plain labelled line drawings, because their job is to be unambiguous. The first versions had a north arrow pointing the wrong way, overlapping labels and trees drawn in front of the building they stand behind, and an image model would have copied every one. Check the sketches as carefully as the images: errors in them propagate.
+[`project/visual/sketches.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/visual/sketches.py) draws six reference sketches with matplotlib, every dimension from the brief: the site plan, Building A's south and north elevations, the warehouse's south elevation, a massing view and the KMU office. They're plain labelled line drawings, because their job is to be unambiguous. The first versions had a north arrow pointing the wrong way, overlapping labels and trees drawn in front of the building they stand behind, and an image model would have copied every one. Check the sketches as carefully as the images: errors in them propagate.
 
 ### The image brief
 
-[`project/visual/IMAGE-BRIEF.md`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/IMAGE-BRIEF.md) starts by saying what the images are for, because that sets how strict the review is: they're illustrations for the book's part openers and cover, so they have to agree with the model. Then come style rules that apply to every prompt (late-morning light, early autumn, a few ordinary people, eye level or a believable drone height, verticals kept vertical, no legible text), a negative-guidance paragraph appended to every prompt, and a description of each building in plain words. A prompt fills in a template from the brief:
+[`project/visual/IMAGE-BRIEF.md`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/visual/IMAGE-BRIEF.md) starts by saying what the images are for, because that sets how strict the review is: they're illustrations for the book's part openers and cover, so they have to agree with the model. Then come style rules that apply to every prompt (late-morning light, early autumn, a few ordinary people, eye level or a believable drone height, verticals kept vertical, no legible text), a negative-guidance paragraph appended to every prompt, and a description of each building in plain words. A prompt fills in a template from the brief:
 
 > Realistic architectural visualisation of [project, one line], seen [viewpoint: eye level / drone height, from where, looking which way]. [The main building: size, storeys, what each part of each visible façade is made of, in the order the eye meets it.] Follow the attached [sketch names] exactly for [what the sketch fixes]. [Second building, links, landscape.] [People and activity: few, small, ordinary.] [Light, season.] Calm, believable, client-presentation quality.
 
@@ -124,13 +124,13 @@ The terms of image services change, so read the current ones before you publish.
 
 ## Rendering the model, matched to the concept
 
-The market hall is the test, because it's where the image model got furthest from the design. [`project/visual/render/market_hall.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/render/market_hall.py) opens the model in Bonsai in a background Blender, shows only what's designed (no demolished elements, spaces or openings), applies a *look* and renders in Cycles. From the root of a working copy of the examples, keep the shared material code in `scripts/render/` and run the following command.
+The market hall is the test, because it's where the image model got furthest from the design. [`project/visual/render/market_hall.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/visual/render/market_hall.py) opens the model in Bonsai in a background Blender, shows only what's designed (no demolished elements, spaces or openings), applies a *look* and renders in Cycles. From the root of a working copy of the examples, keep the shared material code in `scripts/render/` and run the following command.
 
 ```
 blender -b --python project/visual/render/market_hall.py -- project/harbour/ARC-28-sustainability.ifc project/visual/render/look.json market-hall.png
 ```
 
-The look is a JSON file, [`look.json`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/render/look.json): the camera, the sun, the sky, the exposure, the render settings, and a Blender material for each IFC material:
+The look is a JSON file, [`look.json`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/visual/render/look.json): the camera, the sun, the sky, the exposure, the render settings, and a Blender material for each IFC material:
 
 ```json
 {
@@ -172,7 +172,7 @@ The agent gets one file to edit, `look.json`, and one command to run. It has no 
 
 ### A number to aim at
 
-An agent tuning a look needs a measure, not just a picture. [`match.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/render/match.py) compares a render with its concept in three horizontal bands (roof, walls and gallery, floor), by brightness and by warmth (red minus blue):
+An agent tuning a look needs a measure, not just a picture. [`match.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/visual/render/match.py) compares a render with its concept in three horizontal bands (roof, walls and gallery, floor), by brightness and by warmth (red minus blue):
 
 ```python
 BANDS = {"top": (0.0, 0.35), "middle": (0.35, 0.7), "bottom": (0.7, 1.0)}
@@ -193,7 +193,7 @@ It measures light and colour, never geometry, because geometry isn't the look's 
 
 These numbers belong to the earlier pale-lined hall. The revised brief keeps exposed brick and the [original round heads](../part-7-a-larger-project/45-survey-site-levels-existing-warehouse.md#the-windows). Keep the historical comparison for diagnosing the two faults. For the new test, frame the same view, mark the spring line and reveal, and check the [centred bridge opening](../part-7-a-larger-project/46-phasing.md#what-changes-at-the-bridge) in section before changing the exposure.
 
-The agent here was Claude, working on `look.json` and nothing else; the rounds, each look and each render, are kept in [`project/visual/render/rounds/`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/visual/render/rounds), with the reasoning in each look's `note`.
+The agent here was Claude, working on `look.json` and nothing else; the rounds, each look and each render, are kept in [`project/visual/render/rounds/`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/visual/render/rounds), with the reasoning in each look's `note`.
 
 ![Rounds 1 to 3 of the market hall render](images/101-02-look-rounds.jpg)
 

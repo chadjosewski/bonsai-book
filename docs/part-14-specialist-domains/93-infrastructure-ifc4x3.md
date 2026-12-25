@@ -78,7 +78,7 @@ Tested on Bonsai 0.9 with this chapter's model:
 | Make an alignment | Only by importing a CSV file of points (**Import Alignment CSV**) |
 | Edit an alignment's segments, place elements by station, sweep a section along an alignment | Not in the interface: with IfcOpenShell's API, in a script |
 
-So this chapter is a scripting chapter. The script is the model's build step, [`s01_road.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-road/build/s01_road.py); Bonsai opens and checks its result.
+So this chapter is a scripting chapter. The script is the model's build step, [`s01_road.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-road/build/s01_road.py); Bonsai opens and checks its result.
 
 ## The alignment
 
@@ -134,7 +134,7 @@ The result, segment by segment:
 
 ![Diagram 93-01 · The Hafenstraße extension in plan and profile: two straights joined by two arcs, a level start, a parabolic vertical curve and a constant gradient; Pier 1 at 1+180](images/93-01-alignment-plan-profile.svg)
 
-The plan and the profile have their own segments, and they don't line up: the vertical curve starts at 1+080, halfway round the first arc, and ends at 1+160, in the second. That's normal. The two layouts are designed separately, and the gradient curve combines them. [`setting-out/alignment_figure.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-road/setting-out/alignment_figure.py) draws both by evaluating the curve every metre, so the drawing shows what the model holds, not what was meant.
+The plan and the profile have their own segments, and they don't line up: the vertical curve starts at 1+080, halfway round the first arc, and ends at 1+160, in the second. That's normal. The two layouts are designed separately, and the gradient curve combines them. [`setting-out/alignment_figure.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-road/setting-out/alignment_figure.py) draws both by evaluating the curve every metre, so the drawing shows what the model holds, not what was meant.
 
 260.89 m in all, stations 1+000 to 1+260.890. Each layout ends with a zero-length segment, which IFC4X3 asks for. Evaluated as geometry, the gradient curve runs from (95.0, −6.0, −0.30) to (240.0, 150.0, +1.20), as designed.
 
@@ -228,7 +228,7 @@ What doesn't follow is anything placed by coordinates from the old design: a dra
 
 ## Setting out from the model
 
-The site engineer doesn't want the alignment: they want coordinates to set out. [`setting-out/setting_out.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-road/setting-out/setting_out.py) evaluates the gradient curve every 20 m and where each segment starts, and writes the station, the point in project coordinates, the same point in map coordinates and NHN heights, and the road's direction there:
+The site engineer doesn't want the alignment: they want coordinates to set out. [`setting-out/setting_out.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-road/setting-out/setting_out.py) evaluates the gradient curve every 20 m and where each segment starts, and writes the station, the point in project coordinates, the same point in map coordinates and NHN heights, and the road's direction there:
 
 ```python
 for distance in sorted(distances):
@@ -270,7 +270,7 @@ $ python-qgis road_terrain.py road-profile.csv ../../visual/context/data/RHQ-DGM
       ../../harbour/survey/RHQ-VMW-ZZ-ZZ-SU-SIT-0001.csv
 ```
 
-[`setting-out/road_terrain.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-road/setting-out/road_terrain.py) loads the table as a point layer from its easting and northing columns, and the compressed grid directly through GDAL's `/vsigzip/`, giving it EPSG:25832, since an ASCII grid carries no coordinate system. One Processing algorithm does the work:
+[`setting-out/road_terrain.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-road/setting-out/road_terrain.py) loads the table as a point layer from its easting and northing columns, and the compressed grid directly through GDAL's `/vsigzip/`, giving it EPSG:25832, since an ASCII grid carries no coordinate system. One Processing algorithm does the work:
 
 ```python
 sampled = processing.run("native:rastersampling", {"INPUT": points, "RASTERCOPY": terrain, "COLUMN_PREFIX": "ground",

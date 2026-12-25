@@ -77,7 +77,7 @@ Every layer needs a density. If even one layer's material has none, the element 
 
 ## Run the take-off
 
-If you're starting here, open [`33-schedules.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/33-schedules.ifc).
+If you're starting here, open [`33-schedules.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/33-schedules.ifc).
 
 1. Open the **Costing and Scheduling** tab. In **Quantity Take-off**, the panel says *Quantifying All Objects* when nothing is selected. Select elements first to quantify only those.
 2. Leave the rule set at **IFC4 Base Quantities - IfcOpenShell**.
@@ -145,7 +145,7 @@ Rows with the same value in every **Group** column are merged into one, and the 
 
 ![Screenshot 34-02 · Quantities by type for the reference building](images/34-02-quantities-by-type.png){ width="560" }
 
-The settings are in the repository as [`quantities-by-type.json`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/schedules/quantities-by-type.json); load them with **Load CSV Settings**.
+The settings are in the repository as [`quantities-by-type.json`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/schedules/quantities-by-type.json); load them with **Load CSV Settings**.
 
 Read the table with the measurement rules in mind:
 
@@ -207,7 +207,7 @@ For the selected element, lists each cost item whose quantity is linked to it ([
 
 ## Checkpoint
 
-[`34-quantities.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/34-quantities.ifc): everything from Chapter 33, with base quantities on every element except the counter. The summary is in [`project/schedules/quantities-by-type.ods`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/schedules/quantities-by-type.ods).
+[`34-quantities.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/34-quantities.ifc): everything from Chapter 33, with base quantities on every element except the counter. The summary is in [`project/schedules/quantities-by-type.ods`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/schedules/quantities-by-type.ods).
 
 ## Next
 

@@ -198,7 +198,7 @@ Run **Optimise** on the merged file, with input `patches/kmu-merged.ifc` and out
 | IFC entities | 4,234 | 2,227 |
 | Validation errors | 6 | 7 |
 
-These are the figures from the supplied `58-validated.ifc`. Your own repaired exercise gives the same errors, within an entity or two. [`validation/run_both_routes.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/validation/run_both_routes.py) runs both routes, the repair and the supplied answer, through the merge and Optimise; its output is in [`validation/routes-log.txt`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/validation/routes-log.txt).
+These are the figures from the supplied `58-validated.ifc`. Your own repaired exercise gives the same errors, within an entity or two. [`validation/run_both_routes.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/validation/run_both_routes.py) runs both routes, the repair and the supplied answer, through the merge and Optimise; its output is in [`validation/routes-log.txt`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/validation/routes-log.txt).
 
 Optimise finds repeated points, directions, colours, styles and representations, and keeps one of each. That merged the two identical application records, removing two errors. The four duplicate GlobalIds stay. But it also made two shape representations shared by several elements, which IFC's rules don't allow, and merged the two models' identical *Render* materials into one that now has two style definitions, where IFC allows one: three new errors. Most viewers won't mind; strict checkers will.
 
@@ -217,7 +217,7 @@ Use Optimise for files that only need to be viewed, such as an archive copy or a
 
 ## Checkpoint
 
-[`58-validated.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/58-validated.ifc): Chapter 42's model with the unused representations purged and the railing type completed. It validates without errors and still links `disciplines/kmu-mep.ifc`. The patched files in `patches/` aren't in the repository: they're quick to make again.
+[`58-validated.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/58-validated.ifc): Chapter 42's model with the unused representations purged and the railing type completed. It validates without errors and still links `disciplines/kmu-mep.ifc`. The patched files in `patches/` aren't in the repository: they're quick to make again.
 
 ## Next
 

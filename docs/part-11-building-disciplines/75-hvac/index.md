@@ -46,7 +46,7 @@ search:
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
-Haustechnik Süd's first model, `MEC-01-mechanical.ifc`, put the ventilation in the right places: the air handling unit on the roof, risers in the west core, mains and branches in each office floor's ceiling void, diffusers, the shops' ducts, the car park's fans, an MVHR unit in each apartment. But it's geometry without connections. No element is in a system, no duct is joined to the next, and nothing says how much air goes where. A coordinator can clash it; nobody can size it, trace it or hand it over. In this chapter you'll develop it into `MEC-02-systems.ifc`: every element in its system, Level 1's office supply rebuilt as a connected network of segments, fittings and terminals joined port to port, and design airflows on the diffusers, then sum the airflow through the network and check every duct's velocity, the first calculation an HVAC engineer makes.
+In `MEC-01-mechanical.ifc` the office ducts, extract mains, supply riser, diffusers and roof plant are geometry only. First assign the systems. Then practise the connections on two terminals before rebuilding Level 1 and testing your own saved floor against `MEC-02-systems.ifc`.
 
 ## Concepts
 
@@ -61,7 +61,7 @@ Four things turn ducts into a system, and each is a different part of IFC:
 | **Ports and connections** | `IfcDistributionPort` on each element, `IfcRelConnectsPorts` between two ports | What's joined to what: the network a calculation follows |
 | **Flow direction** | Each port's `FlowDirection`: `SOURCE` where the air leaves an element, `SINK` where it enters | Which way it flows: upstream and downstream |
 
-[Chapter 38](../../part-6-model-to-site/38-services-and-systems/index.md) introduced each on a single run of duct, drawn with the **Duct Tool**, which adds the ports and connects them as it draws. A model that arrives from another tool, or is built by script, needs them added. Without ports, a model is a picture of the ducts; with them, it's a network.
+[Chapter 38](../../part-6-model-to-site/38-services-and-systems/index.md) introduced each on a single run drawn with the **Duct Tool**. The tool can add and connect ports as it draws. For an imported or scripted model, inspect the ports on the placed elements. Check both ends of each pair before adding anything.
 
 ### Junctions, not overlaps
 
@@ -73,7 +73,7 @@ The engineer designs a ventilation system from the air each room needs, and the 
 
 | Where | Property | Example |
 | --- | --- | --- |
-| Each air terminal | `Pset_AirTerminalOccurrence.AirFlowRate`, m³/s | 250/3600 = 0.06944 m³/s (250 m³/h) per office diffuser |
+| Each air terminal | `Pset_AirTerminalOccurrence.AirFlowRate`, m³/s | Enter `250/3600` (about 0.06944 m³/s) for 250 m³/h per office diffuser |
 | Each duct type | Its size. An engineer's software writes `Pset_DuctSegmentTypeCommon.NominalDiameterOrWidth` and `NominalHeight`; Haustechnik Süd's types carry it only in their names | `SD-RECT-500x300`: 0.5, 0.3 |
 | The air handling unit | Its design airflow. Here it's only in the type's name, `AHU-01 12000 m³/h`: Haustechnik Süd's model has no property for it | 12,000 m³/h |
 
@@ -83,9 +83,15 @@ The airflows in this chapter are teaching figures: 250 m³/h per diffuser, fourt
 
 ## Put every element in a system
 
-Start with what every model can have without being redrawn. Open `MEC-01-mechanical.ifc`.
+Save your current work. Before assigning anything, find `project/harbour-mec/MEC-01-mechanical.ifc` in the example package. Record its full path and SHA-256. From the package root in PowerShell run
 
-1. In *Services › Systems*, add five systems with **+**, and set each one's name and type with the pencil:
+```powershell
+Get-FileHash .\project\harbour-mec\MEC-01-mechanical.ifc -Algorithm SHA256 | Format-List Path, Hash
+```
+
+Open that IFC and immediately use **File › Save IFC Project As** to make `MEC-01-network.ifc` in your exercise copy of the same folder. Reopen the new IFC. Read the active path and run the command again on the original. Its hash must be unchanged. Make the assignments below only in the working copy.
+
+1. Open *Services › Systems*. Click **Load Systems** beside the count if the class list is hidden. Choose **`IfcDistributionSystem`** even if the list opens on `IfcBuildingSystem`. Click the **+** beside the project count to create a top-level system. The other **+** adds a subsystem. Use the pencil to set **Name** and **PredefinedType**, then confirm. Repeat for all five rows.
 
 | System | Predefined type | Its elements |
 | --- | --- | --- |
@@ -93,25 +99,40 @@ Start with what every model can have without being redrawn. Open `MEC-01-mechani
 | Office extract air | `EXHAUST` | Extract riser and extract mains |
 | Shop supply air | `VENTILATION` | The three shop supply ducts |
 | Car park extract | `EXHAUST` | The car park's fans and extract duct |
-| Apartment ventilation | `VENTILATION` | The ten MVHR units on levels 4 and 5 |
+| Apartment ventilation | `VENTILATION` | All twelve MVHR units, six on Level 4 and six on Level 5 |
 
-2. For each, select its elements (*Search* by name does it: `IfcDuctSegment, Name=/.*extract main.*/` for the office extract mains), and click the system's **Assign System** icon in the list. The arrow icon beside it selects a system's elements, to check.
+2. For each row, clear the selection and select its elements. For the office extract mains, for example, use `IfcDuctSegment, Name=/.*extract main.*/` in *Search*. Add the extract riser to that selection. Click the filled diamond (**Assign System**) beside **Office extract air**.
 3. The air handling unit, `AHU-01`, belongs to both office systems: it supplies one and extracts the other. Assign it to both.
 
-Everything now has a system, so a schedule of ductwork can be split by system, and a clash rule or a drawing filter can pick one system's elements.
+Save the IFC and reopen `MEC-01-network.ifc`. Load the list again. Deselect everything before using **Select System Products And Set Active System** on each row. With the equipment visible, expect **89, 5, 3, 3 and 12** members in table order. The total counts AHU-01 twice. Check its two memberships. There should still be zero ports. Set this file aside for the two-terminal exercise. The screenshot shows the later comparison model, after the connections have been made.
 
 ![Screenshot 75-02 · The Systems panel with MEC-02's five systems, Office supply air active, and the Ports panel for a Level 1 diffuser: its one port, connected](../images/75-02-systems-and-ports.png){ width="700" }
 
 ## Rebuild Level 1's supply as a network
 
-The office supply on Level 1 is rebuilt from the riser to the diffusers, as Haustechnik Süd would at the next stage. In Bonsai, with the **Duct Tool** ([Chapter 38](../../part-6-model-to-site/38-services-and-systems/index.md#draw-the-run)).
+The supply main and branches in MEC-01 overlap. To make joints, you need room for the fittings and a port on each side of every connection. The two types `DF-JUNCTION-500` and `DF-BEND-500` in MEC-02 have **no mapped body and no type ports**. Their placed occurrences carry the geometry. Appending only the type cannot give you a working fitting.
 
-**Before you delete anything.** `MEC-01-mechanical.ifc` has no fitting types and no ports at all: Haustechnik Süd's first model is geometry. So:
+### Clear just the old supply
 
-- *File › Save As* a working copy, `MEC-01-network.ifc`, and do this section in that. Keep `MEC-01` as it is: deleting the main is undone with ++ctrl+z++ only until you save, and the untouched file is the way back after that.
-- Bring in the two fitting types from the supplied result, `MEC-02-systems.ifc`: in *Project Setup › Project Library*, choose **Select Library File**, pick `MEC-02-systems.ifc`, open *IfcDuctFittingType*, and **Append** `DF-JUNCTION-500` and `DF-BEND-500` ([Chapter 13](../../part-2-project-setup/13-libraries.md)). They're the shapes only: a fitting's ports belong to each fitting you place, not to its type, and you add them as you connect.
+1. Check the active path again. In `MEC-01-network.ifc` select **Level 1 supply main**, the fourteen **Level 1 supply branch** segments and the fourteen **Level 1 diffuser** occurrences. Count **29**. Leave the supply riser, extract main, AHU and the other floors unselected.
+2. Use **IFC Delete** in Object Mode. Confirm the remaining file has 39 duct segments and 28 terminals. If either count differs, close the trial and restart from the backup.
+3. Save the cleared state with **File › Save IFC Project As** under `MEC-01-cleared.ifc` beside the working file. Close it. The original and your assigned backup must remain untouched.
 
-Each fitting, once it's connected, has this many ports. Check yours against it after you save and reopen:
+### Prepare the 45 replacement bodies
+
+In the online edition of this chapter, download [`prepare_floor.py`](../../downloads/air-network/prepare_floor.py) from `downloads/air-network/` to the root of your trusted example package. Use the package that contains `project/harbour-mec/build/s02_systems.py` and `project/harbour/build/`. From that root run
+
+```powershell
+python prepare_floor.py unpaired.ifc --cleared project/harbour-mec/MEC-01-cleared.ifc
+```
+
+The helper uses the same geometry as the checkpoint and leaves you **nine fittings and zero ports**. It preserves your retained elements and assigns the replacements to **Office supply air**. It refuses to overwrite an existing output. If repeating the exercise, give the output a fresh name.
+
+Open `unpaired.ifc`. Confirm five systems and the Level 1 bodies. Use **File › Save IFC Project As** to save this stage back to your disposable `project/harbour-mec/MEC-01-network.ifc`. Verify the path before replacing that working file. Reopen it. Check that the original and separate backup still match the hashes you recorded.
+
+### Check the owners before connecting
+
+On the takeoff select the **fitting occurrence**. *Services › Ports* must show **0 Ports Found** on the prepared geometry. **Show Ports** cannot reveal a port that does not exist. Inspect each owner before clicking **+**. If you made a segment with the Duct Tool, reuse its correctly placed ports. Extra ports would change the following counts.
 
 | Fitting | How many | Inlets (`SINK`) | Outlets (`SOURCE`) | Connected to |
 | --- | --- | --- | --- | --- |
@@ -120,16 +141,31 @@ Each fitting, once it's connected, has this many ports. Check yours against it a
 | Through junctions, at x 18 to 38 (`DF-JUNCTION-500`) | 6 | 1 each | 3 each | The main in; the next stretch of main and the two branches out |
 | The last junction, at x 42 | 1 | 1 | 2 | The main in; the two branches out, and nothing onward |
 
-1. Delete Level 1's supply main, its fourteen branches and fourteen diffusers.
-2. **The takeoff.** At Level 1, on the south side of the supply riser, add a `DF-JUNCTION-500`: the riser's air leaves through it. Add a port on the riser at the fitting (*Ports* panel, **+**), and connect the two: select both elements and click **Connect MEP Elements**, which joins them by their nearest ports.
-3. **The connector and bend.** From the takeoff, draw a 500 × 300 mm duct south along x 14.4 to the main's line, y 8.0, and add a bend there (++shift+y++), turning east.
-4. **The main.** Draw it east from the bend, then split it at each branch, at x 18, 22, 26, 30, 34, 38 and 42, with a junction at each: seven segments and seven junctions. The last junction, at x 42, has no outlet east; the main ends there.
-5. **The branches and diffusers.** From each junction, a 300 × 200 mm branch south to y 2.5 and north to y 13.5, with an `AT-DIFF-600` diffuser at each end.
-6. Check the ports: with **Show Ports** on, every port should sit on its partner, and in the *Ports* panel every one should be connected, with the air flowing away from the riser: `SOURCE` on the upstream side of each joint, `SINK` on the downstream side. Set a port's direction with its arrow icon (**Cycle Flow Direction**); **Establish Path Direction** then carries it along the connected run.
-7. **Break one, on purpose.** Reverse the inlet of junction 1 (make it `SOURCE`), save, and run the airflow check further down on your file: every diffuser's path now stops at that junction, so the first stretch of main, the connector and the riser carry nothing, while the main beyond the junction still shows its 3,000 m³/h. A walk that stops early looks like a quiet duct, not an error. Set the port back, save, and run the check again: 3,500 m³/h at the riser.
+### Make each connection
 
-!!! note "What's verified here, and how"
-    The supplied `MEC-02-systems.ifc` is built by script, and the checks that follow were run on it. The steps by hand use Bonsai's own tools and give the same network, but this edition hasn't been retested step by step from `MEC-01` on the pinned release: compare yours with `MEC-02` with the table above, and with IfcDiff ([Chapter 72](../../part-10-coordination-in-practice/72-comparing-issues-with-ifcdiff.md)). If a junction won't connect, check that it has its ports (the *Ports* panel lists them); a fitting with none can be placed, but nothing joins to it. The figure further down shows the finished result.
+Use project metres with an unshifted origin. The centreline Z is **7.35 m** on every row, 0.55 m below Level 2 at 7.90 m. Check the 500 × 300 mm connector and mains, 300 × 200 mm branches and 600 mm square fitting bodies. Air leaves the riser towards the south, turns east at the bend and splits north and south at each station.
+
+1. Set the 3D cursor to **(14.40, 15.15, 7.35)**. Select **Supply riser** and use *Services › Ports › Add Port*. Select **Level 1 supply takeoff** and add its **own** inlet at the unchanged cursor. Verify each owner and location. Set each port to `DUCT` and `VENTILATION` as in the two-terminal exercise.
+2. Cycle the riser outlet to `SOURCE` and takeoff inlet to `SINK`. Select just those port objects, inlet first, outlet last. Use **Connect Ports** in *Services › Port*. Confirm the two owner names and both directions. Avoid **Connect MEP Elements** here. It may choose a different nearby port and move the elements.
+3. For each remaining row, create or check **both** ports at the stated point before pairing them. Set the first owner’s port to `SOURCE` and the second to `SINK`. Inspect both rows after connecting. A port inherits its owner’s rotation when you add it. Use the face and partner to check its position and **FlowDirection** for the air path.
+
+| Outlet owner | Inlet owner | X, Y in metres |
+| --- | --- | --- |
+| Takeoff, south | Connector, north | 14.40, 14.55 |
+| Connector, south | Bend, north | 14.40, 8.30 |
+| Bend, east | Main 1, west | 14.70, 8.00 |
+| Main i, east | Junction i, west | x − 0.30, 8.00 |
+| Junction i, east, for i = 1–6 only | Main i + 1, west | x + 0.30, 8.00 |
+| Junction i, south | South branch i | x, 7.70 |
+| South branch i | South diffuser i | x, 2.50 |
+| Junction i, north | North branch i | x, 8.30 |
+| North branch i | North diffuser i | x, 13.50 |
+
+Use X positions **18, 22, 26, 30, 34, 38, 42** for stations 1–7. At junction 1, read the west inlet at X 17.70 against main 1, the east outlet at 18.30 against main 2 and both branch outlets against their branch inlets. That makes **one SINK and three SOURCE** ports. Check this pattern through station 6. At X 42 omit the east pair. Junction 7 has **one SINK and two SOURCE** ports. Stop if an east outlet remains.
+
+Set these directions explicitly. **Establish Path Direction** cannot decide the outlets on a three- or four-port fitting. Use **Show Ports** on the owners and check every paired location. Hide the ports and clear the selection. Select the products of **Office supply air**. Check for the 45 replacements and the riser among its 105 members (89 − 29 + 45). Save and reopen. Count 45 pairs and 90 ports, including the riser port. Assign demand below before testing any fault.
+
+### How the comparison model was built
 
 To rebuild `MEC-02` from `MEC-01` yourself, as the book does, run the build from a copy of the example files' repository, at its top level:
 
@@ -139,7 +175,9 @@ python scripts/build_project.py harbour-mec --until 2 --compare
 
 It writes `MEC-01-mechanical.ifc` and `MEC-02-systems.ifc` into `build/harbour-mec/` and reports each as `matches` the supplied file. The step that makes the network is a module that the build runs, not a script on its own.
 
-That's the takeoff, the connector and the bend, 7 main segments, 7 junctions, 14 branches and 14 diffusers: 45 new elements (22 duct segments, 9 fittings, 14 air terminals). Between them they have 89 ports, every one connected; with the port you added on the riser, 90. Drawing it by hand teaches what the network is; on a real project, the engineer's software or a script draws it. The build step, [`project/harbour-mec/build/s02_systems.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-mec/build/s02_systems.py), builds the same network, and makes `MEC-02-systems.ifc` from `MEC-01` with everything in this chapter. Its two small helpers are the whole idea of a network:
+The script places 22 duct segments, nine fittings and fourteen air terminals. The [build step](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-mec/build/s02_systems.py) uses these helpers for the same pairs you just made.
+
+**Implementation excerpt.** Read the complete `project/harbour-mec/build/s02_systems.py` alongside this pair of helpers.
 
 ```python
 def port(model, element, point, direction):
@@ -164,7 +202,7 @@ A port is placed at the exact point where two elements meet. `join` connects the
 !!! warning "A connection doesn't set the direction unless you ask"
     `connect_port` with its default direction, `NOTDEFINED`, connects the two ports and sets *both* to `NOTDEFINED`, overwriting the directions you gave them. Pass `direction="SOURCE"` for a connection from the first port to the second, as `join` does. In Bonsai, set each port's direction in the *Ports* panel after connecting.
 
-Drawn over the architecture with [`plan_figure.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/scripts/plan_figure.py), the rebuilt network shows something its own checks can't:
+Drawn over the architecture with [`plan_figure.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/scripts/plan_figure.py), the rebuilt network shows something its own checks can't:
 
 ![Diagram 75-01 · Level 1's office supply over the architecture: a main from the west core with seven branches, the first at x 18; the west office's western part, x 0 to 17, has no air terminal](../images/75-01-ventilation-level-1.svg)
 
@@ -174,88 +212,29 @@ The branches start at x 18, but the west office, 01.03, runs from the west faça
 
 Each diffuser gets its design airflow:
 
-1. Select all fourteen of Level 1's diffusers.
-2. In *Object Information › Property Sets*, add `Pset_AirTerminalOccurrence` to the active one, set **AirFlowRate** to `250/3600` (m³/s: 250 m³/h). Blender works the expression out when you press ++enter++ and saves 0.06944…; typed as `0.0694`, the fourteen diffusers would add up to 3,498 m³/h, not 3,500, and copy it to the selected ([Chapter 25](../../part-4-data/25-property-sets/index.md)).
-3. Do the same on levels 2 and 3: their diffusers get the same figure, though their ducts aren't connected yet.
+1. Clear the selection. Select just the fourteen Level 1 diffusers, with one of them active.
+2. In *Object Information › Property Sets*, add `Pset_AirTerminalOccurrence` to the active diffuser. Enable **AirFlowRate**, enter `250/3600` in m³/s and confirm. Entering just `0.0694` gives only 3,497.76 m³/h across fourteen terminals.
+3. Keep the same selection. Reopen the occurrence set with its pencil. While editing, click **Copy Property To Selection** beside **AirFlowRate**, then confirm with the tick. Check a second diffuser independently. See [the property set controls](../../part-4-data/25-property-sets/index.md).
+4. Repeat for the fourteen diffusers on Level 2 and then the fourteen on Level 3. Their ducts are still unconnected.
 
-The airflow is on the occurrence, not the type: the same diffuser type serves rooms that need different amounts of air.
+Keep the demand on each occurrence. Save and reopen `MEC-01-network.ifc`. Check 42 demand values, fourteen on the connected floor. Keep this file active for the baseline, fault and recovery.
 
 ## Sum the airflow and check the velocities
 
-With every diffuser's airflow and every connection in the model, the airflow in each duct is the sum of the diffusers downstream of it. This walks upstream from each diffuser, through each element's inlet port to the element connected to it, adding the diffuser's airflow to everything it passes:
+Use external Python 3.13 with IfcOpenShell 0.9.0.post1 at the root of the extracted examples. Copy [sizes.py](../../downloads/edition/sizes.py) from `docs/downloads/edition/` into that root. This read-only calculation follows inlet connections upstream, accumulates the demand on each segment and checks the rectangular ducts. The packaged `airflow.py` also handles round sections and conflicting type data.
 
-```python
-import re
-from collections import defaultdict
-import ifcopenshell
-import ifcopenshell.util.element as U
-import ifcopenshell.util.system as S
-
-model = ifcopenshell.open("harbour-mec/MEC-02-systems.ifc")
-
-# The project's velocity limits, in m/s, by where the duct runs: one table, used by the check and
-# by the sizing below. They're this project's assumptions, not a standard.
-LIMITS = {"riser": 6.0, "ceiling": 5.0}
-
-def limit(element):
-    return LIMITS["riser"] if "riser" in element.Name.lower() else LIMITS["ceiling"]
-
-def upstream(element):
-    """The element the air comes from: the one connected to this element's inlet (SINK) port."""
-    inlets = [S.get_connected_port(p) for p in S.get_ports(element) if p.FlowDirection == "SINK"]
-    inlets = [p for p in inlets if p]
-    if len(inlets) > 1:
-        raise ValueError(f"{element.Name} has {len(inlets)} connected inlets: which way does the air come?")
-    return S.get_port_element(inlets[0]) if inlets else None
-
-flow, unknown = defaultdict(float), []
-for terminal in model.by_type("IfcAirTerminal"):
-    q = U.get_pset(terminal, "Pset_AirTerminalOccurrence", "AirFlowRate")
-    if q is None:
-        unknown.append(terminal.Name)        # no airflow is unknown, not zero: report it
-        continue
-    element, seen = terminal, set()
-    while element is not None:
-        if element.id() in seen:
-            raise ValueError(f"The path from {terminal.Name} loops back to {element.Name}")
-        seen.add(element.id())
-        flow[element] += q
-        element = upstream(element)
-
-def section(element):
-    """The duct's section in m²: from its type's Pset_DuctSegmentTypeCommon if it has one, or else from
-    a type name that follows the convention exactly (SD-RECT-500x300, in mm). Anything else stops."""
-    kind = U.get_type(element)
-    common = U.get_pset(kind, "Pset_DuctSegmentTypeCommon") or {}
-    w, h = common.get("NominalDiameterOrWidth"), common.get("NominalHeight")
-    if w and h:
-        return w * h
-    match = re.fullmatch(r"SD-RECT-(\d+)x(\d+)", kind.Name)
-    if not match:
-        raise ValueError(f"{element.Name}: no size in {kind.Name}'s properties or name")
-    return int(match[1]) / 1000 * int(match[2]) / 1000
-
-print(f"{'Segment':<30}{'Flow (m³/h)':>12}{'Size':>10}{'v (m/s)':>9}")
-for element in sorted((e for e in flow if e.is_a("IfcDuctSegment")), key=lambda e: -flow[e]):
-    v = flow[element] / section(element)
-    note = f"  over {limit(element):g}" if v > limit(element) else ""
-    print(f"{element.Name:<30}{flow[element] * 3600:>12.0f}{U.get_type(element).Name[8:]:>10}{v:>9.1f}{note}")
-
-print(f"{len(unknown)} air terminals with no airflow:", unknown)
-expected = [e for e in model.by_type("IfcFlowSegment") + model.by_type("IfcFlowFitting") if e.is_a("IfcDuctSegment") or e.is_a("IfcDuctFitting")]
-portless = sorted(e.Name for e in expected if not S.get_ports(e))
-print(f"{len(portless)} ducts and fittings with no ports at all")
-open_ends = [p for e in model.by_type("IfcDistributionFlowElement") for p in S.get_ports(e)
-             if not S.get_connected_port(p)]
-print(f"{len(open_ends)} unconnected ports:", sorted({S.get_port_element(p).Name for p in open_ends}))
-
-# Suggest a size for each main: the narrowest standard width, at the same 300 mm depth, within its limit
-for element in sorted((e for e in flow if e.Name.startswith("Level 1 supply main")), key=lambda e: e.Name):
-    width = next((w for w in range(200, 1300, 100) if flow[element] / (w / 1000 * 0.3) <= limit(element)), None)
-    print(f"{element.Name}: {f'{width}x300' if width else 'wider than 1200 mm: for the engineer'}")
+```bash
+python sizes.py project/harbour-mec/MEC-02-systems.ifc
 ```
 
-From the repository's `project` folder:
+Then substitute your restored `MEC-01-network.ifc`. Keep both input hashes and compare the connected branch counts. If an input is missing, restore the matching file and rerun. Read this excerpt beside the complete loop in `sizes.py`.
+
+```python
+path = Path(sys.argv[1]).resolve(strict=True)
+print(path, hashlib.sha256(path.read_bytes()).hexdigest())
+```
+
+Expected extract for the restored floor. The first line of your own output gives the path and SHA-256.
 
 ```text
 Segment                        Flow (m³/h)      Size  v (m/s)
@@ -303,7 +282,7 @@ HVAC engineers calculate in their own software, and the exchange is the same as 
 | Ports | Whether the receiving software reads ports and connections, or only geometry. Test with a small network like Level 1's: if the connections arrive, a sizing run can start from the model |
 | Sizing data | Which property sets carry airflows and sizes. The `Pset_` sets are understood everywhere; a firm's own sets only by agreement |
 
-What comes back is usually a new issue of the model, with sizes changed and fittings added. Compare two issues with IfcDiff, *attributes type container*, to see which ducts changed size ([Chapter 72](../../part-10-coordination-in-practice/72-comparing-issues-with-ifcdiff.md)). In this book's files, the pair to try it on is `MEC-05-coordinated` and `MEC-06-riser-shaft` ([Chapter 75.1](1-construction-issue.md)): of the 225 duct segments in both, six change type, three from 500 × 300 to 600 × 300 and three to 700 × 300, and the fittings go from 36 to 42; added and removed ducts are listed apart. `MEC-02` to `MEC-03` is a different comparison: `MEC-03` adds handover data, manufacturers and asset tags ([Chapter 80](../../part-12-construction-and-operation/80-handover-brick-digital-twins.md)), and changes no size, so a size comparison between them is empty.
+What comes back is usually a new issue of the model, with sizes changed and fittings added. Compare two issues with IfcDiff, *attributes type container*, to see which ducts changed size ([Chapter 72](../../part-10-coordination-in-practice/72-comparing-issues-with-ifcdiff.md)). For a control, compare `MEC-02` with `MEC-03`. `MEC-03` adds handover data, manufacturers and asset tags ([Chapter 80](../../part-12-construction-and-operation/80-handover-brick-digital-twins.md)), and changes no size, so a size comparison between them is empty. Save the filter for [the second comparison](1-construction-issue.md#the-shaft-and-the-issue-after-it).
 
 ## Check your model
 
@@ -320,10 +299,10 @@ What comes back is usually a new issue of the model, with sizes changed and fitt
 ## Common problems
 
 **Every duct shows no airflow in the script.**
-: The ports' flow directions are `NOTDEFINED`, so there's no upstream. Set them with **Cycle Flow Direction** and **Establish Path Direction** in the *Ports* panel, or connect with a direction in a script.
+: Inspect both sides of each connection. Use **Cycle Flow Direction** to set the pair. Check each outlet manually at a junction.
 
 **The script stops at a junction.**
-: The junction's inlet port isn't connected, or is connected to the wrong element. Select the junction, and look at its ports in the *Ports* panel.
+: Select the junction. Check the west port is a `SINK`, its partner is the preceding main’s `SOURCE` and every branch leaves a separate `SOURCE`. A connected pair can still point the wrong way.
 
 **Two ports are connected, but far apart.**
 : A connection is a relationship, not a position: Bonsai doesn't check that the ports touch. With **Show Ports** on, look for ports that don't sit on their partner ([Chapter 38](../../part-6-model-to-site/38-services-and-systems/index.md#replace-the-mitre-with-a-bend)).

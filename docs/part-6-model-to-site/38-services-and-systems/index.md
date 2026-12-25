@@ -90,7 +90,7 @@ Two connected ports say *these two elements are joined here*. A port's **flow di
 
 ## Create a duct type
 
-Carry on in your file from the previous chapter, or open [`37-structural.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/37-structural.ifc) if you're starting here.
+Carry on in your file from the previous chapter, or open [`37-structural.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/37-structural.ifc) if you're starting here.
 
 1. In *Spatial Decomposition*, set **Level 1** as the default container, so the duct is placed on that storey.
 2. In the toolbar, choose the **Duct Tool**.
@@ -138,33 +138,33 @@ The Duct Tool has more for editing a run: **Extend** (++shift+e++) to the 3D cur
 
 ## Put the run in a system
 
-1. Open the **Services and Systems** tab and expand **Services › Systems**.
-2. Choose `IfcDistributionSystem` in the class list and click the **+**.
+1. Open the **Services and Systems** tab and expand **Services › Systems**. If the class list is hidden, click **Load Systems** beside the system count.
+2. Choose `IfcDistributionSystem` in the class list. Click the **+** beside the project count to add a top-level system. The **+** beside the class list makes a subsystem of the selected row.
 3. Click the new system's pencil. Set **Name** to `SA-01 Supply air` and **PredefinedType** to `VENTILATION`, and confirm.
 4. Select the two segments and the bend, and click the filled diamond (**Assign System**) on the system's row.
 
 ![Screenshot 38-02 · The SA-01 system, and the ports of the east run](../images/38-02-systems-ports.png){ width="610" }
 
-The list also shows the two tenancy zones from [Chapter 21](../../part-3-building-elements/21-spaces-and-zones/index.md): an `IfcZone` is a kind of system too. The select icon on a system's row selects everything in it, which is a quick check that nothing was left out.
+The list also shows the two tenancy zones from [Chapter 21](../../part-3-building-elements/21-spaces-and-zones/index.md). An `IfcZone` is a kind of system too. Deselect everything, then click **Select System Products And Set Active System** on the SA-01 row. Check that only the two segments and their bend are selected.
 
 ## Ports and flow direction
 
-Select the east run and expand **Ports**. It has two ports: the west end, *disconnected*, and the east end, connected to the bend. Both show a question mark: their flow direction isn't set.
+Select the east run. In *Services › Ports*, identify the open west end and the east end connected to the bend. The question mark means the direction is undefined. The test starts with all six occurrence ports unset. If you opened the finished checkpoint, use the last column to inspect it. An IFC query returns eight ports in `38-services.ifc`. Two belong to the bend **type**. Leave those out of the walk. The six on the placed objects lie at Z = 6.80 m.
 
-1. Click the eye icon (**Show Ports**) to show the ports as small objects in the Viewport.
-2. Select the east run's port at the bend. The **Port** panel opens.
-3. Click its flow direction icon until it reads **SOURCE**. The bend's port, connected to it, becomes **SINK** at the same time: air leaves the duct and enters the bend.
-4. Click **Establish Path Direction** (the path icon at the end of the row). Bonsai follows the connections onwards and sets every port downstream, through the bend and the south run.
+1. Click **Show Ports**. At (14.50, 9.00) select the port **owned by the east run**. In *Services › Port*, check that the partner belongs to the bend. The two objects share one position. Use the owner’s port row to select the right one.
+2. Use **Cycle Flow Direction** on the selected side until it reads `SOURCE`. Read the other side too. It changes to `SINK`. The bend’s far side is still unset.
+3. With that same east-run port selected, click **Establish Path Direction**. It starts on the **connected** side, the bend’s inlet. Check the pair at (15.00, 8.50) and then the open end.
 
-| Port | Flow direction |
-| --- | --- |
-| East run, at the bend | SOURCE |
-| Bend, from the east run | SINK |
-| Bend, to the south run | SOURCE |
-| South run, from the bend | SINK |
-| South run, open end | SOURCE |
+| Owner and end | After cycling the east run | After establishing the path |
+| --- | --- | --- |
+| East run, open west | Unset | Unset |
+| East run, at bend | SOURCE | SOURCE |
+| Bend, inlet | SINK | SINK |
+| Bend, outlet | Unset | SOURCE |
+| South run, at bend | Unset | SINK |
+| South run, open end | Unset | SOURCE |
 
-The east run's west end, where a riser or air handling unit would connect, stays undefined. Click **Hide Ports** when you're done.
+The operation crosses the first two-port element, then continues along two-port flow segments. On reaching a further fitting it can set the arriving port and stop. At a tee or cross, inspect each outlet yourself. The command cannot choose the branch directions. Use **Hide Ports** when finished.
 
 ## The services controls in full
 
@@ -209,7 +209,7 @@ Then *Ports located in: element and connected Port/Objects*, one row per port. A
 
 ### Port
 
-Opens when a port is selected (after **Show Ports**): *IfcDistributionPort located in: element*, with **X** (**Remove Port**). Its row has the same buttons as in *Ports*: the plug (**Connect Port**: choose another port from a list), the unlink icon (**Disconnect Ports**), the flow direction, and for a connected port, the path icon (**Establish Path Direction**). That sets the directions along every connected segment that has two ports, following on from this one.
+Select a port after **Show Ports** to see its owner, **Remove Port**, the direction control and the connected partner. **Connect Ports** pairs two selected port objects. Select the downstream port first and the upstream port last so its direction is active. **Disconnect Ports** separates the pair. **Establish Path Direction** starts with the partner and has the two-port limit described above.
 
 ### Flow Controls
 
@@ -223,7 +223,7 @@ Each listed element has an **X** to unassign it and an arrow to select it.
 ## Common problems
 
 **The ducts aren't connected.**
-: Check *Ports*: a connected port names the element on the other side. To connect two segments that were drawn separately, select both and click the plug icon (**Connect Elements**) in *Ports*.
+: Check the owner and neighbour in *Ports*. For already positioned ports use **Connect Ports** on the two port objects. Use **Connect MEP Elements** only when you want the nearest ports and have checked which elements may move.
 
 **Add Fitting does nothing, or the bend is in the wrong place.**
 : Both segments must be selected, and they must meet at a corner. Bonsai reports the angle it found.
@@ -233,7 +233,7 @@ Each listed element has an **X** to unassign it and an arrow to select it.
 
 ## Checkpoint
 
-[`38-services.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/38-services.ifc): everything from Chapter 37, with the DU-400x200 duct type in galvanised steel, two duct segments and a bend on Level 1, their ports meeting, the SA-01 Supply air system, and flow directions from the east run onwards.
+[`38-services.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/38-services.ifc): everything from Chapter 37, with the DU-400x200 duct type in galvanised steel, two duct segments and a bend on Level 1, their ports meeting, the SA-01 Supply air system, and flow directions from the east run onwards.
 
 ## Next
 

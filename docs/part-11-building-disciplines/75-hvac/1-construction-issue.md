@@ -24,17 +24,16 @@ search:
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
 
-Chapter 75 worked on one floor's supply air, because one floor is enough to learn what a ventilation network is. The construction issue is the whole building: every office floor's supply and extract, the shops, the car park, every apartment's ventilation and heating, the offices' heating and cooling panels, the plant that feeds them, and Building B. It has 686 distribution elements in twelve systems, where `MEC-03` had 127 in five. At that size nobody checks a model by looking at it, so this chapter runs the checks you already have on the whole of it, and adds one for the apartments. Each finds something; one finding is the mechanical engineer's to fix, one is the architect's, and fixing that one turns up three more.
+Chapters **98–99** worked on one floor's supply air, because one floor is enough to learn what a ventilation network is. The construction issue is the whole building: every office floor's supply and extract, the shops, the car park, every apartment's ventilation and heating, the offices' heating and cooling panels, the plant that feeds them, and Building B. It has 686 distribution elements in twelve systems, where `MEC-03` had 127 in five. At that size nobody checks a model by looking at it, so this chapter runs the checks you already have on the whole of it, and adds one for the apartments. Each finds something; one finding is the mechanical engineer's to fix, one is the architect's, and fixing that one turns up three more.
 
 ## What the construction issue adds
 
-The mechanical engineer's issues after Chapter 75 are build steps in `project/harbour-mec/build/`, and each says what it changes at the top:
+The mechanical engineer's issues after the supply-floor study are build steps in `project/harbour-mec/build/`, and each says what it changes at the top:
 
 | Issue | What it is |
 | --- | --- |
-| `MEC-04-complete` | Everything the first issues left out, set out from the architect's rooms in ARC-31 ([`s04_complete.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-mec/build/s04_complete.py)) |
-| `MEC-05-coordinated` | MEC-04 moved clear of the other disciplines' construction issues, and the apartments balanced ([`s05_coordinated.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-mec/build/s05_coordinated.py)) |
-| `MEC-06-riser-shaft` | The risers in the architect's new shaft, and the fast ducts resized: this chapter's findings, answered ([`s06_riser_shaft.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-mec/build/s06_riser_shaft.py)) |
+| `MEC-04-complete` | Everything the first issues left out, set out from the architect's rooms in ARC-31 ([`s04_complete.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-mec/build/s04_complete.py)) |
+| `MEC-05-coordinated` | MEC-04 moved clear of the other disciplines' construction issues, and the apartments balanced ([`s05_coordinated.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-mec/build/s05_coordinated.py)) |
 
 `MEC-04` adds, by system:
 
@@ -53,14 +52,14 @@ Link the electrical and architectural models. In plan, measure from the south fa
 `MEC-05` is the issue that answers the clash run of [Chapter 68](../../part-10-coordination-in-practice/68-clash-detection-rules.md#the-construction-issue-175-clashes-then-none): ceiling panels a plumbing stack now passes through are left out (686 elements, 15 fewer panels), the loops are laid round the stacks, and the north branches on grids 5 and 6 stop short of the east core. Like every other model, both are rebuilt and compared with:
 
 ```bash
-python scripts/build_project.py harbour-mec --compare
+python scripts/build_project.py harbour-mec --until 5 --compare
 ```
 
 ![Level 4 of MEC-05 over the architecture: each apartment's MVHR unit by its bathroom with ducts to its valves and to the façade, a heating loop in every room, and the plumbing stacks the loops are laid round. The west core's supply and extract risers stand in the living room of apartment 04.05, top middle](../images/75-11-apartments-level-4.svg)
 
 ## The airflow, on every floor
 
-Chapter 75's airflow check walks upstream from every diffuser and adds its airflow to each duct it passes. It ended with a prediction: once Levels 2 and 3 were connected, the riser would carry their air too, and be too small. The check is in the repository as [`checks/airflow.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-mec/checks/airflow.py), for any issue of the model. It's the walk printed in Chapter 75, with the same rules: one velocity-limit table (6 m/s in a riser, 5 m/s in a duct over an office ceiling), unknown airflow reported rather than counted as zero, and a stop with a message at a loop, at an element with two inlets, or at a duct with no size it can read. Its tests, `test_airflow.py` beside it, break each rule on a small made-up network. Run it from the `checks` folder:
+The supply-floor airflow check walks upstream from every diffuser and adds its airflow to each duct it passes. It ended with a prediction: once Levels 2 and 3 were connected, the riser would carry their air too, and be too small. The check is in the repository as [`checks/airflow.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-mec/checks/airflow.py), for any issue of the model. It runs the walk from [the supply rebuild](index.md#rebuild-level-1s-supply-as-a-network) and [the velocity check](index.md#sum-the-airflow-and-check-the-velocities), with the same rules: one velocity-limit table (6 m/s in a riser, 5 m/s in a duct over an office ceiling), unknown airflow reported rather than counted as zero, and a stop with a message at a loop, at an element with two inlets, or at a duct with no size it can read. Its tests, `test_airflow.py` beside it, break each rule on a small made-up network. Run it from the `checks` folder:
 
 ```bash
 cd project/harbour-mec/checks
@@ -98,7 +97,7 @@ The `0 unconnected ports` line matters as much: the coordinated issue shortened 
 
 ## The shaft, and the issue after it
 
-The architect weighed three places for a shaft: against the north façade just east of the west core, inside a redesigned core, or none at all, with the air handling unit moved down to the basement and the riser ending at Level 3. The client chose the first. `ARC-32-riser-shaft` ([`s32_riser_shaft.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/build/s32_riser_shaft.py)) builds it from the ground floor to the roof: 3.60 × 1.17 m inside, between the core's east wall and two new 250 mm concrete walls, with the façade as its fourth side, and an opening in every slab it passes. It prints what each room loses:
+`ARC-32-riser-shaft` ([`s32_riser_shaft.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/build/s32_riser_shaft.py)) builds it from the ground floor to the roof: 3.60 × 1.17 m inside, between the core's east wall and two new 250 mm concrete walls, with the façade as its fourth side, and an opening in every slab it passes. It prints what each room loses:
 
 ```text
     00.07 Refuse store: 43.89 -> 38.44 m²
@@ -141,15 +140,29 @@ The 57 modelled office supply terminals contribute 14,250 m³/h at the riser. Al
 
 - **The roof connection.** The riser isn't joined to `AHU-01` by ports, so nothing here shows the air getting from the unit to the riser. The rooftop supply and extract ducts are drawn without ports.
 - **The unit's duty against the demand.** The unit's type is named `AHU-01 12000 m³/h`, and that name is the only place the figure appears: there's no design-airflow property on the unit or its type. The office supply terminals alone ask for 14,250 m³/h, 2,250 m³/h (18.75 %) more. Diversity, a second unit or a mistake in the name could each explain it; the model can't say which. As a sense of scale: 14,250 m³/h through a 1.0 × 0.5 m roof duct would be 7.9 m/s, over this project's limit, if all of it came that way.
-- **The other systems.** The extract, the shops, the car park and the apartments aren't networks yet, so they aren't checked here; the apartments have their own check below.
+- **The other systems.** This walk excludes the extract, shops, car park and apartments. Keep the separate [apartment balance](1-construction-issue.md#the-apartments).
 
- The electrical model follows in `ELE-05-riser-shaft`, which moves the devices the shaft and the new ductwork displaced, and the six clash sets of Chapter 68, pointed at these issues in `clash/RHQ-shaft-clash-sets.json`, find nothing.
+The electrical model follows in `ELE-05-riser-shaft`, which moves the devices the shaft and the new ductwork displaced, and the six clash sets of Chapter 68, pointed at these issues in `clash/RHQ-shaft-clash-sets.json`, find nothing.
+
+**Repeat the size comparison.** In IfcDiff compare `MEC-05-coordinated` with `MEC-06-riser-shaft` using *attributes type container*. Of the 225 duct segments in both, six change type, three from 500 × 300 to 600 × 300 and three to 700 × 300, and the fittings go from 36 to 42. List additions and removals separately.
+
+### Close the coordination record
+
+| Before handing over | Reference result |
+|---|---|
+| `airflow.py` on MEC-06 | Riser 14,250 m³/h at 5.7 m/s; 0 of 97 ducts over their limit; the trace ends at the riser; 154 ducts and 115 terminals without ports; 0 unconnected ports |
+| Issue check on ARC-32, construction configuration | Areas pass, with 04.05 and 05.05 at their agreed 58.4 m² |
+| `RHQ-shaft-clash-sets.json` | 0 clashes |
+
+Keep the mechanical designer’s duty response open even when every modelled port is connected. File together the three coordinated issues.
+
+`project/harbour-mec/MEC-06-riser-shaft.ifc`: the mechanical model complete, coordinated, each apartment balanced, and its risers in their shaft, with `project/harbour/ARC-32-riser-shaft.ifc` and `project/harbour-ele/ELE-05-riser-shaft.ifc` beside it.
 
 ## The apartments
 
 The airflow check sees only what's connected by ports, and the apartments' small ducts aren't: their valves, louvres and units are placed and named, and an MVHR unit's balance is a sum, not a network. Each unit moves four flows: outside air in through the **intake louvre**, supply to the living room and bedrooms through the **supply valves**, extract from the bathroom and kitchen through the **extract valves**, and out through the **exhaust louvre**. All four must agree.
 
-[`checks/apartments.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-mec/checks/apartments.py) takes the twelve apartments from the architecture model's apartment zones, so a flat with no terminals at all is reported, not skipped. It adds up each flat's terminals by role, stops on a terminal with no airflow instead of counting it as zero, and compares the unrounded totals within a tolerance, 1 m³/h by default. It also checks every room of every apartment for a heating loop: the share of the room the loop covers is the area of loop *inside* the room, and loop outside its room is reported as spill.
+[`checks/apartments.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-mec/checks/apartments.py) takes the twelve apartments from the architecture model's apartment zones, so a flat with no terminals at all is reported, not skipped. It adds up each flat's terminals by role, stops on a terminal with no airflow instead of counting it as zero, and compares the unrounded totals within a tolerance, 1 m³/h by default. It also checks every room of every apartment for a heating loop: the share of the room the loop covers is the area of loop *inside* the room, and loop outside its room is reported as spill.
 
 ```bash
 python apartments.py ../MEC-04-complete.ifc ../../harbour/ARC-31-basement-and-hall.ifc
@@ -203,11 +216,8 @@ An earlier issue of this book balanced only the valves, and its check looked onl
 | `airflow.py` on MEC-05 | Riser 14,250 m³/h at 9.9 m/s; 10 ducts over their limit; 57 of 172 terminals reach the riser; 145 ducts and 115 terminals without ports; 0 unconnected ports |
 | `apartments.py` on MEC-04 | Every apartment out of balance: extract and exhaust 50 or 20 m³/h under supply in the larger flats, 10 over in the two-room flats |
 | `apartments.py` on MEC-05 | All 12 apartments balanced across intake, supply, extract and exhaust; 60 rooms, 60 loops, no spill |
-| `airflow.py` on MEC-06 | Riser 14,250 m³/h at 5.7 m/s; 0 of 97 ducts over their limit; the trace ends at the riser; 154 ducts and 115 terminals without ports; 0 unconnected ports |
 | `test_airflow.py` | 14 tests pass, including a generic type name, a stale one, no name and a round duct |
 | The unit's duty | Recorded as an open question: 12,000 m³/h in the type's name against 14,250 m³/h of office supply demand |
-| Issue check on ARC-32, construction configuration | Areas pass, with 04.05 and 05.05 at their agreed 58.4 m² |
-| `RHQ-shaft-clash-sets.json` | 0 clashes |
 | Services IDS ([Chapter 98](../../part-15-running-bim-in-a-practice/98-bim-execution-plan.md)) | All pass |
 
 ## Common problems
@@ -226,7 +236,7 @@ An earlier issue of this book balanced only the valves, and its check looked onl
 
 ## Checkpoint
 
-`project/harbour-mec/MEC-06-riser-shaft.ifc`: the mechanical model complete, coordinated, each apartment balanced, and its risers in their shaft, with `project/harbour/ARC-32-riser-shaft.ifc` and `project/harbour-ele/ELE-05-riser-shaft.ifc` beside it.
+Retain `MEC-04-complete.ifc` and `MEC-05-coordinated.ifc` with the apartment balance and the unresolved duty question. Use the second file with ARC-31 and PLU-05 for the option study.
 
 ## Next
 

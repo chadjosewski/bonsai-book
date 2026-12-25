@@ -54,7 +54,7 @@ Everyone trains and works on the same Bonsai release, the one the office's tools
 
 ## Exercises with feedback
 
-[`standard/training/`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/harbour/standard/training) holds six exercises, each with a starting checkpoint, a reference solution and the requirements the checker tests. Exercise 2 in `exercises.json`:
+[`standard/training/`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/harbour/standard/training) holds six exercises, each with a starting checkpoint, a reference solution and the requirements the checker tests. Exercise 2 in `exercises.json`:
 
 ```json
 {
@@ -89,7 +89,7 @@ Everyone trains and works on the same Bonsai release, the one the office's tools
 
 Each exercise's requirements are an IDS file, like the BEP's. For example, exercise 2's, in IfcTester's terms: every door and every window must be part of a wall through an opening, `IFCRELVOIDSELEMENT IFCRELFILLSELEMENT`, which is what *cuts the wall* means in IFC. IDS can't ask whether an element has a type, so the checker tests that itself, from the exercise's `typed` list.
 
-The checker, [`check_exercise.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/standard/training/check_exercise.py):
+The checker, [`check_exercise.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/standard/training/check_exercise.py):
 
 ```python
 import json
@@ -185,7 +185,7 @@ All done.
 
 ### Keeping the exercises honest
 
-An exercise whose checker passes a wrong model teaches the wrong thing. [`tests/test_exercises.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/standard/training/tests/test_exercises.py) checks every exercise both ways: its reference solution must pass, and its starting model must fail. It runs in CI with the office's other tools ([Chapter 90](../part-13-programming-bonsai/90-validation-in-ci.md)), so a change to the book's checkpoints or to Bonsai that breaks an exercise is found before a trainee finds it.
+An exercise whose checker passes a wrong model teaches the wrong thing. [`tests/test_exercises.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/standard/training/tests/test_exercises.py) checks every exercise both ways: its reference solution must pass, and its starting model must fail. It runs in CI with the office's other tools ([Chapter 90](../part-13-programming-bonsai/90-validation-in-ci.md)), so a change to the book's checkpoints or to Bonsai that breaks an exercise is found before a trainee finds it.
 
 ```text
 $ python -m pytest standard/training/tests -q
@@ -195,7 +195,7 @@ $ python -m pytest standard/training/tests -q
 
 ### Test the checker with wrong answers
 
-Passing the solution and failing the start proves the checker can tell *nothing done* from *all done*. A trainee's model is neither: it's nearly right, with one mistake in it. The way to know whether the checker catches that mistake is to make it, on purpose. [`mutants.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/standard/training/mutants.py) takes each exercise's solution and makes **mutants**: copies with one plausible mistake each, made with `ifcopenshell.api`, such as a door taken out of its opening, a density typed in the wrong unit, or a fire rating set on each door instead of on its type. Then it runs the checker on each.
+Passing the solution and failing the start proves the checker can tell *nothing done* from *all done*. A trainee's model is neither: it's nearly right, with one mistake in it. The way to know whether the checker catches that mistake is to make it, on purpose. [`mutants.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/standard/training/mutants.py) takes each exercise's solution and makes **mutants**: copies with one plausible mistake each, made with `ifcopenshell.api`, such as a door taken out of its opening, a density typed in the wrong unit, or a fire rating set on each door instead of on its type. Then it runs the checker on each.
 
 The first run, before the changes below:
 

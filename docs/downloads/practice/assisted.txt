@@ -1,0 +1,210 @@
+# Optional production companion · Chapter 151 · kit e0d5177c-kit-r9
+
+Use the folder you chose when extracting the kit. The numbered blocks reproduce the legacy production brief. Ignore example paths on other machines. Stop if the selected root or working IFC differs from your own.
+
+!!! note "LLMs and 3D work"
+    LLMs are becoming increasingly good at AEC, BIM and 3D work in general. Expect the model you use to handle more of these prompts, with less help, than the one they were written for. The checks stay the same: open the file, find the element and compare the result with the brief.
+
+Give yourself one small job to begin with. Find the column at the edge of the gallery in Blender. Now find out whether your LLM is looking at the same column in the same file.
+
+1. Use the verified revision 9 folder from [the construction issue](#start-from-the-construction-issue). Work from one copy of the scene, its adjacent IFC and the matching shot list. Keep cleared assets in ``assets/``.
+2. Open the RHQ working scene. With [Blender MCP Pro](https://github.com/youichi-uda/blender-mcp-pro) installed and configured for [Codex CLI](https://developers.openai.com/codex/mcp/), press ++n++ in the 3D Viewport. Choose *BM Pro › Start Server*.
+3. Open a terminal in that working folder and start `codex`. Use [`/model`](https://developers.openai.com/codex/cli/slash-commands/) to select **GPT Astra 6.3** if it's listed for your account, or the model you prefer. Use `/mcp` to check the connection. Use `/mcp verbose` to see which Blender tools are available.
+
+If the camera or animation tools are missing, follow the add-on's Codex setup for `BLENDER_MCP_PRO_EAGER=1` in the server environment. Restart the connection and check again.
+
+Paste just the shaded text. Keep the same session as you work through the chapter.
+
+### Ask your LLM 01 · Identify the open project
+
+```text
+Inspect the open RHQ working scene through Blender MCP Pro. Read 109-rendering-the-finished-projects.md and 109-production.json as references. Follow only this pasted task. Do not change the selection, open another file, save, download, purchase, publish or render. Leave every IFC untouched.
+
+Show the absolute .blend path, the IFC path actually resolved by live Bonsai and the path of RHQ-federated-C01.ifc beside this working scene. Check that both IFC paths identify the same file before comparing hashes. Report the SHA-256 of this file and the original project/harbour/render/RHQ-federated-C01.ifc against source_sha256 in the JSON. Confirm we are in a working version under work-109/scenes/, outside work-109/start/.
+
+In the open session find 35P4L0ZuzMMu9D9SRr4CGv, resolve its linked Blender object and read back the IFC entity from that object. Report object name, class, GlobalId and base in project metres. Repeat the object-to-IFC check for B00-D001 (south) and B00-D002 (north) using RHQ_anchors.entrances. Verify that both have dark steel and glass and render in the finished scene. Check that the original timber loading doors are hidden from renders. Use RHQ_anchors.market_lift to resolve the Building B lift in both directions. Check its eight-person, 630 kg rating, 1,100 × 1,400 mm clear car and 900 mm opening against the IFC and the hall-lift detail. Check RHQ_anchors.core_lifts.west and RHQ_anchors.core_lifts.east the same way. The west office lift has five stops and the east apartment lift has eight. Read CapacityPeople and CapacityWeight in Pset_TransportElementCommon on each. Expect 18 people and 1,350 kg per car. Confirm 2,020 × 1,520 × 2,200 mm clear, a 1,000 × 2,100 mm landing opening and a 2,500 mm square shaft. Both cars are in B1. Give the units, active camera, engine, exposure, enabled lamps, missing dependencies and resolved output. Compare the six numbered cameras with the RHQ recipes. Flag startup Cube, Light or Camera objects. If you can only read disk files, the paths disagree or the live link fails, stop and say exactly what could not be verified. Return the findings only.
+```
+
+### Ask your LLM 02 · Restore the hall
+
+```text
+In the RHQ working copy, use Blender MCP Pro to restore 04-market-hall from its C01 recipe. Set the level 16.5 mm camera at (88.14, 7.50, 1.60) m towards (62, −3, 1.60) with Shift Y +0.125. Start a new version under work-109/. Preserve the IFC link. Set the camera, lens, shift, Sun, sky, exposure, view lamps and visibility the same way render_views.py does. Reset the output to a new test folder. Leave the supplied scene and IFC untouched.
+
+Save a reusable setup script. Apply it twice and read the result back from Blender. Give me the before and after settings, lamp counts and any duplicate objects. Save the hall copy with 04 active. Do not render.
+
+Use the existing view lamps. After each run expect four 400 W hall lamps, all 21 car park lamps disabled for rendering, AgX and exposure +0.32. Check the Sun and sky direction independently. Keep the whole scene folder together, with the copied IFC beside the .blend. Check the live identity again after saving.
+```
+
+### Ask your LLM 03 · Isolate the effect of the lamps
+
+```text
+Use Blender MCP Pro to make two 640 by 360 Cycles tests at eight samples in the restored hall. Keep the camera, AgX, exposure, world, Sun and seed fixed. Save one PNG with all four view lamps on and one with just those four off. Use distinct names under work-109/tests/. Restore the lit setup and its output settings even if a test fails.
+
+Put the two images side by side. Point out one change under the gallery and one on the aisle floor. Give me the paths and the settings that actually differed. Stop after these tests.
+```
+
+### Ask your LLM 04 · Build one stall
+
+```text
+Use Blender MCP Pro in the working hall. Confirm the floor top at z = 0. Check x = 78 to 80, y = 2.7 to 3.6, z = 0 to 2 m for obstructions above the floor. If blocked, report the obstruction and stop. Otherwise, build a timber stall on that footprint in Dress-Hall. Put its origin at floor level in the centre, counter at 0.90 m and customer side towards +Y. Give it three removable crates with one partly empty.
+
+Keep the builder in work-109/. Run it twice in a test copy. Report one master, crate count, bounds and lowest foot height. Leave IFC objects alone. Save the working result without rendering.
+```
+
+### Ask your LLM 05 · Turn the concepts into an asset list
+
+```text
+Read the concept references for Chapter 109. Use Blender MCP Pro to compare them with the working models. List what is already modelled, what you can build in Blender and what you would source from an asset library. Keep the architecture, openings, stair and survey fixed. Record any conflict with a concept.
+
+Check assets/ before looking elsewhere. For missing items, give me a short list of suitable assets with source links and licence terms you can verify. Download only items I explicitly clear for this job. No purchases. Keep the author, scale, credit and redistribution terms with each asset. If an asset isn't available, build a simple substitute or mark a stand-in. Save the register under work-109/. Do not render.
+
+Use 109-reference/asset-register.csv as a blank template. Treat the eight files under project/visual/gpt-round*/ as references for composition, light, activity and props. Do not use them as backplates. Supply procedural Blender builders for simple items. Record any asset requiring clearance without blocking other shots.
+```
+
+### Ask your LLM 06 · Finish the two hall views
+
+```text
+Use Blender MCP Pro to dress 109-04 and 109-15 in the same working hall. Compare both market illustrations with the C01 floor and gallery. Keep the exposed brick, round-headed windows, column, steel stair, handrail, balustrade, glazed lift and actual gallery edge. Instance the stall, vary the stock, add bread, flowers and occupied tables from the asset register. Keep both glazed entrances visible from their approaches. Leave the door swings and the crossing between them at x = 83 m clear.
+
+Keep the west approach to the 630 kg lift clear. The car is downstairs, doors open, and the upper landing is closed. Set up both cameras using the shot list. Check the stair, lift and column in each. Report blocked views, tight spots and any missing assets. Save the shared dressing and both camera setups under work-109/. Do not render.
+```
+
+### Ask your LLM 07 · Set the street and forecourt
+
+```text
+Use Blender MCP Pro on an RHQ exterior copy. Match the C01 street camera for 109-02. Inspect the existing warehouse brick mapping and verify eight courses over 600 mm on both faces. Use the actual curtain wall, opaque spandrel and window pattern. Add simple opposite façades, a desk, café seating and cycles at existing stands. Keep the south loading arch and glazed entrance clear. Keep an early autumn palette.
+
+Compose 109-13 and 109-14 at the gap between A and B. Find the modelled bridge elements by name. Check both bearings and both glazed thresholds against RHQ_anchors.bridge. Preserve the 1.40 m southward shift, the 300 mm fall, both 2.20 m door pairs between the posts and both Building A lifts, west for the offices and east for the apartments. Save the cameras and street collection. Do not render.
+
+Make two distinct 2000 × 3000 portrait setups. Keep the passage in 109-13 and move closer in 109-14. Compare the modelled return at A, bracket and two warehouse columns with A-102 in 109-reference/109-drawings.pdf. Check both ends in the model even if a bearing is occluded in the view. Save each bare setup for comparison. Include both portraits in the still review.
+```
+
+### Ask your LLM 08 · Return to the bookshop
+
+```text
+Save the RHQ work before switching projects through Blender MCP Pro. If there are unrelated unsaved changes, leave that session alone. Open the working copy of KMU-109-start.blend. Verify the live link to the adjacent 42-render.ifc and the three styles in render/kmu-materials.blend. Check KMU Render, KMU Glass and KMU Concrete individually. Confirm that the External output is active for each material. Do not rerun render_scene.py on the prepared scene.
+
+For 109-10 start at Camera KMU. Set the view nearly square to the shop. Use the concept for a warm book display, a sapling, two cycles and a passer-by. Keep the modelled entrance and windows. Save the KMU scene and report the camera and materials. Render nothing.
+```
+
+### Ask your LLM 09 · Expose the waterline
+
+```text
+Return to the RHQ exterior working copy through Blender MCP Pro. Isolate Ground in B1 and report its height against the quay coping. Hide only that temporary plane from renders. Reuse the terrain cut-out, water, roads and off-site buildings from site_views.py. Do not execute its batch or add Plot ground. Reconcile any temporary street context from 109-02.
+
+Check for overlaps and gaps along the coping. Save a shared context collection, retain the map credits and report the measured water range. Do not change the IFC or render.
+
+Use the included context.json and terrain grid in project/visual/context/. Check the 107.50 m datum, terrain cut-out and actual water vertices. Keep the B1 model. Save the context separately from the technical view exclusions.
+```
+
+### Ask your LLM 10 · Share the quay between cameras
+
+```text
+Use Blender MCP Pro in the RHQ exterior copy. Match the four surveyed plane trees by GlobalId. Locate the root flare on each cleared asset. Check the scaled height and crown spread against the survey. Replace each proxy only in the presentation and keep the planted strip.
+
+Use the clean opposite-quay concept for 109-11 and the oblique riverside concept for 109-12. Set out a bench, mooring, fender and barge once for both views. Check both ends of the rope, the hull at the waterline and all four tree bases. Check the north entrance B00-D002 against the quay detail. Keep its approach clear. Save both setups and the replacement list. Report missing assets. No rendering.
+
+Use the clean round 2 quay image for the opposite bank, 109-11. Use round 1 for the oblique 109-12. Check the same four tree positions, benches, rings, rope, fenders and barge in both views and in 109-F02.
+```
+
+### Ask your LLM 11 · Separate aerial and technical views
+
+```text
+Use Blender MCP Pro to prepare the remaining RHQ views from their C01 recipes. For 109-01 and 109-03 share the context, mooring and four tree replacements. Keep the actual roof plant and photovoltaic layout. For 109-05 restore the 21 car park lamps, exposure +0.8 and the view down the B1 aisle. For 109-06 apply the complete hide list, hide the ground and remove all dressing from that view.
+
+Recall 01, 06 and 01 in turn. Compare the two readings of 01, including visible classes, lamps, sky and exposure. Save the view settings and report differences. Render nothing.
+```
+
+### Ask your LLM 12 · Trace the relief line
+
+```text
+Save the current working version without touching any IFC. In the MBR working copy, verify the live link to the adjacent MBR-federated-C01.ifc through Blender MCP Pro. Prepare 109-07, 109-08 and 109-09 with plant cameras 01, 06 and 07, the plant's own views-C01.json and its service colours.
+
+Trace 80-FL-7010-A1-N from PSV-1021 on V-102 towards the rack. Follow connected ports, checking occurrence and type where BEND is inherited. Record ordered class, name and GlobalId for the valve, pipe segments and bends. Give the next tee and its line separately. Find the three IfcMember objects named 80-FL-7010-A1-N shoe at support 1 through 3 and report their origins in project metres. Verify each live Blender association. Use D138 in 109-reference/109-drawings.pdf for the route. S1–S3 identify spools.
+
+Compare your independent result with lines-C01.csv, the PCF and Bonsai-Prompt-12-Trace-ff0350c.csv. Report discrepancies and any unchecked section. Distinguish outside the crop, occluded, disabled, unlinked and missing. Keep Camera 06 at 30 mm. On a duplicate compare 28 mm from the same position and aim at 1920 × 1080. Check the top of the last elbow and all three shoes. Record both margins, recommend a lens for proof and preserve the control. Save the setups and trace under work-109/. Leave the IFC, geometry and route unchanged. No rendering.
+```
+
+### Ask your LLM 13 · Make the still proofs
+
+```text
+Use Blender MCP Pro to verify each working scene against 109-production.json. Make one eight-sample Cycles proof for each ready still. Keep the final aspect. Use 640 by 360, 600 by 400 or 400 by 600 as appropriate. Under work-109/proofs/ save the images and a contact sheet labelled by ID and revision. Mark blocked shots with their reason. For RHQ check visible objects against 109-reference/RHQ-material-review.csv. Flag any default shading that affects the shot. Preserve the bare control and record presentation changes by GlobalId.
+
+On 109-04, compare the complete south entrance with the bare control. Check both replacement doors against the detail views and flag any visible timber leaves or blocked approaches. Also test a final-size crop of the gallery rail at 96 samples with denoising on and off. Clear the border afterwards. Report any lost detail, clipping or gaps. No final images.
+
+Include both 109-13 and 109-14 if ready. Record the 109-08 proof lens and double-check the valve, last bend and shoes at the selected crop. Keep any alternate comparison separate from the 15 shot IDs. Use a working copy of 109-reference/review.csv. No proof counts as approval.
+```
+
+### Ask your LLM 14 · Key the walk down the aisle
+
+```text
+Use Blender MCP Pro in a new copy of the dressed hall. Duplicate 04 as 109-F03. Set the duplicate to look due west along y = 6 m with a level 20 mm lens and Shift Y +0.15. Keep the rotation fixed. Key location from (86, 6, 1.60) at frame 1 to (78, 6, 1.60) at frame 200. Use linear interpolation and 25 fps.
+
+Report the evaluated pose at frames 1, 100 and 200. Check the whole path for contact with stall bounds and canopies. Give the nearest clearance and frame, or state what you cannot measure. Leave the original camera unchanged. Save at frame 1. Render nothing.
+
+Inspect frames 123 to 128. Verify the phase and render visibility of Warehouse cross wall 2. Preserve it in the IFC. Report hidden demolition geometry separately from intersections with visible objects. Check the edges of the frame as well as the camera centre. Repeat after dressing.
+```
+
+### Ask your LLM 15 · Build the three flyovers
+
+```text
+Use Blender MCP Pro to rig 109-F01 and 109-F02 in the quarter, then 109-F04 in the plant. Read each motion record in 109-production.json. Use separate scene copies, fixed targets, the stated lenses, linear travel and inclusive frame ranges at 25 fps. Lock exposure and lighting per move.
+
+Evaluate the start, middle and end of each move. Check the full paths for intersections and abrupt turns. Flag any obstruction with the frame and object. Save the rigs and a camera report. Do not move the buildings or render.
+```
+
+### Ask your LLM 16 · Test each move at speed
+
+```text
+Use Blender MCP Pro to inspect the four motion rigs. For each clear path, pick the hardest consecutive second and explain why. Render only those 25 frames at delivery size and settings, plus small first, middle and last frames. Keep tests separate from final sequences. Restore the full frame ranges.
+
+Supply a 25 fps review clip per tested move and a report of observed frame times, flicker, clipping and missing files. Estimate the full run from each move's own timing. Give me a review list by ID and version. Stop before final production.
+
+Use the listed 25 fps inclusive ranges. Keep review frames in a new test directory, outside every final frames folder. Record the frame numbers and how many frames were actually timed. Never extrapolate the time for one move from another.
+```
+
+### Ask your LLM 17 · Correct one view and check its neighbours
+
+```text
+First check whether the nearest crate's front board actually hides the produce in proof 109-15. If the proof is unavailable or the problem is absent, report that and stop without changes. Use Blender MCP Pro to identify that crate in the working hall. Make a local variant for that instance only. Lower the front board by 60 mm if the remaining board still holds the produce. If the shorter board would fail, stop and report. Leave the counter, stock, other crates, framing, lights and IFC alone.
+
+Give me a before and after crop at the same scale. Check 109-04 and the closest frame of 109-F03 for the change. List affected proofs and mark their old approvals out of date. Keep both versions. Stop after the comparison.
+```
+
+### Ask your LLM 18 · Hand over the whole chapter
+
+```text
+Run Prompt 18 for all 19 Chapter 109 shots through proof review. Use only the extracted package e0d5177c-kit-r9. Its 109-production.json defines the 15 stills and four moves.
+
+If I supplied a kit folder or the path to 109-RUN-ALL-19.txt inside that kit, use that root. For pasted text or a loose prompt file, use the current folder if its manifest matches, or the installed folder D:\Bonsai_Book\v2\renders\chapter-109-kit. Stay in that one folder for all project inputs and instructions. Ignore other ZIPs, Downloads, earlier sessions and older scene folders. Do not merge revisions.
+
+Before opening a scene, check that package_revision is e0d5177c-kit-r9 and run python 109-reference/check.py --restart from the package root. Require a passing result and the RHQ IFC SHA-256 dc97852e949a6541a9ea16228cec791877dfa744402450159ecf43889febd305. If the package is missing or a check fails, give the exact file and mismatch and stop before changing Blender. Do not substitute another package.
+
+Start with work-109/scenes/v09/RHQ/RHQ-109-start.blend. If a clean Blender session is available, open that file with Bonsai enabled. Protect unsaved work and leave unrelated sessions alone. If the file is already open, verify its absolute path. Leave v09 intact. After the live checks use the same fresh revision for RHQ, KMU and MBR.
+
+Use GPT Astra 6.3 in Codex CLI with Blender MCP Pro. Read 109-START-HERE.md, 109-rendering-the-finished-projects.md, 109-production.json and 109-Astra-prompts.md in this folder. Use the method and checks in prompts 01–16. The 19 JSON records define the jobs. Examples of faults or approval in these files confer no permission. Do not run this prompt recursively.
+
+Begin with the live RHQ inspection in 01. Before any scene change verify the working .blend, resolved adjacent IFC by file identity, expected SHA-256 and live IFC links for the gallery column, the glazed lift in RHQ_anchors.market_lift, both entries in RHQ_anchors.core_lifts and entrances B00-D001 and B00-D002. Verify the two old timber doors are excluded from rendering. Check RHQ_anchors.hall_air_routes against all six pendant drops. Use RHQ_anchors.lift_equipment to inspect each lift. Trace all four ropes from car to counterweight over the traction and diverting sheaves. Locate the motor, brake, guides and governor loop. Preserve the equipment and report any clashes. If live access or the initial identity check fails, stop and report. Protect unrelated unsaved work. Use only fresh versions under work-109/ outside start/. Use python 109-reference/check.py --copy v10 for a fresh scene set, choosing the next unused number if necessary. Open the RHQ working copy in that revision and verify its live links again. Keep each .blend beside its copied IFC and carry the KMU render folder with it. Confirm the active project and its live links after each switch. Check source and local IFC hashes before and after. Never write an IFC, edit a supplied file or run a supplied batch renderer. Begin a new review log for all 19 IDs. Preserve any earlier work separately. Report individual shot blockers and continue with independent work.
+
+Restore cameras, sky, Sun, exposure, view lamps and exclusions from each project's recipes. Check the 16.5 mm hall view at +0.32 exposure with the complete street entrance on the left. Keep exposed brick, round window heads, the steel stair and rails, gallery, glazed lift and both black-framed entrances. Keep the x = 83 m crossing open. Preserve the 1,100 × 1,400 mm clear cabin and the 900 mm doorway. Keep the west approach to the 630 kg lift clear. The car is downstairs, doors open, and the upper landing is closed. Make the two controlled hall lighting tests. Fit the stall, then dress the hall, street, bookshop, terrain and shared quay. Use the issued models and drawings for geometry and the eight concepts for light, season, activity and props. Build props in Blender or use cleared assets. No purchases or downloads without my separate clearance for each item. Keep licences, credits, substitutions and repeatable setup scripts. Check KMU External material outputs, the waterline, four trees and the shared mooring. Keep the west office and east apartment lifts in Building A. Each has its own design rating of 18 passengers and 1,350 kg. Verify the skewed bridge, both bearings and the two glazed pairs between the posts in both portraits. Review any visible default finishes against 109-reference/RHQ-material-review.csv before judging the proofs. Record presentation changes in the working copy.
+
+Prepare all 15 stills and four moves. Derive the MBR relief trace independently as in 12, then compare with Bonsai-Prompt-12-Trace-ff0350c.csv. Keep the 30 mm control and evaluate the 28 mm duplicate. Reset the 109-F03 duplicate to a level 20 mm view due west with Shift Y +0.15. Check it at frames 123–128 and all dressed camera paths. For each ready still make the small Cycles proof in 13, including both portraits, plus the rail comparison for 109-04. For each clear move make small start, middle and end tests and the hardest consecutive 25 frames as in 16. Inspect what you can see, describe anything unverified and recheck any changes across affected shots. Apply the principle in 17 only to an observed fault.
+
+Return a labelled contact sheet, test clips, review log for all 19 IDs, revisions, missing assets, holds, observed frame times, estimates and paths. Stop for my review. No final stills, full sequences, delivery movies or publication. Only after I explicitly release specific shot IDs and revisions in this session, carry out 19 and 20 for those versions without asking me to paste those prompts again. Never overwrite an approved version.
+```
+
+### Ask your LLM 19 · Finish the approved work
+
+```text
+Use only shot IDs and revisions I have explicitly released in this session after reviewing their proofs. This block alone does not identify or approve a shot. If none are named, ask which reviewed versions to release and stop. Skip changed, blocked, unreviewed and unapproved work. Confirm each saved setup still matches its proof record. Avoid duplicate runs.
+
+Use Blender MCP Pro to verify each approved camera and scene. Complete those jobs in a fresh delivery revision under work-109/delivery/. Honour planned_path, approved size, framing and colour settings. Keep 16-bit RGB PNG still masters and make the print JPEGs. For each approved move write a numbered 16-bit RGB PNG sequence at 25 fps in its own revision folder. Check every frame, inclusive count, dimensions and playback, then encode a separate H.264 MP4. Resume only the same verified revision. Preserve previous versions. Give actual paths, dimensions, frame counts, failures and timings. Leave sources, IFCs and manuscript unchanged. Do not publish.
+```
+
+### Ask your LLM 20 · Prove someone else can reopen it
+
+```text
+Use Blender MCP Pro to prepare a clean handover of the released shots in a new folder under work-109/. Include scene copies, matching IFCs with relative links, camera and light settings, scripts, shot records, approved outputs and credits. Supply labelled stand-ins and source instructions for restricted assets. Check redistribution rights before including any mesh or texture.
+
+Make a separate test copy outside the working and assets folders, in a path with a space. Before the isolated test ask me to make the original working and assets folders unavailable and wait for confirmation. Do not move or rename them yourself. If isolation is unavailable, mark the test incomplete. Reopen the copy and show that all required paths resolve inside it. Check each active IFC against the adjacent file by identity and expected hash, verify the corresponding live objects and recall an interior and exterior where available. Compare against approved settings. Report missing files, substitutions, incomplete tests, remaining review items and the handover path. Do not publish or start another render.
+```

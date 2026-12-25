@@ -75,7 +75,7 @@ Every one carries the line's `MBR_Line` property set and belongs to its service'
 
 ### Routing rules
 
-Pipe routing is a craft with rules of thumb, and the build encodes a few of them in [`routing.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/build/routing.py):
+Pipe routing is a craft with rules of thumb, and the build encodes a few of them in [`routing.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/build/routing.py):
 
 - **Orthogonal runs.** Pipes run east–west, north–south or vertical, never diagonally, so they can be supported, drawn and fabricated.
 - **A straight length out of every nozzle, tee and valve,** at least 0.6 m here, before the first bend: room for the flange, the bolts and a spanner.
@@ -125,7 +125,7 @@ What Bonsai doesn't do is put a tee or an instrument connection in the gap: that
 
 ## How the piping is built
 
-[`s02_piping.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/build/s02_piping.py) reads the routes and builds them. For one line, `250-PG-2005-B1-N`, the discharge of compressor A to its aftercooler:
+[`s02_piping.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/build/s02_piping.py) reads the routes and builds them. For one line, `250-PG-2005-B1-N`, the discharge of compressor A to its aftercooler:
 
 1. **The route.** `routing.py` turns the line table's `rack-lower` into a polyline: out of `K-201A`'s discharge nozzle northwards, up to just under the lower tier, across to the line's lane, onto the tier, along the rack, and down into `E-201A`'s inlet.
 2. **The components along it.** The valves from the table, a check valve and a gate valve at the start, take their length (1.5 × the outside diameter plus 0.2 m) out of the first leg; the rest of each leg is pipe.
@@ -149,7 +149,7 @@ Instrument connections are `IfcSensor` elements with a predefined type for the m
 
 ## The checks
 
-[`check_piping.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/checks/check_piping.py) checks the piping against the equipment and the steel, across the three models:
+[`check_piping.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/checks/check_piping.py) checks the piping against the equipment and the steel, across the three models:
 
 1. **Ends.** Every open port on a line must meet a nozzle, within 5 mm, facing it. Two open ports at the same point are a joint that was never connected; one alone is a loose end.
 2. **Ratings.** Every isolating and check valve must have its line's class rating: Class 150 in `A1`, 300 in `C1`, 600 in `B1`. Control and relief valves are skipped: they're where the class changes.
@@ -173,7 +173,7 @@ Relief: 1 problem(s)
   V-102 Slug catcher: no relief valve on it reaches the flare
 ```
 
-Exactly the brief's four planted faults, and nothing else. That's what CI checks, with [`test_checks.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/checks/tests/test_checks.py): a fifth finding fails the build, and so does one of the four going missing. A check that's never seen to fail can't be trusted, so the planted faults stay in the model as the check's own test.
+Exactly the brief's four planted faults, and nothing else. That's what CI checks, with [`test_checks.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/checks/tests/test_checks.py): a fifth finding fails the build, and so does one of the four going missing. A check that's never seen to fail can't be trusted, so the planted faults stay in the model as the check's own test.
 
 ### The four findings
 

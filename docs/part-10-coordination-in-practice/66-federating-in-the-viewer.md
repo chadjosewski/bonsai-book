@@ -211,13 +211,13 @@ The plumbing model's storeys are all 0.5 m high: the same error the WC showed, f
 
 Four details make the check worth trusting. Storeys are matched by building and name, so Building A's *Ground floor* and Building B's can't stand in for each other. Heights are compared in metres, converted with each file's own unit, and unrounded: 1.4 mm out is out, even against a 1 mm tolerance. A file with no georeferencing fails, rather than matching another file without it. And the map conversion's **Scale** is compared with the rest: a scale of 0.999629 instead of 1.0 moves a point 37.1 mm in every 100 m from the origin, enough to put a column off its grid across the site ([Chapter 97](../part-14-specialist-domains/97-gis-and-cityjson.md) has the example), while every coordinate of the origin still matches.
 
-The script is also in the example files as [`harbour/checks/federation_check.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/checks/federation_check.py), to run rather than copy from this page. To check a later issue, change the list, and keep the old list with the old result.
+The script is also in the example files as [`harbour/checks/federation_check.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/checks/federation_check.py), to run rather than copy from this page. To check a later issue, change the list, and keep the old list with the old result.
 
 The script relies on two conventions the project agreed at the start: the firms use the architecture's storey names, and every file is named `XXX-NN-description.ifc` in its firm's folder. Put both in the BIM execution plan (Chapter 98, in the Advanced volume). It's a first check, not a proof. It reads only the storeys the incoming file has, so a storey a consultant left out doesn't show here: compare against the list of storeys each discipline should have, from the BIM execution plan, to catch that. A model can also have its storeys right and its contents wrong, so keep the measured checks for the things that matter most, such as the structure's columns on the grid.
 
 ### See where they all are
 
-A table of storeys says the plumbing is 0.5 m out. A picture of every model's position says it to someone who won't read the table, and shows what storeys can't: a model in the wrong place in plan. [`checks/federation_figure.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/checks/federation_figure.py) draws both from the files, without opening the Viewer:
+A table of storeys says the plumbing is 0.5 m out. A picture of every model's position says it to someone who won't read the table, and shows what storeys can't: a model in the wrong place in plan. [`checks/federation_figure.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/checks/federation_figure.py) draws both from the files, without opening the Viewer:
 
 ```text
 $ python harbour/checks/federation_figure.py harbour/ARC-25-linked.ifc federation.svg \

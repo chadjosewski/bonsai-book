@@ -73,6 +73,8 @@ The [IfcOpenShell documentation](https://docs.ifcopenshell.org/) lists every fun
 
 Open the Python Console (*Scripting* workspace, or ++shift+f4++ in any area) with the reference model loaded, and try:
 
+*Studio · Blender Python in the open KMU session · inspect the selection*
+
 ```python
 import bonsai.tool as tool
 import ifcopenshell.util.element as E
@@ -90,7 +92,7 @@ E.get_container(door).Name        # 'Ground Floor'
 E.get_pset(door, "Pset_DoorCommon", "FireRating")   # 'EI 30'
 ```
 
-The door is found by its name, not by a number copied from a page: the number and the GlobalId are those of the file you have open. The values in the comments are the supplied [`58-validated.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/58-validated.ifc)'s. A model you built yourself has its own GlobalIds, and the same calls find them.
+The door is found by its name, not by a number copied from a page: the number and the GlobalId are those of the file you have open. The values in the comments are the supplied [`58-validated.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/58-validated.ifc)'s. A model you built yourself has its own GlobalIds, and the same calls find them.
 
 The pieces you'll use most:
 
@@ -109,7 +111,9 @@ Spaces are *aggregated* into a storey, not contained in it, so `E.get_container(
 
 ## A report, outside Blender
 
-[`window_report.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/scripts/window_report.py) writes every window to a CSV file:
+[`window_report.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/scripts/window_report.py) writes every window to a CSV file:
+
+*External Python · window_report.py in project/kmu/scripts · write a new CSV*
 
 ```python
 import csv
@@ -137,7 +141,9 @@ with open(sys.argv[2], "w", newline="", encoding="utf-8") as f:
         ])
 ```
 
-Run it from the `project` folder of a copy of the repository, where the checkpoint is and the script is in `scripts/`, with Python that has the same IfcOpenShell version as Bonsai ([below](#which-python)):
+Run it from the `project/kmu` folder of a working copy, where the checkpoint is and the script is in `scripts/`, with Python that has the same IfcOpenShell version as Bonsai ([below](#which-python)):
+
+*Terminal · project/kmu · external IfcOpenShell*
 
 ```
 python scripts/window_report.py 58-validated.ifc windows.csv
@@ -185,13 +191,15 @@ Any Python 3 with IfcOpenShell installed runs these scripts. Two ways to get one
 
 ## Changing a model, inside Bonsai
 
-The practice's design brief asks for windows of at least 10% of the floor area in every room, the shop included. [`daylight.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/scripts/daylight.py) works out each space's ratio and records it in a property set, `KMU_Daylight`, so it can be scheduled and checked like any other data.
+The practice's design brief asks for windows of at least 10% of the floor area in every room, the shop included. [`daylight.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/scripts/daylight.py) works out each space's ratio and records it in a property set, `KMU_Daylight`, so it can be scheduled and checked like any other data.
 
 1. Save your model.
 2. Switch an area to the **Text Editor**, click **Open** and choose `daylight.py`, or **New** and paste it in.
 3. Click the **Run Script** button (▶) in the header, or press ++alt+p++ with the pointer over the text.
 
 ![Screenshot 83-01 · The script in the Text Editor, and the property set it wrote on space 1.01](images/83-01-script-and-pset.png)
+
+*Studio · Text Editor on the working IFC · commit a property change, then test Undo*
 
 ```python
 import bonsai.tool as tool
@@ -272,7 +280,9 @@ A script changes the IFC data directly, behind Bonsai's back:
 
 ## Computing from geometry
 
-Quantities in a model are only as good as whoever calculated them. IfcOpenShell can compute geometry itself. [`wall_volumes.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/scripts/wall_volumes.py) checks every wall's stored volume against its actual geometry:
+Quantities in a model are only as good as whoever calculated them. IfcOpenShell can compute geometry itself. [`wall_volumes.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/scripts/wall_volumes.py) checks every wall's stored volume against its actual geometry:
+
+*External Python · geometry report · pass a copy of the IFC as the first argument*
 
 ```python
 import sys
@@ -309,6 +319,8 @@ The KMU building is small enough that nothing above is slow and nothing is far f
 
 ### An entity close up
 
+*External Python · work folder with ARC-28 · start the shared read-only session*
+
 ```python
 import ifcopenshell
 
@@ -337,6 +349,8 @@ The wall's own attributes say little. Almost everything about it is in the **rel
 
 Every class, attribute and inverse is described in the schema, and IfcOpenShell lets you read it:
 
+*External Python · same session · inspect schema metadata*
+
 ```python
 import ifcopenshell.ifcopenshell_wrapper as W
 
@@ -353,6 +367,8 @@ That's the way to write a script that works in more than one schema. IFC4's `Ifc
 ### Selector queries
 
 For most "find me all the …" questions, `ifcopenshell.util.selector` has a query language, the same one as Bonsai's search ([Chapter 27](../part-4-data/27-bulk-editing.md)):
+
+*External Python · same session · filter the open model*
 
 ```python
 import ifcopenshell.util.selector as S
@@ -384,6 +400,8 @@ IfcWall, material=Concrete                              93
 
 A property can be set on a type, on an occurrence, or on both. `get_pset` and `get_psets` return what applies to the occurrence: the type's values, overridden by the occurrence's own. That's usually what you want, but it can surprise a script that then edits the set it got back.
 
+*External Python · working copy only · change memory and discard by reopening*
+
 ```python
 import ifcopenshell.api.pset
 import ifcopenshell.util.element as U
@@ -413,6 +431,8 @@ The `begin_transaction`, `end_transaction` and `undo` around it are IfcOpenShell
 
 `create_shape` one element at a time is simple, and for a few hundred elements it's fine. For a whole model, the **geometry iterator** processes elements in parallel and reuses work it's already done, such as a shared type's representation:
 
+*External Python · same session · geometry iterator, read only*
+
 ```python
 import multiprocessing
 import ifcopenshell.geom
@@ -439,6 +459,8 @@ On the two-core machine this book is tested on, the architecture model's 1,170 s
 ### Across models: what's in which room
 
 The services models don't know about rooms. `MEC-03-handover.ifc` places 42 air terminals by storey; which office each one serves is a spatial question, and IfcOpenShell's **tree** answers spatial questions quickly. Put the architecture model's spaces in a tree, then ask it which space contains each terminal's insertion point:
+
+*External Python · add MEC-03 to the same folder · spatial query*
 
 ```python
 import collections
@@ -511,7 +533,7 @@ Reading and writing are rarely the slow part. Geometry is, so compute it once, k
 
 ## Checkpoint
 
-[`82-scripted.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/82-scripted.ifc): the `KMU_Daylight` property set on the three spaces. The scripts are in [`project/scripts`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/kmu/scripts).
+[`82-scripted.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/82-scripted.ifc): the `KMU_Daylight` property set on the three spaces. The scripts are in [`project/scripts`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/kmu/scripts).
 
 The second half changes nothing in the Rheinhafen Quarter's models.
 

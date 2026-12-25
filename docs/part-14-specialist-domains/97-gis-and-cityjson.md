@@ -20,7 +20,9 @@ search:
 
 --8<-- "tested-on.md"
 
-A city sees the Rheinhafen Quarter as a few shapes on a map: two building outlines with heights, a new road, some boreholes. Those shapes live in a **GIS**, a geographic information system, where the planning office, the utilities and the city's 3D model keep everything they know about the place. [Chapter 41.1](../part-6-model-to-site/41-interoperability/1-cityjson.md) brought the neighbours in from the city's CityJSON model. This chapter goes the other way: it checks that the models are where they claim to be on the Earth, and hands the project to GIS as a file any GIS reads. By the end you'll have checked the georeferencing against the map projection itself, made `RHQ-context.geojson` with the buildings, the road and the boreholes, and turned the buildings into blocks for the city's 3D model.
+Start with the supplied ARC-28 model. Check the project origin, north and scale against the survey agreement. Record any discrepancy before exporting. You need neither the neighbours nor a CityJSON import for this check.
+
+A geographic information system (GIS) can represent the Quarter as two building outlines, a road and four boreholes. In [the GIS hand-off](97-gis-and-cityjson.md#hand-the-project-to-gis) you will export `RHQ-context.geojson` and save the QGIS layers in `RHQ-context.gpkg`. [Chapter 41.1](../part-6-model-to-site/41-interoperability/1-cityjson.md) will bring in the neighbouring buildings and use your GeoJSON to create `RHQ-LoD1.city.json`.
 
 ## Concepts
 
@@ -45,29 +47,25 @@ A projected map isn't exact: a metre on the ground is slightly more or less than
 
 ## Check the georeferencing
 
-The architecture model's georeferencing was set up in [Chapter 44](../part-7-a-larger-project/44-multi-building-project-setup.md). Check it against the projection itself, with IfcOpenShell's geolocation helpers and pyproj (`pip install pyproj`), [`gis/check_georef.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/gis/check_georef.py):
+The architecture model's georeferencing was set up in [Chapter 44](../part-7-a-larger-project/44-multi-building-project-setup.md). Check it against the projection itself, with IfcOpenShell's geolocation helpers and pyproj (`pip install pyproj`), [`gis/check_georef.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/gis/check_georef.py):
+
+**External Python 3.13, read-only.** Copy `project/harbour/gis/check_georef.py` and `project/harbour/ARC-28-sustainability.ifc` into `work/116`. Use IfcOpenShell 0.9.0.post1 and pyproj. Run from that directory.
+
+```bash
+python check_georef.py ARC-28-sustainability.ifc
+```
+
+The complete script reads the map conversion, converts the origin using longitude first and compares the projection factors. This excerpt shows the axis convention.
 
 ```python
-import sys
-
-import pyproj
-
-import ifcopenshell
-import ifcopenshell.util.geolocation as G
-
-model = ifcopenshell.open(sys.argv[1])
-conversion = model.by_type("IfcMapConversion")[0]
-crs = conversion.TargetCRS.Name
-e, n, h = G.auto_xyz2enh(model, 0.0, 0.0, 0.0)
-lon, lat = pyproj.Transformer.from_crs(crs, "EPSG:4326", always_xy=True).transform(e, n)
+transform = pyproj.Transformer.from_crs(
+    crs, "EPSG:4326", always_xy=True
+)
+lon, lat = transform.transform(e, n)
 factors = pyproj.Proj(crs).get_factors(lon, lat)
-grid, true = G.get_grid_north(model), G.get_true_north(model)
-print(f"Project origin: {e:.2f} E, {n:.2f} N, {h:.2f} m in {crs}; {lat:.6f}° N, {lon:.6f}° E")
-print(f"Grid north {grid:.2f}° and true north {true:.2f}° from the project's +y: they differ by {grid - true:.2f}°")
-print(f"The projection's meridian convergence there: {factors.meridian_convergence:.2f}°")
-print(f"Scale factor there: {factors.meridional_scale:.6f}; the model's map conversion: {conversion.Scale or 1.0}")
-print(f"Over 100 m, the two differ by {abs(1 - factors.meridional_scale / (conversion.Scale or 1.0)) * 100_000:.0f} mm")
 ```
+
+If the file is missing, the command must fail. Check the path and retry with the original. Never correct a mismatch by moving the building.
 
 ```text
 $ python check_georef.py ARC-28-sustainability.ifc
@@ -86,92 +84,16 @@ Three checks in one:
 
 ## Hand the project to GIS
 
-**GeoJSON** is the simplest format every GIS reads: a JSON file of features, each a geometry (point, line or polygon) in WGS84 longitude and latitude, with properties. [`gis/to_geojson.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/gis/to_geojson.py) reads three of the project's models and writes one file:
+**GeoJSON** is the simplest format every GIS reads: a JSON file of features, each a geometry (point, line or polygon) in WGS84 longitude and latitude, with properties. [`gis/to_geojson.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/gis/to_geojson.py) reads three of the project's models and writes one file:
 
-```python
-import json
+**External Python 3.13.** In an empty `work/121` place `to_geojson.py` and `check_geojson.py` from `project/harbour/gis/`. Bring `ARC-28-sustainability.ifc` from `project/harbour/`, `RD-01-road.ifc` from `project/harbour-road/` and `GEO-01-boreholes.ifc` from `project/harbour-geo/`. Install IfcOpenShell 0.9.0.post1, NumPy, pyproj and Shapely 2.2. The first command writes or replaces only `RHQ-context.geojson`. Keep edits outside this folder.
 
-import numpy as np
-import pyproj
-import shapely
-import shapely.geometry
-import shapely.ops
-
-import ifcopenshell
-import ifcopenshell.api.alignment
-import ifcopenshell.geom
-import ifcopenshell.ifcopenshell_wrapper as W
-import ifcopenshell.util.element as U
-import ifcopenshell.util.geolocation as G
-import ifcopenshell.util.placement as P
-
-architecture = ifcopenshell.open("ARC-28-sustainability.ifc")
-road = ifcopenshell.open("RD-01-road.ifc")
-boreholes = ifcopenshell.open("GEO-01-boreholes.ifc")
-to_wgs84 = pyproj.Transformer.from_crs("EPSG:25832", "EPSG:4326", always_xy=True)
-settings = ifcopenshell.geom.settings()
-settings.set("use-world-coords", True)
-
-
-def lon_lat(model, x, y, z=0.0):
-    """Project coordinates to longitude and latitude, through the model's map conversion and EPSG:25832."""
-    e, n, _ = G.auto_xyz2enh(model, x, y, z)
-    return to_wgs84.transform(e, n)
-
-
-def footprint(building):
-    """The plan outline of a building above ground: its walls, curtain walls, roofs and roof slabs
-    (not the floor slabs, which on Building A include the yard's podium), with the holes filled. The
-    bridge to the warehouse is left out: it's in Building A's level 1, but an LoD1 block made from a
-    footprint that includes it would stand the bridge 25 m tall."""
-    triangles, top = [], 0.0
-    for storey in U.get_decomposition(building, is_recursive=False):
-        if not storey.is_a("IfcBuildingStorey") or storey.Elevation < 0:
-            continue
-        for element in U.get_decomposition(storey):
-            roof_slab = element.is_a("IfcSlab") and U.get_predefined_type(element) == "ROOF"
-            if not (element.is_a() in ("IfcWall", "IfcPlate", "IfcMember", "IfcCovering") or roof_slab) or not element.Representation:
-                continue
-            if (element.Name or "").startswith("Bridge "):
-                continue
-            geometry = ifcopenshell.geom.create_shape(settings, element).geometry
-            verts = np.array(geometry.verts).reshape(-1, 3)
-            top = max(top, verts[:, 2].max())
-            for face in np.array(geometry.faces).reshape(-1, 3):
-                triangle = shapely.geometry.Polygon(verts[face][:, :2])
-                if triangle.area > 1e-6:
-                    triangles.append(triangle)
-    outline = shapely.ops.unary_union(triangles).buffer(0.01).buffer(-0.01)
-    if outline.geom_type == "MultiPolygon":
-        outline = max(outline.geoms, key=lambda g: g.area)
-    return shapely.geometry.Polygon(outline.exterior), top
-
-
-features = []
-for building in architecture.by_type("IfcBuilding"):
-    outline, top = footprint(building)
-    ring = [lon_lat(architecture, x, y) for x, y in outline.exterior.coords]
-    features.append({"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [ring]},
-                     "properties": {"name": building.Name, "kind": "building", "area_m2": round(outline.area, 1),
-                                    "height_m": round(float(top), 2), "ifc": building.GlobalId}})
-
-alignment = road.by_type("IfcAlignment")[0]
-curve_settings = ifcopenshell.geom.settings()
-curve_settings.set("dimensionality", W.CURVES_SURFACES_AND_SOLIDS)
-points = np.array(ifcopenshell.geom.create_shape(curve_settings, ifcopenshell.api.alignment.get_curve(alignment)).verts).reshape(-1, 3)
-features.append({"type": "Feature", "geometry": {"type": "LineString",
-                 "coordinates": [lon_lat(road, x, y, z) for x, y, z in points[::10]] + [lon_lat(road, *points[-1])]},
-                 "properties": {"name": alignment.Name, "kind": "road centreline", "ifc": alignment.GlobalId}})
-
-for borehole in boreholes.by_type("IfcBorehole"):
-    x, y, z = P.get_local_placement(borehole.ObjectPlacement)[:3, 3]
-    features.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": lon_lat(boreholes, x, y)},
-                     "properties": {"name": borehole.Name, "kind": "borehole", "ground_level_nhn": round(float(z) + 107.5, 2),
-                                    "groundwater_depth_m": U.get_pset(borehole, "Pset_BoreholeCommon", "GroundwaterDepth")}})
-
-with open("RHQ-context.geojson", "w", encoding="utf-8") as stream:
-    json.dump({"type": "FeatureCollection", "features": features}, stream, indent=1)
+```bash
+python to_geojson.py
+python check_geojson.py RHQ-context.geojson ARC-28-sustainability.ifc
 ```
+
+**Read the complete file alongside this sequence.** Transform local geometry through the IFC map conversion. Trace the building footprints in the projected grid before transforming to WGS84 longitude and latitude. Keep the road as a line and each borehole as a point with its elevation and groundwater depth. Compare the seven features below. To test a missing input, rename the copied road file temporarily and expect the export to fail. Restore it and regenerate before opening the result in QGIS. An old output can survive a failed run.
 
 ```text
 building Building A Polygon {'area_m2': 806.4, 'height_m': 25.03}
@@ -183,12 +105,12 @@ borehole BH01 Point {}
 
 Each model converts its own coordinates through its own map conversion, so the road from the IFC4X3 file and the boreholes from theirs land on the same map as the buildings, without the script knowing anything about where they are.
 
-The building outline comes from the shapes of the walls, curtain wall, roofs and roof coverings above ground, joined in plan, with any holes filled. The floor slabs are left out on purpose: Building A's ground floor slab includes the yard's podium over the basement, which isn't the building's footprint. So is the bridge to the warehouse: it's modelled in Building A's level 1, but a link 9 m long and 4.5 m above the yard isn't part of either building's outline, and the LoD1 block below would stand it the full height of Building A. A city model that needs the bridge carries it as a building part of its own. The result is 806.4 m², exactly Building A's 48.0 × 16.8 m. Building B's 549.2 m² includes the lean-to shed and the roofs' overhangs. That's what a GIS footprint should be: what you'd see from above.
+The building outline comes from the shapes of the walls, curtain wall, roofs and roof coverings above ground, joined in plan, with any holes filled. The floor slabs are left out on purpose: Building A's ground floor slab includes the yard's podium over the basement, which isn't the building's footprint. So is the bridge to the warehouse: it's modelled in Building A's level 1, but a link 9 m long and 4.5 m above the yard isn't part of either building's outline, and the LoD1 block below would stand it the full height of Building A. A city model that needs the bridge carries it as a building part of its own. The result is 806.4 m², exactly Building A's 48.0 × 16.8 m. Building B's 549.2 m² includes the lean-to shed and the roofs' overhangs. This context view combines the old and proposed roof extents. Use it for orientation. For a single issue or the walls at grade, filter the phase and construction first.
 
 !!! warning "What the outline leaves out, on purpose"
     The script makes each building one polygon with one height, and that loses things a city's model may want. It fills holes, so a courtyard becomes roof. If the shapes join into more than one piece, a detached wing, it keeps the largest and drops the rest. And `height_m` is the top of the building above the project's zero, not its height above its base: a building standing on a podium at +3 m with its top at +12 m is 9 m tall, but would be written as 12. Keep the base, the top and the datum as three values when they differ, and say which datum (here the project's zero, 107.5 m above sea level in DHHN2016, the figure the boreholes add). Test the script on a second site with a courtyard, a detached wing and a raised podium before trusting it on one.
 
-Drawn on the map grid by [`gis/map_figure.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/gis/map_figure.py), which turns the GeoJSON's longitudes and latitudes back to eastings and northings, it's the project as the city will see it:
+Drawn on the map grid by [`gis/map_figure.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/gis/map_figure.py), which turns the GeoJSON's longitudes and latitudes back to eastings and northings, it's the project as the city will see it:
 
 ![Diagram 97-01 · RHQ-context.geojson on the EPSG:25832 grid: the two buildings with their heights, the road's centreline and the four boreholes](images/97-01-context-map.svg)
 
@@ -198,7 +120,7 @@ Drag `RHQ-context.geojson` into a GIS such as QGIS, over a background map, and t
 
 ### Check the hand-off
 
-A file that's left the project should be checked from the other side, the way its reader will use it. [`gis/check_geojson.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/gis/check_geojson.py) reads the GeoJSON's outlines, turns them from WGS84 back to EPSG:25832, then back through the architecture model's map conversion into project coordinates:
+A file that's left the project should be checked from the other side, the way its reader will use it. [`gis/check_geojson.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/gis/check_geojson.py) reads the GeoJSON's outlines, turns them from WGS84 back to EPSG:25832, then back through the architecture model's map conversion into project coordinates:
 
 ```python
 for lon, lat in feature["geometry"]["coordinates"][0]:
@@ -226,7 +148,7 @@ The person at the other end opens the file in a GIS, and QGIS is the one most of
 3. Style and label to taste, and in *Layer Properties › Source* give the survey layer the filter `"Code" = 'GR'`, to keep only the ground points.
 4. *Project › New Print Layout*: add the map, a legend, a scale bar and a north arrow, and export it.
 
-**By script.** QGIS comes with its own Python, and everything in its interface is in its API. [`gis/qgis_map.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/gis/qgis_map.py) does the four steps above and three checks, without opening QGIS. On Windows, run it with the Python that comes with QGIS, `python-qgis.bat` in QGIS's `bin` folder:
+**By script.** QGIS comes with its own Python, and everything in its interface is in its API. [`gis/qgis_map.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/gis/qgis_map.py) does the four steps above and three checks, without opening QGIS. On Windows, run it with the Python that comes with QGIS, `python-qgis.bat` in QGIS's `bin` folder:
 
 ```text
 > "C:\Program Files\QGIS 4.2.3\bin\python-qgis.bat" qgis_map.py RHQ-context.geojson RHQ-VMW-ZZ-ZZ-SU-SIT-0001.csv out
@@ -265,9 +187,11 @@ survey = QgsVectorLayer(uri, "Survey points", "delimitedtext")
 
 ## LoD1 for the city's 3D model
 
-CityJSON is the city's 3D model format, and [Chapter 41.1](../part-6-model-to-site/41-interoperability/1-cityjson.md) reads it into Bonsai. Bonsai 0.9 has no way to write it from IFC. For the city's simplest level of detail, **LoD1**, it doesn't need one: an LoD1 building is a block, its footprint extruded to its height, and the GeoJSON already has both.
+You have brought in the neighbours. To send the proposed buildings back as **LoD1** blocks, extrude each footprint to its height. Both values are in `RHQ-context.geojson` from [the GIS hand-off](97-gis-and-cityjson.md#hand-the-project-to-gis).
 
-[`gis/to_cityjson.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/gis/to_cityjson.py) makes each building a closed solid in EPSG:25832, with heights above NHN:
+**External Python 3.13.** In a new `work/123` copy that file and `project/harbour/gis/to_cityjson.py`. Use pyproj and Shapely. Run the command below in that directory. It writes a new CityJSON file. If the feature count or projection differs, set that output aside and check the GeoJSON before repeating.
+
+[`gis/to_cityjson.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/gis/to_cityjson.py) makes each building a closed solid in EPSG:25832, with heights above NHN. Read this excerpt alongside the file.
 
 ```python
 ring = [to_map.transform(lon, lat) for lon, lat in feature["geometry"]["coordinates"][0]]
@@ -306,6 +230,14 @@ cjio reads it as CityJSON 2.0 in EPSG:25832 with two buildings, and ifccityjson 
 
 The heights are each building's highest point above ±0.00, so Building A's block includes its roof plant and parapets. LoD1 has no roofs and no storeys: it's what a city uses for shadows, views and wind. For more, LoD2 with roof shapes, ask the city what they import before writing anything.
 
+Keep `RHQ-LoD1.city.json` with the source GeoJSON. Expect two buildings in EPSG:25832. A has six faces and a height of 25.03 m. B has twelve faces and a height of 11.68 m.
+
+**The city's validator says faces point inwards.**
+: The floor and roof go opposite ways round: anticlockwise seen from outside. Orient the outline first, then reverse it for the floor.
+
+**cjio's `validate` stops with `name 'cjvalpy' is not defined`.**
+: The validator library isn't installed with Bonsai's copy of cjio. Validate with cjval instead.
+
 ## Check your work
 
 | Check | Expected |
@@ -317,7 +249,6 @@ The heights are each building's highest point above ±0.00, so Building A's bloc
 | Back in project coordinates | Building A 0 to 48.000 by 0 to 16.800 m |
 | In QGIS | Building A 806.40 m² on the grid, 807.00 on the ellipsoid; BH03 0.31 m above its nearest ground point; the other boreholes within 6 cm |
 | `RHQ-context.gpkg` | Four layers in EPSG:25832: 2 buildings, 1 road, 4 boreholes, 212 ground points |
-| `RHQ-LoD1.city.json` | Two LoD1 buildings, 6 and 12 faces, 25.03 and 11.68 m tall, in EPSG:25832 |
 
 ## Common problems
 
@@ -330,18 +261,12 @@ The heights are each building's highest point above ±0.00, so Building A's bloc
 **The GIS says the GeoJSON's coordinates are invalid.**
 : GeoJSON is longitude first, then latitude, always in WGS84. With pyproj, pass `always_xy=True` so the order doesn't depend on the CRS's definition.
 
-**The city's validator says faces point inwards.**
-: The floor and roof go opposite ways round: anticlockwise seen from outside. Orient the outline first, then reverse it for the floor.
-
-**cjio's `validate` stops with `name 'cjvalpy' is not defined`.**
-: The validator library isn't installed with Bonsai's copy of cjio. Validate with cjval instead.
-
 **The outline has spikes or slivers.**
 : Triangles that only touch along an edge leave hairline gaps when they're joined. Grow the union by a centimetre and shrink it back, as the script does.
 
 ## Checkpoint
 
-No model changes. `project/harbour/gis/check_georef.py`, `to_geojson.py`, `check_geojson.py`, `to_cityjson.py`, `map_figure.py` and `qgis_map.py`. The GeoJSON and CityJSON files are made from the models when needed, not committed.
+No model changes. Keep the verified GeoJSON, GeoPackage, map and QGIS project together with your source files. Reopen them from a different directory. For [Chapter 41.1](../part-6-model-to-site/41-interoperability/1-cityjson.md), retain a fresh copy of `RHQ-context.geojson`. You will make the CityJSON there.
 
 ## Next
 

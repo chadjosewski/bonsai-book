@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 318" width="760" height="318" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#15354a">
+<title>cuts</title>
+<rect x="1" y="1" width="758" height="316" fill="#f6f8fa" stroke="#bccbd3"/>
+<text x="24" y="30">KMU   /   Wall #204 · elevation, first opening only</text>
+<text x="25" y="62">Cuts skipped</text>
+<rect x="25" y="78" width="325" height="189" fill="#a2b6be"/>
+<rect x="125" y="122" width="120" height="120" fill="#a2b6be"/>
+<path d="M125 122h120v120h-120z" stroke="#15354a" fill="none" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M170 182h30m-15 -15v30" stroke="#ab3c13" fill="none" stroke-width="4" />
+<text x="25" y="294">Solid over test point</text>
+<text x="405" y="62">Cuts applied</text>
+<rect x="405" y="78" width="325" height="189" fill="#a2b6be"/>
+<rect x="505" y="122" width="120" height="120" fill="#fff"/>
+<path d="M505 122h120v120h-120z" stroke="#15354a" fill="none" stroke-width="2" />
+<path d="M550 182h30m-15 -15v30" stroke="#ab3c13" fill="none" stroke-width="4" />
+<text x="405" y="294">Opening #1232 visible</text>
+
+</svg>

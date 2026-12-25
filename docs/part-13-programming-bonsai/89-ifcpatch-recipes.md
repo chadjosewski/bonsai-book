@@ -154,6 +154,8 @@ Each recipe's description, with its arguments, is the tooltip on the **Recipes**
 
 IfcPatch has a command-line interface. With a Python that has IfcOpenShell (see [Which Python](83-ifcopenshell-python.md#which-python); `pip install ifcpatch` adds it to a pip install):
 
+*Terminal · project/kmu · external IfcPatch, new output path*
+
 ```
 python -m ifcpatch -i 58-validated.ifc -o level-1.ifc -r ExtractElements -a 'IfcElement, location = "Level 1"'
 ```
@@ -173,6 +175,8 @@ That command writes Level 1's 10 elements and their 5 openings to `level-1.ifc`.
 
 ### From Python
 
+*External Python · same directory · read the working IFC and write a separate result*
+
 ```python
 import ifcopenshell
 import ifcpatch
@@ -190,7 +194,9 @@ SplitByBuildingStorey writes one file per storey, named `0-Ground Floor.ifc`, `1
 
 ## Write your own recipe
 
-[Chapter 83](83-ifcopenshell-python.md)'s daylight script, as a recipe: [`DaylightCheck.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/recipes/DaylightCheck.py).
+[Chapter 83](83-ifcopenshell-python.md)'s daylight script, as a recipe: [`DaylightCheck.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/recipes/DaylightCheck.py).
+
+*External Python · recipe module · edit an in-memory copy*
 
 ```python
 from logging import Logger
@@ -303,7 +309,7 @@ The folder belongs to Bonsai: **updating Bonsai deletes your recipe**. Keep the 
 
 ## Recipes for a practice
 
-A recipe written for one job is a script. A recipe kept in the office standard, tested and run the same way by everyone, is part of how the practice works. The KMU office keeps its recipes beside its standard, in [`project/harbour/standard/recipes`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/harbour/standard/recipes), and everyone's `IFCPATCH_"""KMU office recipe: material data from the office's table (Chapter 89).
+A recipe written for one job is a script. A recipe kept in the office standard, tested and run the same way by everyone, is part of how the practice works. The KMU office keeps its recipes beside its standard, in [`project/harbour/standard/recipes`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/harbour/standard/recipes), and everyone's `IFCPATCH_"""KMU office recipe: material data from the office's table (Chapter 89).
 
 Licence: GPL-3.0-or-later.
 """
@@ -357,7 +363,7 @@ class Patcher(ifcpatch.BasePatcher):
 
 ### Data from the office's tables
 
-[Chapter 81](../part-12-construction-and-operation/81-sustainability-energy-carbon.md) gave every material in the Rheinhafen Quarter its thermal conductivity, density and carbon. The values came from a table the office keeps, [`standard/materials.csv`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/standard/materials.csv), one row per material:
+[Chapter 81](../part-12-construction-and-operation/81-sustainability-energy-carbon.md) gave every material in the Rheinhafen Quarter its thermal conductivity, density and carbon. The values came from a table the office keeps, [`standard/materials.csv`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/standard/materials.csv), one row per material:
 
 ```text
 Material,ThermalConductivity,MassDensity,GWP_A1A3
@@ -367,7 +373,9 @@ Mineral wool,0.035,30,1.3
 …
 ```
 
-The same table should reach every model the office touches: its own other projects, and the consultants' models it receives. That's a recipe, [`ApplyMaterialData.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/standard/recipes/ApplyMaterialData.py):
+The same table should reach every model the office touches: its own other projects, and the consultants' models it receives. That's a recipe, [`ApplyMaterialData.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/standard/recipes/ApplyMaterialData.py):
+
+*External Python · recipe module · table-driven material changes*
 
 ```python
 """KMU office recipe: material data from the office's table (Chapter 89).
@@ -432,6 +440,8 @@ What makes it a practice recipe rather than a one-off:
 
 Run on the Rheinhafen Quarter's model from before step 28, `ARC-27-programme.ifc`, and then again on the result, from Python:
 
+*External Python · copied table and IFC · compare the return before accepting it*
+
 ```python
 import logging
 import ifcopenshell
@@ -476,7 +486,7 @@ A recipe the whole office runs needs the same care as the curtain wall tool of [
 
 ## Checkpoint
 
-No model changes. The KMU building's recipe is [`project/recipes/DaylightCheck.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/recipes/DaylightCheck.py); the office's are in [`project/harbour/standard/recipes`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/harbour/standard/recipes), with the table `standard/materials.csv` and their tests.
+No model changes. The KMU building's recipe is [`project/recipes/DaylightCheck.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/recipes/DaylightCheck.py); the office's are in [`project/harbour/standard/recipes`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/harbour/standard/recipes), with the table `standard/materials.csv` and their tests.
 
 ## Next
 

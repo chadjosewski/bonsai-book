@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="477" viewBox="0 0 800 477">
+<title>Follow the water back to H1</title>
+<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2 M0 8L8 0 M6 10L10 6" stroke="#455962" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="800" height="477" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="20" y="26" fill="#086759" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700">BENCH CIRCUITS    /    PLAN AND SECTION    •    SYMBOLIC ENVELOPES</text>
+<text x="20" y="59" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700">Follow the water back to H1</text>
+<path d="M20 73H780" stroke="#566673" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<path d="M90 155H590V291H90Z" stroke="#132f41" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M288 109H368V332H288Z" stroke="#086759" stroke-width="3" stroke-dasharray="9 4" fill="none"/>
+<rect x="68" y="204" width="44" height="32" fill="white" stroke="#132f41" stroke-width="1.5"/>
+<text x="78" y="226" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">H1</text>
+<rect x="152" y="139" width="44" height="32" fill="white" stroke="#132f41" stroke-width="1.5"/>
+<text x="162" y="161" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">P1</text>
+<rect x="416" y="139" width="44" height="32" fill="white" stroke="#132f41" stroke-width="1.5"/>
+<text x="426" y="161" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">S1</text>
+<rect x="506" y="139" width="44" height="32" fill="white" stroke="#132f41" stroke-width="1.5"/>
+<text x="516" y="161" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">V1</text>
+<rect x="568" y="204" width="44" height="32" fill="white" stroke="#132f41" stroke-width="1.5"/>
+<text x="578" y="226" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">K1</text>
+<rect x="506" y="275" width="44" height="32" fill="white" stroke="#132f41" stroke-width="1.5"/>
+<text x="516" y="297" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">V2</text>
+<rect x="408" y="275" width="44" height="32" fill="white" stroke="#132f41" stroke-width="1.5"/>
+<text x="418" y="297" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">R1</text>
+<rect x="306" y="93" width="44" height="32" fill="white" stroke="#132f41" stroke-width="1.5"/>
+<text x="316" y="115" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">C1</text>
+<rect x="346" y="207" width="44" height="32" fill="white" stroke="#132f41" stroke-width="1.5"/>
+<text x="356" y="229" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">C2</text>
+<rect x="306" y="316" width="44" height="32" fill="white" stroke="#132f41" stroke-width="1.5"/>
+<text x="316" y="338" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">C3</text>
+<rect x="266" y="207" width="44" height="32" fill="white" stroke="#132f41" stroke-width="1.5"/>
+<text x="276" y="229" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">C4</text>
+<text x="100" y="132" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Heating  →</text>
+<text x="102" y="320" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">←  Return</text>
+<text x="625" y="198" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Air in / out</text>
+<path d="M624 212h102m0 16H624" stroke="#566673" stroke-width="2" stroke-dasharray="5,5" fill="none"/>
+<rect x="496" y="314" width="85" height="33" fill="url(#h)" stroke="#132f41" stroke-width="1.5"/>
+<text x="593" y="336" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Access</text>
+<path d="M35 376H760" stroke="#566673" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="35" y="409" fill="#086759" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700">Crossing    /    +3.00 chilled water</text>
+<text x="35" y="445" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">+2.50 heating water</text>
+<path d="M383 445H740" stroke="#132f41" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<circle cx="536" cy="402" r="7" fill="#086759"/>
+<text x="555" y="410" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">450 mm bare gap</text>
+</svg>

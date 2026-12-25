@@ -109,7 +109,7 @@ Then add a system `Lighting`, class `IfcDistributionSystem`, type `LIGHTING`, an
 
 ![Screenshot 77-02 · Services › Systems with the class IfcDistributionCircuit on ELE-02: 22 systems in the project (the twenty circuits, the Lighting system that groups them, and Photovoltaics), Lighting L1-E-S highlighted, and under Active object systems the selected fitting's circuit](../images/77-02-circuits.png){ width="800" }
 
-The script in [`project/harbour-ele/build/s03_circuits.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-ele/build/s03_circuits.py) does all of this, and the array below, making `ELE-02-circuits.ifc` from `ELE-01-patched`. Its circuit function is the steps above, for every fitting at once:
+The script in [`project/harbour-ele/build/s03_circuits.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-ele/build/s03_circuits.py) does all of this, and the array below, making `ELE-02-circuits.ifc` from `ELE-01-patched`. Its circuit function is the steps above, for every fitting at once:
 
 ```python
 def lighting(model):
@@ -197,7 +197,7 @@ The plan says more than the schedule:
 
 ![Diagram 77-01 · Level 1's lighting over the architecture: two rows of seven fittings from x 18 to x 42, a cable tray along the corridor, a board in each core; the west office's western part has no fittings](../images/77-01-lighting-level-1.svg)
 
-The west office, 01.03, runs from x 0.2 to x 24, but its fittings start at x 18, as the diffusers do. West of x 17, 176 m² of its 216 m² on each floor has no light fitting. Both consultants laid out from the same wrong assumption about where the offices start, and the same coordination comment covers both. Drawn with [`plan_figure.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/scripts/plan_figure.py), which draws any model's classes on a storey over the architecture.
+The west office, 01.03, runs from x 0.2 to x 24, but its fittings start at x 18, as the diffusers do. West of x 17, 176 m² of its 216 m² on each floor has no light fitting. Both consultants laid out from the same wrong assumption about where the offices start, and the same coordination comment covers both. Drawn with [`plan_figure.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/scripts/plan_figure.py), which draws any model's classes on a storey over the architecture.
 
 ## Model the photovoltaic array
 

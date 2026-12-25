@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
+<title>B    /    Two stops, four ropes, one governor loop</title>
+<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2 M0 8L8 0 M6 10L10 6" stroke="#455962" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="800" height="520" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="20" y="26" fill="#086759" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700">ARC-09    /    LIFT SECTION    •    SOUTH LEFT    /    PATH DIAGRAM</text>
+<text x="20" y="59" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700">B    /    Two stops, four ropes, one governor loop</text>
+<path d="M20 73H780" stroke="#566673" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<rect x="66" y="103" width="342" height="372" fill="white" stroke="#132f41" stroke-width="1.5"/>
+<path d="M41 430H438 M41 293H438" stroke="#566673" stroke-width="1" stroke-dasharray="7,3" fill="none"/>
+<rect x="102" y="220" width="48" height="88" fill="#132f41" stroke="#132f41" stroke-width="1.5"/>
+<rect x="202" y="340" width="101" height="90" fill="#e7f0ed" stroke="#132f41" stroke-width="1.5"/>
+<path d="M174 191V455" stroke="#566673" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<path d="M324 191V455" stroke="#566673" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<circle cx="150" cy="158" r="28" fill="#132f41"/>
+<circle cx="150" cy="158" r="21" fill="white"/>
+<circle cx="226" cy="158" r="28" fill="#132f41"/>
+<circle cx="226" cy="158" r="21" fill="white"/>
+<path d="M122 220V158Q122 130 150 130H226Q254 130 254 158V340" stroke="#086759" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M126 220V158Q126 134 150 134H226Q250 134 250 158V340" stroke="#086759" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M130 220V158Q130 138 150 138H226Q246 138 246 158V340" stroke="#086759" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M134 220V158Q134 142 150 142H226Q242 142 242 158V340" stroke="#086759" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M350 166a15 15 0 1 1 30 0V448a15 15 0 1 1 -30 0Z" stroke="#9b3f20" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<text x="455" y="118" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Cap +8.18     head space 3.90</text>
+<text x="455" y="151" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">1–4   car crosshead to diverter</text>
+<text x="455" y="178" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">then traction wheel to weight</text>
+<text x="455" y="207" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Motor and brake behind drive</text>
+<text x="455" y="248" fill="#9b3f20" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700">G   governor wheel and rope</text>
+<text x="455" y="293" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Gallery sill   +4.20</text>
+<text x="455" y="343" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Two guides beside car</text>
+<text x="455" y="387" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">West entry at both levels</text>
+<text x="455" y="430" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Hall sill   ±0.00</text>
+<text x="455" y="462" fill="#9b3f20" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700">G   tension pulley in pit</text>
+<text x="67" y="499" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Pit reservation   −1.05 m</text>
+<text x="91" y="328" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500">Weight</text>
+<text x="231" y="390" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Car</text>
+<text x="269" y="217" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">1–4</text>
+<text x="342" y="140" fill="#9b3f20" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500">G</text>
+</svg>

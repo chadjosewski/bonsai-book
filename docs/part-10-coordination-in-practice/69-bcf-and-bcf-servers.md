@@ -207,7 +207,7 @@ The viewpoint made from a point and GlobalIds has no snapshot. Activate it in Bo
 
 Not every issue comes from a clash. The plans of the services over the architecture in [Chapter 75](../part-11-building-disciplines/75-hvac/index.md#add-the-design-airflows) and [Chapter 77](../part-11-building-disciplines/77-electrical/index.md#model-the-photovoltaic-array) show something no clash run finds: the west offices' western part has neither air nor light. That's one topic, for two consultants, and it's best sent with the plan that shows it.
 
-[`bcf/plan_topic.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/bcf/plan_topic.py) counts, for each west office, the air terminals and light fittings inside its outline and how many of them are west of x 17. It draws Level 1's ventilation and lighting over the architecture with [`plan_figure.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/scripts/plan_figure.py), and writes a topic with that drawing as its viewpoint's snapshot:
+[`bcf/plan_topic.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/bcf/plan_topic.py) counts, for each west office, the air terminals and light fittings inside its outline and how many of them are west of x 17. It draws Level 1's ventilation and lighting over the architecture with [`plan_figure.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/scripts/plan_figure.py), and writes a topic with that drawing as its viewpoint's snapshot:
 
 ```python
 viewpoint = VisualizationInfoHandler.create_from_point_and_guids(np.mean(centres, axis=0), *(o.GlobalId for o in offices))

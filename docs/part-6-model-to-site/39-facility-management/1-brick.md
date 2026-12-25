@@ -147,7 +147,7 @@ Using a newer release? Steps may differ; see [This edition](../../about/edition.
 
 COBie, in Chapter 39, hands over a list of assets. Running the building needs something else as well: which air handler feeds which room, which sensor measures which room's temperature, which meter belongs to which system. Building management systems and analytics software read that from a **Brick** model: a graph of equipment, points (sensors, setpoints, commands), locations and systems, with typed relations between them, defined by the open [Brick schema](https://brickschema.org).
 
-This sub-chapter builds a small Brick model for the reference building from the IFC model, links the two, and adds an air handling unit and a temperature sensor. Open [`39-handover.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/39-handover.ifc). The Brick model is a separate file; save it beside the IFC model.
+This sub-chapter builds a small Brick model for the reference building from the IFC model, links the two, and adds an air handling unit and a temperature sensor. Open [`39-handover.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/39-handover.ifc). The Brick model is a separate file; save it beside the IFC model.
 
 ## Brick in a nutshell
 

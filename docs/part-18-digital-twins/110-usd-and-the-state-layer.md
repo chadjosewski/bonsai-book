@@ -46,7 +46,7 @@ blender -b --python scripts/render/render_views.py -- RHQ-federated-C01.ifc look
 blender -b --python project/gasplant/deliverables/views.py -- MBR-federated-C01.ifc C01/views-C01.json renders/ --usd MBR-C01.usdc
 ```
 
-[`scripts/twin/usd_export.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/scripts/twin/usd_export.py) does it in two passes:
+[`scripts/twin/usd_export.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/scripts/twin/usd_export.py) does it in two passes:
 
 1. **In Blender**, it tags each rendered element's object with its IFC data as custom properties, read through Bonsai, and exports the scene with Blender's USD exporter, custom properties, materials, cameras and lights included. Blender limits a custom property's name to 63 characters, which a long property set and property name together overrun, so the property sets travel as one JSON string.
 2. **With USD's own Python API**, `pxr`, which Blender ships, it opens the file and moves the IFC data from Blender's `userProperties:` into the `ifc:` namespace, spreading the property sets out into attributes of their own. It also fixes four things the export gets wrong for other platforms: cameras' lenses and sensors in millimetres, as Omniverse and Unreal read them; a daylight intensity for the sun, since Blender's sun strength is in different units; one sky dome, since Blender's world comes out as a second, grey one; and the ground coverings, which it sinks 10 mm. The gas plant's gravel pad is a `PAVING` slab with its top at 0, where the roads, the footings and the control room's floor also have theirs. A ray tracer draws the shared plane in one colour; a real-time renderer can't tell which face is in front and draws both in patches, called *z-fighting* ([Chapter 112](112-unreal-engine.md)). Ten millimetres below what sits on it, the pad can't fight anything, and nothing in a view moves.
@@ -81,7 +81,7 @@ The prim's name is Blender's object name made safe for USD, so it can change if 
 
 ## A day of readings
 
-There's no plant, so there's no control system to read from. [`project/gasplant/twin/simulate.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/twin/simulate.py) makes a plausible day instead: every transmitter in the C01 models, every 15 minutes, with a little noise and one event. Compressor B trips at 14:00 and restarts at 15:30. While it's down, the suction header's pressure rises, export pressure and flow fall, and the inlet separator's condensate level climbs. A fixed seed makes the day the same every time.
+There's no plant, so there's no control system to read from. [`project/gasplant/twin/simulate.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/twin/simulate.py) makes a plausible day instead: every transmitter in the C01 models, every 15 minutes, with a little noise and one event. Compressor B trips at 14:00 and restarts at 15:30. While it's down, the suction header's pressure rises, export pressure and flow fall, and the inlet separator's condensate level climbs. A fixed seed makes the day the same every time.
 
 `sensors.json` says what each tag measures, in what unit, and its normal and alarm bands; `readings.csv` has a row per quarter hour and a column per tag. At 14:45, three quarters of an hour into the trip:
 
@@ -97,7 +97,7 @@ The values are illustrative, like the brief's. A real twin reads the same shape 
 
 ## The state layer
 
-[`twin_state.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/twin/twin_state.py) writes the twin's state at one moment:
+[`twin_state.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/twin/twin_state.py) writes the twin's state at one moment:
 
 ```bash
 python twin_state.py MBR-C01.usdc readings.csv sensors.json 2027-06-01T14:45:00 MBR-twin-1445.usda

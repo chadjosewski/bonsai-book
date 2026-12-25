@@ -1,5 +1,10 @@
 ---
 shots:
+- id: 95-p1
+  file: ../downloads/edition/cuts.svg
+  kind: diagram
+  status: manual
+  note: Wall 204, skipped and applied opening
 - id: 95-01
   file: images/95-01-advanced-load.png
   kind: ui
@@ -56,7 +61,9 @@ Most of an IFC file's entities aren't elements. In the test tower, the commonest
 
 ## The test model
 
-[`make_tower.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/scripts/make_tower.py) generates a synthetic office tower, KMU's office stacked: each storey 36 × 24 m with a slab, four façade walls with window openings, 35 columns, 24 partitions and 192 desks. The desks share one type and one mapped representation, as library furniture would. The south façade has 36 openings per storey, more than Bonsai's default void limit of 30.
+[`make_tower.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/scripts/make_tower.py) generates a synthetic office tower, KMU's office stacked: each storey 36 × 24 m with a slab, four façade walls with window openings, 35 columns, 24 partitions and 192 desks. The desks share one type and one mapped representation, as library furniture would. The south façade has 36 openings per storey, more than Bonsai's default void limit of 30.
+
+*Terminal · checkout root · external Python, create large derived IFCs*
 
 ```bash
 python project/kmu/scripts/make_tower.py large/kmu-tower-20.ifc 20
@@ -109,7 +116,22 @@ Set a **Filter Mode**, tick what you want, then click **Load Project Elements**.
 | **IFC Type** | Check or edit every occurrence of a few types |
 | **Whitelist** / **Blacklist** | Load, or skip, what a selector query matches, as in [Chapter 27](../part-4-data/27-bulk-editing.md): for example `IfcWall, IfcSlab` |
 
-Filtered-out elements stay in the IFC file. Bonsai doesn't show or edit them, and saving keeps them as they were, so a person editing two storeys can't damage the other fifty-eight. That makes filtered loading safe to use on live work, not only for looking.
+A load filter limits what you see. The whole IFC remains open. A type, material or shared property set may serve occurrences on hidden storeys. Before a shared edit, save a separate working copy and identify all users of the definition. Close and reopen without a filter, compare the **whole file** with the untouched baseline by GlobalId, including inherited values, materials, relationships and geometry. Reject unexplained differences.
+
+### Change one wall and check two floors
+
+Use two fresh copies of `project/kmu/28-validated.ifc`. In Studio choose Advanced loading, **Decomposition**, and select only Ground Floor. Inspect EW-340 wall #204. A second wall, #309 on Level 1, is hidden. Both use type #194. Record the occurrence GlobalIds before editing. For this trial use `Pset_WallCommon.Reference`. FireRating already has an occurrence value on #204.
+
+1. Edit the **type** Reference to `STUDY`. Save as `shared.ifc`. Reopen fully and check both walls as well as the other users of #194.
+2. Start again from the untouched copy. Set **only #204’s occurrence** Reference to `STUDY` in its own property set. Save as `local.ifc`. Reopen fully and inspect the two effective values and the underlying type.
+
+| After full reload | Ground Floor #204 | Level 1 #309 |
+|---|---|---|
+| Baseline | EW-340 | EW-340 |
+| Shared type | STUDY | STUDY |
+| Occurrence override | STUDY | EW-340 |
+
+These are scripted Studio results in Blender 5.2.0 LTS with Bonsai 0.9.0post1 (`scripts/check_filtered_load.py`). The script uses the advanced importer, edits the loaded IFC through IfcOpenShell and saves through Bonsai. Discard both studies after review.
 
 ### The other settings
 
@@ -130,7 +152,11 @@ Filtered-out elements stay in the IFC file. Bonsai doesn't show or edit them, an
 
 ### The void limit
 
-Opening the tower in the ordinary way, the console warns *Excessive voids were found and skipped* for the south façades, each with 36 openings. An element with more openings than **Void Limit** is loaded uncut, because cutting dozens of openings into one wall is slow, and *Project Info* shows **Opening Cuts Skipped**, with **Apply Openings** to cut them now. For documentation the cuts matter; for coordination they usually don't. Leave the limit alone and apply the openings when you need them.
+Opening the tower in the ordinary way, the console warns *Excessive voids were found and skipped* for the south façades, each with 36 openings. An element with more openings than **Void Limit** is loaded uncut, because cutting dozens of openings into one wall is slow, and *Project Info* shows **Opening Cuts Skipped**, with **Apply Openings** to cut them now. For clearance, penetration and shaft reviews apply the cuts before judging an intersection.
+
+![Wall 204 and the same test line through opening 1232, first with the cut skipped and then applied](../downloads/edition/cuts.svg)
+
+On a copy, set **Void Limit** below three, then reload wall #204. Inspect opening #1232, x = 2.00–4.40 m and z = 0.50–2.90 m. Test a line perpendicular to the wall at x = 3.20, z = 1.70 m. Isolate the host and void for this comparison. Hide the window temporarily. With cuts skipped you see an apparent hit. Apply Openings and check the same line. If no void relationship exists, report a missing opening. If a solid still crosses the cut edge, report a real intersection. Restore the window and check **it** too. This is a diagnostic sightline, never permission to route a service through glazing.
 
 ### Just looking? Use Bonsai Viewer
 
@@ -149,7 +175,7 @@ The optimised tower has the same 20,040 elements of the same classes and validat
 
 ## Outside Blender
 
-Much of what's done to a large model doesn't need it loaded in Bonsai at all: a report, a check, a split, a count. IfcOpenShell on its own opens a file without making a single Blender object. [`make_tower.py`'s companion, `large_outside_blender.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/scripts/large_outside_blender.py), times the usual jobs on the towers, with the IfcOpenShell that comes with Bonsai, on the capture machine's 24 cores:
+Much of what's done to a large model doesn't need it loaded in Bonsai at all: a report, a check, a split, a count. IfcOpenShell on its own opens a file without making a single Blender object. [`make_tower.py`'s companion, `large_outside_blender.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/scripts/large_outside_blender.py), times the usual jobs on the towers, with the IfcOpenShell that comes with Bonsai, on the capture machine's 24 cores:
 
 | Job | Time | Result |
 | --- | --- | --- |
@@ -177,7 +203,9 @@ RuntimeError: Failed to write to path: '…\AppData\Local\Temp\tmprj18ul4d.ifc',
 
 The recipe makes a temporary file and writes the model to it while it's still open, which Windows doesn't allow; on Linux and macOS it works. When it fails, it leaves the temporary copy behind. In the book's Linux workspace it split the 20-storey tower in 200 s, into files of 1.17 MB each: every storey's file keeps the whole model's definitions. Listed as [E-40](../appendices/upstream-errata.md), with a fix drafted in [Chapter 92](../part-13-programming-bonsai/92-contributing-upstream.md#a-small-fix-start-to-finish). There's a second reason not to use it, on any system: its files lose the parts of aggregates and the openings ([E-41](../appendices/upstream-errata.md)). Split with **ExtractElements**, one query per storey, as the script does; on the same tower that took 18.3 s and wrote files of 0.25 MB.
 
-ExtractElements follows a storey down through its aggregates, so a curtain wall's members and plates come with it, and through each wall to its openings. It doesn't copy the relationships *between* what it copied: windows and doors arrive without the openings they fill, and walls without their corner joins ([E-42](../appendices/upstream-errata.md)). The file validates, so nothing tells you. On the Rheinhafen Quarter's Level 1 that's 17 fills and 7 wall joins. [`extract_storey.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/scripts/extract_storey.py) runs the recipe, then copies each fill and path connection whose two ends both came across:
+ExtractElements follows a storey down through its aggregates, so a curtain wall's members and plates come with it, and through each wall to its openings. It doesn't copy the relationships *between* what it copied: windows and doors arrive without the openings they fill, and walls without their corner joins ([E-42](../appendices/upstream-errata.md)). The file validates, so nothing tells you. On the Rheinhafen Quarter's Level 1 that's 17 fills and 7 wall joins. [`extract_storey.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/scripts/extract_storey.py) runs the recipe, then copies each fill and path connection whose two ends both came across:
+
+*External Python · beside the extraction helper · write new storey files*
 
 ```python
 from extract_storey import extract_storey

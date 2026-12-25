@@ -38,7 +38,7 @@ A BEP that says "models shall be suitably detailed" can't be checked, and one th
 
 ## The plan
 
-[`bep/RHQ-BEP.md`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/bep/RHQ-BEP.md) is short, about a thousand words, because almost every requirement points to a file. Its sections:
+[`bep/RHQ-BEP.md`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/bep/RHQ-BEP.md) is short, about a thousand words, because almost every requirement points to a file. Its sections:
 
 1. **Parties and responsibilities**: seven, each with a three-letter code used in file names. Two are new since the brief: BGK, the site investigation of [Chapter 94](../part-14-specialist-domains/94-geotechnics-and-site.md), and IVK, the road of [Chapter 93](../part-14-specialist-domains/93-infrastructure-ifc4x3.md).
 2. **Standards**: a table of what's used for what, from IFC4 to Brick.
@@ -85,7 +85,7 @@ Notice the first specification's applicability: external walls, found by the `Is
 
 ## The deliverables register
 
-[`bep/RHQ-deliverables.csv`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/bep/RHQ-deliverables.csv), one row per container and stage:
+[`bep/RHQ-deliverables.csv`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/bep/RHQ-deliverables.csv), one row per container and stage:
 
 ```text
 Container,Originator,Discipline,Description,Stage,Requirements,File
@@ -106,7 +106,7 @@ Only the architecture and the structure have requirements at the design stage. T
 
 ## Check the register
 
-[`bep/check_register.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/bep/check_register.py):
+[`bep/check_register.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/bep/check_register.py):
 
 ```python
 import argparse
@@ -220,7 +220,7 @@ RHQ-IVK-ZZ-ZZ-M3-ROA-0001.ifc    Design  later
 
 ![Figure 98-01 · The register as a grid: one row per container, one column per specification in the design and tender IDS files. Only the architecture and the structure have requirements; the structure fails two at design, the architecture three at tender](images/98-01-register.svg)
 
-[`bep/coverage_figure.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/bep/coverage_figure.py) draws Figure 98-01 from the register, the IDS files and the models, with the same rule about demolished elements as the check (below). Six of its eight rows are empty: that's the decision of the previous section, made visible. Before the tender stage, a BEP review should go along those rows and decide, for each, whether "no requirements" is still the answer. The services models' handover IDS ([Chapter 80](../part-12-construction-and-operation/80-handover-brick-digital-twins.md)) is the obvious first entry.
+[`bep/coverage_figure.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/bep/coverage_figure.py) draws Figure 98-01 from the register, the IDS files and the models, with the same rule about demolished elements as the check (below). Six of its eight rows are empty: that's the decision of the previous section, made visible. Before the tender stage, a BEP review should go along those rows and decide, for each, whether "no requirements" is still the answer. The services models' handover IDS ([Chapter 80](../part-12-construction-and-operation/80-handover-brick-digital-twins.md)) is the obvious first entry.
 
 At tender, the architecture model still needs U-values on its 42 external walls and 122 windows, and acoustic ratings on its 63 doors. That's the use of a stage's IDS before its stage: a to-do list that can't be argued with.
 
@@ -242,7 +242,7 @@ The design stage's results don't change: no demolished element was failing them.
 
 ### Close the gap, on a copy
 
-[`bep/close_tender_gap.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/bep/close_tender_gap.py) writes the missing values into a copy of the model and runs the tender check on it:
+[`bep/close_tender_gap.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/bep/close_tender_gap.py) writes the missing values into a copy of the model and runs the tender check on it:
 
 | Value | From |
 | --- | --- |
@@ -268,7 +268,7 @@ Run the register check weekly, beside the issue checks, in CI ([Chapter 90](../p
 
 The register leaves the mechanical, plumbing and electrical models with no IDS at the design stage. That was a decision for the start of design, when the consultants' models were sketches; by now they carry systems, terminals and equipment, and the coordination meetings keep asking the same questions of them. Which system does this belong to? What flow is this diffuser sized for? Those are requirements, and they can be written down.
 
-Write them as a proposal, run them on the consultants' current models, and only then send them. [`bep/services_ids.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/bep/services_ids.py) writes `ids/RHQ-EIR-services.ids` with six specifications, and with `--check` runs it on the three models:
+Write them as a proposal, run them on the consultants' current models, and only then send them. [`bep/services_ids.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/bep/services_ids.py) writes `ids/RHQ-EIR-services.ids` with six specifications, and with `--check` runs it on the three models:
 
 ```text
 $ python bep/services_ids.py --check

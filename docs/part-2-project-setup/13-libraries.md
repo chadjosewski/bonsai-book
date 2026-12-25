@@ -63,7 +63,7 @@ IFC2X3 and IFC4X3 versions of the demo library are included too. The drop-down o
 
 ## Append types from the demo library
 
-Carry on in your file from Chapter 12, or open [`12-georeferenced.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/12-georeferenced.ifc) if you're starting here. Either way, use **Save IFC Project As** now to save it as `13-libraries.ifc` (or a name of your own), so the Chapter 12 file stays as it was.
+Carry on in your file from Chapter 12, or open [`12-georeferenced.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/12-georeferenced.ifc) if you're starting here. Either way, use **Save IFC Project As** now to save it as `13-libraries.ifc` (or a name of your own), so the Chapter 12 file stays as it was.
 
 1. Open *Project Overview › Project Setup › Project Library*.
 2. In the drop-down at the top, choose **IFC4 Demo Library**. To use a library file of your own, choose **Custom Library** instead, then click the **folder** icon beside it and browse to the file.
@@ -143,9 +143,9 @@ Two habits help:
 
 ## Checkpoint
 
-[`13-libraries.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/13-libraries.ifc): everything from Chapter 12 plus the types WAL200, FLR200, C1 and DT01 from the IFC4 Demo Library.
+[`13-libraries.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/13-libraries.ifc): everything from Chapter 12 plus the types WAL200, FLR200, C1 and DT01 from the IFC4 Demo Library.
 
-That's the reference project set up: schema and units, a named project, a spatial structure, a grid, a location and a starter set of types. Part 3 starts modelling with them.
+Choose **File › Save IFC Project As** and keep `13-libraries.ifc` as your starting point. Expand `IfcTypeProduct` in the Outliner. You should find all four types and **zero placed walls**. An empty plan is a successful result. Keep this model open while you read about types and layers.
 
 ## Next
 

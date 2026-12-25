@@ -99,7 +99,7 @@ Open `ARC-27-programme.ifc`, or run the build step: `python3 scripts/build_proje
 | Aluminium | 160 | 2700 | 8.0 |
 | Steel | 50 | 7850 | 1.5 |
 
-The rest are in the office's material table, [`standard/materials.csv`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/standard/materials.csv), which the step's script, [`s28_sustainability.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/build/s28_sustainability.py), reads. [Chapter 89](../part-13-programming-bonsai/89-ifcpatch-recipes.md#recipes-for-a-practice) applies the same table to any model with a recipe.
+The rest are in the office's material table, [`standard/materials.csv`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/standard/materials.csv), which the step's script, [`s28_sustainability.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/build/s28_sustainability.py), reads. [Chapter 89](../part-13-programming-bonsai/89-ifcpatch-recipes.md#recipes-for-a-practice) applies the same table to any model with a recipe.
 
 **IsExternal.** The façade walls (`EW-385`, the warehouse's brick, the basement walls), the curtain walls and the windows get `IsExternal = True` in their common property sets. Space boundaries take their side, external or internal, from it ([Chapter 21.1](../part-3-building-elements/21-spaces-and-zones/1-space-boundaries.md#generate-the-shops-boundaries)). Select all of them with a search and set it in one go, as in [Chapter 27](../part-4-data/27-bulk-editing.md).
 
@@ -245,7 +245,7 @@ H_T = 2,838 W/K
 !!! warning "A shortcut that suits this building, and where it would fail"
     `facing` decides a wall's orientation from its bounding box: which way it runs, and which side of the building's middle it's on. Building A is a rectangle square to the grid, so that's right here. On an L-shaped plan, a rotated façade, or a courtyard, a wall can be on the "wrong" side of the middle and be counted the other way, and opposite errors can cancel in the total, so a plausible H_T proves little. For such a building take orientation from each wall's own geometry (the outward normal of its outer face) or from the space boundaries of [Chapter 21.1](../part-3-building-elements/21-spaces-and-zones/1-space-boundaries.md), and check one façade against a hand schedule. Keep that geometric question apart from the material and climate assumptions: the U-values and the car park's factor of 0.8 are assumptions of the study, not results.
 
-Two things stand out, and they're clearer drawn than listed. [`energy/heat_loss_chart.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/energy/heat_loss_chart.py) runs the script above, saved as [`energy/heat_loss.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/energy/heat_loss.py), and charts its results:
+Two things stand out, and they're clearer drawn than listed. [`energy/heat_loss_chart.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/energy/heat_loss_chart.py) runs the script above, saved as [`energy/heat_loss.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/energy/heat_loss.py), and charts its results:
 
 ![Diagram 81-01 · Building A's transmission heat loss by element: the floor over the car park loses more than the south façade, and both more than everything else together](images/81-01-heat-loss-by-element.svg)
 

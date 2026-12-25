@@ -45,7 +45,9 @@ The test for whether detail goes in the IFC: would someone other than the render
 
 ### Detail models
 
-Putting a mullion's real section into the 1:100 architecture model would make it heavy for no gain at that scale. So the detail lives in **detail models**: small IFC files that hold one piece of a building close up, in the project's own coordinates, with the same georeference ([Chapter 44](../part-7-a-larger-project/44-multi-building-project-setup.md)). They land exactly where their piece of the building is, so they can be linked into the building model and checked against it. The quarter has three, in [`project/harbour-detail/`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/harbour-detail):
+Return to [the permanent construction details](108-construction-details.md) in Chapter 108. Render from a copy. Keep the issue IFC and its dimensions unchanged, and record which extras exist only in the render scene.
+
+Putting a mullion's real section into the 1:100 architecture model would make it heavy for no gain at that scale. So the detail lives in **detail models**: small IFC files that hold one piece of a building close up, in the project's own coordinates, with the same georeference ([Chapter 44](../part-7-a-larger-project/44-multi-building-project-setup.md)). They land exactly where their piece of the building is, so they can be linked into the building model and checked against it. The quarter has three, in [`project/harbour-detail/`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/harbour-detail):
 
 | Model | What | Where |
 | --- | --- | --- |
@@ -53,7 +55,7 @@ Putting a mullion's real section into the 1:100 architecture model would make it
 | `DET-02-roof-edge` | The parapet, coping and green roof edge above it | Building A, roof, same strip |
 | `DET-03-eaves-bearing` | A new steel rafter's bearing on the 1928 brick wall | The warehouse, south eaves, rafter 1 |
 
-They're built like the other models, by scripts ([`build/`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/harbour-detail/build)), with `python scripts/build_project.py harbour-detail`, and Chapter 108 draws and renders them as construction details. This chapter is about what makes them render.
+They're built like the other models, by scripts ([`build/`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/harbour-detail/build)), with `python scripts/build_project.py harbour-detail`, and Chapter 108 draws and renders them as construction details. This chapter is about what makes them render.
 
 ## Real profiles
 
@@ -75,7 +77,7 @@ MULLION_VOIDS = [
 mullion = d.profile("MU-60x200 mullion", MULLION_OUTER, MULLION_VOIDS)
 ```
 
-The profile is a closed outline and a list of voids, in metres, in the profile's own plane; [`detail.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-detail/build/detail.py) turns it into an `IfcArbitraryProfileDefWithVoids` and sweeps it up the façade. The transoms use the same profiles, swept along x. In Bonsai, a profile like this is an arbitrary profile in the project's *Profiles* panel, used by a material profile set as in [Chapter 24](../part-4-data/24-materials-layers-profiles.md); for a one-off section, scripting it as here is quicker than drawing it point by point.
+The profile is a closed outline and a list of voids, in metres, in the profile's own plane; [`detail.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-detail/build/detail.py) turns it into an `IfcArbitraryProfileDefWithVoids` and sweeps it up the façade. The transoms use the same profiles, swept along x. In Bonsai, a profile like this is an arbitrary profile in the project's *Profiles* panel, used by a material profile set as in [Chapter 24](../part-4-data/24-materials-layers-profiles.md); for a one-off section, scripting it as here is quicker than drawing it point by point.
 
 ![The top of the curtain wall module, cut where the detail model stops: the mullion's two chambers, the pressure plate and the rounded cover cap outside, the gaskets, and the triple glazing in its line. Everything here is in the IFC](images/106-01-mullion-section.jpg)
 
@@ -112,7 +114,7 @@ The glass is the same style with a transparency of 0.85: Bonsai turns that into 
 
 The warehouse is brick, and a red plane doesn't look like brick. IFC can carry an image texture, and the coordinates that say how it lies on the surface:
 
-1. **The image.** [`save_texture()`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-detail/build/detail.py) draws the 1928 brick: Reichsformat, 250 × 120 × 65 mm, English bond, 10 mm joints, one tile 2.08 × 0.60 m (eight stretchers by eight courses), so the repeat doesn't show. It's the book's own image, under the book's licence, in `textures/brick-1928.png` beside the IFC.
+1. **The image.** [`save_texture()`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-detail/build/detail.py) draws the 1928 brick: Reichsformat, 250 × 120 × 65 mm, English bond, 10 mm joints, one tile 2.08 × 0.60 m (eight stretchers by eight courses), so the repeat doesn't show. It's the book's own image, under the book's licence, in `textures/brick-1928.png` beside the IFC.
 2. **The style.** An `IfcImageTexture` with the image's relative path, `Mode` `DIFFUSE`, repeating, in an `IfcSurfaceStyleWithTextures` added to the brick's style.
 3. **The coordinates.** The wall's body is an `IfcTriangulatedFaceSet`, and an `IfcIndexedTriangleTextureMap` gives each corner of each triangle its texture coordinate: the face's position in metres divided by the tile's size. So 1 in the texture's width is 2.08 m on the wall, wherever the wall is and however big.
 
@@ -131,7 +133,7 @@ IFC has two other ways to place a texture: `IfcTextureCoordinateGenerator`, whic
 Getting the brick to render took two findings, both worth knowing before you texture a model:
 
 - **Load Indexed Maps.** Bonsai doesn't read texture coordinates from the IFC unless the **Load Indexed Maps** option is on. It's one of the loading options you get by ticking **Advanced Mode** in **File › Open IFC Project** ([reference](../reference/project-overview.md)), and it's off by default. With it off, the wall loads with no UV map and the texture renders as a flat average colour. The render script turns it on before loading: `bpy.context.scene.BIMProjectProperties.load_indexed_maps = True`.
-- **One map per texture.** Bonsai 0.9 reads the first `IfcIndexedTriangleTextureMap` that maps a texture. The wall is several boxes around the rafter's pocket, and the first build gave each box its own face set and map: only the first box was mapped. So [`textured_boxes()`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-detail/build/detail.py) builds all of an element's boxes as one face set, with one map.
+- **One map per texture.** Bonsai 0.9 reads the first `IfcIndexedTriangleTextureMap` that maps a texture. The wall is several boxes around the rafter's pocket, and the first build gave each box its own face set and map: only the first box was mapped. So [`textured_boxes()`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-detail/build/detail.py) builds all of an element's boxes as one face set, with one map.
 
 To texture something by hand in Bonsai: give the element a tessellated body, unwrap it in Blender's UV editor so its coordinates are at the scale you want, and click **Save UV To Style** in the *Styles* panel ([Chapter 24](../part-4-data/24-materials-layers-profiles.md#the-styles-panel-in-full)). That writes the same `IfcIndexedTriangleTextureMap` from the object's UV map.
 
@@ -141,7 +143,7 @@ The current DET-03 section leaves the brick exposed. Use this earlier view to co
 
 ## Render it
 
-[`details.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-detail/render/details.py) renders the detail models in a background Blender with Bonsai:
+[`details.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-detail/render/details.py) renders the detail models in a background Blender with Bonsai:
 
 ```bash
 blender -b --python project/harbour-detail/render/details.py -- \
@@ -179,7 +181,7 @@ DONE, model unchanged
 
 The ranges are three runs on the capture machine, which was doing other work. EEVEE's first view in each run is slow because it compiles its shaders then; every view after it takes under half a second. So EEVEE is twenty times quicker once warm: fast enough to try twenty camera positions in the time Cycles renders one.
 
-The pictures are close. [`engines_figure.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-detail/render/engines_figure.py) compares them pixel by pixel: the curtain wall differs by 2.3 levels on average, out of 255; the eaves by 7.7 to 9.0, where 2 % of the pixels differ by more than 48. Both read the same IFC styles, the brick texture and its coordinates the same way, and the glass is transparent in both. Where they differ is worth knowing:
+The pictures are close. [`engines_figure.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-detail/render/engines_figure.py) compares them pixel by pixel: the curtain wall differs by 2.3 levels on average, out of 255; the eaves by 7.7 to 9.0, where 2 % of the pixels differ by more than 48. Both read the same IFC styles, the brick texture and its coordinates the same way, and the glass is transparent in both. Where they differ is worth knowing:
 
 ![Render 106-04 · Cycles on the left, EEVEE on the right. Top: the curtain wall bracket's foot, when it overlapped the slab, black in Cycles and invisible in EEVEE. Middle: the same with the pocket cut from the slab, the two alike. Bottom: under the eaves, the rafter's pocket dark in Cycles and lit in EEVEE](images/106-04-cycles-and-eevee.jpg)
 

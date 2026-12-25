@@ -97,7 +97,7 @@ The doors and windows in the demo library (DT01, WT01) aren't parametric. They'r
 
 ## Make the door type
 
-If you're starting here, open [`17-structure.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/17-structure.ifc).
+If you're starting here, open [`17-structure.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/17-structure.ifc).
 
 1. Click the **Door Tool** in the Viewport toolbar.
 2. In the sidebar's **Tool** tab, click **Launch Type Manager**.
@@ -438,7 +438,7 @@ The canopy above the practice doors uses the same method. [Inspect its steel and
 
 ## Checkpoint
 
-[`18-openings.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/18-openings.ifc): everything from Chapter 17 plus parametric types D01 (1.8 m × 2.3 m double door), W01 (2.4 m × 2.4 m) and W02 (1.5 m × 1.5 m), with the shop door and two shop windows on the ground floor and three office windows on each of Levels 1 and 2. Each has its own opening in the south wall.
+[`18-openings.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/18-openings.ifc): everything from Chapter 17 plus parametric types D01 (1.8 m × 2.3 m double door), W01 (2.4 m × 2.4 m) and W02 (1.5 m × 1.5 m), with the shop door and two shop windows on the ground floor and three office windows on each of Levels 1 and 2. Each has its own opening in the south wall.
 
 ## Next
 

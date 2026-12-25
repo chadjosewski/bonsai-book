@@ -1,0 +1,38 @@
+QUAYSIDE REPAIR SHOP • EXAMINER ONLY • Q-01 / Q-02
+Seal the two input hashes before inspection. Award one point in each row.
+Record evidence filenames beside the scores. Do not award a partial point.
+
+1  Units. Q-01 millimetres, Q-02 conversion-based feet. The wall spans
+   6096 mm = 20 ft = 6.096 m. Convert before subtracting coordinates.
+2  Location. Compare insertion points in metres, linked minus reference.
+   C7 (6.0960, 0.0000) to (6.4008, -0.1524).
+   D1 (0.0000, 3.0480) to (0.3048, 2.8956).
+   Both residuals are (+0.3048, -0.1524) m. Each horizontal magnitude
+   is 0.34078 m, outside 0.010 m. Require both signed pairs and units.
+3  Information. IfcWall J-007, 09_6lQv6vM1edIOt8jPuCr, still uses the
+   corresponding type, renamed Mur-07 to EXT-CL-9. Occurrence property
+   Pset_WallCommon.IsExternal was true and is now missing. A blank or
+   missing value does not establish false. Require ID and property path.
+4  Disposition. Example Q-017, hold coordination issue, sender to confirm
+   units and shared origin, restore the required value from approved data
+   and reissue. Reject dragging the original. A separate reviewed link
+   transform of (-0.3048, +0.1524) m is defensible for temporary review
+   only. Both control residuals then vanish. Preserve the failed overlay.
+   Require evidence, a rejected alternative, an owner and a recheck.
+5  Reproduction. New folder, sealed inputs, two overlaid plan marks,
+   one section and the issue note. Another reader opens the two models,
+   reads units, repeats both differences and locates J-007 by ID without
+   hints. Require unchanged hashes, procedure and independent result.
+
+Calibration submissions, in row order
+0/5  A corrected screenshot with no input files.                       00000
+1/5  A unit conversion and span only.                                  10000
+2/5  Units and signed positions, no property, owner or repeat.          11000
+3/5  Also locates the missing property by ID. No disposition or repeat. 11100
+4/5  Includes Q-017 with alternatives. No independent reopening.       11110
+5/5  Includes a successful second-path record and matching hashes.     11111
+
+Two examiners score the same frozen submission independently. Record
+names, revision, evidence and five binary marks before comparing. If
+rows differ, identify the missing observation and seek an agreed ruling.
+Keep both initial sheets. Scores are evidence examples, not trial results.

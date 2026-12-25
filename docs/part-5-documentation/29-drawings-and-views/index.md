@@ -123,7 +123,7 @@ Because every line in the SVG carries the IFC class, material and GlobalId of th
 
 ## Before you start
 
-Drawings need a saved IFC file, because the SVGs are written next to it. If you're starting here, open [`28-validated.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/28-validated.ifc), save it to its own folder, and keep that folder for the rest of Part 5.
+Drawings need a saved IFC file, because the SVGs are written next to it. If you're starting here, open [`28-validated.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/28-validated.ifc), save it to its own folder, and keep that folder for the rest of Part 5.
 
 ## Add the ground floor plan
 
@@ -297,7 +297,7 @@ The **+** or **pencil** on a row opens the same search editor as *Search* ([Chap
 
 ## Checkpoint
 
-[`29-drawings.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/29-drawings.ifc): everything from Chapter 28 plus five drawings: the ground floor and Level 1 plans (both excluding coverings), the Level 1 RCP, the south elevation and the east section through the stair. Open it, save it to its own folder, and create the drawings to get the SVGs.
+[`29-drawings.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/29-drawings.ifc): everything from Chapter 28 plus five drawings: the ground floor and Level 1 plans (both excluding coverings), the Level 1 RCP, the south elevation and the east section through the stair. Open it, save it to its own folder, and create the drawings to get the SVGs.
 
 !!! note "What validation says now"
     The supplied checkpoint validates clean (*Quality and Coordination › Quality Control › Debug › Validate IFC File*). Yours may not: if your railing type is `USERDEFINED` with no **ElementType**, or creating drawings left annotation shapes that no element uses, validation lists them. They're harmless while you work. [Chapter 67.1](../../part-10-coordination-in-practice/67-patching-consultants-models/1-merging-extracting-optimising.md#check-your-own-model-first) finds and removes both kinds, on an exercise file that has them on purpose.

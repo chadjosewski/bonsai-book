@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="355" viewBox="0 0 800 355">
+<title>A    /    Both drops pass inside the ducts</title>
+<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2 M0 8L8 0 M6 10L10 6" stroke="#455962" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="800" height="355" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="20" y="26" fill="#086759" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700">C01    /    LOOKING WEST    •    x = 72.6483 m    /    NOT TO SCALE</text>
+<text x="20" y="59" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700">A    /    Both drops pass inside the ducts</text>
+<path d="M20 73H780" stroke="#566673" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<path d="M40 291V146L400 90L760 146V291Z" stroke="#132f41" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<rect x="183" y="149" width="42" height="35" fill="url(#h)" stroke="#132f41" stroke-width="1.5"/>
+<rect x="188" y="155" width="32" height="23" fill="white" stroke="#132f41" stroke-width="1.5"/>
+<rect x="575" y="149" width="42" height="35" fill="url(#h)" stroke="#132f41" stroke-width="1.5"/>
+<rect x="580" y="155" width="32" height="23" fill="white" stroke="#132f41" stroke-width="1.5"/>
+<path d="M248 115V230" stroke="#132f41" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<rect x="236" y="230" width="24" height="20" fill="#e7f0ed" stroke="#132f41" stroke-width="1.5"/>
+<path d="M552 115V230" stroke="#132f41" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<rect x="540" y="230" width="24" height="20" fill="#e7f0ed" stroke="#132f41" stroke-width="1.5"/>
+<text x="69" y="180" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Extract</text>
+<text x="627" y="180" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Supply</text>
+<text x="292" y="172" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Axes at +6.80 m</text>
+<text x="300" y="207" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">555 mm clear*</text>
+<text x="220" y="272" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">1</text>
+<text x="545" y="272" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">2</text>
+<text x="46" y="324" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">* Insulated face to drop axis. Check actual hanger width separately.</text>
+</svg>

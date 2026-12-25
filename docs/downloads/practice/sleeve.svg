@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+<title>Section across the first link</title>
+<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2 M0 8L8 0 M6 10L10 6" stroke="#455962" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="800" height="420" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="20" y="26" fill="#086759" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700">STR-03    /    BEAM A    /    x = 16.300 m    •    PROPOSAL ONLY</text>
+<text x="20" y="59" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700">Section across the first link</text>
+<path d="M20 73H780" stroke="#566673" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<rect x="54" y="94" width="202" height="303" fill="#e7f0ed" stroke="#132f41" stroke-width="1.5"/>
+<rect x="69" y="109" width="172" height="273" fill="none" stroke="#132f41" stroke-width="1.5"/>
+<path d="M22 245H320" stroke="#566673" stroke-width="2" stroke-dasharray="10 4" fill="none"/>
+<path d="M22 274H318V310H22Z" stroke="#9b3f20" stroke-width="3" stroke-dasharray="none" fill="url(#h)"/>
+<circle cx="79" cy="375" r="4" fill="#132f41"/>
+<circle cx="109" cy="375" r="4" fill="#132f41"/>
+<circle cx="139" cy="375" r="4" fill="#132f41"/>
+<circle cx="169" cy="375" r="4" fill="#132f41"/>
+<circle cx="199" cy="375" r="4" fill="#132f41"/>
+<circle cx="229" cy="375" r="4" fill="#132f41"/>
+<text x="340" y="119" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">A   /   face to face   0.60 × 0.90 m</text>
+<text x="340" y="153" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Link 01    Ø10    2.64 m on centre line</text>
+<text x="340" y="186" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Two vertical legs cross the reservation.</text>
+<text x="340" y="251" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Analysis axis     +3.800</text>
+<text x="340" y="294" fill="#9b3f20" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700">S-01     100 × 100 mm     +3.660</text>
+<text x="340" y="339" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Bottom group     6 × Ø25</text>
+<text x="340" y="371" fill="#9b3f20" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">Hold for structural review.</text>
+</svg>

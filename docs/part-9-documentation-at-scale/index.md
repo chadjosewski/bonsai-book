@@ -35,7 +35,7 @@ Every chapter continues the Rheinhafen Quarter's architecture model from Part 8.
 | 64 | `ARC-24-schedules.ifc` | `schedules/`, `exchange/RHQ-hardware-from-ironmonger.ods` |
 | 65 | `ARC-25-linked.ifc` | `../harbour-site/SIT-01-survey.ifc` |
 
-All are in the repository's [`project/harbour`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/harbour) folder. The drawings and sheets themselves (`drawings/`, `sheets/`) aren't: Bonsai creates them from the checkpoint in a few minutes.
+All are in the repository's [`project/harbour`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/harbour) folder. The drawings and sheets themselves (`drawings/`, `sheets/`) aren't: Bonsai creates them from the checkpoint in a few minutes.
 
 ## What you need
 

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" width="760" height="424" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#15354a">
+<title>return</title>
+<rect x="1" y="1" width="758" height="422" fill="#f6f8fa" stroke="#bccbd3"/>
+<text x="22" y="30">6 m RETURN   /   Same grid scale · dimensions in metres</text>
+<text x="52" y="69">Trial · 0.30 at each end, below the 1.0125 minimum</text>
+<rect x="52" y="78" width="30.4" height="42" fill="#efd1c0"/>
+<text x="49.2" y="106"></text>
+<rect x="84.4" y="78" width="143.8" height="42" fill="#cddfed"/>
+<text x="138.3" y="106">1.35</text>
+<rect x="230.20000000000002" y="78" width="143.8" height="42" fill="#cddfed"/>
+<text x="284.1" y="106">1.35</text>
+<rect x="376.0" y="78" width="143.8" height="42" fill="#cddfed"/>
+<text x="429.9" y="106">1.35</text>
+<rect x="521.8" y="78" width="143.8" height="42" fill="#cddfed"/>
+<text x="575.6999999999999" y="106">1.35</text>
+<rect x="667.5999999999999" y="78" width="30.4" height="42" fill="#efd1c0"/>
+<text x="664.8" y="106"></text>
+<text x="52" y="155">Adopted · two full modules and two equal end panels</text>
+<rect x="52" y="164" width="176.2" height="42" fill="#aadbd1"/>
+<text x="122.1" y="192">1.65</text>
+<rect x="230.2" y="164" width="143.8" height="42" fill="#cddfed"/>
+<text x="284.1" y="192">1.35</text>
+<rect x="376.0" y="164" width="143.8" height="42" fill="#cddfed"/>
+<text x="429.9" y="192">1.35</text>
+<rect x="521.8" y="164" width="176.2" height="42" fill="#aadbd1"/>
+<text x="591.9" y="192">1.65</text>
+<text x="25" y="233">A/1 · glazed corner</text>
+<text x="514" y="233">B/1 · insulated wall</text>
+<text x="24" y="269">ARC-06   /   West window · plan detail north of B · north to right</text>
+<rect x="53" y="324" width="179" height="47" fill="#728b97"/>
+<rect x="510" y="324" width="189" height="47" fill="#728b97"/>
+<path d="M232 313v68h278v-68z" stroke="#ab3c13" fill="none" stroke-width="3" stroke-dasharray="9 6"/>
+<rect x="232" y="345" width="278" height="12" fill="#007963"/>
+<text x="52" y="403">Host #8866</text>
+<text x="270" y="307">Opening #19898</text>
+<text x="274" y="403">Filling #19875</text>
+<text x="552" y="403">y to 9.075 m</text>
+<text x="59" y="307">y from 7.725 m</text>
+
+</svg>

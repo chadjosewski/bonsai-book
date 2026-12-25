@@ -179,7 +179,7 @@ Try each operation yourself, then give the shaded prompt to your LLM. The prompt
 
 ## Start from the construction issue
 
-Download the [complete Chapter 109 kit, revision 9](https://github.com/chadjosewski/bonsai-book/raw/main/downloads/chapter-109-kit.zip) and extract it into an empty folder. The package identifier in ``109-production.json`` is ``e0d5177c-kit-r9``. The 19 shot IDs keep their original ``109-`` prefix. Use this folder for the entire exercise. Mixing a prompt, model or shot list from a different edition can put the camera in a different building.
+Download the [rendering kit, revision 9](https://github.com/chadjosewski/bonsai-book/raw/main/downloads/chapter-109-kit.zip) and extract it into an empty folder. The package identifier in ``109-production.json`` is ``e0d5177c-kit-r9``. The 19 shot IDs keep their original ``109-`` prefix. Use this folder for the entire exercise. Mixing a prompt, model or shot list from a different edition can put the camera in a different building.
 
 Open a terminal in the extracted folder. With Python 3.9 or later, run the check before opening Blender.
 
@@ -195,7 +195,7 @@ Expect 79 checked inputs, 20 matching prompts, 15 stills and four moves. All eig
 | MBR | ``MBR/MBR-109-start.blend`` | ``MBR-federated-C01.ifc`` |
 | KMU | ``KMU/KMU-109-start.blend`` | ``42-render.ifc`` and the ``render/`` folder |
 
-Save any work you have open. For the manual exercise, run ``python 109-reference/check.py --copy v10`` and open the RHQ aerial scene in the new revision. If v10 already exists, choose the next unused number. Write tests under ``work-109/``. For a single assisted run, leave the copy step to [Prompt 18](#one-prompt-for-the-whole-chapter). The full text is also in ``109-RUN-ALL-19.txt`` at the root of the extracted kit.
+Save any work you have open. If you made a working revision in Chapter 142, use it. Otherwise run ``python 109-reference/check.py --copy v10``. Open ``RHQ/RHQ-109-hall.blend`` in the new revision. If v10 already exists, choose the next unused number. Write tests under ``work-109/``. For a single assisted run, leave the copy step to [Prompt 18](#one-prompt-for-the-whole-chapter). The full text is also in ``109-RUN-ALL-19.txt`` at the root of the extracted kit.
 
 If Blender warns that the scene came from a newer build, use a matching or newer 5.2 build for production. Never save over the supplied scene.
 
@@ -271,7 +271,7 @@ The JSON lists the shots, sources and proposed moves. Reading it starts no work.
 
 In the Outliner, expand **Views**. The quarter has six numbered cameras there. Pick `04-market-hall` as the active camera in *Scene Properties › Scene › Camera*. Look through it with ++numpad-0++. Then look at **Exposure** under **Color Management**.
 
-In the supplied scene it's still −0.3. That's the south-west aerial. The lens and framing have changed. Exposure belongs to the scene. The four point lights above the aisle still have their render switches off.
+If you started in ``RHQ-109-start.blend``, changing to camera 04 leaves the aerial exposure at −0.3 and the hall lamps disabled. Exposure belongs to the scene. In ``RHQ-109-hall.blend`` the hall settings are already active. Check +0.32 and the four lamps before changing anything.
 
 ### Restore the hall lights and exposure
 
@@ -288,7 +288,7 @@ In the supplied scene it's still −0.3. That's the south-west aerial. The lens 
 | Sun strength and sky strength | 4.0 and 0.45 | 4.0 and 0.45 |
 | Exposure and view lamps | −0.3, none | +0.32, four at 400 W each |
 
-The values come from [`views-C01.json`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/render/views-C01.json). For an exact comparison use the script in the next section. It also sets the sky direction and the objects each view hides. The eye icon affects the Viewport. Use the camera icon for renders.
+The values come from [`views-C01.json`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/render/views-C01.json). For an exact comparison use the script in the next section. It also sets the sky direction and the objects each view hides. The eye icon affects the Viewport. Use the camera icon for renders.
 
 ### Make the change visible
 
@@ -321,7 +321,7 @@ Expect `04-market-hall.png` in the test folder, a new scene beside the IFC and `
 
 ### What the look changes
 
-[`render_views.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/scripts/render/render_views.py) takes the first matching material in [`look-C01.json`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/render/look-C01.json), then tries the element's class. A name under `LOOK: no look for` means the script found neither match. Inspect a window before changing it. Its IFC style may already be doing the job.
+[`render_views.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/scripts/render/render_views.py) takes the first matching material in [`look-C01.json`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/render/look-C01.json), then tries the element's class. A name under `LOOK: no look for` means the script found neither match. Inspect a window before changing it. Its IFC style may already be doing the job.
 
 For a control image keep the delivered settings. For the presentation copy inspect the startup objects too. The quarter contains an unnumbered `Camera`, a `Cube` at the origin and a `Light`. Isolate the cube at grid A/1 and check the light's contribution. Exclude the unrelated objects from the presentation once you've identified them. Keep the numbered cameras.
 
@@ -443,10 +443,10 @@ Leave the brick and the curved reveals visible. Compare the four lights across e
 
 ![The finished market hall looking west. Brick walls with round-headed windows, a timber roof lining and black steel. The glazed street entrance is on the left. Visitors stand among the stalls, and a lit shop with a MARKT sign sits under the gallery](images/109-04-market-hall-final.jpg)
 
-*Still 109-04 at 1920 × 1080, 96 samples. The seven roof ties are in the IFC from ARC-09, at the sizes shown. The structural designer has approved the ties. The structural engineer's check is pending. The lamp cables, duct hangers and vent details are dressing, and the IFC doesn't contain them. From eye level the gallery hides most of the door to the bridge.* *Map data © OpenStreetMap contributors. Terrain: LGL, dl-de/by-2-0.*
+*Still 109-04 at 1920 × 1080, 96 samples. The seven roof ties are in the IFC from ARC-09, at the sizes shown. They illustrate design intent. Sizes, connections and welds remain provisional pending structural review. The lamp cables, duct hangers and vent details are dressing, and the IFC doesn't contain them. From eye level the gallery hides most of the door to the bridge.* *Map data © OpenStreetMap contributors. Terrain: LGL, dl-de/by-2-0.*
 
 !!! example "Still 109-15 · At the counter"
-    Duplicate the hall camera and try (83, 6, 1.60) m, looking west at 28 mm. Put the nearest crate low on the left. The gap past the column should lead the eye under the gallery. Use the stall and stock from 109-04.
+    Duplicate the hall camera at (83, 6, 1.60) m with a 28 mm lens. Looking due west loses the near crate. Aim horizontally towards (79, 4.82, 1.60) and reset Shift Y to zero. Put the nearest crate low on the left. The gap past the column should lead the eye under the gallery. Use the stall and stock from 109-04.
 
 ![Among the market stalls. Crates of fruit on the left, a barrow in the middle of the aisle, shoppers on both sides, and people at tables on the gallery above](images/109-15-at-the-counter.jpg)
 
@@ -468,7 +468,7 @@ From Hafenstraße the two buildings are close enough together to light with the 
 
 ### Eight courses of brick
 
-Use the [1928 brick texture](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-detail/textures/brick-1928.png) from [Chapter 106](106-render-ready-detail.md). One repeat covers 2.08 m by 0.60 m. Eight courses in 600 mm give a check you can make at any window.
+Use the [1928 brick texture](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-detail/textures/brick-1928.png) from [Chapter 106](106-render-ready-detail.md). One repeat covers 2.08 m by 0.60 m. Eight courses in 600 mm give a check you can make at any window.
 
 1. Give the visible warehouse brick its own presentation material. Check which objects share the original before editing a node.
 2. In the **Shader Editor**, add an **Image Texture**. Use the brick image as **sRGB** and connect **Color** to **Base Color** on the **Principled BSDF**.
@@ -494,7 +494,7 @@ Add the buildings across the street before tuning the glass. In one bay put a de
 
 Open `42-render.ifc` with *File › Open IFC Project*. The small `.blend` file is a library containing `KMU Render`, `KMU Glass` and `KMU Concrete`. Opening the library by itself gives you an empty scene.
 
-Run [`render_scene.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/render/render_scene.py) from Blender's Text Editor as in [Chapter 42](../part-6-model-to-site/42-visualization-in-cycles/index.md). Switch to **Material Preview** so Bonsai loads the External styles. Check that the spaces, types and structural analysis objects are excluded from rendering.
+Run [`render_scene.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/render/render_scene.py) from Blender's Text Editor as in [Chapter 42](../part-6-model-to-site/42-visualization-in-cycles/index.md). Switch to **Material Preview** so Bonsai loads the External styles. Check that the spaces, types and structural analysis objects are excluded from rendering.
 
 !!! example "Still 109-10 · The bookshop"
     Begin with `Camera KMU`, 22 mm, 1.60 m high. Move towards a square view across the street. Build only the shelving and counter you can see. Frame the central entrance between the display windows with a sapling, two bicycles and a passer-by clear of the door.
@@ -563,14 +563,14 @@ In the south-west view a large plane keeps the buildings from floating against t
 
 The temporary plane is 370 mm **above** the coping. You could spend an afternoon on ripples and never see them. The water isn't in the saved C01 scene either. Hide the plane, then bring in the surroundings.
 
-1. Use the terrain, buildings and roads from [Chapter 82](../part-12-construction-and-operation/82-visualisation-in-practice.md). Ask Codex to reuse the context-building sections of [`site_views.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/context/site_views.py) in the working copy. Running the whole script loads another project and starts a batch.
+1. Use the terrain, buildings and roads from [Chapter 82](../part-12-construction-and-operation/82-visualisation-in-practice.md). Ask Codex to reuse the context-building sections of [`site_views.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/visual/context/site_views.py) in the working copy. Running the whole script loads another project and starts a batch.
 2. Keep its conversion from map coordinates to the project grid and its cut-out for the plot. Leave out the old `Plot ground` infill. C01 already has the finished paving, falls, ramps and planted strip.
 3. Check a section through the wall. Chapter 82 subtracts the 107.50 m datum from the terrain heights. Its −3.30 m threshold classifies water faces. The vertices give the actual water level.
 4. Follow the waterline round the wall in an oblique view. Start with small changes to the water normal. Keep the quay edge straight and the reflected edge broken.
 
 For a close view, tie a barge to a particular bollard. Place the hull at the waterline, the rope on the bollard and a fender between hull and stone. Look from the other direction. A rope that looks taut in elevation can end a metre short in plan.
 
-Keep the [terrain and map credits](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/context/data/README.md) with the scene and its published views.
+Keep the [terrain and map credits](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/visual/context/data/README.md) with the scene and its published views.
 
 ### Ask your LLM 09 · Expose the waterline
 
@@ -594,7 +594,7 @@ Use [Chapter 107's method](107-render-only-detail.md) to place a detailed tree a
 
 ### Build or buy?
 
-Use Codex CLI and Blender MCP Pro for the benches, bollards, rings and simple planters. For a convincing crown, bicycle, barge or seated person, start with a suitable licensed model from an asset library such as [Poly Haven](https://polyhaven.com/) or [BlenderKit](https://www.blenderkit.com/). Check the scale, origin, textures and licence before placing a second instance. Keep early autumn in the crowns, mostly green with a little yellow.
+Model the benches, bollards, rings and simple planters with bevelled boxes and curves in a separate collection. For a convincing crown, bicycle, barge or seated person, start with a suitable licensed model from an asset library such as [Poly Haven](https://polyhaven.com/) or [BlenderKit](https://www.blenderkit.com/). Check the scale, origin, textures and licence before placing a second instance. Keep early autumn in the crowns, mostly green with a little yellow.
 
 Locate the root flare before measuring. Scaling an 8 m tree to 14 m also more than doubles its spread. If the crown then fills the passage, choose a tree with a narrower habit.
 
@@ -682,7 +682,7 @@ Recall 01, 06 and 01 in turn. Compare the two readings of 01, including visible 
 
 ## Follow a pipe at Moorbrück
 
-Save the quarter. Open a copy of `MBR-C01-renders.blend`. Its seven numbered cameras are at the root of **Scene Collection**. Use the plant's own [`views.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/deliverables/views.py) and `views-C01.json`.
+Save the quarter. Open a copy of `MBR-C01-renders.blend`. Its seven numbered cameras are at the root of **Scene Collection**. Use the plant's own [`views.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/deliverables/views.py) and `views-C01.json`.
 
 In `80-FL-7010-A1-N`, the second field, `FL`, gives the flare service its red. It's a review colour. The specified paint is a separate question.
 
@@ -768,7 +768,7 @@ Start with a move you can judge against a person walking. Eight seconds at 25 fr
 !!! example "Walkthrough 109-F03 · Down the market aisle"
     Begin just south of the centre line. Let the near stall pass on the left while the gallery edge grows in the frame. End before the stair. Keep a clear view past the column. Check that the props agree with 109-04 and 109-15.
 
-[Download walkthrough 109-F03](https://github.com/chadjosewski/bonsai-book-v2-examples/releases/download/chapter-109-movies/109-F03-market-aisle.mp4) (MP4, 8 seconds, 21.6 MB)
+[Download walkthrough 109-F03](https://github.com/chadjosewski/bonsai-book-development/releases/download/chapter-109-movies/109-F03-market-aisle.mp4) (MP4, 8 seconds, 21.6 MB)
 
 *Walkthrough 109-F03 at 1920 × 1080 and 25 fps. Only the camera moves. The roof ties are in the IFC. The lamp cables, duct hangers and vent details are dressing, as in 109-04.* *Map data © OpenStreetMap contributors. Terrain: LGL, dl-de/by-2-0.*
 
@@ -793,21 +793,21 @@ For a straight pass, key the camera's location at each end as in the hall. Add a
 !!! example "Flyover 109-F01 · Along Hafenstraße"
     From (−38, −52, 38) to (−8, −52, 38), looking at (42, 14, 6). Begin with 109-01's 35 mm lens. Travel east until the two roofs separate clearly. Keep the street and a line of water in view. Check the foreground roofs added with the context.
 
-[Download flyover 109-F01](https://github.com/chadjosewski/bonsai-book-v2-examples/releases/download/chapter-109-movies/109-F01-hafenstrasse.mp4) (MP4, 12 seconds, 29.1 MB)
+[Download flyover 109-F01](https://github.com/chadjosewski/bonsai-book-development/releases/download/chapter-109-movies/109-F01-hafenstrasse.mp4) (MP4, 12 seconds, 29.1 MB)
 
 *Flyover 109-F01 at 1920 × 1080 and 25 fps. Only the camera moves. The surroundings are the ones in 109-01.* *Map data © OpenStreetMap contributors. Terrain: LGL, dl-de/by-2-0.*
 
 !!! example "Flyover 109-F02 · Along the quay"
     From (70, 83, 4) to (46, 83, 4), looking at (41, 18, 4). Try 24 mm. Track west over the water. Let the mooring pass across the foreground and finish looking almost squarely at the rear elevation. Check the gap between the hull and the wall throughout.
 
-[Download flyover 109-F02](https://github.com/chadjosewski/bonsai-book-v2-examples/releases/download/chapter-109-movies/109-F02-quay.mp4) (MP4, 10 seconds, 28.9 MB)
+[Download flyover 109-F02](https://github.com/chadjosewski/bonsai-book-development/releases/download/chapter-109-movies/109-F02-quay.mp4) (MP4, 10 seconds, 28.9 MB)
 
 *Flyover 109-F02 at 1920 × 1080 and 25 fps. Only the camera moves. The quay trees are the maples from 109-11.* *Map data © OpenStreetMap contributors. Terrain: LGL, dl-de/by-2-0.*
 
 !!! example "Flyover 109-F04 · The pipe rack"
     From (2, −22, 42) to (32, −22, 42), looking at (62, 36, 0), 30 mm. Start with 109-07 and hold the rack in view as the equipment separates in depth. Keep service colours and a single light direction throughout.
 
-[Download flyover 109-F04](https://github.com/chadjosewski/bonsai-book-v2-examples/releases/download/chapter-109-movies/109-F04-pipe-rack.mp4) (MP4, 12 seconds, 5.4 MB)
+[Download flyover 109-F04](https://github.com/chadjosewski/bonsai-book-development/releases/download/chapter-109-movies/109-F04-pipe-rack.mp4) (MP4, 12 seconds, 5.4 MB)
 
 *Flyover 109-F04 at 1920 × 1080 and 25 fps. Only the camera moves. This view has no dressing, and the dark background belongs to the supplied scene.*
 
@@ -854,7 +854,7 @@ Lay 109-04 and 109-15 side by side. Find the stall you built. The wider view tel
 
 Suppose the fruit disappears behind the front board. You could raise the camera. That would change your view of the column, all the tables upstairs and every other stall in the hall. You could also lower one board. Decide which change you want before asking your LLM.
 
-Use the next prompt only if the proof shows this fault. Otherwise substitute the fault you can see and the one thing you want changed.
+Mark the fault on the proof. Name the single change you will test and preserve the camera and all other settings.
 
 ### Ask your LLM 17 · Correct one view and check its neighbours
 
@@ -913,7 +913,7 @@ Return a labelled contact sheet, test clips, review log for all 19 IDs, revision
 
 Tell your LLM exactly which revisions you've reviewed. For instance, if the hall is the only picture you've accepted, you might write, *I approve 109-04 v03 for the print run. Keep every other shot in review.* Use the actual IDs and versions from your own review.
 
-If you're working step by step, use the two prompts below. If you used prompt 18, the same instructions apply automatically when you release the work. Don't start the same job twice.
+Before issue, reconcile every approved scene and output against the register. Keep rejected revisions apart from the release.
 
 ### Ask your LLM 19 · Finish the approved work
 

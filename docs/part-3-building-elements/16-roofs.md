@@ -56,7 +56,7 @@ Either way, the PredefinedType is what tells other software it's a roof: energy 
 
 ## Add the roof slab
 
-If you're starting here, open [`15-slabs.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/15-slabs.ifc).
+If you're starting here, open [`15-slabs.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/15-slabs.ifc).
 
 The roof slab goes in the Roof storey and follows the Level 2 walls, as the Level 2 floor followed its own walls in [Chapter 15](15-slabs-and-floors.md#add-the-upper-slabs).
 
@@ -129,7 +129,7 @@ When parametric handles are on ([Chapter 2](../part-1-foundations/02-installatio
 
 ## Checkpoint
 
-[`16-roofs.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/16-roofs.ifc): everything from Chapter 15 plus the roof slab (SL-220, `ROOF`) with its top at +10.400, and the Level 2 walls trimmed to its underside.
+[`16-roofs.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/16-roofs.ifc): everything from Chapter 15 plus the roof slab (SL-220, `ROOF`) with its top at +10.400, and the Level 2 walls trimmed to its underside.
 
 ## Next
 

@@ -77,7 +77,7 @@ The last form matters for mixed schedules. Doors keep their fire rating in `Pset
 
 ## Export the door and window schedule
 
-If you're starting here, open [`32-sheets.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/32-sheets.ifc).
+If you're starting here, open [`32-sheets.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/32-sheets.ifc).
 
 1. Open the **Quality and Coordination** tab, then *Collaboration › Spreadsheet Import/Export*. Tick **Load from Memory**, so it reads the model open in Bonsai.
 2. Under the search filter, click **Add Search Group** and add a **Class** filter `IfcDoor`. Add a second search group with `IfcWindow`. As in Chapter 27, separate groups mean "or".
@@ -100,7 +100,7 @@ If you're starting here, open [`32-sheets.ifc`](https://github.com/chadjosewski/
 Without the formatting, widths come out as `1.7999999523162842`: the model stores lengths as floating-point numbers. `round({{value}}, 0.01)` rounds to the centimetre.
 
 !!! tip "Save the column setup"
-    The **Save CSV Settings** icon writes the query and columns to a JSON file, and **Load CSV Settings** reads them back. The reference project's settings are in the repository: [`door-and-window-schedule.json`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/schedules/door-and-window-schedule.json) and [`room-schedule.json`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/schedules/room-schedule.json). Load one instead of typing the rows.
+    The **Save CSV Settings** icon writes the query and columns to a JSON file, and **Load CSV Settings** reads them back. The reference project's settings are in the repository: [`door-and-window-schedule.json`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/schedules/door-and-window-schedule.json) and [`room-schedule.json`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/schedules/room-schedule.json). Load one instead of typing the rows.
 
 ## Export the room schedule
 
@@ -238,7 +238,7 @@ Each row has arrows to reorder it and an **X**.
 
 ## Checkpoint
 
-[`33-schedules.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/33-schedules.ifc): everything from Chapter 32 plus the two schedules and sheet `A-601`. The spreadsheets, with the column widths used here, are in the repository's [`project/schedules`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/kmu/schedules) folder, and the sheet's layout is in [`project/layouts`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/kmu/layouts).
+[`33-schedules.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/33-schedules.ifc): everything from Chapter 32 plus the two schedules and sheet `A-601`. The spreadsheets, with the column widths used here, are in the repository's [`project/schedules`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/kmu/schedules) folder, and the sheet's layout is in [`project/layouts`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/kmu/layouts).
 
 ## Next
 

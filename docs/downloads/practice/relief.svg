@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360">
+<title>PSV-1021 to the header</title>
+<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2 M0 8L8 0 M6 10L10 6" stroke="#455962" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="800" height="360" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="20" y="26" fill="#086759" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700">MBR C01    /    80-FL-7010-A1-N    •    UNFOLDED, NOT TO SCALE</text>
+<text x="20" y="59" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700">PSV-1021 to the header</text>
+<path d="M20 73H780" stroke="#566673" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<path d="M44 260H195Q217 260 217 238V154Q217 132 239 132H655Q677 132 677 154V244" stroke="#086759" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<path d="M595 244H763" stroke="#132f41" stroke-width="6" stroke-dasharray="none" fill="none"/>
+<path d="M106 248L138 272V248L106 272Z" stroke="#132f41" stroke-width="2" stroke-dasharray="none" fill="white"/>
+<text x="32" y="229" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">V-102</text>
+<text x="49" y="297" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">PSV-1021</text>
+<text x="145" y="244" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">P1</text>
+<text x="226" y="275" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">B1</text>
+<text x="229" y="206" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">P2</text>
+<text x="179" y="120" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">B2</text>
+<text x="426" y="116" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">P3    /    field split</text>
+<text x="686" y="126" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">B3</text>
+<text x="690" y="194" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">P4</text>
+<path d="M274 156l14 -20l14 20Z" stroke="#132f41" stroke-width="2" stroke-dasharray="none" fill="url(#h)"/>
+<text x="276" y="179" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500">S1</text>
+<path d="M417 156l14 -20l14 20Z" stroke="#132f41" stroke-width="2" stroke-dasharray="none" fill="url(#h)"/>
+<text x="419" y="179" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500">S2</text>
+<path d="M558 156l14 -20l14 20Z" stroke="#132f41" stroke-width="2" stroke-dasharray="none" fill="url(#h)"/>
+<text x="560" y="179" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500">S3</text>
+<text x="531" y="272" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">TEE-7010 on 7001</text>
+<text x="28" y="335" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">Hatched shoes S1–S3 are separate supports. See the spool list for weld limits.</text>
+</svg>

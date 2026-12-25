@@ -2,22 +2,29 @@
 
 Use the **Made from** column to find the preceding model and **Taught in** to find the exercise. Follow the [project sequence](../v1-5-part-07/index.md#project-sequence) when rebuilding the full Quarter. Checkpoints keep their original identifiers across editions.
 
-Find the matching issue in the [examples repository](https://github.com/chadjosewski/bonsai-book-v2-examples). Verify the revision against the chapter before opening a copy. Keep the supplied checkpoint intact for the next exercise.
+Find the matching issue in the [examples repository](https://github.com/chadjosewski/bonsai-book-development). Verify the revision against the chapter before opening a copy. Keep the supplied checkpoint intact for the next exercise.
 
 ## Architecture: `harbour/`
 
 | Checkpoint | Made from | Taught in | Notes |
 | --- | --- | --- | --- |
-| `ARC-01-setup` | Nothing | [55](../v1-5-part-07/055.md) | Buildings, storeys, grid and types; no geometry yet |
-| `ARC-02-basement` | ARC-01 | [56](../v1-5-part-07/056.md) | |
-| `ARC-03-frame` | ARC-02 | [57](../v1-5-part-07/057.md) | Check one bay against the supplied frame. Use the full frame to start Chapter 58. |
-| `ARC-04-cores` | ARC-03 | [58](../v1-5-part-07/058.md) | |
-| `ARC-05-envelope` | ARC-04 | [59](../v1-5-part-07/059.md) | Read the supplied assembly before building a trial bay. |
-| `ARC-06-openings` | ARC-05 | [59](../v1-5-part-07/059.md) | Resume with the supplied openings in Chapter 60. |
-| `ARC-07-interiors` | ARC-06 | [60](../v1-5-part-07/060.md) | |
-| `ARC-08-warehouse-existing` | ARC-07 | [61](../v1-5-part-07/061.md) | Checked against `SIT-01-survey` in the chapter |
-| `ARC-09-warehouse-phases` | ARC-08 | [62](../v1-5-part-07/062.md) | The warehouse's phases and the bridge between the buildings; Part 8 starts here |
-| `ARC-10-numbered` to `ARC-17-issue` | ARC-09, in turn | [63](../v1-5-part-08/063.md)–[71](../v1-5-part-08/071.md) | The design issue |
+| `ARC-01-setup` | Nothing | [55](../v1-5-part-07/055.md) | Set up both buildings. Check the grid against SIT-01 before modelling. |
+| `ARC-02-basement` | ARC-01 | [56](../v1-5-part-07/056.md) | Build the basement and ramps. Keep a copy for the structural bay. |
+| `ARC-03-frame` | ARC-02 | [57](../v1-5-part-07/057.md) | Practise one bay. Open the complete supplied frame for Chapter 58. |
+| `ARC-04-cores` | ARC-03 | [58](../v1-5-part-07/058.md) | Add both cores. Keep a separate copy for the façade trial. |
+| `ARC-05-envelope` | ARC-04 | [59](../v1-5-part-07/059.md) | Compare the trial corner with the complete supplied envelope. |
+| `ARC-06-openings` | ARC-05 | [59](../v1-5-part-07/059.md) | Inspect the supplied openings. Use the full file for Chapter 60. |
+| `ARC-07-interiors` | ARC-06 | [60](../v1-5-part-07/060.md) | Finish Building A, including partitions, spaces and balconies. |
+| `ARC-08-warehouse-existing` | ARC-07 | [61](../v1-5-part-07/061.md) | Link SIT-01 and model the warehouse. Test clipping on a copy. |
+| `ARC-09-warehouse-phases` | ARC-08 | [62](../v1-5-part-07/062.md) | Reopen the unaltered ARC-08 before phasing and adding the bridge. |
+| `ARC-10-numbered` | ARC-09 | [63](../v1-5-part-08/063.md) | Number the doors and windows. |
+| `ARC-11-library` | ARC-10 | [64](../v1-5-part-08/064.md) | Add the cycle stands. Practise on a copy of `KMU-Library.ifc` in Chapter 65. |
+| `ARC-12-psets` | ARC-11 | [66](../v1-5-part-08/066.md) | Set the type and space properties. |
+| `ARC-13-classified` | ARC-12 | [67](../v1-5-part-08/067.md) | Classify types and spaces. |
+| `ARC-14-tenancies` | ARC-13 | [68](../v1-5-part-08/068.md) | Import the tenancy schedule. |
+| `ARC-15-requirements` | ARC-14 | [69](../v1-5-part-08/069.md) | Repair the missing fire ratings and rerun the requirements check. |
+| `ARC-16-areas` | ARC-15 | [70](../v1-5-part-08/070.md) | Measure the spaces and reconcile the accommodation brief. |
+| `ARC-17-issue` | ARC-16 | [71](../v1-5-part-08/071.md) | Check and record the design issue before starting drawings. |
 | `ARC-18-views` to `ARC-24-schedules` | ARC-17, in turn | [72](../v1-5-part-09/072.md)–[78](../v1-5-part-09/078.md) | The design set's drawings |
 | `ARC-25-linked` | ARC-24 | [79](../v1-5-part-09/079.md) | The design and tender model: Part 10's federation uses it |
 | `ARC-26-costs` | ARC-25 | [89](../v1-5-part-11/089.md) | The tender branch: cost plan and programme |

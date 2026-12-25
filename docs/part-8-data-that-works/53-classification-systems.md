@@ -107,7 +107,7 @@ In the file, a code is one `IfcClassificationReference`, and elements are linked
 
 ## Make the DIN 276 library
 
-If you're starting here, open `ARC-12-psets.ifc`. The office's library is in the repository as [`project/harbour/standard/classification/KMU-DIN276.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/harbour/standard/classification/KMU-DIN276.ifc); copy it into your standard's `classification` folder and skip to the next section. To see what's in one, make it yourself in the Python Console (++shift+f4++):
+If you're starting here, open `ARC-12-psets.ifc`. The office's library is in the repository as [`project/harbour/standard/classification/KMU-DIN276.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/harbour/standard/classification/KMU-DIN276.ifc); copy it into your standard's `classification` folder and skip to the next section. To see what's in one, make it yourself in the Python Console (++shift+f4++):
 
 ```python
 import ifcopenshell, ifcopenshell.api.project, ifcopenshell.api.root

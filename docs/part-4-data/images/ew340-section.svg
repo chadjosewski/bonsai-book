@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 216" font-family="DejaVu Sans, sans-serif" fill="#172f43" font-size="19" role="img" aria-labelledby="title desc">
+  <title id="title">EW-340 in plan, millimetres from the exterior reference face</title>
+  <desc id="desc">Render 10, mineral wool 140, masonry 175 and plaster 15 millimetres. Total thickness 340 mm.</desc>
+  <rect width="850" height="216" fill="white"/>
+  <text x="55" y="28" font-weight="bold">Exterior</text><text x="795" y="28" text-anchor="end" font-weight="bold">Room</text>
+  <g stroke="#29485d" stroke-width="1.6">
+    <path fill="#ecd9bc" d="M85 68h20v72H85z"/>
+    <path fill="#f5de79" d="M105 68h280v72H105z"/>
+    <path fill="#d3c7bc" d="M385 68h350v72H385z"/>
+    <path fill="#e4eef2" d="M735 68h30v72H735z"/>
+    <path fill="none" d="M95 68V50h38M750 68V50h-26M85 144v18M105 144v18M385 144v18M735 144v18M765 144v18"/>
+    <path d="M85 45v116" stroke="#145893" stroke-width="4"/>
+  </g>
+  <text x="140" y="56">Render · 10</text><text x="715" y="56" text-anchor="end">Plaster · 15</text>
+  <g text-anchor="middle">
+    <text x="245" y="111">Mineral wool · 140</text><text x="560" y="111">Masonry · 175</text>
+    <text x="77" y="184">0</text><text x="115" y="184">10</text><text x="385" y="184">150</text>
+    <text x="721" y="184">325</text><text x="788" y="184">340</text>
+    <text x="425" y="208" font-size="17">Distance from the exterior reference face (mm)</text>
+  </g>
+</svg>

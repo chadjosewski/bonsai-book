@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 358" width="760" height="358" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#15354a">
+<title>grid-test</title>
+<rect x="1" y="1" width="758" height="356" fill="#f6f8fa" stroke="#bccbd3"/>
+<text x="23" y="30">T-01   /   Plan in map coordinates · rotation exaggerated for tracing</text>
+<path d="M139 262L659 308 M139 262L155 75" stroke="#007963" fill="none" stroke-width="5" />
+<path d="M139 262L659 216 M139 262L123 75" stroke="#ab3c13" fill="none" stroke-width="4" stroke-dasharray="10 6"/>
+<path d="M659 308V216l-7 12m7 -12l7 12 M155 75H123l8 -5m-8 5l8 5" stroke="#15354a" fill="none" stroke-width="3" />
+<path d="M48 164V88l-8 14m8 -14l8 14" stroke="#123a50" fill="none" stroke-width="3" />
+<text x="30" y="74">N</text>
+<text x="109" y="289">A/1</text>
+<text x="102" y="59">D/1</text>
+<text x="173" y="99">ΔE −1.348 m</text>
+<text x="536" y="199">A/7 reversed</text>
+<text x="435" y="339">A/7 correct · ΔN +3.852 m</text>
+<text x="275" y="140">Solid · correct      Dashes · reversed</text>
+<text x="275" y="171">Arrows go from correct to reversed</text>
+
+</svg>

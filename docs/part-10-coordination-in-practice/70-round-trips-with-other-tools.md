@@ -39,7 +39,7 @@ The BIM execution plan, or a page of the coordination plan, fixes the exchange f
 | Item | Rheinhafen Quarter |
 | --- | --- |
 | Schema | IFC4 (Add2 TC1) |
-| View | Reference View for coordination; Design Transfer View for KMU's own exchanges with the client ([brief § 9](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/BRIEF.md)) |
+| View | Reference View for coordination; Design Transfer View for KMU's own exchanges with the client ([brief § 9](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/BRIEF.md)) |
 | Units | Metres |
 | Georeferencing | The project's map conversion, EPSG:25832, A/1 at 451 560 / 5 429 027.5 / 107.50 |
 | Storeys | The project's names and elevations, exactly |
@@ -71,7 +71,7 @@ The last check matters more than it looks: if a tool writes new GlobalIds every 
 
 ### Most of those checks in one script
 
-Six of the checks above are questions a script, [`harbour/exchange/check_model.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/exchange/check_model.py), can ask of every file, against `ARC-01-setup.ifc` as the reference: the schema, the unit, the map conversion, the storeys, proxies, duplicate types, property sets shared between elements, and elements without a type. Run it from the job folder on a firm's test model, and on every issue after:
+Six of the checks above are questions a script, [`harbour/exchange/check_model.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/exchange/check_model.py), can ask of every file, against `ARC-01-setup.ifc` as the reference: the schema, the unit, the map conversion, the storeys, proxies, duplicate types, property sets shared between elements, and elements without a type. Run it from the job folder on a firm's test model, and on every issue after:
 
 ```python
 import sys
@@ -133,7 +133,7 @@ ELE-01-patched.ifc: 13 elements without a type
 
 Every problem Chapters 66 and 67 found by eye is in that list. Not everything it lists is wrong: the structure's 23 untyped elements are its stair flights and ramps, cast in place and unique, which the agreement can allow; the patched electrical model's 13 are the distribution boards Chapter 67 turned from proxies into boards, which still need a type from the consultant. Read the list, and agree with each firm which findings are acceptable, so the next issue's report is about what changed.
 
-Run on every issue since, the report becomes a record. [`exchange/exchange_figure.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/exchange/exchange_figure.py) draws it:
+Run on every issue since, the report becomes a record. [`exchange/exchange_figure.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/exchange/exchange_figure.py) draws it:
 
 ![Figure 70-01 · Ten issues from four firms against eight checks of the exchange agreement. Red: PLU-01's ten storeys; ELE-01's proxies, duplicate types, shared property sets and untyped elements; the structure's untyped elements, 23 in STR-01 and 115 in STR-02. Every later issue of the services models passes](images/70-01-exchange-checks.svg)
 
@@ -203,7 +203,7 @@ FreeCAD's BIM workbench uses IfcOpenShell, as Bonsai does, which makes it the op
 - **Native IFC.** FreeCAD opens the IFC file itself, and its objects stand for the file's entities. Editing one changes the entity; saving writes the file. Nothing is converted, so nothing is lost on the way through. This is the newer way, and the one to use.
 - **The legacy importer.** FreeCAD converts the file into its own Arch objects, walls, windows and so on, to be edited with its own tools and exported as a new IFC. This is a transfer, with everything a transfer loses.
 
-[`exchange/freecad_roundtrip.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/exchange/freecad_roundtrip.py) tries both on `ARC-28-sustainability.ifc`, run with FreeCAD's command-line program, which has no window:
+[`exchange/freecad_roundtrip.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/exchange/freecad_roundtrip.py) tries both on `ARC-28-sustainability.ifc`, run with FreeCAD's command-line program, which has no window:
 
 ```text
 > "C:\Program Files\FreeCAD 1.1\bin\freecadcmd.exe" freecad_roundtrip.py
@@ -218,7 +218,7 @@ native save: done
 
 **The legacy importer doesn't work** in FreeCAD 1.1.4, the version tested: it asks IfcOpenShell for a setting by an old name that the IfcOpenShell FreeCAD bundles, 0.8.4, no longer has. The failure is FreeCAD's, not the model's: it's in the importer's own set-up, before a single element is converted. A firm that says FreeCAD "can't open" your model may be using the legacy importer: ask them to open it as native IFC.
 
-**The native round trip is lossless.** The script opened the model, made all 1,453 document objects, changed one door's mark and saved. [`exchange/compare_roundtrip.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/exchange/compare_roundtrip.py) compares the saved file with the original:
+**The native round trip is lossless.** The script opened the model, made all 1,453 document objects, changed one door's mark and saved. [`exchange/compare_roundtrip.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/exchange/compare_roundtrip.py) compares the saved file with the original:
 
 ```text
 $ python compare_roundtrip.py ARC-28-sustainability.ifc native-save.ifc
@@ -254,7 +254,7 @@ At handover, the facilities team's tool takes KMU's model and keeps it up to dat
 | Property sets and classifications are on the elements, by name | The data the client paid for is there to maintain |
 | The GlobalIds are the same after their first save | Later comparisons and the handover data still match |
 
-Whatever fails is either fixed in KMU's model, which is the cheap case, or written into the handover agreement as a known limit, with what the receiving firm will rebuild by hand. Bonsai's side of the handover itself is Part 12's subject.
+Whatever fails is either fixed in KMU's model, which is the cheap case, or written into the handover agreement as a known limit, with what the receiving firm will rebuild by hand. For model exchange, repeat the [file checks](../part-6-model-to-site/41-interoperability/index.md) in Chapter 41. For asset handover, follow [the facilities team’s requirements](../v1-5-part-19/152.md) in Part **19**.
 
 ## Check your exchange
 

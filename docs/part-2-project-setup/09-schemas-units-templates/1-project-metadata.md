@@ -246,7 +246,7 @@ Using a newer release? Steps may differ; see [This edition](../../about/edition.
 
 Chapter 9 filled in the file header and named the project. An IFC model can say much more about who is involved: the organisations and people on the project, their roles, who changed each element and with which software, and who is responsible for what. This sub-chapter sets that up for the reference building, and explains two things that don't work as the panels suggest at this version.
 
-Open [`09-project-setup.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/09-project-setup.ifc). The names below are made up; use your own. Save under another name: the later checkpoints don't have these people.
+Open [`09-project-setup.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/09-project-setup.ifc). The names below are made up; use your own. Save under another name: the later checkpoints don't have these people.
 
 ## The pieces
 

@@ -243,7 +243,9 @@ The reference building's grid marks the outside face of the building, so we'll d
 
 ## Create the exterior wall type
 
-If you're starting here, open [`13-libraries.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/13-libraries.ifc).
+If you're starting here, open [`13-libraries.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/13-libraries.ifc).
+
+If you followed the library lesson, use your own checkpoint. Confirm there are no walls yet. Use **Save IFC Project As** to create `14-walls.ifc` before editing. Keep [the layer diagram](../../part-4-data/24-materials-layers-profiles.md#read-a-section-before-you-draw) beside the plan.
 
 The reference building's exterior walls are a typical central European build-up: calcium silicate masonry with external insulation and render.
 
@@ -276,7 +278,7 @@ The quickest way to a new wall type is to copy one you already have. WAL200, fro
 
 ![Screenshot 14-03 · The type menu](../images/14-03-type-menu.png){ width="510" }
 
-Bonsai adds a copy called *Unnamed* and makes it the active type. Click the gear on the new card, choose **Rename Type**, and name it `EW-340` (exterior wall, 340 mm). Click **Close**.
+In **Duplicate Type**, replace the proposed name `WAL200 Copy` with `EW-340` (exterior wall, 340 mm). Confirm and check that the new card is active. Click **Close**. Neither type has a placed wall yet.
 
 ### The Type Manager in full
 
@@ -465,7 +467,9 @@ Part 3 uses more of these as the model grows. Interior walls follow the same pro
 
 ## Checkpoint
 
-[`14-walls.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/14-walls.ifc): the EW-340 wall type with four material layers, and twelve exterior walls: four on each of the Ground Floor (4.0 m high), Level 1 and Level 2 (3.2 m high), joined at every corner.
+[`14-walls.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/14-walls.ifc): the EW-340 wall type with four material layers, and twelve exterior walls: four on each of the Ground Floor (4.0 m high), Level 1 and Level 2 (3.2 m high), joined at every corner.
+
+Pick a wall on Level 1. Read its occurrence name, container and type, then check its inherited layers and exterior reference face. Keep that record for [the twelve-wall audit](../../part-4-data/23-types-and-occurrences.md#audit-the-completed-walls).
 
 ## Next
 

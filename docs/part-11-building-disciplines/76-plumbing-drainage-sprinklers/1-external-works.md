@@ -53,7 +53,7 @@ The plane trees are protected, and their roots spread as far as their crowns and
 
 ## Build the external works
 
-The construction issue is a build step like every other model's, [`s03_external_works.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-site/build/s03_external_works.py), run on the site model with the scan from Chapter 96 already in it:
+The construction issue is a build step like every other model's, [`s03_external_works.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-site/build/s03_external_works.py), run on the site model with the scan from Chapter 96 already in it:
 
 ```bash
 python scripts/build_project.py harbour-site
@@ -76,7 +76,7 @@ The plan shows the rule at work. The paving is lightest against the buildings an
 
 ## Check the levels
 
-[`check_levels.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-site/external/check_levels.py) reads the paving's top surfaces back out of the model, samples them on a 0.25 m grid, and floods them from the outlets: the row along the planted strip and the row along the street. Any part of the paving that the flood can only reach by rising is a hollow, and the script reports each with what drains it, any gully or channel drain inside it:
+[`check_levels.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-site/external/check_levels.py) reads the paving's top surfaces back out of the model, samples them on a 0.25 m grid, and floods them from the outlets: the row along the planted strip and the row along the street. Any part of the paving that the flood can only reach by rising is a hollow, and the script reports each with what drains it, any gully or channel drain inside it:
 
 ```bash
 cd project/harbour-site/external
