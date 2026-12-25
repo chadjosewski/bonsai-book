@@ -179,7 +179,7 @@ Try each operation yourself, then give the shaded prompt to your LLM. The prompt
 
 ## Start from the construction issue
 
-Download the [rendering kit, revision 9](https://github.com/chadjosewski/bonsai-book/raw/main/downloads/chapter-109-kit.zip) and extract it into an empty folder. The package identifier in ``109-production.json`` is ``e0d5177c-kit-r9``. The 19 shot IDs keep their original ``109-`` prefix. Use this folder for the entire exercise. Mixing a prompt, model or shot list from a different edition can put the camera in a different building.
+Download the [rendering kit, revision 9](https://github.com/chadjosewski/bonsai-book/releases/download/v1.5.0/chapter-109-kit.zip) and extract it into an empty folder. The package identifier in ``109-production.json`` is ``e0d5177c-kit-r9``. The 19 shot IDs keep their original ``109-`` prefix. Use this folder for the entire exercise. Mixing a prompt, model or shot list from a different edition can put the camera in a different building.
 
 Open a terminal in the extracted folder. With Python 3.9 or later, run the check before opening Blender.
 
@@ -890,7 +890,7 @@ Once you've been through the work, try it in one session. Use the same working f
 ```text
 Run Prompt 18 for all 19 Chapter 109 shots through proof review. Use only the extracted package e0d5177c-kit-r9. Its 109-production.json defines the 15 stills and four moves.
 
-If I supplied a kit folder or the path to 109-RUN-ALL-19.txt inside that kit, use that root. For pasted text or a loose prompt file, use the current folder if its manifest matches, or the installed folder D:\Bonsai_Book\v2\renders\chapter-109-kit. Stay in that one folder for all project inputs and instructions. Ignore other ZIPs, Downloads, earlier sessions and older scene folders. Do not merge revisions.
+If I supplied a kit folder or the path to 109-RUN-ALL-19.txt inside that kit, use that root. For pasted text or a loose prompt file, use the current folder if its manifest matches. Otherwise, ask me to select the extracted kit folder. Stay in that one folder for all project inputs and instructions. Ignore other ZIPs, Downloads, earlier sessions and older scene folders. Do not merge revisions.
 
 Before opening a scene, check that package_revision is e0d5177c-kit-r9 and run python 109-reference/check.py --restart from the package root. Require a passing result and the RHQ IFC SHA-256 dc97852e949a6541a9ea16228cec791877dfa744402450159ecf43889febd305. If the package is missing or a check fails, give the exact file and mismatch and stop before changing Blender. Do not substitute another package.
 

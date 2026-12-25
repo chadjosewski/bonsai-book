@@ -25,7 +25,7 @@ New here? Start with [how to read this book](https://bonsai-book.cjosewski.worke
 
 - **All three projects** are in [bonsai-book-development](https://github.com/chadjosewski/bonsai-book-development): models, drawings, schedules and scripts, with a manifest of checksums.
 - **Chapter packages** are in that repository's [`v2-preview` release](https://github.com/chadjosewski/bonsai-book-development/releases/tag/v2-preview).
-- **The rendering kit** for Chapters 146–151 is [`chapter-109-kit.zip`](downloads/chapter-109-kit.zip) (75 MB).
+- **The rendering kit** for Chapters 146–151 is [`chapter-109-kit.zip`](https://github.com/chadjosewski/bonsai-book/releases/download/v1.5.0/chapter-109-kit.zip) (75 MB).
 
 ## What's in this repository
 
@@ -35,7 +35,7 @@ New here? Start with [how to read this book](https://bonsai-book.cjosewski.worke
 | `docs/v1/` | The first edition, built and frozen |
 | `snippets/` | Text shared between pages |
 | `project/` | The KMU office's models and reference files |
-| `downloads/` | Files too large for the site |
+| [Release downloads](https://github.com/chadjosewski/bonsai-book/releases/tag/v1.5.0) | The rendering kit for Chapters 146–151 |
 | `hooks/`, `overrides/`, `mkdocs.yml` | The site's build |
 
 To preview the site locally with Python 3.14:

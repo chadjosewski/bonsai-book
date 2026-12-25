@@ -335,12 +335,12 @@
     },
     "151": {
       "file": "ch151-1.5.0-e004083.zip",
-      "sha256": "73c90d5d18164bed4a6e707374bd569790b6a3826239329ce50f07e82560ce3b",
+      "sha256": "c26e4ae2dcd4fe7224e9e91809cc79014fcc86bff4f9dc5a58e52f7d4890b092",
       "start": "docs/part-17-detailing-for-visualisation/downloads/chapter-109-kit.zip",
       "inputs": {
         "LICENSE-CODE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
         "docs/downloads/practice/hall-proof.zip": "243c25b953d6310dccaa3e4a72c67377d153c52ad6da9cbfa7a21d71748fd897",
-        "docs/part-17-detailing-for-visualisation/downloads/chapter-109-kit.zip": "0246d4e121d0cffb77eabe807a57520bbb7ab58ac7a6e3fd480ffec8647f39aa"
+        "docs/part-17-detailing-for-visualisation/downloads/chapter-109-kit.zip": "7013e87d4c7b2bea51e3a8fdd4a2206b399d8ce79ac9202bb217e3dbc9ec5508"
       },
       "output": "Use e0d5177c-kit-r9. Return the same shot twice, the scope diff and handover record.",
       "script": "packaging only",

@@ -176,7 +176,7 @@ Give me a before and after crop at the same scale. Check 109-04 and the closest 
 ```text
 Run Prompt 18 for all 19 Chapter 109 shots through proof review. Use only the extracted package e0d5177c-kit-r9. Its 109-production.json defines the 15 stills and four moves.
 
-If I supplied a kit folder or the path to 109-RUN-ALL-19.txt inside that kit, use that root. For pasted text or a loose prompt file, use the current folder if its manifest matches, or the installed folder D:\Bonsai_Book\v2\renders\chapter-109-kit. Stay in that one folder for all project inputs and instructions. Ignore other ZIPs, Downloads, earlier sessions and older scene folders. Do not merge revisions.
+If I supplied a kit folder or the path to 109-RUN-ALL-19.txt inside that kit, use that root. For pasted text or a loose prompt file, use the current folder if its manifest matches. Otherwise, ask me to select the extracted kit folder. Stay in that one folder for all project inputs and instructions. Ignore other ZIPs, Downloads, earlier sessions and older scene folders. Do not merge revisions.
 
 Before opening a scene, check that package_revision is e0d5177c-kit-r9 and run python 109-reference/check.py --restart from the package root. Require a passing result and the RHQ IFC SHA-256 dc97852e949a6541a9ea16228cec791877dfa744402450159ecf43889febd305. If the package is missing or a check fails, give the exact file and mismatch and stop before changing Blender. Do not substitute another package.
 
