@@ -11,6 +11,7 @@ shots:
   trim: 16
   scale: 2
   setup: |
+    from pathlib import Path
     for o in bpy.context.view_layer.objects:
         o.select_set(False)
     bpy.context.view_layer.objects.active = None
@@ -22,8 +23,8 @@ shots:
     cs = props.clash_sets.add()
     cs.name = "Services clearance"
     props.active_clash_set_index = 0
-    props.clash_results_path = r"D:\BonsaiCapture\scratch\clash\kmu-clearance-clashes.json"
-    props.smart_grouped_clashes_path = r"D:\BonsaiCapture\scratch\clash\kmu-smart-groups.json"
+    props.clash_results_path = str(Path("scratch/clash/kmu-clearance-clashes.json").resolve())
+    props.smart_grouped_clashes_path = str(Path("scratch/clash/kmu-smart-groups.json").resolve())
     props.smart_clash_grouping_max_distance = 3
     bpy.ops.bim.load_smart_groups_for_active_clash_set()
     props.active_smart_group_index = 1

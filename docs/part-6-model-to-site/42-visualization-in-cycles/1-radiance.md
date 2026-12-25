@@ -11,6 +11,7 @@ shots:
   trim: 16
   scale: 2
   setup: |
+    from pathlib import Path
     for o in bpy.context.view_layer.objects:
         o.select_set(False)
     bpy.context.view_layer.objects.active = None
@@ -18,7 +19,7 @@ shots:
     C.properties_width(610)
     rp = tool.Blender.get_radiance_exporter_props()
     rp.should_load_from_memory = True
-    rp.output_dir = r"D:\BonsaiCapture\scratch\radiance"
+    rp.output_dir = str(Path("scratch/radiance").resolve())
     bpy.ops.bim.refresh_ifc_materials()
     for i, (cat, sub) in enumerate([("Glass", "Clear Glass"), ("Window Mullion", "Light Mullion")]):
         rp.active_material_index = i

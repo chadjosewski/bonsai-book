@@ -11,14 +11,15 @@ shots:
   trim: 16
   scale: 2
   setup: |
+    from pathlib import Path
     for o in bpy.context.view_layer.objects:
         o.select_set(False)
     C.restore_panels()
     C.properties_width(610)
     p = bpy.context.scene.ifccityjson_properties
-    p.input = r"D:\BonsaiCapture\scratch\city\kmu-neighbours.city.json"
+    p.input = str(Path("scratch/city/kmu-neighbours.city.json").resolve())
     bpy.ops.bim.find_cityjson_lod()
-    p.output = r"D:\BonsaiCapture\scratch\city\kmu-neighbours.ifc"
+    p.output = str(Path("scratch/city/kmu-neighbours.ifc").resolve())
     p.name = "name"
     p.split_lod = False
     p.load_after_convert = False
@@ -57,10 +58,11 @@ shots:
   - 2015
   wait: 5
   setup: |
+    from pathlib import Path
     for o in bpy.context.view_layer.objects:
         o.select_set(False)
     C.restore_panels()
-    bpy.ops.bim.link_ifc(filepath=r"D:\BonsaiCapture\scratch\city\kmu-neighbours.ifc", use_relative_path=False)
+    bpy.ops.bim.link_ifc(filepath=str(Path("scratch/city/kmu-neighbours.ifc").resolve()), use_relative_path=False)
     for o in bpy.context.view_layer.objects:
         o.select_set(False)
     bpy.context.view_layer.objects.active = None
