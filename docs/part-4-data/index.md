@@ -27,15 +27,15 @@ Each chapter starts from the previous chapter's checkpoint and ends with its own
 
 | After chapter | Checkpoint |
 | --- | --- |
-| 23 | [`23-types.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/23-types.ifc) |
-| 24 | [`24-materials.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/24-materials.ifc) |
-| 25 | [`25-psets.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/25-psets.ifc), with the template [`templates/kmu-psets.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/templates/kmu-psets.ifc) |
-| 26 | [`26-classification.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/26-classification.ifc) |
-| 27 | [`27-bulk.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/27-bulk.ifc) |
-| 28 | [`28-validated.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/28-validated.ifc), checked with [`ids/kmu-requirements.ids`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/ids/kmu-requirements.ids) |
+| 23 | [`23-types.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/23-types.ifc) |
+| 24 | [`24-materials.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/24-materials.ifc) |
+| 25 | [`25-psets.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/25-psets.ifc), with the template [`templates/kmu-psets.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/templates/kmu-psets.ifc) |
+| 26 | [`26-classification.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/26-classification.ifc) |
+| 27 | [`27-bulk.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/27-bulk.ifc) |
+| 28 | [`28-validated.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/28-validated.ifc), checked with [`ids/kmu-requirements.ids`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/ids/kmu-requirements.ids) |
 
 ## What you need
 
-- Part 3 finished, or [`22-custom-elements.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/22-custom-elements.ifc).
+- Part 3 finished, or [`22-custom-elements.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/22-custom-elements.ifc).
 - An internet connection for the bSDD section of Chapter 26.
 - About four hours for the whole part.

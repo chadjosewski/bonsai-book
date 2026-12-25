@@ -40,7 +40,7 @@ A scan is huge: tens of millions of points for one building is normal. It isn't 
 
 ## The scan
 
-The surveyor scanned the warehouse from outside in February 2026, before the refurbishment. This book can't distribute a real scan, so build step 2 of the site model, [`s02_scan.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-site/build/s02_scan.py), makes one: points on the outer faces of the warehouse walls as modelled, 120 per square metre with 3 mm of noise, and two things a real 1928 building might have that its model doesn't. You'll find them without being told which.
+The surveyor scanned the warehouse from outside in February 2026, before the refurbishment. This book can't distribute a real scan, so build step 2 of the site model, [`s02_scan.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-site/build/s02_scan.py), makes one: points on the outer faces of the warehouse walls as modelled, 120 per square metre with 3 mm of noise, and two things a real 1928 building might have that its model doesn't. You'll find them without being told which.
 
 ```python
 def scan():
@@ -63,7 +63,7 @@ def scan():
     return np.vstack(points)
 ```
 
-It writes the whole scan as the surveyor would deliver it, [`scan/RHQ-VMW-warehouse-scan.ply`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-site/scan/RHQ-VMW-warehouse-scan.ply): 76,377 points in project coordinates, with holes at the windows and both loading doors. One point in ten goes into the site model as a point cloud:
+It writes the whole scan as the surveyor would deliver it, [`scan/RHQ-VMW-warehouse-scan.ply`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-site/scan/RHQ-VMW-warehouse-scan.ply): 76,377 points in project coordinates, with holes at the windows and both loading doors. One point in ten goes into the site model as a point cloud:
 
 ```python
 def build(model):
@@ -97,7 +97,7 @@ Switch the Viewport to X-ray (++alt+z++), look along the south wall from its end
 
 ## Measure it
 
-[`compare_scan.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-site/scan/compare_scan.py) takes each outer face of the warehouse in the model, collects the scan's points within 150 mm of it and clear of the corners, and fits a plane to them by least squares. The fitted plane's distance from the model's face is described as an offset, a lean with height, and a tilt along the wall:
+[`compare_scan.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-site/scan/compare_scan.py) takes each outer face of the warehouse in the model, collects the scan's points within 150 mm of it and clear of the corners, and fits a plane to them by least squares. The fitted plane's distance from the model's face is described as an offset, a lean with height, and a tilt along the wall:
 
 ```python
 def main(ply, ifc):
@@ -139,7 +139,7 @@ Read it as a surveyor would:
 
 ### See it
 
-Numbers per face say how much; a picture says where. [`deviation_map.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-site/scan/deviation_map.py) colours each 250 mm square of a face by the scan's mean distance from the modelled face: red where the wall is further out than modelled, blue where it's further in, grey where they agree. It uses the same face selection as `compare_scan.py`, clear of the corners:
+Numbers per face say how much; a picture says where. [`deviation_map.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-site/scan/deviation_map.py) colours each 250 mm square of a face by the scan's mean distance from the modelled face: red where the wall is further out than modelled, blue where it's further in, grey where they agree. It uses the same face selection as `compare_scan.py`, clear of the corners:
 
 ![Diagram 96-01 · The scan's distance from the model: the south face is evenly 45 mm out; the east gable is right at its foot and 45 mm out at its peak](images/96-01-scan-deviation.svg)
 
@@ -147,7 +147,7 @@ The south face is one even colour from bottom to top. The whole face is out by t
 
 ### The openings
 
-The scan can also check the model's 36 windows and two loading doors. Where there's an opening, the scan has no points on the face. [`openings_from_scan.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-site/scan/openings_from_scan.py) finds those gaps on each face, on a 200 mm grid, ignoring gaps of less than about half a square metre and the open sky above the gables. Then measure the jambs below the middle of the gap, where the sides are straight. For a semicircular window, half their separation gives the radius *r*. Use the nearest masonry below the gap for the sill.
+The scan can also check the model's 36 windows and two loading doors. Where there's an opening, the scan has no points on the face. [`openings_from_scan.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-site/scan/openings_from_scan.py) finds those gaps on each face, on a 200 mm grid, ignoring gaps of less than about half a square metre and the open sky above the gables. Then measure the jambs below the middle of the gap, where the sides are straight. For a semicircular window, half their separation gives the radius *r*. Use the nearest masonry below the gap for the sill.
 
 A loading bay has no masonry below the opening. Use the survey baseline for its threshold. Sample the head near the centre and again at about three quarters of the half-span. If the second point is *d* across and *s* lower, the radius of this shallow arc is `(d² + s²) / (2s)`. Compare the result on the two long walls at x = 83 m.
 
@@ -175,7 +175,7 @@ Try measuring the head as if it were level. Points on the shoulders pull the res
 
 ### How many points does a check need?
 
-A scan is ordered by density, and density costs: time on site, file size, and the minutes every tool takes to read the file. The warehouse's scan has 120 points per square metre, about one every 90 mm. Is that more than the two checks need, or less? [`thin_scan.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-site/scan/thin_scan.py) answers by experiment: it keeps a random share of the points, from all of them down to one in a hundred, and runs both checks on what's left. The opening search runs twice, once on its 200 mm grid as it is, and once with the grid widened as the points thin, to keep about five points per cell:
+A scan is ordered by density, and density costs: time on site, file size, and the minutes every tool takes to read the file. The warehouse's scan has 120 points per square metre, about one every 90 mm. Is that more than the two checks need, or less? [`thin_scan.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-site/scan/thin_scan.py) answers by experiment: it keeps a random share of the points, from all of them down to one in a hundred, and runs both checks on what's left. The opening search runs twice, once on its 200 mm grid as it is, and once with the grid widened as the points thin, to keep about five points per cell:
 
 ```text
 $ python thin_scan.py RHQ-VMW-warehouse-scan.ply ARC-08-warehouse-existing.ifc

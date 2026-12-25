@@ -1,0 +1,1451 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ns1="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" id="root" version="1.1" width="868" height="280" viewBox="297 241 217 70" overflow="hidden">
+    <g data-type="titleblock" ns1:insensitive="true">
+        <g transform="translate(0.0,0.0)" clip-path="url(#80686758-660d-48d6-8d98-98365d39ca2e)"><style>
+    .frame { fill: none; stroke: black; stroke-width: 0.7; }
+    .rule { fill: none; stroke: black; stroke-width: 0.25; }
+    .label { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 2.5px; fill: #444444; }
+    .value { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 4.2px; fill: black; }
+    .big { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 9px; fill: black; }
+    .office { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 6px; fill: black; font-weight: bold; }
+    .date { font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Arial Narrow', sans-serif; font-size: 3.4px; fill: black; }
+    .arrow { fill: black; stroke: none; }
+  </style>
+  <rect class="frame" x="20" y="10" width="811" height="574" />
+
+  <g transform="translate(651,510)">
+    <rect class="frame" x="0" y="0" width="180" height="74" />
+    <line class="rule" x1="0" y1="12" x2="180" y2="12" />
+    <line class="rule" x1="0" y1="26" x2="180" y2="26" />
+    <line class="rule" x1="0" y1="44" x2="180" y2="44" />
+    <line class="rule" x1="0" y1="58" x2="180" y2="58" />
+    <line class="rule" x1="120" y1="44" x2="120" y2="74" />
+    <line class="rule" x1="60" y1="58" x2="60" y2="74" />
+    <line class="rule" x1="164" y1="58" x2="164" y2="74" />
+    <text class="office" x="4" y="8.5">KMU ARCHITEKTEN</text>
+    <text class="label" x="120" y="5">PROJECT</text>
+    <text class="value" x="120" y="10">RHEINHAFEN QUARTER</text>
+    <text class="label" x="4" y="16">DRAWING</text>
+    <text class="value" x="4" y="22.5">SCHEDULES</text>
+    <text class="label" x="4" y="30">LATEST REVISION</text>
+    <text class="value" x="4" y="36">C01 Construction issue</text>
+    <text class="label" x="4" y="48">SHEET</text>
+    <text class="big" x="4" y="55.5">A-601</text>
+    <text class="label" x="124" y="48">REVISION</text>
+    <text class="big" x="124" y="55.5">C01</text>
+    <text class="label" x="4" y="62">STAGE</text>
+    <text class="value" x="4" y="69">Construction stage</text>
+    <text class="label" x="64" y="62">SUITABILITY</text>
+    <text class="value" x="64" y="69">A1 For construction</text>
+    <text class="label" x="124" y="62">PROJECT DATE</text>
+    <text class="date" x="124" y="69">2027-01-15</text>
+    <text class="label" x="166" y="62">NORTH</text>
+    <g transform="translate(172.5,68)">
+      <g data-type="true-north" transform="rotate(-1.7999999999999972)"><path class="arrow" d="M 0,-5 L 2,3 L 0,1.5 L -2,3 Z" /></g>
+    </g>
+  </g>
+  <text class="value" x="651" y="501" style="font-size:3.3px;fill:#80371e">TEACHING EXAMPLE  /  FICTIONAL PROJECT  /  NOT FOR CONSTRUCTION</text>
+  <text class="label" x="651" y="507">DO NOT SCALE. CHECK ALL DIMENSIONS ON SITE. THE REVISION REGISTER IS ON SHEET A-000.</text>
+</g></g>
+<g data-id="66523" data-type="schedule" data-document="66512"><g transform="translate(40.0,40.0)" clip-path="url(#4c4e802e-96e8-4964-a23d-f4995b8646fa)"><defs>
+    <style type="text/css">/*
+ * Bonsai - OpenBIM Blender Add-on
+ * Copyright (C) 2020, 2021 Dion Moult &lt;dion@thinkmoult.com&gt;
+ *
+ * This file is part of Bonsai.
+ *
+ * Bonsai is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Bonsai is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY, without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * long with Bonsai.  If not, see &lt;http://www.gnu.org/licenses/&gt;.
+ */
+
+/**
+ * You may copy this `schedule.css` template alongside your input schedule
+ * document with the same filename. For example if you have a schedule called
+ * `door_types.ods`, you can create a `door_types.css` in the same folder to
+ * style that schedule.
+ */
+
+/**
+ * If you specify a font size in CSS, such as text { font-size: 5; }, all fonts
+ * will be overriden to match that size.
+ *
+ * If your CSS, ODS, XLSX does not specify a font size, the variables below
+ * will specify the default font size.
+ *
+ * If your ODS, XLSX does specify a font size, they will scale linearly based
+ * on the variables below.
+ */
+
+:root {
+    --font-size-pt: 12;
+    --font-size-px: 4.13;
+    --font-width: 0.45;
+}
+
+text, tspan { /* 2.5mm */ fill: black; stroke: none; font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Liberation Sans', 'Arial Narrow', 'Arial'; }
+
+.border {
+    stroke: #000000;
+    stroke-width:.125;
+    fill: none; /* will be overriden if background color is set in .ods, or .xlsx */
+}
+</style>
+  </defs>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="1" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="6">Type</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="1" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="6">Marks</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="1" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="6">Width (m)</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="1" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="6">Fire rating</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="1" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="6">Security</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="1" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="6">Hardware set</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="7" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="12">D-100-210</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="7" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="12">A00-D008, A00-D010, A01-D004,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="7" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="12">1.0</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="7" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="12">T30-RS</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="7" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="12">NONE</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="7" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="12">HS-01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="13" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="18" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="13" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="18">A01-D006, A02-D003, A02-D005,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="13" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="18" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="13" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="18" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="13" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="18" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="13" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="18" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="19" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="24" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="19" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="24">A03-D003, A03-D005, A04-D011,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="19" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="24" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="19" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="24" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="19" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="24" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="19" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="24" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="25" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="30" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="25" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="30">A05-D011, ARF-D001, AU1-D001,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="25" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="30" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="25" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="30" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="25" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="30" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="25" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="30" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="31" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="36" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="31" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="36">AU1-D002</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="31" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="36" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="31" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="36" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="31" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="36" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="31" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="36" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="37" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="42">D-129-230</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="37" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="42">A00-D001, A00-D002, A00-D003,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="37" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="42">1.29</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="37" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="42">NONE</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="37" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="42">RC2</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="37" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="42">HS-02</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="43" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="48" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="43" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="48">A00-D004, A00-D005, A00-D006</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="43" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="48" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="43" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="48" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="43" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="48" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="43" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="48" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="49" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="54">D-135-230</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="49" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="54">A00-D012, A00-D013, A00-D014,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="49" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="54">1.35</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="49" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="54">NONE</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="49" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="54">RC2</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="49" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="54">HS-03</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="55" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="60" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="55" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="60">A00-D015</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="55" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="60" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="55" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="60" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="55" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="60" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="55" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="60" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="61" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="66">D-135-250</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="61" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="66">A04-D001, A04-D002, A04-D003,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="61" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="66">1.35</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="61" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="66">NONE</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="61" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="66">NONE</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="61" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="66">HS-07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="67" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="72" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="67" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="72">A04-D004, A04-D012, A04-D013,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="67" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="72" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="67" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="72" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="67" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="72" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="67" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="72" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="73" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="78" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="73" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="78">A05-D001, A05-D002, A05-D003,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="73" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="78" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="73" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="78" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="73" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="78" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="73" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="78" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="79" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="84" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="79" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="84">A05-D004, A05-D012, A05-D013</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="79" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="84" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="79" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="84" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="79" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="84" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="79" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="84" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="85" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="90">D-220-260</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="85" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="90">A01-D001, B01-D001</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="85" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="90">2.2</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="85" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="90">T30-RS</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="85" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="90">NONE</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="85" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="90">HS-05</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="91" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="96">D-360-315</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="91" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="96">B00-D001, B00-D002</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="91" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="96">3.6</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="91" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="96">NONE</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="91" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="96">NONE</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="91" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="96">HS-06</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="97" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="102">DP-100-210</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="97" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="102">A00-D007, A00-D009, A00-D011,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="97" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="102">1.0</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="97" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="102">NONE</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="97" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="102">NONE</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="97" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="102">HS-04</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="103" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="108" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="103" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="108">A01-D002, A01-D003, A01-D005,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="103" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="108" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="103" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="108" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="103" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="108" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="103" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="108" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="109" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="114" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="109" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="114">A02-D001, A02-D002, A02-D004,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="109" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="114" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="109" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="114" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="109" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="114" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="109" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="114" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="115" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="120" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="115" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="120">A03-D001, A03-D002, A03-D004,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="115" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="120" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="115" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="120" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="115" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="120" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="115" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="120" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="121" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="126" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="121" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="126">A04-D005, A04-D006, A04-D007,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="121" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="126" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="121" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="126" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="121" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="126" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="121" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="126" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="127" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="132" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="127" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="132">A04-D008, A04-D009, A04-D010,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="127" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="132" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="127" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="132" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="127" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="132" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="127" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="132" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="133" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="138" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="133" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="138">A04-D014, A04-D015, A04-D016,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="133" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="138" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="133" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="138" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="133" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="138" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="133" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="138" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="139" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="144" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="139" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="144">A04-D017, A04-D018, A04-D019,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="139" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="144" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="139" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="144" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="139" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="144" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="139" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="144" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="145" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="150" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="145" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="150">A04-D020, A04-D021, A04-D022,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="145" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="150" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="145" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="150" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="145" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="150" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="145" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="150" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="151" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="156" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="151" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="156">A04-D023, A04-D024, A04-D025,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="151" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="156" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="151" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="156" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="151" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="156" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="151" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="156" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="157" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="162" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="157" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="162">A04-D026, A04-D027, A04-D028,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="157" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="162" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="157" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="162" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="157" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="162" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="157" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="162" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="163" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="168" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="163" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="168">A04-D029, A04-D030, A04-D031,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="163" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="168" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="163" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="168" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="163" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="168" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="163" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="168" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="169" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="174" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="169" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="174">A04-D032, A04-D033, A04-D034,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="169" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="174" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="169" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="174" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="169" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="174" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="169" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="174" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="175" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="180" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="175" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="180">A04-D035, A04-D036, A04-D037,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="175" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="180" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="175" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="180" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="175" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="180" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="175" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="180" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="181" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="186" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="181" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="186">A05-D005, A05-D006, A05-D007,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="181" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="186" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="181" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="186" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="181" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="186" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="181" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="186" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="187" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="192" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="187" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="192">A05-D008, A05-D009, A05-D010,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="187" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="192" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="187" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="192" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="187" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="192" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="187" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="192" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="193" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="198" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="193" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="198">A05-D014, A05-D015, A05-D016,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="193" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="198" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="193" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="198" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="193" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="198" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="193" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="198" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="199" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="204" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="199" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="204">A05-D017, A05-D018, A05-D019,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="199" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="204" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="199" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="204" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="199" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="204" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="199" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="204" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="205" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="210" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="205" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="210">A05-D020, A05-D021, A05-D022,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="205" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="210" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="205" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="210" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="205" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="210" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="205" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="210" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="211" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="216" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="211" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="216">A05-D023, A05-D024, A05-D025,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="211" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="216" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="211" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="216" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="211" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="216" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="211" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="216" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="217" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="222" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="217" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="222">A05-D026, A05-D027, A05-D028,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="217" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="222" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="217" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="222" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="217" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="222" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="217" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="222" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="223" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="228" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="223" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="228">A05-D029, A05-D030, A05-D031,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="223" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="228" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="223" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="228" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="223" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="228" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="223" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="228" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="229" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="234" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="229" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="234">A05-D032, A05-D033, A05-D034,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="229" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="234" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="229" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="234" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="229" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="234" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="229" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="234" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="235" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="240" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="235" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="240">A05-D035, A05-D036, A05-D037,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="235" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="240" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="235" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="240" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="235" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="240" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="235" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="240" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="241" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="246" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="241" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="246">AU1-D003, AU1-D004, AU1-D005,</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="241" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="246" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="241" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="246" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="241" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="246" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="241" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="246" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="30.0" x="1" y="247" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="252" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="79.4" x="31.0" y="247" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="32.0" y="252">AU1-D006, AU1-D007, AU1-D008</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="110.4" y="247" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="111.4" y="252" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="32.6" x="137.8" y="247" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="138.8" y="252" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="170.4" y="247" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="171.4" y="252" />
+  <rect class="border" height="6" style="fill: #ffffff;" width="35.2" x="195.20000000000002" y="247" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="196.20000000000002" y="252" />
+</g><g transform="translate(40.0,313.0)" clip-path="url(#bc0888bc-3455-41ba-9796-df2040f33384)"><circle cx="5" cy="5" r="4.85" style="fill:none;stroke:#000000;stroke-width:0.3" />
+  <path d="M 9.85,5 H 138" style="fill:none;stroke:#000000;stroke-width:0.26" />
+  <text x="5" y="6.46" style="font-size:4.96px;font-family:'OpenGost Type B TT';text-anchor:middle">1</text>
+  <text x="11.3" y="3.54" style="font-size:3.54px;font-family:'OpenGost Type B TT'">door-schedule</text>
+  <text x="11.46" y="8.41" style="font-size:3.54px;font-family:'OpenGost Type B TT'" />
+</g></g><g data-id="66524" data-type="schedule" data-document="66515"><g transform="translate(300.0,40.0)" clip-path="url(#86075040-473f-4427-a602-ece4c987a3d9)"><defs>
+    <style type="text/css">/*
+ * Bonsai - OpenBIM Blender Add-on
+ * Copyright (C) 2020, 2021 Dion Moult &lt;dion@thinkmoult.com&gt;
+ *
+ * This file is part of Bonsai.
+ *
+ * Bonsai is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Bonsai is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY, without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * long with Bonsai.  If not, see &lt;http://www.gnu.org/licenses/&gt;.
+ */
+
+/**
+ * You may copy this `schedule.css` template alongside your input schedule
+ * document with the same filename. For example if you have a schedule called
+ * `door_types.ods`, you can create a `door_types.css` in the same folder to
+ * style that schedule.
+ */
+
+/**
+ * If you specify a font size in CSS, such as text { font-size: 5; }, all fonts
+ * will be overriden to match that size.
+ *
+ * If your CSS, ODS, XLSX does not specify a font size, the variables below
+ * will specify the default font size.
+ *
+ * If your ODS, XLSX does specify a font size, they will scale linearly based
+ * on the variables below.
+ */
+
+:root {
+    --font-size-pt: 12;
+    --font-size-px: 4.13;
+    --font-width: 0.45;
+}
+
+text, tspan { /* 2.5mm */ fill: black; stroke: none; font-family: 'OpenGost Type B TT', 'DejaVu Sans Condensed', 'Liberation Sans', 'Arial Narrow', 'Arial'; }
+
+.border {
+    stroke: #000000;
+    stroke-width:.125;
+    fill: none; /* will be overriden if background color is set in .ods, or .xlsx */
+}
+</style>
+  </defs>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="1" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="6">Room</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="1" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="6">Use</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="1" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="6">Codes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="1" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="6">Area (m&#178;)</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="1" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="6">Counted</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="7" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="12">00.01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="7" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="12">West shop</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="7" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="12">NUF 4, SL_20_50</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="7" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="12">81.3</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="7" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="12">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="13" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="18">00.02</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="13" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="18">Office lobby</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="13" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="18">SL_90_10_51, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="13" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="18">83.8</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="13" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="18">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="19" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="24">00.03</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="19" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="24">Double shop</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="19" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="24">NUF 4, SL_20_50</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="19" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="24">168.6</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="19" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="24">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="25" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="30">00.04</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="25" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="30">Apartment lobby</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="25" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="30">SL_90_10_51, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="25" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="30">83.8</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="25" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="30">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="31" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="36">00.05</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="31" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="36">East shop</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="31" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="36">NUF 4, SL_20_50</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="31" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="36">81.3</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="31" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="36">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="37" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="42">00.06</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="37" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="42">West shop back of house</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="37" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="42">NUF 4, SL_90_50_36</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="37" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="42">42.0</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="37" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="42">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="43" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="48">00.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="43" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="48">Refuse store</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="43" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="48">NUF 7, SL_50_40_72</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="43" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="48">38.4</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="43" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="48">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="49" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="54">00.08</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="49" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="54">Double shop back of house</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="49" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="54">NUF 4, SL_90_50_36</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="49" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="54">43.9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="49" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="54">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="55" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="60">00.09</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="55" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="60">East shop back of house</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="55" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="60">NUF 4, SL_90_50_36</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="55" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="60">42.0</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="55" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="60">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="61" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="66">00.10</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="61" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="66">West core</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="61" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="66">SL_90_10_87, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="61" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="66">40.2</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="61" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="66">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="67" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="72">00.11</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="67" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="72">East core</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="67" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="72">SL_90_10_87, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="67" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="72">40.2</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="67" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="72">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="73" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="78">01.01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="73" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="78">Office lobby</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="73" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="78">SL_90_10_51, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="73" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="78">75.6</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="73" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="78">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="79" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="84">01.02</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="79" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="84">Meeting room</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="79" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="84">NUF 2, SL_20_15_50</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="79" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="84">38.4</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="79" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="84">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="85" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="90">01.03</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="85" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="90">Office west</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="85" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="90">NUF 2, SL_20_15_61</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="85" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="90">216.1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="85" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="90">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="91" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="96">01.04</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="91" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="96">Office east</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="91" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="96">NUF 2, SL_20_15_61</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="91" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="96">338.3</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="91" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="96">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="97" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="102">01.05</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="97" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="102">West core</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="97" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="102">SL_90_10_87, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="97" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="102">40.2</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="97" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="102">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="103" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="108">01.06</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="103" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="108">East core</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="103" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="108">SL_90_10_87, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="103" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="108">40.2</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="103" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="108">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="109" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="114">01.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="109" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="114">Bridge</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="109" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="114">SL_90_10_15, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="109" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="114">26.1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="109" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="114">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="115" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="120">02.01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="115" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="120">Office lobby</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="115" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="120">SL_90_10_51, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="115" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="120">75.6</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="115" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="120">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="121" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="126">02.02</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="121" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="126">Meeting room</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="121" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="126">NUF 2, SL_20_15_50</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="121" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="126">38.4</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="121" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="126">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="127" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="132">02.03</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="127" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="132">Office west</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="127" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="132">NUF 2, SL_20_15_61</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="127" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="132">216.1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="127" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="132">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="133" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="138">02.04</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="133" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="138">Office east</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="133" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="138">NUF 2, SL_20_15_61</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="133" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="138">338.3</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="133" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="138">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="139" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="144">02.05</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="139" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="144">West core</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="139" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="144">SL_90_10_87, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="139" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="144">40.2</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="139" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="144">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="145" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="150">02.06</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="145" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="150">East core</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="145" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="150">SL_90_10_87, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="145" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="150">40.2</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="145" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="150">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="151" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="156">03.01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="151" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="156">Office lobby</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="151" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="156">SL_90_10_51, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="151" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="156">75.6</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="151" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="156">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="157" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="162">03.02</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="157" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="162">Meeting room</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="157" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="162">NUF 2, SL_20_15_50</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="157" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="162">38.4</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="157" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="162">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="163" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="168">03.03</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="163" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="168">Office west</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="163" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="168">NUF 2, SL_20_15_61</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="163" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="168">216.1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="163" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="168">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="169" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="174">03.04</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="169" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="174">Office east</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="169" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="174">NUF 2, SL_20_15_61</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="169" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="174">338.3</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="169" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="174">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="175" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="180">03.05</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="175" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="180">West core</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="175" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="180">SL_90_10_87, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="175" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="180">40.2</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="175" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="180">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="181" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="186">03.06</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="181" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="186">East core</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="181" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="186">SL_90_10_87, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="181" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="186">40.2</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="181" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="186">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="187" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="192">04.01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="187" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="192">4-room apartment west (6 rooms)</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="187" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="192">NUF 1, NUF 7, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="187" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="192">117.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="187" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="192">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="193" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="198">04.02</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="193" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="198">3-room apartment west (5 rooms)</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="193" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="198">NUF 1, NUF 7, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="193" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="198">85.9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="193" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="198">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="199" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="204">04.03</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="199" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="204">3-room apartment east (5 rooms)</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="199" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="204">NUF 1, NUF 7, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="199" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="204">85.9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="199" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="204">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="205" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="210">04.04</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="205" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="210">4-room apartment east (6 rooms)</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="205" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="210">NUF 1, NUF 7, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="205" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="210">117.8</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="205" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="210">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="211" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="216">04.05</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="211" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="216">2-room apartment west (4 rooms)</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="211" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="216">NUF 1, NUF 7, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="211" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="216">58.4</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="211" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="216">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="217" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="222">04.06</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="217" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="222">2-room apartment east (4 rooms)</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="217" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="222">NUF 1, NUF 7, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="217" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="222">64.3</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="217" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="222">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="223" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="228">04.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="223" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="228">Corridor</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="223" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="228">SL_90_10_15, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="223" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="228">151.6</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="223" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="228">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="229" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="234">04.08</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="229" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="234">East core</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="229" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="234">SL_90_10_87, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="229" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="234">40.2</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="229" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="234">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="235" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="240">05.01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="235" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="240">4-room apartment west (6 rooms)</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="235" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="240">NUF 1, NUF 7, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="235" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="240">117.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="235" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="240">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="241" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="246">05.02</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="241" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="246">3-room apartment west (5 rooms)</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="241" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="246">NUF 1, NUF 7, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="241" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="246">85.9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="241" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="246">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="247" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="252">05.03</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="247" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="252">3-room apartment east (5 rooms)</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="247" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="252">NUF 1, NUF 7, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="247" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="252">85.9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="247" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="252">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="253" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="258">05.04</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="253" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="258">4-room apartment east (6 rooms)</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="253" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="258">NUF 1, NUF 7, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="253" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="258">117.8</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="253" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="258">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="259" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="264">05.05</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="259" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="264">2-room apartment west (4 rooms)</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="259" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="264">NUF 1, NUF 7, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="259" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="264">58.4</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="259" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="264">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="265" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="270">05.06</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="265" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="270">2-room apartment east (4 rooms)</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="265" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="270">NUF 1, NUF 7, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="265" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="270">64.3</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="265" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="270">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="271" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="276">05.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="271" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="276">Corridor</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="271" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="276">SL_90_10_15, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="271" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="276">151.6</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="271" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="276">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="277" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="282">05.08</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="277" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="282">East core</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="277" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="282">SL_90_10_87, VF 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="277" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="282">40.2</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="277" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="282">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="283" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="288">B-00.01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="283" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="288">Market hall</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="283" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="288">NUF 4, SL_20_50</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="283" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="288">253.0</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="283" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="288">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="289" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="294">B-00.02</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="289" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="294">Hall under the gallery</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="289" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="294">NUF 4, SL_20_50</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="289" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="294">149.1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="289" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="294">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="295" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="300">B-01.01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="295" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="300">Gallery caf&#233;</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="295" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="300">NUF 4, SL_20_50</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="295" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="300">153.8</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="295" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="300">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="301" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="306">U1.01</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="301" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="306">Bike store</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="301" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="306">NUF 7, SL_90_50_17</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="301" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="306">42.9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="301" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="306">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="307" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="312">U1.02</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="307" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="312">Apartment stores</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="307" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="312">NUF 7, SL_90_50_84</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="307" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="312">89.4</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="307" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="312">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="313" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="318">U1.03</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="313" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="318">Office stores</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="313" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="318">NUF 4, SL_90_50_84</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="313" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="318">44.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="313" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="318">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="319" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="324">U1.04</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="319" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="324">Water and sprinkler valves</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="319" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="324">SL_55_70, TF 8</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="319" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="324">44.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="319" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="324">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="325" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="330">U1.05</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="325" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="330">District heating substation</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="325" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="330">SL_60_40, TF 8</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="325" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="330">42.9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="325" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="330">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="331" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="336">U1.06</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="331" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="336">Electrical room</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="331" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="336">SL_70_30, TF 8</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="331" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="336">36.7</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="331" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="336">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="337" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="342">U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="337" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="342">Car park</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="337" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="342">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="337" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="342">1176.1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="337" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="342">yes</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="343" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="348">U1.21</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="343" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="348">Parking bay 1</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="343" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="348">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="343" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="348">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="343" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="348">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="349" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="354">U1.22</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="349" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="354">Parking bay 2</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="349" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="354">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="349" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="354">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="349" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="354">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="355" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="360">U1.23</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="355" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="360">Parking bay 3</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="355" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="360">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="355" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="360">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="355" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="360">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="361" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="366">U1.24</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="361" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="366">Parking bay 4</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="361" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="366">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="361" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="366">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="361" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="366">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="367" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="372">U1.25</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="367" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="372">Parking bay 5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="367" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="372">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="367" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="372">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="367" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="372">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="373" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="378">U1.26</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="373" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="378">Parking bay 6</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="373" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="378">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="373" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="378">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="373" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="378">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="379" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="384">U1.27</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="379" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="384">Parking bay 7</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="379" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="384">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="379" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="384">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="379" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="384">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="385" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="390">U1.28</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="385" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="390">Parking bay 8</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="385" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="390">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="385" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="390">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="385" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="390">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="391" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="396">U1.29</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="391" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="396">Parking bay 9</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="391" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="396">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="391" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="396">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="391" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="396">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="397" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="402">U1.30</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="397" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="402">Parking bay 10</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="397" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="402">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="397" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="402">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="397" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="402">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="403" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="408">U1.31</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="403" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="408">Parking bay 11</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="403" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="408">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="403" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="408">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="403" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="408">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="409" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="414">U1.32</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="409" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="414">Parking bay 12</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="409" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="414">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="409" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="414">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="409" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="414">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="415" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="420">U1.33</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="415" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="420">Parking bay 13</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="415" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="420">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="415" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="420">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="415" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="420">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="421" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="426">U1.34</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="421" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="426">Parking bay 14</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="421" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="426">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="421" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="426">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="421" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="426">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="427" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="432">U1.35</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="427" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="432">Parking bay 15</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="427" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="432">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="427" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="432">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="427" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="432">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="433" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="438">U1.36</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="433" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="438">Parking bay 16</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="433" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="438">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="433" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="438">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="433" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="438">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="439" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="444">U1.37</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="439" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="444">Parking bay 17</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="439" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="444">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="439" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="444">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="439" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="444">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="445" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="450">U1.38</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="445" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="450">Parking bay 18</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="445" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="450">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="445" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="450">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="445" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="450">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="451" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="456">U1.39</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="451" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="456">Parking bay 19</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="451" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="456">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="451" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="456">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="451" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="456">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="457" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="462">U1.40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="457" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="462">Parking bay 20</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="457" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="462">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="457" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="462">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="457" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="462">in U1.07</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="22.2" x="1" y="463" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="2" y="468">U1.41</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="84.6" x="23.2" y="463" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="24.2" y="468">Parking bay 21</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="50.8" x="107.8" y="463" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="108.8" y="468">NUF 7, SL_80_45_40</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="27.4" x="158.6" y="463" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="159.6" y="468">12.5</text>
+  <rect class="border" height="6" style="fill: #ffffff;" width="24.8" x="186.0" y="463" />
+  <text class="schedule" dominant-baseline="baseline" font-size="4.13" text-anchor="start" x="187.0" y="468">in U1.07</text>
+</g><g transform="translate(300.0,543.0)" clip-path="url(#1af8063e-2273-48d3-859d-9becc79f4be8)"><circle cx="5" cy="5" r="4.85" style="fill:none;stroke:#000000;stroke-width:0.3" />
+  <path d="M 9.85,5 H 138" style="fill:none;stroke:#000000;stroke-width:0.26" />
+  <text x="5" y="6.46" style="font-size:4.96px;font-family:'OpenGost Type B TT';text-anchor:middle">2</text>
+  <text x="11.3" y="3.54" style="font-size:3.54px;font-family:'OpenGost Type B TT'">room-schedule</text>
+  <text x="11.46" y="8.41" style="font-size:3.54px;font-family:'OpenGost Type B TT'" />
+</g></g><defs><clipPath id="80686758-660d-48d6-8d98-98365d39ca2e"><rect x="0" y="0" width="841.0" height="594.0" /></clipPath><clipPath id="4c4e802e-96e8-4964-a23d-f4995b8646fa"><rect x="0" y="0" width="245.0" height="270.0" /></clipPath><clipPath id="bc0888bc-3455-41ba-9796-df2040f33384"><rect x="0" y="0" width="140.0" height="10.0" /></clipPath><clipPath id="86075040-473f-4427-a602-ece4c987a3d9"><rect x="0" y="0" width="240.0" height="500.0" /></clipPath><clipPath id="1af8063e-2273-48d3-859d-9becc79f4be8"><rect x="0" y="0" width="140.0" height="10.0" /></clipPath></defs></svg>

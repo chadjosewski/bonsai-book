@@ -282,7 +282,7 @@ Git must be installed: [git-scm.com](https://git-scm.com/downloads). On Windows,
 
 ## Start a repository
 
-Start from a clean base: a copy of [`58-validated.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/58-validated.ifc), not your file from Chapter 83, which may already have the daylight data that the branch exercise below adds.
+Start from a clean base: a copy of [`58-validated.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/58-validated.ifc), not your file from Chapter 83, which may already have the daylight data that the branch exercise below adds.
 
 1. Every commit records an author, so tell Git who you are first, once, in a terminal:
 
@@ -391,7 +391,7 @@ GitHub refuses single files over 100 MB. Git LFS gets around that, but stores fi
 
 The exercise above is one person on a small model. On the Rheinhafen Quarter, five people at KMU work on the architecture, four firms send models every week, and the client asks what changed between issues. The same Git, with a few rules.
 
-**One repository per model.** The brief puts each discipline model in its own repository ([brief § 7](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/BRIEF.md)): `rhq-arc` for KMU's architecture with its drawings and schedules, and one per consultant's model, which KMU only ever commits as received. A job repository, `rhq-coordination`, holds the Viewer project, the clash sets and the issue log ([Chapters 66](66-federating-in-the-viewer.md) to [69](69-bcf-and-bcf-servers.md)), and brings the others in as Git submodules, or simply sits beside them in the job folder.
+**One repository per model.** The brief puts each discipline model in its own repository ([brief § 7](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/BRIEF.md)): `rhq-arc` for KMU's architecture with its drawings and schedules, and one per consultant's model, which KMU only ever commits as received. A job repository, `rhq-coordination`, holds the Viewer project, the clash sets and the issue log ([Chapters 66](66-federating-in-the-viewer.md) to [69](69-bcf-and-bcf-servers.md)), and brings the others in as Git submodules, or simply sits beside them in the job folder.
 
 **Received models are never edited.** A consultant's file is committed exactly as it arrived, with the firm's issue reference in the message: *STR-01 from Statik Rhein, issue of 18 December*. A patched copy ([Chapter 67](67-patching-consultants-models/index.md)) is a separate file, committed separately, so the history shows both.
 

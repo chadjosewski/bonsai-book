@@ -85,7 +85,7 @@ search:
 
 [Chapter 85](85-geometry-from-code.md) wrote `add_corner_curtain_wall`, a function that builds a corner curtain wall in any IFC model. In Bonsai, though, people don't call functions: they draw, select, set a few values in a panel and press a button, and expect ++ctrl+z++ to take it back. This chapter wraps the function as exactly that: a Blender **operator** that Bonsai's undo understands, a **panel** in the Viewport's sidebar, and **properties** that hold its settings. By the end you'll draw a glass line on Building A's Level 4, press **Add Corner Curtain Wall**, and get 40 parametric parts you can select, edit and undo.
 
-The short files are in [`project/tools/corner_curtain_wall/`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/tools/corner_curtain_wall) beside `core.py`.
+The short files are in [`project/tools/corner_curtain_wall/`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/tools/corner_curtain_wall) beside `core.py`.
 
 ## Concepts
 
@@ -106,6 +106,8 @@ A Blender operator's `execute` changes Blender data, and Blender's undo snapshot
 Bonsai solves this with a mix-in class, `tool.Ifc.Operator`. Derive an operator from it, put the work in `_execute` instead of `execute`, and Bonsai wraps every call in an IfcOpenShell transaction ([Chapter 83](83-ifcopenshell-python.md#types-and-occurrences)) and records it in its own history beside Blender's. ++ctrl+z++ then rolls back both. That one line in the class definition is the difference between a tool that's safe to use and one that leaves orphans in the model.
 
 ## The settings: `prop.py`
+
+*Blender Python · extension source · register study properties in a clean profile*
 
 ```python
 """The tool's settings, stored on the scene so they're remembered between uses.
@@ -161,6 +163,8 @@ The two type fields are **dynamic enums**: their choices are worked out from the
 `_cache` is a Blender quirk worth knowing. Blender doesn't copy the strings a dynamic enum returns, and if Python frees them while the menu is open, the menu shows garbage or Blender crashes. Keeping a reference to the last list prevents it.
 
 ## The action: `operators.py`
+
+*Studio · operator module · writes one assembly through the IFC transaction*
 
 ```python
 """The operator: build a corner curtain wall along the active object's path.
@@ -265,6 +269,8 @@ Finally the operator hides the guide, selects the new parts and makes the curtai
 
 ## The panel: `ui.py`
 
+*Blender Python · panel module · exposes the operator in the sidebar*
+
 ```python
 """The panel, in the Viewport's sidebar (N), on its own tab.
 
@@ -304,6 +310,8 @@ class VIEW3D_PT_corner_curtain_wall(bpy.types.Panel):
 
 As it stood at this point; [Chapter 87](87-packaging-an-extension.md) adds a version check to `register`, and [Chapter 88](88-mcp-server.md) three more classes.
 
+*Blender Python · package initializer · disable the study extension to unregister*
+
 ```python
 """Corner Curtain Wall: a Bonsai tool for curtain walls that turn their corners in glass.
 
@@ -341,6 +349,8 @@ The Blender modules are imported inside `register`, not at the top of the file. 
 
 Until [Chapter 87](87-packaging-an-extension.md) packages it, load the tool from its folder. In Blender's *Text Editor*, with `ARC-28-sustainability.ifc` open, run:
 
+*Blender Python · disposable undo experiment in background Studio*
+
 ```python
 import sys
 sys.path.insert(0, "/path/to/bonsai-book-v2/project/tools")
@@ -370,7 +380,9 @@ Try a guide with a corner that isn't square. The operator reports *every corner 
 
 ## Without the mix-in: an experiment
 
-*Why Bonsai's operators are different*, above, says that an operator without `tool.Ifc.Operator` leaves the model behind on undo. It's worth seeing, because the failure isn't the one you'd expect. [`scripts/undo_experiment.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/scripts/undo_experiment.py) loads `ARC-28-sustainability.ifc` in a background Blender with the tool installed, and adds a second operator, `add_plain`: the same work, derived from `bpy.types.Operator` alone, with it in `execute`, as a first add-on usually is. Then it builds walls on Level 4 and undoes them through Bonsai's history, `IfcStore.undo()`, which is what ++ctrl+z++ calls on the IFC side:
+*Why Bonsai's operators are different*, above, says that an operator without `tool.Ifc.Operator` leaves the model behind on undo. It's worth seeing, because the failure isn't the one you'd expect. [`scripts/undo_experiment.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/scripts/undo_experiment.py) loads `ARC-28-sustainability.ifc` in a background Blender with the tool installed, and adds a second operator, `add_plain`: the same work, derived from `bpy.types.Operator` alone, with it in `execute`, as a first add-on usually is. Then it builds walls on Level 4 and undoes them through Bonsai's history, `IfcStore.undo()`, which is what ++ctrl+z++ calls on the IFC side:
+
+*Terminal · run Blender beside the copied script and ARC-28*
 
 ```text
 $ blender -b --python undo_experiment.py -- ARC-28-sustainability.ifc

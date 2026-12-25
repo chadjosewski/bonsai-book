@@ -114,7 +114,7 @@ A post can't stand on a road, in a building, on the rack's footprint, on a platf
 
 The spans come from B31.1: its water column for liquid services, `CO`, `PW`, `TG` and `DR`, its gas column for the rest. They're conservative for gas lines in service, and right for their hydrotest, when they're full of water.
 
-A new check, [`checks/check_supports.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/checks/check_supports.py), measures what the build placed. It doesn't trust the build: it reads the two models, finds every horizontal run of pipe from the segments' placements, finds every element in the steel model whose `MBR_Support` names that line, and measures the longest unsupported length on each run:
+A new check, [`checks/check_supports.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/checks/check_supports.py), measures what the build placed. It doesn't trust the build: it reads the two models, finds every horizontal run of pipe from the segments' placements, finds every element in the steel model whose `MBR_Support` names that line, and measures the longest unsupported length on each run:
 
 ```bash
 python checks/check_supports.py MBR-PIP-C01.ifc MBR-STR-C01.ifc
@@ -175,7 +175,7 @@ Each line's PCF is written beside its sketch, for a plant design tool or Isogen 
 
 **Check the title block against the line list, not by eye.** The sketch's *Pipe class* field comes from the line's pipe segments' types (`MBR_PipeClass`). The first version of the script read it from whichever part the walk met first, and on the six lines that start at a valve or a relief valve, 80-FL-7010 to 7014 and 100-CO-1006, that part has no class: they printed `None, None` while their bills of materials named an A1 pipe. The script now reads only the pipes, prints both classes if a line's pipes carry two (a specification break), and stops if a line has none.
 
-Then check every line, not only the ones you know about. [`deliverables/check_isometrics.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/deliverables/check_isometrics.py) starts from the issue's register, `lines-C01.csv`, all 55 lines with the new relief line, and stops if a line is in it twice. Then it compares both ways: a line in the register with no sketch, PCF, spool list or pipes in the model fails, and so does a sketch or PCF for a line that isn't in the register. For each line, the class in its number (`C1` in `300-PG-1003-C1-N`) and that class's rating in `pipe-classes.csv` must be what the sketch prints, and the class what the PCF's `PIPING-SPEC` says. It then reads inside the files, because a name proves nothing about what's in a file: the sketch's title and the PCF's `PIPELINE-REFERENCE` must be the line; the spool list must have its columns, at least one row, only this line's rows, each spool once, and the same rows as the combined list; and its pipe must add up to the PCF's, from the PCF's pipe end points, within the 10 mm rounding of the list's lengths. From `deliverables/`:
+Then check every line, not only the ones you know about. [`deliverables/check_isometrics.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/deliverables/check_isometrics.py) starts from the issue's register, `lines-C01.csv`, all 55 lines with the new relief line, and stops if a line is in it twice. Then it compares both ways: a line in the register with no sketch, PCF, spool list or pipes in the model fails, and so does a sketch or PCF for a line that isn't in the register. For each line, the class in its number (`C1` in `300-PG-1003-C1-N`) and that class's rating in `pipe-classes.csv` must be what the sketch prints, and the class what the PCF's `PIPING-SPEC` says. It then reads inside the files, because a name proves nothing about what's in a file: the sketch's title and the PCF's `PIPELINE-REFERENCE` must be the line; the spool list must have its columns, at least one row, only this line's rows, each spool once, and the same rows as the combined list; and its pipe must add up to the PCF's, from the PCF's pipe end points, within the 10 mm rounding of the list's lengths. From `deliverables/`:
 
 ```bash
 python check_isometrics.py ../lines-C01.csv ../pipe-classes.csv ../MBR-PIP-C01.ifc C01
@@ -221,8 +221,8 @@ python scripts/drawings/sheets_to_pdf.py deliverables/C01/ MBR-ISO-construction-
 
 | Set | Drawings | PDF |
 | --- | --- | --- |
-| Plot plan and piping layouts | 8 | [MBR-PL-construction-C01.pdf](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/drawings/C01/MBR-PL-construction-C01.pdf) |
-| Isometrics | 55 | [MBR-ISO-construction-C01.pdf](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/drawings/C01/MBR-ISO-construction-C01.pdf) |
+| Plot plan and piping layouts | 8 | [MBR-PL-construction-C01.pdf](https://github.com/chadjosewski/bonsai-book-development/raw/main/drawings/C01/MBR-PL-construction-C01.pdf) |
+| Isometrics | 55 | [MBR-ISO-construction-C01.pdf](https://github.com/chadjosewski/bonsai-book-development/raw/main/drawings/C01/MBR-ISO-construction-C01.pdf) |
 
 The handover IDS from Chapter 105 passes on all three C01 models. It checks the models' products and their properties, the pipe class on every pipe type among them; it doesn't read the sheets. A title block printing `None, None` passed it, which is why the comparison above checks the drawings themselves.
 

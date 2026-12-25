@@ -33,7 +33,3 @@ The rendering kit uses the package identifier `e0d5177c-kit-r9` and retains the 
 ## Privacy
 
 The site counts visits with Cloudflare Web Analytics, which is anonymous and sets no cookies.
-
-## Changelog
-
-What changed in each update is on the [Changelog](changelog.md) page.

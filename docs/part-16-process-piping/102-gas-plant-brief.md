@@ -36,7 +36,7 @@ IFC4's spatial structure was written for buildings: a site, a building, storeys.
 
 ## The brief
 
-The brief is [`project/gasplant/BRIEF.md`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/BRIEF.md). Like the Rheinhafen Quarter's, it's the specification the model is built from, and it comes first: change the brief, then the build. It's fictional, and it says so. The field, the operator and every number are invented to exercise Bonsai, and values marked *(illustrative)* are plausible but unchecked by any engineer. Don't use it for a real plant.
+The brief is [`project/gasplant/BRIEF.md`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/BRIEF.md). Like the Rheinhafen Quarter's, it's the specification the model is built from, and it comes first: change the brief, then the build. It's fictional, and it says so. The field, the operator and every number are invented to exercise Bonsai, and values marked *(illustrative)* are plausible but unchecked by any engineer. Don't use it for a real plant.
 
 In one paragraph: Moorbrück is a small onshore gas field in Lower Saxony. Its gas arrives by one gathering line, wet and warm, with some condensate and water. The plant separates the liquids, compresses the gas from 35 to 70 bar(g), dries it with triethylene glycol (TEG), meters it and sends it into the transmission grid. Anything the plant has to relieve goes to an elevated flare through a knock-out drum.
 
@@ -66,7 +66,7 @@ Here it is as a block flow diagram: one box per item, and an arrow wherever the 
 
 ![The Moorbrück gas plant's block flow diagram, drawn from the piping model: process gas from the gathering line through inlet, compression, dehydration and metering to the grid; condensate and produced water to their tanks; every relief to the flare knock-out drum. Drains, fuel gas and instrument air are left off](images/102-01-block-flow.svg){ width="900" }
 
-The diagram isn't drawn by hand. [`block_flow.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/deliverables/block_flow.py) places the boxes, but every arrow comes from the piping model: it walks each connected network of pipes, fittings and valves, finds the equipment nozzles at its open ends, and joins every outlet to every inlet on the same network. So the diagram can catch a modelling mistake. Look at `V-102`, the slug catcher: it's the only pressure vessel in the inlet and compression areas with no red arrow to the flare. That's one of the brief's four planted faults (§ 10), a vessel with no relief path, and Chapter 104's check finds it too.
+The diagram isn't drawn by hand. [`block_flow.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/deliverables/block_flow.py) places the boxes, but every arrow comes from the piping model: it walks each connected network of pipes, fittings and valves, finds the equipment nozzles at its open ends, and joins every outlet to every inlet on the same network. So the diagram can catch a modelling mistake. Look at `V-102`, the slug catcher: it's the only pressure vessel in the inlet and compression areas with no red arrow to the flare. That's one of the brief's four planted faults (§ 10), a vessel with no relief path, and Chapter 104's check finds it too.
 
 ## The equipment list
 
@@ -103,7 +103,7 @@ Every item's type carries an `MBR_Equipment` property set with its tag, service,
 
 ## Pipe classes
 
-A **pipe class** (or piping specification) is a named set of rules for every line that uses it: the pressure rating, the pipe material and wall thickness, the flange and gasket types, the bolting, the corrosion allowance and which valves to use. Classes are what keep a plant buildable: a designer picks the class, and every component follows. The plant has four, in [`pipe-classes.csv`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/pipe-classes.csv):
+A **pipe class** (or piping specification) is a named set of rules for every line that uses it: the pressure rating, the pipe material and wall thickness, the flange and gasket types, the bolting, the corrosion allowance and which valves to use. Classes are what keep a plant buildable: a designer picks the class, and every component follows. The plant has four, in [`pipe-classes.csv`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/pipe-classes.csv):
 
 | Class | Rating | Material | Schedule | Used for |
 | --- | --- | --- | --- | --- |
@@ -138,7 +138,7 @@ The line number goes on every element of the line, in an `MBR_Line` property set
 
 ## The line table
 
-[`lines.csv`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/lines.csv) is the P&ID in table form, 54 lines. Four rows:
+[`lines.csv`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/lines.csv) is the P&ID in table form, 54 lines. Four rows:
 
 | Line | From | To | Route | Valves |
 | --- | --- | --- | --- | --- |
@@ -149,7 +149,7 @@ The line number goes on every element of the line, in an `MBR_Line` property set
 
 The **From** and **To** columns name a nozzle (`V-103/in`), a control valve (`cv:LV-1005`, the spec break between `C1` and `A1`), a relief valve on a nozzle (`psv:`), a tee on another line (`tee:`), a cap on a header's end (`cap:`) or a battery limit at the fence (`bl:`). The **Route** says how the line gets there: straight across at a height (`direct@4.15`), or up into the rack on its lower or upper tier. **Valves** lists the valves at each end and the instrument connections on the line (`inst:PT-1003`, a pressure transmitter's tapping); `gate-cl300` is a deliberate mistake, the second of the planted faults, a Class 300 gate valve on a Class 600 line.
 
-The build reads this table, routes each line ([`routing.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/build/routing.py)), and creates its pipes, bends, tees and valves. Chapter 104 covers that. The point here is that the lines are data first: they can be reviewed, counted and compared before anyone routes a pipe.
+The build reads this table, routes each line ([`routing.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/build/routing.py)), and creates its pipes, bends, tees and valves. Chapter 104 covers that. The point here is that the lines are data first: they can be reviewed, counted and compared before anyone routes a pipe.
 
 ## Build the plant
 
@@ -170,12 +170,12 @@ The models land in `build/gasplant/`; the committed copies are in `project/gaspl
 
 | Step | Model | Builds |
 | --- | --- | --- |
-| [`s01_equipment.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/build/s01_equipment.py) | `MBR-EQP` | 27 items of equipment with their nozzles |
-| [`s02_piping.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/build/s02_piping.py) | `MBR-PIP` | 54 lines: 298 pipe segments, 206 fittings, 60 valves, 7 instrument connections, in 8 systems |
-| [`s03_structure.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/build/s03_structure.py) | `MBR-STR` | The pipe rack, four platforms with ladders and rails, pipe shoes |
-| [`s04_civil.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/build/s04_civil.py) | `MBR-CIV` | The pad, foundations, the ring road, the fence, the shelter roof and the control room |
+| [`s01_equipment.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/build/s01_equipment.py) | `MBR-EQP` | 27 items of equipment with their nozzles |
+| [`s02_piping.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/build/s02_piping.py) | `MBR-PIP` | 54 lines: 298 pipe segments, 206 fittings, 60 valves, 7 instrument connections, in 8 systems |
+| [`s03_structure.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/build/s03_structure.py) | `MBR-STR` | The pipe rack, four platforms with ladders and rails, pipe shoes |
+| [`s04_civil.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/build/s04_civil.py) | `MBR-CIV` | The pad, foundations, the ring road, the fence, the shelter roof and the control room |
 
-All four read [`definitions.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/build/definitions.py): the equipment and its nozzles, the rack, the platforms, the classes and the lines. That's what keeps them in step: there's one place where `V-103`'s inlet nozzle is, and the vessel, the pipe that meets it and the platform beside it all read it from there.
+All four read [`definitions.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/build/definitions.py): the equipment and its nozzles, the rack, the platforms, the classes and the lines. That's what keeps them in step: there's one place where `V-103`'s inlet nozzle is, and the vessel, the pipe that meets it and the platform beside it all read it from there.
 
 ### The spatial structure
 

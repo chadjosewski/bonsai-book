@@ -89,7 +89,7 @@ The SVG's units are paper millimetres, so `stroke-width: 0.5` is a 0.5 mm pen, w
 
 ## The office standard
 
-The reference office's standard is in the repository as [`project/drawings/assets/kmu.css`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/drawings/assets/kmu.css). It's Bonsai's `default.css` with this block added at the end, where later rules win:
+The reference office's standard is in the repository as [`project/drawings/assets/kmu.css`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/drawings/assets/kmu.css). It's Bonsai's `default.css` with this block added at the end, where later rules win:
 
 ```css
 /* Line hierarchy: heavy cut outlines, light projection */
@@ -133,11 +133,11 @@ Two rules are there because of mistakes made while testing them:
 
 ## Use the stylesheet
 
-If you're starting here, open [`30-annotation.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/30-annotation.ifc).
+If you're starting here, open [`30-annotation.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/30-annotation.ifc).
 
 There are two separate settings: each existing drawing's own **Stylesheet**, and the default that new drawings start with. Set up both, in this order:
 
-1. Copy [`kmu.css`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/drawings/assets/kmu.css) into the `drawings/assets/` folder next to your IFC file, beside `default.css`. The path is relative to the IFC file, so the folder must be there, not anywhere else.
+1. Copy [`kmu.css`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/drawings/assets/kmu.css) into the `drawings/assets/` folder next to your IFC file, beside `default.css`. The path is relative to the IFC file, so the folder must be there, not anywhere else.
 2. Make it the default for new drawings: in Bonsai's add-on preferences, set **Default Stylesheet** to `drawings/assets/kmu.css`. This is a preference of yours, stored with your Blender settings, not in the IFC: on another computer, or for a colleague, it's `default.css` again unless they set it too ([Per-project defaults](#drawing-preferences) shows how to put it in the file instead).
 
 Then point the existing drawings at it:
@@ -220,7 +220,7 @@ New drawings take their file paths from Bonsai's add-on preferences (*Edit › P
 
 ## Checkpoint
 
-[`31-styles.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/31-styles.ifc): everything from Chapter 30, with all five drawings using `drawings/assets/kmu.css`. Put [`kmu.css`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/drawings/assets/kmu.css) in your `drawings/assets` folder before creating them.
+[`31-styles.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/31-styles.ifc): everything from Chapter 30, with all five drawings using `drawings/assets/kmu.css`. Put [`kmu.css`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/drawings/assets/kmu.css) in your `drawings/assets` folder before creating them.
 
 ## Next
 

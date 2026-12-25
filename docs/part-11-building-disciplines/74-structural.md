@@ -81,7 +81,7 @@ Bonsai 0.9.0post1 has tools for plates and fasteners through **Add Element**, an
 
 Analysis programs differ more in what they read than in what they calculate. Some import the IFC analysis model; many import only the physical model and build their own analysis model from it; a few read IFC results back. So the round trip is agreed and tested with the engineer, like any exchange ([Chapter 70](../part-10-coordination-in-practice/70-round-trips-with-other-tools.md)): what comes back to the model is usually a revised physical model, sizes and reinforcement, rather than the analysis results themselves.
 
-Level 1 of the structural model, drawn over the architecture by [`plan_figure.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/scripts/plan_figure.py), shows what this chapter works on: the two cores' walls and the 20 columns on the 8 m grid, inside the architect's façade and partitions.
+Level 1 of the structural model, drawn over the architecture by [`plan_figure.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/scripts/plan_figure.py), shows what this chapter works on: the two cores' walls and the 20 columns on the 8 m grid, inside the architect's façade and partitions.
 
 ![Diagram 74-01 · Level 1 of SRG's structural model over the architecture: two concrete cores and 20 columns](images/74-01-structure-level-1.svg)
 
@@ -213,7 +213,7 @@ def snap(axes, tolerance=0.5):
 
 `physical_axis` finds each member's analysis line from its shape: a column's centre line from bottom to top, a beam's centroid line along its longer plan dimension. `snap` then makes them meet: each beam end moves onto the centre line of the column it's within half a metre of, and each column end onto the beam it reaches within a metre, so the level 1 columns start on the beams' axes, 3.80 m up, not on the slab at 4.50 m.
 
-The rest of the script, in the repository as [`project/harbour-str/build/s02_analysis.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-str/build/s02_analysis.py), turns the lines into IFC:
+The rest of the script, in the repository as [`project/harbour-str/build/s02_analysis.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-str/build/s02_analysis.py), turns the lines into IFC:
 
 - an **IfcStructuralPointConnection** for every distinct end point, so members that meet share one node;
 - an **IfcStructuralCurveMember** for each line, connected to its end nodes, with its section axis, and assigned to its physical element;

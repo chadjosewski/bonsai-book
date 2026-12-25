@@ -27,9 +27,9 @@ The issues after Chapter 77 are build steps in `project/harbour-ele/build/`:
 
 | Issue | What it is |
 | --- | --- |
-| `ELE-03-construction` | Everything the construction stage needs, set out from the architect's rooms ([`s04_construction.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-ele/build/s04_construction.py)) |
-| `ELE-04-coordinated` | The office lighting laid out again clear of the ceiling panels, devices moved clear of the other disciplines, and the handover data ([`s05_coordinated.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-ele/build/s05_coordinated.py)) |
-| `ELE-05-riser-shaft` | Coordinated with the riser shaft, `MEC-06` and `PLU-06`, and this chapter's findings answered ([`s06_riser_shaft.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-ele/build/s06_riser_shaft.py)) |
+| `ELE-03-construction` | Everything the construction stage needs, set out from the architect's rooms ([`s04_construction.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-ele/build/s04_construction.py)) |
+| `ELE-04-coordinated` | The office lighting laid out again clear of the ceiling panels, devices moved clear of the other disciplines, and the handover data ([`s05_coordinated.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-ele/build/s05_coordinated.py)) |
+| `ELE-05-riser-shaft` | Coordinated with the riser shaft, `MEC-06` and `PLU-06`, and this chapter's findings answered ([`s06_riser_shaft.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-ele/build/s06_riser_shaft.py)) |
 
 `ELE-03` fixed two things the first issues had wrong: the floor boards on Levels 4 and 5, copied from the office floors, stood where the west core is below, in apartment 05's bathroom; and the west offices' western part, which Chapter 77 found unlit, gets its fittings. Then it adds, room by room from ARC-31:
 
@@ -46,7 +46,7 @@ The issues after Chapter 77 are build steps in `project/harbour-ele/build/`:
 
 ## Is the distribution a tree?
 
-Power flows from the main switchboard to the boards, and from each board to its circuits. In the model that's a set of groups: each circuit an `IfcDistributionCircuit` with its board and breaker as members and its board's name in `KMU_Circuit`, and each board fed by a sub-main, a circuit on the board above whose members include the board it feeds. If that's right, the boards form a tree: every board but the main switchboard is fed by exactly one sub-main. [`checks/distribution.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-ele/checks/distribution.py) checks that, and that every circuit has one breaker and a board that exists, and that every fire alarm loop reaches the panel; then it runs Chapter 77's voltage drop estimate on every lighting and emergency circuit:
+Power flows from the main switchboard to the boards, and from each board to its circuits. In the model that's a set of groups: each circuit an `IfcDistributionCircuit` with its board and breaker as members and its board's name in `KMU_Circuit`, and each board fed by a sub-main, a circuit on the board above whose members include the board it feeds. If that's right, the boards form a tree: every board but the main switchboard is fed by exactly one sub-main. [`checks/distribution.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-ele/checks/distribution.py) checks that, and that every circuit has one breaker and a board that exists, and that every fire alarm loop reaches the panel; then it runs Chapter 77's voltage drop estimate on every lighting and emergency circuit:
 
 ```bash
 cd project/harbour-ele/checks
@@ -72,7 +72,7 @@ The voltage drops are all within 3 %. The longest is the car park's circulation 
 
 ## Does every room have what it needs?
 
-[`checks/rooms.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-ele/checks/rooms.py) reads the architect's rooms and puts each device in the room it stands in, then asks what each room is missing:
+[`checks/rooms.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-ele/checks/rooms.py) reads the architect's rooms and puts each device in the room it stands in, then asks what each room is missing:
 
 - a light fitting in every room, except the shops, which are let as shells, and the parking bays, which are part of the car park;
 - a socket in every apartment room but the hall;

@@ -309,7 +309,7 @@ The bike shed was a side trip. Close it, and before Chapter 10 reopen your own p
 
 ## Checkpoint
 
-[`09-project-setup.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/09-project-setup.ifc): IFC4, metric units, file header filled in, project named *KMU*. The storey is still the default *My Storey*.
+[`09-project-setup.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/09-project-setup.ifc): IFC4, metric units, file header filled in, project named *KMU*. The storey is still the default *My Storey*.
 
 ## Next
 

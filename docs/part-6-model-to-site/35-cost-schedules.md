@@ -68,7 +68,7 @@ The items in this chapter use German DIN 276 cost groups as identifiers (300 *Bu
 
 ## Set up the schedule
 
-If you're starting here, open [`34-quantities.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/34-quantities.ifc). Make sure its base quantities are current: run the take-off from [Chapter 34](34-quantity-takeoff.md#run-the-take-off) if you've changed the geometry.
+If you're starting here, open [`34-quantities.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/34-quantities.ifc). Make sure its base quantities are current: run the take-off from [Chapter 34](34-quantity-takeoff.md#run-the-take-off) if you've changed the geometry.
 
 1. Open the **Costing and Scheduling** tab and find **Cost Schedules**.
 2. Click the **+** next to *No Cost Schedules found.* to add a schedule.
@@ -152,7 +152,7 @@ The export writes the items with their quantities and values, and **formulas** f
 
 ![Screenshot 35-02 · The XLSX export in LibreOffice Calc, with the columns widened](images/35-02-cost-export.png){ width="560" }
 
-The sheet is a snapshot: changes in it don't come back into the model. The export is in the repository as [`design-stage-estimate.xlsx`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/costs/design-stage-estimate.xlsx).
+The sheet is a snapshot: changes in it don't come back into the model. The export is in the repository as [`design-stage-estimate.xlsx`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/costs/design-stage-estimate.xlsx).
 
 !!! bug "ODS export: the summary total is broken"
     The **ODS** export writes the summary formula with commas, `=SUM(E3,E4,…)`. LibreOffice expects semicolons in ODS files and shows `Err:508` in the summary row. The item totals are fine. Use **XLSX**, or replace the commas with semicolons by hand. Listed as [E-10](../appendices/upstream-errata.md).
@@ -173,7 +173,7 @@ The CSV needs these columns:
 | `Query` | Optional: a search query selecting the elements to assign, in the syntax of [Chapter 27](../part-4-data/27-bulk-editing.md) |
 | `Property` | Optional: the quantity to read from those elements. Empty means count them |
 
-The reference file, [`design-estimate.csv`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/costs/design-estimate.csv):
+The reference file, [`design-estimate.csv`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/costs/design-estimate.csv):
 
 ```csv
 Index,Identification,Name,Unit,Value,Query,Property
@@ -274,7 +274,7 @@ Replaces *Cost Item Quantities* when the open schedule is a schedule of rates. A
 
 ## Checkpoint
 
-[`35-costs.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/35-costs.ifc): everything from Chapter 34, with the EUR currency, the manual "Design-stage estimate" schedule and the CSV-imported "design-estimate" schedule. The CSV and the XLSX export are in [`project/costs/`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/kmu/costs).
+[`35-costs.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/35-costs.ifc): everything from Chapter 34, with the EUR currency, the manual "Design-stage estimate" schedule and the CSV-imported "design-estimate" schedule. The CSV and the XLSX export are in [`project/costs/`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/kmu/costs).
 
 ## Next
 

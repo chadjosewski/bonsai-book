@@ -152,7 +152,7 @@ The command line can't filter, and comparing properties on every element is what
 
 ### A covering note in a second
 
-The covering note needs counts by kind, not 103 GlobalIds. [`diff/diff_summary.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/diff/diff_summary.py) runs IfcDiff with a filter, and groups what it finds:
+The covering note needs counts by kind, not 103 GlobalIds. [`diff/diff_summary.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/diff/diff_summary.py) runs IfcDiff with a filter, and groups what it finds:
 
 ```python
 import re
@@ -226,7 +226,7 @@ The time is in the number and complexity of shapes. A services model of 136 elem
 
 ### By how much: measuring the moves
 
-When geometry has changed, the next question is by how much and which way. [`diff/measure_moves.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/diff/measure_moves.py) matches elements by GlobalId, as IfcDiff does, and compares each one's bounding box in world coordinates: how far its centre moved, and whether its size changed. Elements that moved the same way are counted together:
+When geometry has changed, the next question is by how much and which way. [`diff/measure_moves.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/diff/measure_moves.py) matches elements by GlobalId, as IfcDiff does, and compares each one's bounding box in world coordinates: how far its centre moved, and whether its size changed. Elements that moved the same way are counted together:
 
 ```python
 for guid in before.keys() & after.keys():
@@ -245,7 +245,7 @@ $ python measure_moves.py PLU-01-plumbing.ifc PLU-02-plumbing.ifc
 
 All 136 elements moved down exactly 0.5 m and none changed shape: the datum correction of [Chapter 66](66-federating-in-the-viewer.md#when-the-corrected-model-arrives), measured, in a second and a half. Had one pipe also been rerouted, it would have shown as a line of its own, with a different move or a changed size. That's what a reviewer needs from a geometry diff: not "136 changed", but "136 moved by the same amount, as asked, and nothing else".
 
-Drawn as a section, the move is plain. [`diff/moves_figure.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/diff/moves_figure.py) plots each WC's and basin's lowest point, before and after, against the architecture's floors:
+Drawn as a section, the move is plain. [`diff/moves_figure.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/diff/moves_figure.py) plots each WC's and basin's lowest point, before and after, against the architecture's floors:
 
 ```text
 $ python moves_figure.py ../ARC-25-linked.ifc ../../harbour-plu/PLU-01-plumbing.ifc ../../harbour-plu/PLU-02-plumbing.ifc moves.svg

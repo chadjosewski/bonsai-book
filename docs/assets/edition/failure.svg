@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 188" width="760" height="188" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#15354a">
+<title>failure</title>
+<rect x="1" y="1" width="758" height="186" fill="#f6f8fa" stroke="#bccbd3"/>
+<rect x="15" y="14" width="730" height="160" fill="#fdebe2"/>
+<path d="M15 14h730v160H15z" stroke="#ab3c13" fill="none" stroke-width="4" />
+<text x="32" y="47">T-05   /   HIST-109/100 · reconstructed failure · REJECT</text>
+<text x="32" y="82">Last complete marks       A05-D030      A05-D031      A05-D032</text>
+<text x="32" y="114">Clipped continuation       A05-D033      A05-D034      A05-D035</text>
+<rect x="227" y="107" width="505" height="16" fill="#fdebe2"/>
+<path d="M30 108H730" stroke="#ab3c13" fill="none" stroke-width="3" />
+<text x="32" y="152">Missing tail · AU1-D003 through AU1-D008 · no bottom border</text>
+
+</svg>

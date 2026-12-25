@@ -262,26 +262,11 @@ None of the Rheinhafen Quarter was drawn by hand. Every model is built by script
 
 The chapters then show how a person would make each part in Bonsai. You can follow along and model it yourself, or open the checkpoint at the start of a chapter and work from there.
 
-The architecture model is built in steps, and each step is a checkpoint:
-
-| Checkpoint | Contents | Made in chapter |
-| --- | --- | --- |
-| `ARC-01-setup.ifc` | Project, georeferencing, both buildings, storeys, grid and types | 44 |
-| `ARC-02-basement.ifc` | Basement walls, raft, podium, columns and the car park's ramps | 48, from ARC-01 |
-| `ARC-03-frame.ifc` | Columns, slabs and transfer beams | A build step of its own, from ARC-02 |
-| `ARC-04-cores.ifc` | Core walls, lift shafts, stairs and slab openings | 49, from ARC-03 |
-| `ARC-05-envelope.ifc` | External walls and the curtain wall | A build step of its own |
-| `ARC-06-openings.ifc` | Windows and doors | A build step of its own |
-| `ARC-07-interiors.ifc` | Partitions, spaces, balconies and railings | 47, from ARC-06 |
-| `ARC-08-warehouse-existing.ifc` | The warehouse and its shed as the survey found them | 45, from ARC-07 |
-| `ARC-09-warehouse-phases.ifc` | The warehouse in three phases: existing, demolished and new | 46, from ARC-08 |
-| `ARC-10-numbered.ifc` to `ARC-17-issue.ifc` | Part 8: marks, the manufacturer's cycle stands, property sets, classification, tenancies, the fire ratings fixed, areas measured, and the design issue | 50 to 57 |
-
-So the files go in build order, and the chapters in teaching order: Chapter 47 goes back to `ARC-06`, and Chapters 45 and 46 come after it in the chain. Each chapter opens with the file to open and the one it ends with. Whatever you've built by hand, Part 8 starts from the supplied `ARC-09-warehouse-phases.ifc`.
+Use the [Part 7 project sequence](../v1-5-part-07/index.md#project-sequence) to find the file to open and the result to keep. It follows the [model history](../appendices/model-history.md). Keep your two trial bays separate. The complete frame and façade come with the examples.
 
 The surveyor's site model, `SIT-01-survey.ifc`, and the survey's points file come with them.
 
-How the architecture model grows across its 33 checkpoints, counted by [`checks/growth.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/checks/growth.py), shows the shape of the work ahead:
+How the architecture model grows across its 33 checkpoints, counted by [`checks/growth.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/checks/growth.py), shows the shape of the work ahead:
 
 ![Diagram 43-04 · The architecture model, checkpoint by checkpoint: the design's main geometry is in by ARC-09; ARC-10 to ARC-17 add data, not elements; the drawings' annotation arrives from ARC-18; ARC-29 to ARC-33 add the construction stage's walls, doors and spaces; the file grows from 3.1 to 5.0 MB after ARC-09](images/43-04-model-growth.svg)
 

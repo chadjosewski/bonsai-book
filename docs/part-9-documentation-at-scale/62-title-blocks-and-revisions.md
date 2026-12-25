@@ -85,7 +85,7 @@ A sheet's document information holds one revision: the current one. That's what 
 
 ## Build the title block
 
-The office's A1 title block is in the repository: [`project/harbour/layouts/titleblocks/KMU-A1.svg`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/layouts/titleblocks/KMU-A1.svg). Open it in a text editor next to this section. It's short, and every part does one job:
+The office's A1 title block is in the repository: [`project/harbour/layouts/titleblocks/KMU-A1.svg`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/layouts/titleblocks/KMU-A1.svg). Open it in a text editor next to this section. It's short, and every part does one job:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="841mm" height="594mm" viewBox="0 0 841 594">

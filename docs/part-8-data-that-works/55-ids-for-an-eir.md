@@ -177,7 +177,7 @@ doc.to_xml("C:/projects/rheinhafen/ids/RHQ-EIR-design.ids")       # your project
 
 Each `spec` carries the clause number as its **identifier**, so a failure in the report leads straight back to the sentence in the EIR. The **instructions** say how to fix a failure, for whoever has to. Class names in an IDS are in capitals, and patterns are matched against the whole value: `SL_.*` means "starts with `SL_`".
 
-The finished file is in the repository as [`project/harbour/ids/RHQ-EIR-design.ids`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/harbour/ids/RHQ-EIR-design.ids).
+The finished file is in the repository as [`project/harbour/ids/RHQ-EIR-design.ids`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/harbour/ids/RHQ-EIR-design.ids).
 
 !!! tip "Test the IDS before you trust it"
     A specification that applies to nothing passes. Before relying on a new IDS, check each specification's count of applicable elements in the results against what you expect: here, 1,096 building elements, 65 doors, 46 spaces and no proxies.
@@ -309,7 +309,7 @@ The first prints the result in the terminal; the second writes the HTML report t
 
 ## The requirements over the project's life
 
-The IDS can be run on any version of the model, not only the current one. [`checks/ids_history.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/checks/ids_history.py) runs the design-stage IDS on all 28 architecture checkpoints, in seven seconds, and charts the share of entities that meet each requirement at each step:
+The IDS can be run on any version of the model, not only the current one. [`checks/ids_history.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/checks/ids_history.py) runs the design-stage IDS on all 28 architecture checkpoints, in seven seconds, and charts the share of entities that meet each requirement at each step:
 
 ![Diagram 55-03 · The design IDS on every checkpoint: classification met from ARC-13, door fire ratings from ARC-15, the spaces half-complete from ARC-07 to ARC-12; every requirement met from ARC-15 on](images/55-03-ids-history.svg)
 

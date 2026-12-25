@@ -27,15 +27,15 @@ The issues after Chapter 76 are build steps in `project/harbour-plu/build/`:
 
 | Issue | What it is |
 | --- | --- |
-| `PLU-04-complete` | Every apartment's bathroom and kitchen with its stacks to a collector under the basement's soffit and the sewer; the water room; the shops' sprinklers; rainwater from both roofs to the attenuation tank ([`s04_complete.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-plu/build/s04_complete.py)) |
-| `PLU-05-coordinated` | The stacks moved to clear corners, and the rest of [Chapter 68](../../part-10-coordination-in-practice/68-clash-detection-rules.md#the-construction-issue-175-clashes-then-none)'s clashes answered ([`s05_coordinated.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-plu/build/s05_coordinated.py)) |
-| `PLU-06-car-park-sprinklers` | The car park's sprinklers to the rules, and everything that moves for them ([`s06_car_park_sprinklers.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-plu/build/s06_car_park_sprinklers.py)) |
+| `PLU-04-complete` | Every apartment's bathroom and kitchen with its stacks to a collector under the basement's soffit and the sewer; the water room; the shops' sprinklers; rainwater from both roofs to the attenuation tank ([`s04_complete.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-plu/build/s04_complete.py)) |
+| `PLU-05-coordinated` | The stacks moved to clear corners, and the rest of [Chapter 68](../../part-10-coordination-in-practice/68-clash-detection-rules.md#the-construction-issue-175-clashes-then-none)'s clashes answered ([`s05_coordinated.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-plu/build/s05_coordinated.py)) |
+| `PLU-06-car-park-sprinklers` | The car park's sprinklers to the rules, and everything that moves for them ([`s06_car_park_sprinklers.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-plu/build/s06_car_park_sprinklers.py)) |
 
 The checks are in `project/harbour-plu/checks/`, one script each, for any issue of the model.
 
 ## The sprinklers, again
 
-[`coverage.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-plu/checks/coverage.py) is Chapter 76's coverage check, reading the heads in the basement and the raft from the structural model:
+[`coverage.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-plu/checks/coverage.py) is Chapter 76's coverage check, reading the heads in the basement and the raft from the structural model:
 
 ```bash
 cd project/harbour-plu/checks
@@ -85,7 +85,7 @@ Three of those were diagonals: pipes drawn from where they start straight to whe
 
 ## The falls
 
-Chapter 76's falls check read each branch's fall from its ports. The construction issue's stacks, connections, collectors and rainwater pipes are straight segments without ports, so [`falls.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-plu/checks/falls.py) takes each one's two ends from its placement and length instead, for the soil and waste and the rainwater systems:
+Chapter 76's falls check read each branch's fall from its ports. The construction issue's stacks, connections, collectors and rainwater pipes are straight segments without ports, so [`falls.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-plu/checks/falls.py) takes each one's two ends from its placement and length instead, for the soil and waste and the rainwater systems:
 
 ```bash
 python falls.py ../PLU-05-coordinated.ifc
@@ -104,7 +104,7 @@ The rainwater collector, 41 m along the basement's north side to the tank, was d
 
 ## The stacks
 
-[`stacks.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-plu/checks/stacks.py) is Chapter 76's stack check for the apartments. Their stacks have no ports either, so it goes by the engineer's naming: stack 01 serves apartment 01 on both floors, 04.01 and 05.01, the soil stack its bathroom and the kitchen waste stack its sink:
+[`stacks.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-plu/checks/stacks.py) is Chapter 76's stack check for the apartments. Their stacks have no ports either, so it goes by the engineer's naming: stack 01 serves apartment 01 on both floors, 04.01 and 05.01, the soil stack its bathroom and the kitchen waste stack its sink:
 
 ```bash
 python stacks.py ../PLU-06-car-park-sprinklers.ifc

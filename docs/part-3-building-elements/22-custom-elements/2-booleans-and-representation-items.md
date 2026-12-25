@@ -265,7 +265,7 @@ An element's shape in IFC isn't one mesh. It's a list of **representation items*
 
 Chapter 22 showed the *Representations*, *Representation Items* and *Representation Utilities* panels, which list an element's shape. This sub-chapter edits it: in **IFC Item Mode**, which Chapter 5.1 introduced, you add items and booleans, and move them in the Viewport.
 
-Open [`22-custom-elements.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/22-custom-elements.ifc). The exercise isn't part of the checkpoints, so save under another name, or close without saving.
+Open [`22-custom-elements.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/22-custom-elements.ifc). The exercise isn't part of the checkpoints, so save under another name, or close without saving.
 
 ## Booleans or openings?
 

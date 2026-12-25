@@ -45,7 +45,7 @@ extra:
   # checkpoint links here. v2-preview is the rolling pre-release; switch to a fixed
   # tag (v2.0.0, ...) at publication.
   examples:
-    base_url: "https://github.com/chadjosewski/bonsai-book-v2-examples/releases/download/v2-preview"
+    base_url: "https://github.com/chadjosewski/bonsai-book-development/releases/download/v2-preview"
   edition:
     version: "1.5.0"        # the book's release, on the PDFs' title pages, the edition page and the git tag v1.5.0
     bonsai: "0.9.0post1"

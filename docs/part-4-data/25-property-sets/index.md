@@ -195,7 +195,7 @@ A property set template (`IfcPropertySetTemplate`) describes a set: its name, th
 
 ## Add a standard set to a type
 
-If you're starting here, open [`24-materials.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/24-materials.ifc).
+If you're starting here, open [`24-materials.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/24-materials.ifc).
 
 1. Select any external wall and click **Select Type** in its **Type** sub-panel. The Properties editor now shows `IfcWallType/EW-340`.
 2. Scroll down to **Property Sets**. In the drop-down choose `Pset_WallCommon` and click **+**.
@@ -313,7 +313,7 @@ Typing property names by hand on every element invites `Warranty`, `warranty` an
 
 In this chapter you add the set to occurrences, the walls themselves, because that's where this project records them.
 
-The reference template is in the repository as [`project/templates/kmu-psets.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/templates/kmu-psets.ifc). Copy it into the folder the **folder** icon opens to skip the steps above.
+The reference template is in the repository as [`project/templates/kmu-psets.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/templates/kmu-psets.ifc). Copy it into the folder the **folder** icon opens to skip the steps above.
 
 ### Use the template
 
@@ -438,7 +438,7 @@ The *Quantity Sets* panel sits just below *Property Sets*. It has the same searc
 
 ## Checkpoint
 
-[`25-psets.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/25-psets.ifc): everything from Chapter 24 plus standard property sets on every wall, slab, column, beam, door and window type; the REI 120 override on the south ground-floor wall; and `KMU_Handover`, from the template, on two walls. The template file is [`project/templates/kmu-psets.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/templates/kmu-psets.ifc).
+[`25-psets.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/25-psets.ifc): everything from Chapter 24 plus standard property sets on every wall, slab, column, beam, door and window type; the REI 120 override on the south ground-floor wall; and `KMU_Handover`, from the template, on two walls. The template file is [`project/templates/kmu-psets.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/templates/kmu-psets.ifc).
 
 ## Next
 

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#15354a">
+<title>junction</title>
+<rect x="1" y="1" width="758" height="368" fill="#f6f8fa" stroke="#bccbd3"/>
+<text x="22" y="32">T-04   /   Same visible ducts · different port relationships</text>
+<text x="20" y="68">Connected · 300 m³/h</text>
+<path d="M20 210h180M200 109V318" stroke="#bdced8" fill="none" stroke-width="19" />
+<path d="M30 210h92l-12 -7m12 7l-12 7 M200 247v50l-7 -12m7 12l7 -12" stroke="#15354a" fill="none" stroke-width="3" />
+<path d="M200 177V125l-7 12m7 -12l7 12" stroke="#007963" fill="none" stroke-width="3" />
+<text x="140" y="99">B · 120</text>
+<text x="140" y="346">A · 180</text>
+<text x="33" y="189">Inlet</text>
+<text x="138" y="193">J1</text>
+<text x="224" y="180">J3 north</text>
+<text x="224" y="249">J2 south</text>
+<text x="228" y="139">Joined</text>
+<text x="400" y="68">Broken at B · 180 m³/h</text>
+<path d="M400 210h180M580 109V318" stroke="#bdced8" fill="none" stroke-width="19" />
+<path d="M410 210h92l-12 -7m12 7l-12 7 M580 247v50l-7 -12m7 12l7 -12" stroke="#15354a" fill="none" stroke-width="3" />
+<path d="M567 143l26 26m0 -26l-26 26" stroke="#ab3c13" fill="none" stroke-width="5" />
+<text x="520" y="99">B · 120</text>
+<text x="520" y="346">A · 180</text>
+<text x="413" y="189">Inlet</text>
+<text x="518" y="193">J1</text>
+<text x="604" y="180">J3 north</text>
+<text x="604" y="249">J2 south</text>
+<text x="608" y="139">No pair</text>
+<text x="22" y="368"></text>
+
+</svg>

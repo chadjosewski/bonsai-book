@@ -104,7 +104,7 @@ Measure the option the same way as the design, with the area script from [Chapte
 | Mix in the building | 4 × 2-room, 4 × 3-room, 4 × 4-room | 2 × 2-room, 4 × 3-room, 5 × 4-room |
 | NUF 1 on Level 5 | the same, give or take the partition | |
 
-The floor's total hardly changes: the developer gains one large apartment and loses two small ones. Area and mix are only half of what makes an apartment, though. [`design/scripts/option_study.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/design/scripts/option_study.py) reads each Level 5 apartment's outline from its space, finds the windows in the walls around it (a glazed balcony door counts as one), and reports its shape, its windows and which way they face, and its window area against its floor area. For the option, it joins the two spaces' outlines and the partition's, without changing the model:
+The floor's total hardly changes: the developer gains one large apartment and loses two small ones. Area and mix are only half of what makes an apartment, though. [`design/scripts/option_study.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/design/scripts/option_study.py) reads each Level 5 apartment's outline from its space, finds the windows in the walls around it (a glazed balcony door counts as one), and reports its shape, its windows and which way they face, and its window area against its floor area. For the option, it joins the two spaces' outlines and the partition's, without changing the model:
 
 ```text
 $ python option_study.py ARC-25-linked.ifc
@@ -119,7 +119,7 @@ Option
 05.05  4-room apartment north      132.1 m²  23.9 x  5.6 m  6 windows, north            14.9%
 ```
 
-Drawn from the same outlines by [`option_figure.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/design/scripts/option_figure.py), the two plans side by side make the point before any number does:
+Drawn from the same outlines by [`option_figure.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/design/scripts/option_figure.py), the two plans side by side make the point before any number does:
 
 ![Diagram 73-01 · Level 5 as designed and with the option: the merged apartment is a long strip on the north façade, between the west 4-room apartment and the east core](images/73-01-option-level-5.svg)
 
@@ -129,7 +129,7 @@ The numbers don't decide it, but they let the developer decide with the right pi
 
 ### Sunlight at the windows
 
-"Every room lit from the north" can be measured too. EN 17037, the European standard for daylight in buildings, asks that a dwelling get at least 1.5 hours of possible direct sunlight in one habitable room on a chosen day between 1 February and 21 March, assessed at the inside centre of the window; times when different windows have sun count once. Its national annexes set the lowest sun altitude that counts. [`design/scripts/sun_hours.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/design/scripts/sun_hours.py) does that check from the model alone:
+"Every room lit from the north" can be measured too. EN 17037, the European standard for daylight in buildings, asks that a dwelling get at least 1.5 hours of possible direct sunlight in one habitable room on a chosen day between 1 February and 21 March, assessed at the inside centre of the window; times when different windows have sun count once. Its national annexes set the lowest sun altitude that counts. [`design/scripts/sun_hours.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/design/scripts/sun_hours.py) does that check from the model alone:
 
 1. **Where and which way.** The site's latitude and longitude come from the model's map conversion, 451 560 E, 5 429 027.5 N in UTM zone 32, converted to 49.0122° N, 8.3376° E; north comes from the context's `TrueNorth`, 1.8° from the grid ([Chapter 44](../part-7-a-larger-project/44-multi-building-project-setup.md#georeference-on-the-rotated-grid)).
 2. **The sun.** Its altitude and azimuth every 5 minutes, from NOAA's approximation, good to a fraction of a degree.

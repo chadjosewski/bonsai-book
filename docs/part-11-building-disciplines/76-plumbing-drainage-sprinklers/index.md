@@ -112,7 +112,7 @@ For each fixture, with the **Pipe Tool** and the branch's type:
 4. Connect the fixture to the branch, and the branch to the stack, with **Connect MEP Elements**; set the flow direction from the fixture towards the stack. A stack gets one port for each branch that joins it.
 5. Add a property set `KMU_Drainage` to the fixture with **DischargeUnits**: 2.0 for a WC, 0.5 for a basin.
 
-Twenty-four branches by hand is a morning; the script in [`project/harbour-plu/build/s03_systems.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-plu/build/s03_systems.py) does the same for every fixture, and makes `PLU-03-systems.ifc` from `PLU-02` with everything in this chapter. Its drainage function is the steps above:
+Twenty-four branches by hand is a morning; the script in [`project/harbour-plu/build/s03_systems.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-plu/build/s03_systems.py) does the same for every fixture, and makes `PLU-03-systems.ifc` from `PLU-02` with everything in this chapter. Its drainage function is the steps above:
 
 ```python
 def drainage(model, soil_system):
@@ -270,7 +270,7 @@ The layout isn't a design. Two mains with heads either side cover two bands acro
 
 That's normal at design stage: the consultant's first model shows the system's principle, and the full layout comes with the next stage's calculation. What the check does is make it a known, recorded gap rather than a surprise. Raise it as a BCF topic for the plumbing consultant, with the script's output as its description, and the layout as a requirement for `PLU-04`.
 
-In plan, the gaps the script reports are plain to see, drawn with [`plan_figure.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/scripts/plan_figure.py):
+In plan, the gaps the script reports are plain to see, drawn with [`plan_figure.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/scripts/plan_figure.py):
 
 ![Diagram 76-01 · The car park's sprinkler layout over the basement: four rows of heads on two mains, nothing within 10 m of the south wall or 6 m of the north, and an 8.4 m gap between the pairs of rows](../images/76-01-sprinklers-b1.svg)
 

@@ -67,13 +67,13 @@ gdalwarp -te 450900 5428600 452300 5429700 -tr 2 2 -r average dgm1.vrt RHQ-DGM1-
 gdal_translate -of AAIGrid RHQ-DGM1-2m.tif RHQ-DGM1-2m.asc
 ```
 
-The ASCII grid is 700 × 550 heights after a six-line header, which Blender's Python reads without any GIS library. Compressed, it's 0.8 MB: [`project/visual/context/data/RHQ-DGM1-2m.asc.gz`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/visual/context/data).
+The ASCII grid is 700 × 550 heights after a six-line header, which Blender's Python reads without any GIS library. Compressed, it's 0.8 MB: [`project/visual/context/data/RHQ-DGM1-2m.asc.gz`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/visual/context/data).
 
-The terrain also checks the brief. The quay round the Südbecken stands at about 107.3 m above sea level, so the street at ±0.00 is 107.50 and the quay edge, 0.80 m lower, 106.70. Over the basin the DGM holds the water surface, 103.6–103.9 m, flat to a few centimetres: that's what the script uses to tell water from land.
+Use the site model for surveyed levels. The project zero is 107.50 m NHN. The render uses the brief’s nominal 0.80 m fall, which puts the illustrative quay edge at 106.70 m NHN. The [surveyed coping](../part-7-a-larger-project/45-survey-site-levels-existing-warehouse.md#levels-one-000-for-both-buildings) is 20 mm lower. All twelve QW points, including 1210, read 106.680 m NHN (−0.820 m). Use those points when checking the model against the survey. Over the basin the DGM holds the water surface at 103.6–103.9 m, flat to a few centimetres. The script uses that to distinguish water from land.
 
 ## Buildings and streets from OpenStreetMap
 
-An Overpass query fetches buildings, streets, railways, water and land use in a box round the site as an `.osm` file. [`prepare.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/context/prepare.py) runs outside Blender, with IfcOpenShell and pyproj, and turns it into the model's coordinates using the model's own map conversion:
+An Overpass query fetches buildings, streets, railways, water and land use in a box round the site as an `.osm` file. [`prepare.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/visual/context/prepare.py) runs outside Blender, with IfcOpenShell and pyproj, and turns it into the model's coordinates using the model's own map conversion:
 
 ```python
 model = ifcopenshell.open(sys.argv[1])
@@ -100,13 +100,13 @@ OpenStreetMap's heights are rough: most of these buildings have no height tag, a
 
 ## The scene and the sun
 
-[`site_views.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/context/site_views.py) runs in a background Blender with Bonsai, like Chapter 101's render:
+[`site_views.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/visual/context/site_views.py) runs in a background Blender with Bonsai, like Chapter 101's render:
 
 ```
 blender -b --python site_views.py -- ARC-28-sustainability.ifc views.json renders/
 ```
 
-It opens the model, hides what isn't built (demolished elements, spaces, openings), and gives the rest a plain look by IFC material from [`site-look.json`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/context/site-look.json). Then it builds the context:
+It opens the model, hides what isn't built (demolished elements, spaces, openings), and gives the rest a plain look by IFC material from [`site-look.json`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/visual/context/site-look.json). Then it builds the context:
 
 - **The terrain** as one mesh of 385,000 points, made with NumPy and `foreach_set` rather than point by point, which takes seconds instead of minutes. Faces below −3.3 get the water material; faces on the plot are left out, and the plot gets a flat ground just under ±0.00 with a gap where the ramps go down.
 - **The buildings** as plain extrusions from the lowest ground under them to their height, in one light grey, so they read as context and not as design.
@@ -126,7 +126,7 @@ Times carry their UTC offset (`+02:00` in summer, `+01:00` in winter) because Bl
 
 ## A batch of views
 
-The views are data, in [`views.json`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/context/views.json): a name, a date and time, a camera, what it looks at, a lens, and an exposure. Eye-level views keep the camera level and shift the lens instead of tilting, so verticals stay vertical:
+The views are data, in [`views.json`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/visual/context/views.json): a name, a date and time, a camera, what it looks at, a lens, and an exposure. Eye-level views keep the camera level and shift the lens instead of tilting, so verticals stay vertical:
 
 ```json
 {"name": "01-across-the-basin", "when": "2027-06-21T19:30+02:00",
@@ -166,7 +166,7 @@ Three views at 1920 × 1080 and 48 samples took under a minute on the test machi
 
 A planning application for a six-storey building next to a public quay will be asked where its shadow falls. The answer is a *shadow study*: plans of the site at set dates and times, the equinox and the two solstices, morning, noon and afternoon, so that anyone can see which spaces are in shade, and when.
 
-The scene above already has the sun in the right place for any date and time, so a shadow study is nine more views: plans, looking straight down. [`shadow-study.json`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/context/shadow-study.json) has one per date and time, with `ortho_scale`, which tells `site_views.py` to make the camera orthographic, square to the ground, the project's +y up the image, that many metres wide:
+The scene above already has the sun in the right place for any date and time, so a shadow study is nine more views: plans, looking straight down. [`shadow-study.json`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/visual/context/shadow-study.json) has one per date and time, with `ortho_scale`, which tells `site_views.py` to make the camera orthographic, square to the ground, the project's +y up the image, that many metres wide:
 
 ```json
 {"name": "shadow-12-21-12", "when": "2027-12-21T12:00+01:00",
@@ -179,11 +179,11 @@ The file also turns the sky down and the sun up, `"sky": 0.08` and `"sun": 6.0`:
 blender -b --python site_views.py -- ARC-28-sustainability.ifc shadow-study.json renders/
 ```
 
-and [`shadow_sheet.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/context/shadow_sheet.py) lays them out as one sheet, dates down, times across:
+and [`shadow_sheet.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/visual/context/shadow_sheet.py) lays them out as one sheet, dates down, times across:
 
 ![Figure 82-04 · The shadow study: the quarter in plan on 21 March, 21 June and 21 December at 9:00, 12:00 and 15:00, local time, the basin at the top. In December, Building A's shadow crosses the yard and the quay at every hour; in June, it stays close to the north façade](images/82-04-shadow-study.jpg){ width="900" }
 
-The renders show where the shade is; a number says how much. [`shadow_reach.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/context/shadow_reach.py) uses the same sun as the renders and works out how far north Building A's shadow reaches from its north façade, from the parapet's top at +22.60. The yard between the façade and the plot's edge on the quay is 26.2 m deep:
+The renders show where the shade is; a number says how much. [`shadow_reach.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/visual/context/shadow_reach.py) uses the same sun as the renders and works out how far north Building A's shadow reaches from its north façade, from the parapet's top at +22.60. The yard between the façade and the plot's edge on the quay is 26.2 m deep:
 
 ```text
 $ python shadow_reach.py shadow-study.json
@@ -215,7 +215,7 @@ Blosm, another OpenStreetMap importer with more building detail, has a free vers
 
 Two things the scripts above don't make, Blender makes without an add-on. Where OpenStreetMap has no buildings, or a view needs a district that isn't built yet, **Geometry Nodes** can make generic blocks: a grid, split into plots, each plot shrunk to leave streets between and extruded to a random height. For water, the scripts give the basin a flat, slightly glossy material, which is right from across the quay or from the air; for a close view, Blender's built-in **Ocean** modifier makes a moving surface, which needs a water material of its own and a plane cut to the basin's outline.
 
-Neither, nor the context itself, touches the IFC. [`coexist_check.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/visual/context/coexist_check.py) builds the context round `ARC-28-sustainability.ifc` with `site_views.py`, adds a Geometry Nodes block generator and an Ocean surface, renders, saves the IFC from Bonsai and compares it with the original:
+Neither, nor the context itself, touches the IFC. [`coexist_check.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/visual/context/coexist_check.py) builds the context round `ARC-28-sustainability.ifc` with `site_views.py`, adds a Geometry Nodes block generator and an Ocean surface, renders, saves the IFC from Bonsai and compares it with the original:
 
 ```text
 CHECK Context procedural blocks: 288 vertices, 180 faces

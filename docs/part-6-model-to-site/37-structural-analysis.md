@@ -77,7 +77,7 @@ The beam's analytical line is at its centroid, 3.53 m: the underside at 3.28 m p
 
 ## Create the analysis model
 
-If you're starting here, open [`36-work-schedule.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/36-work-schedule.ifc).
+If you're starting here, open [`36-work-schedule.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/36-work-schedule.ifc).
 
 1. Open the **Structural Analysis** tab and find **Structural Analysis Models**.
 2. Click the pencil to load the list, then the **+**. Bonsai adds a model of type `LOADING_3D` and opens its attributes.
@@ -87,7 +87,7 @@ If you're starting here, open [`36-work-schedule.ifc`](https://github.com/chadjo
 
 Bonsai can add a structural member from **Add Element** (++shift+a++, class `IfcStructuralCurveMember`), but it's always a 1 m line along X at the 3D cursor. Editing the line's end point in Edit Mode isn't saved back to the IFC at this version, so members can't be placed accurately by hand. A script does it in one go.
 
-1. Switch an area to the **Text Editor**, click **Open** and choose [`project/scripts/frame_b.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/scripts/frame_b.py) from the repository.
+1. Switch an area to the **Text Editor**, click **Open** and choose [`project/scripts/frame_b.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/scripts/frame_b.py) from the repository.
 2. Click **Run Script** (▶). The Info area reports *Created 5 members and 6 connections*.
 
 The script uses Bonsai's own **Add Element** for each member and node, then sets the line's end point and section axis. Its main data is two tables you can adapt to other frames:
@@ -203,7 +203,7 @@ These panels are in *Object Information › Misc*:
 
 ## Checkpoint
 
-[`37-structural.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/37-structural.ifc): everything from Chapter 36, with force units, the "Frame B, ground floor" analysis model, five members, six connections, supports, and the dead load case.
+[`37-structural.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/37-structural.ifc): everything from Chapter 36, with force units, the "Frame B, ground floor" analysis model, five members, six connections, supports, and the dead load case.
 
 ## Next
 

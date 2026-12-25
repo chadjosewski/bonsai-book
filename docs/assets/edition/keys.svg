@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 322" width="760" height="322" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#15354a">
+<title>keys</title>
+<rect x="1" y="1" width="758" height="320" fill="#f6f8fa" stroke="#bccbd3"/>
+<text x="24" y="32">T-06   /   Teaching keys · keep the service and the observation separate</text>
+<rect x="30" y="84" width="57" height="20" fill="#6b479c"/>
+<text x="105" y="102">FL · flare relief</text>
+<path d="M390 95h63" stroke="#122f44" fill="none" stroke-width="4" />
+<text x="468" y="102">FL  FL · flare relief</text>
+<rect x="30" y="123" width="57" height="20" fill="#007963"/>
+<text x="105" y="141">Normal · 45.55%</text>
+<path d="M390 134h63" stroke="#122f44" fill="none" stroke-width="4" stroke-dasharray="16 6"/>
+<text x="468" y="141">N  Normal · 45.55%</text>
+<rect x="30" y="162" width="57" height="20" fill="#bb6509"/>
+<text x="105" y="180">Warning · 75.20%</text>
+<path d="M390 173h63" stroke="#122f44" fill="none" stroke-width="4" stroke-dasharray="6 5"/>
+<text x="468" y="180">W  Warning · 75.20%</text>
+<rect x="30" y="201" width="57" height="20" fill="#ab3024"/>
+<text x="105" y="219">Alarm · outside limits</text>
+<path d="M390 212h63" stroke="#122f44" fill="none" stroke-width="4" stroke-dasharray="12 4 3 4"/>
+<text x="468" y="219">A  Alarm · outside limits</text>
+<rect x="30" y="240" width="57" height="20" fill="#71777d"/>
+<text x="105" y="258">Unknown · no sample</text>
+<path d="M390 251h63" stroke="#122f44" fill="none" stroke-width="4" stroke-dasharray="2 4"/>
+<text x="468" y="258">?  Unknown · no sample</text>
+<text x="30" y="65">Colour</text>
+<text x="392" y="65">Monochrome / code</text>
+<text x="22" y="303">Service · 80-FL-7010-A1-N       State · V-103 at 13:45 and 14:45</text>
+
+</svg>

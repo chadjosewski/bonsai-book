@@ -46,11 +46,11 @@ search:
 --8<-- "tested-on.md"
 
 !!! abstract "Open this file now"
-    **Start:** a new metric **IFC4** project. Download `ARC-01-setup.ifc` first: the template steps below copy its types into the **KMU office** template, and you keep the download untouched as the file to compare yours with. In the wizard choose IFC4, metres, square metres and cubic metres, pick *KMU office*, and save your work in a folder of its own. (The Rheinhafen Quarter's models are IFC4 throughout; the template list shows only templates of the schema you choose, so with IFC4X3 selected *KMU office* isn't there.)
+    **Start:** a new metric **IFC4** project. First read the survey record for `SIT-01-survey.ifc`. Confirm metres, project zero at 107.50 m NHN and ETRS89 / UTM zone 32N (EPSG:25832). Keep the geometry near the local origin. Download `ARC-01-setup.ifc` first: the template steps below copy its types into the **KMU office** template, and you keep the download untouched as the file to compare yours with. In the wizard choose IFC4, metres, square metres and cubic metres, pick *KMU office*, and save your work in a folder of its own. (The Rheinhafen Quarter's models are IFC4 throughout; the template list shows only templates of the schema you choose, so with IFC4X3 selected *KMU office* isn't there.)
 
     **At the end:** `ARC-01-setup.ifc`: both buildings, their storeys, the grid and the types. There are no walls, slabs or frame yet: the later chapters of this part add them, each from a file of its own.
 
-    Part 7's files are in build order, not chapter order: [Chapter 43's table](43-rheinhafen-quarter-brief.md#how-the-models-are-made) shows the order.
+    Follow the [Part 7 project sequence](../v1-5-part-07/index.md#project-sequence) or check the [model history](../appendices/model-history.md).
 
 The Foundations tier set up one building in one file. In this chapter you'll set up the Rheinhafen Quarter's architecture model: one file that holds both buildings and their storeys, georeferenced on a grid that's turned 2.3° off the map's north, square to the quay, starting from an office template so the project's types are there from the first minute. By the end you'll have the same file as the checkpoint `ARC-01-setup.ifc`, and you'll know what a Bonsai template carries and what it doesn't.
 
@@ -247,4 +247,4 @@ Then all six models share the same site, buildings and storeys, with the same na
 
 ## Next
 
-Chapter 45 brings in the survey: the site levels, the quay and the existing warehouse, measured and modelled before anything is demolished.
+Check the survey against ARC-01, then use it to start the basement.

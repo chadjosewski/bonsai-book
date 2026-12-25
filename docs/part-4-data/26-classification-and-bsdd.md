@@ -156,7 +156,7 @@ The **buildingSMART Data Dictionary** (bSDD) is an online service where standard
 
 ## Add Uniclass to the project
 
-If you're starting here, open [`25-psets.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/25-psets.ifc).
+If you're starting here, open [`25-psets.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/25-psets.ifc).
 
 1. Open *Project Overview › Project Setup › Classifications*. Leave **Source** at *IFC File*.
 2. Click the **import** icon and, in the file browser, go to Bonsai's classification folder, which holds over thirty systems. Choose **`Uniclass July 2023.ifc`**.
@@ -297,7 +297,7 @@ The same reference panels appear for other things IFC lets you classify: **Mater
 
 ## Checkpoint
 
-[`26-classification.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/26-classification.ifc): everything from Chapter 25 plus Uniclass references on the eleven element types (not on the space type SP01) and on the three spaces, and DIN 277-2 references (version 2024.0.1) from the bSDD on the three spaces.
+[`26-classification.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/26-classification.ifc): everything from Chapter 25 plus Uniclass references on the eleven element types (not on the space type SP01) and on the three spaces, and DIN 277-2 references (version 2024.0.1) from the bSDD on the three spaces.
 
 ## Next
 

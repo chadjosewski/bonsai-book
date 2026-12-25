@@ -62,6 +62,8 @@ search:
 
 # 50. An office standard: naming, numbering and templates in version control
 
+The KMU exercise in [the door checker](../v1-5-part-04/034.md) reads **Name**. Here a door’s **Tag** is its plan mark. At ARC-33 find `AU1-D008` by Tag and read `DP-100-210` from the assigned type. Several doors can share that type. Keep the GlobalId for matching an occurrence between records, then verify the issue and mark. A blank Tag needs investigation.
+
 --8<-- "tested-on.md"
 
 Part 7 named everything as it went: `Level 1 mullion south 12`, `EW-385`, `04.03`. That works because one person modelled it all in one sitting. On a real project, five people in three firms add to the models over two years, and the names drift unless they're written down. In this chapter you'll read KMU's office standard, see where it lives, and apply its numbering rules to the Rheinhafen Quarter. By the end you'll have the checkpoint `ARC-10-numbered.ifc`, with every door and window marked.
@@ -112,7 +114,7 @@ Any attribute could hold a number, but **Tag** is the one IFC defines for it: "t
 
 ## Set up the standard's repository
 
-1. Make a folder `kmu-standard` and copy into it the standard, `KMU-template.ifc` from Chapter 44, and the `numbering.py` script below.
+1. Create `kmu-standard` and copy `project/harbour/standard/KMU-office-standard.md` into it. Copy `KMU office.ifc` from Chapter 44 into this folder as `KMU-template.ifc`. If starting here, use a copy of `project/harbour/ARC-01-setup.ifc` under that name. Leave the installed template alone. Save the script below as `numbering.py` in the same folder.
 2. In Bonsai, open `KMU-template.ifc`. In *Project Overview › Project Info › Git*, click **Create 'kmu-standard' repository**, then **Add 'KMU-template.ifc' to repository**. Bonsai makes the first commit.
 3. Bonsai's Git panel tracks the IFC file you have open. Add the other files in a terminal, in the folder: `git add KMU-office-standard.md numbering.py`, then `git commit -m "Office standard v1.0"`.
 4. Tag it: `git tag v1.0`.

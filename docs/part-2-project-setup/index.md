@@ -40,11 +40,11 @@ Each chapter in this part ends by saving a checkpoint. If you want to skip a cha
 
 | After chapter | Checkpoint |
 | --- | --- |
-| 9 | [`09-project-setup.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/09-project-setup.ifc) |
-| 10 | [`10-spatial-structure.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/10-spatial-structure.ifc) |
-| 11 | [`11-grids.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/11-grids.ifc) |
-| 12 | [`12-georeferenced.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/12-georeferenced.ifc) |
-| 13 | [`13-libraries.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/13-libraries.ifc) |
+| 9 | [`09-project-setup.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/09-project-setup.ifc) |
+| 10 | [`10-spatial-structure.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/10-spatial-structure.ifc) |
+| 11 | [`11-grids.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/11-grids.ifc) |
+| 12 | [`12-georeferenced.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/12-georeferenced.ifc) |
+| 13 | [`13-libraries.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/13-libraries.ifc) |
 
 ## What you need
 

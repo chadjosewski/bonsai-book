@@ -82,7 +82,7 @@ Some data in the model isn't live. Marks are written by the numbering script; ar
 
 ### One script, one answer
 
-The office keeps its checks as one script in the standard, [`check_issue.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/standard/check_issue.py), and each project keeps its own values (which IDS files, which georeferencing, which areas) in `issue-checks.json` beside its model. The script prints one line per check and ends with a result a computer can read too: it exits with an error if anything failed. That's what lets Git refuse a commit, or a server refuse an upload.
+The office keeps its checks as one script in the standard, [`check_issue.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/standard/check_issue.py), and each project keeps its own values (which IDS files, which georeferencing, which areas) in `issue-checks.json` beside its model. The script prints one line per check and ends with a result a computer can read too: it exits with an error if anything failed. That's what lets Git refuse a commit, or a server refuse an upload.
 
 ## Before every issue: in Bonsai
 
@@ -197,7 +197,7 @@ The tag is how you'll find exactly what was issued when someone asks about it in
 
 A check you have to remember to run is a check that gets skipped. Git can run it for you: a **pre-commit hook** is a script in the repository's `.git/hooks` folder that runs before every commit and can refuse it.
 
-Download the office's hook, [`standard/pre-commit`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/harbour/standard/pre-commit), rather than copying it from this page: the file is the one that's tested. Save it as `.git/hooks/pre-commit`, with no extension; on macOS and Linux, also run `chmod +x .git/hooks/pre-commit`. It runs `python`, the one on your PATH; set `PYTHON` to use another. It expects this layout, the project's own:
+Download the office's hook, [`standard/pre-commit`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/harbour/standard/pre-commit), rather than copying it from this page: the file is the one that's tested. Save it as `.git/hooks/pre-commit`, with no extension; on macOS and Linux, also run `chmod +x .git/hooks/pre-commit`. It runs `python`, the one on your PATH; set `PYTHON` to use another. It expects this layout, the project's own:
 
 | Path | What |
 | --- | --- |
@@ -214,7 +214,7 @@ This is what it does:
 --8<-- "project/harbour/standard/pre-commit"
 ```
 
-What matters, and how it was tested, by [`standard/test_pre_commit.sh`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/standard/test_pre_commit.sh) in a scratch repository, with `ARC-17-issue.ifc` as the good model and `ARC-09-warehouse-phases.ifc` as a bad one. The script runs every case in this table, and the same cases again in the example files' layout with Chapter 90's hooks folder:
+What matters, and how it was tested, by [`standard/test_pre_commit.sh`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/standard/test_pre_commit.sh) in a scratch repository, with `ARC-17-issue.ifc` as the good model and `ARC-09-warehouse-phases.ifc` as a bad one. The script runs every case in this table, and the same cases again in the example files' layout with Chapter 90's hooks folder:
 
 | Case | Result |
 | --- | --- |
@@ -240,7 +240,7 @@ It only checks files in `issue/`, so everyday commits of the working model aren'
 
 ## The checks over the project
 
-The same checks can be run on every version of the model, to see when each started to pass. [`checks/issue_history.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/checks/issue_history.py) imports the checks from `check_issue.py` unchanged and runs all but the file-name check on the 28 architecture checkpoints. A dot is a pass; a number is how many problems the check found:
+The same checks can be run on every version of the model, to see when each started to pass. [`checks/issue_history.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/checks/issue_history.py) imports the checks from `check_issue.py` unchanged and runs all but the file-name check on the 28 architecture checkpoints. A dot is a pass; a number is how many problems the check found:
 
 ```text
 $ python issue_history.py

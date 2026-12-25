@@ -68,7 +68,7 @@ Bonsai 0.9 works with files. It has no openCDE client: BCF goes through `.bcf` f
 
 ## A small CDE
 
-[`cde/cde.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/cde/cde.py) keeps the shared, published and archived states on a folder, which can be any folder the parties share, and records every move in `cde.json`. Work in progress stays with each party, where it belongs.
+[`cde/cde.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/cde/cde.py) keeps the shared, published and archived states on a folder, which can be any folder the parties share, and records every move in `cde.json`. Work in progress stays with each party, where it belongs.
 
 ![Diagram 99-01 · The small CDE: work in progress stays with each party; sharing and publishing each pass a gate; every superseded copy is archived](images/99-01-cde-states.svg)
 
@@ -195,7 +195,7 @@ and the last entry of its log:
 
 *Published* means the client may use it, but the client usually doesn't work in the design team's CDE. They receive an issue, by download or by their own portal, and an issue needs a record of its own: what was sent, at which revision, to whom, when. That record is a **transmittal**, and a client's lawyer will ask for it before any model.
 
-[`cde/transmittal.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/cde/transmittal.py) makes one from the CDE. It copies every published container into a folder for the recipient, with the transmittal beside them twice: as JSON, for a machine to check, and as Markdown, for a person to read. Each line says what changed since the last transmittal to the same recipient. The CDE's log records it too. Continuing the week above, with a second publication between two issues to the client:
+[`cde/transmittal.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/cde/transmittal.py) makes one from the CDE. It copies every published container into a folder for the recipient, with the transmittal beside them twice: as JSON, for a machine to check, and as Markdown, for a person to read. Each line says what changed since the last transmittal to the same recipient. The CDE's log records it too. Continuing the week above, with a second publication between two issues to the client:
 
 ```text
 $ python cde/transmittal.py /srv/rhq-cde issue --to Client /srv/outbox/T-0001

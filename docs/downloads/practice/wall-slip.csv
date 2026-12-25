@@ -1,0 +1,4 @@
+state,global_id,cost_item,task,width_mm,height_mm,net_m2,rate,amount,study_m2_day,study_days,elevation_m2
+source,3XjJ8KtRrJou0wOOCp23KG,330,A20,2400,2400,53.444695,420,22446.77,10,5.34447,53.444695
+hold,3XjJ8KtRrJou0wOOCp23KG,330,A20,2500,2400,53.204695,420,22345.97,10,5.32047,53.444695
+corrected,3XjJ8KtRrJou0wOOCp23KG,330,A20,2500,2400,53.204695,420,22345.97,10,5.32047,53.204695

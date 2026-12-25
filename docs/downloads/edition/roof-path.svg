@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#15354a">
+<title>roof-path</title>
+<rect x="1" y="1" width="758" height="298" fill="#f6f8fa" stroke="#bccbd3"/>
+<text x="20" y="30">GRAVITY STUDY   /   View along X · forces schematic</text>
+<path d="M95 240V182L375 60L655 182V240" stroke="#15354a" fill="none" stroke-width="9" />
+<path d="M95 182H655 M375 60V182" stroke="#007963" fill="none" stroke-width="5" />
+<path d="M150 65V135l-7 -12m7 12l7 -12 M600 65V135l-7 -12m7 12l7 -12 M95 262v-60l-8 13m8 -13l8 13 M655 262v-60l-8 13m8 -13l8 13" stroke="#ab3c13" fill="none" stroke-width="3" />
+<path d="M145 167H249l-14 -8m14 8l-14 8 M605 167H501l14 -8m-14 8l14 8" stroke="#007963" fill="none" stroke-width="3" />
+<text x="26" y="55">Roof load</text>
+<text x="570" y="55">Roof load</text>
+<text x="407" y="65">Ridge</text>
+<text x="305" y="209">Tie in tension</text>
+<text x="20" y="285">Wall reaction</text>
+<text x="590" y="285">Wall reaction</text>
+<text x="252" y="266">Design intent only</text>
+
+</svg>

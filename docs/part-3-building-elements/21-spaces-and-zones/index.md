@@ -70,7 +70,7 @@ An `IfcZone` groups spaces for a purpose that cuts across the spatial tree: a fi
 
 ## Make a space type
 
-Carry on in your file from the previous chapter, or open [`20-coverings.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/20-coverings.ifc) if you're starting here. Do it now, before you make anything: opening a file later throws away what you've added. Then use **Save IFC Project As** to save it as `21-spaces.ifc` (or a name of your own).
+Carry on in your file from the previous chapter, or open [`20-coverings.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/20-coverings.ifc) if you're starting here. Do it now, before you make anything: opening a file later throws away what you've added. Then use **Save IFC Project As** to save it as `21-spaces.ifc` (or a name of your own).
 
 Bonsai's space tool needs a space type to work with.
 
@@ -184,7 +184,7 @@ Under **Zones**, **Zone Property Sets** and **Zone Classifications** give the hi
 
 ## Checkpoint
 
-[`21-spaces.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/21-spaces.ifc): everything from Chapter 20 plus space type SP01, spaces 0.01 *Shop*, 1.01 *Office* and 2.01 *Office* with base quantities, and zones *Shop tenancy* and *Office tenancy*. Separately from the steps above, the checkpoint has also had one take-off run with nothing selected, which gave every element base quantities (46 quantity sets in all) for Part 4 to use. If you're carrying on with your own file, do that now as a deliberate second pass: click in empty space to clear the selection, then press ++shift+q++ once.
+[`21-spaces.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/21-spaces.ifc): everything from Chapter 20 plus space type SP01, spaces 0.01 *Shop*, 1.01 *Office* and 2.01 *Office* with base quantities, and zones *Shop tenancy* and *Office tenancy*. Separately from the steps above, the checkpoint has also had one take-off run with nothing selected, which gave every element base quantities (46 quantity sets in all) for Part 4 to use. If you're carrying on with your own file, do that now as a deliberate second pass: click in empty space to clear the selection, then press ++shift+q++ once.
 
 ## Next
 

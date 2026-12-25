@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<title>Three paths through one inventory</title>
+<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2 M0 8L8 0 M6 10L10 6" stroke="#455962" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="800" height="320" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="20" y="26" fill="#086759" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700">MEC-06    /    FLOW CHECK    •    TRACE AGAINST THE MODEL</text>
+<text x="20" y="59" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700">Three paths through one inventory</text>
+<path d="M20 73H780" stroke="#566673" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="24" y="122" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700">Reached   57</text>
+<path d="M237 118H397 M397 118H540" stroke="#086759" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<circle cx="397" cy="118" r="5" fill="#086759"/>
+<circle cx="406" cy="118" r="5" fill="#086759"/>
+<rect x="540" y="105" width="27" height="25" fill="#e7f0ed" stroke="#132f41" stroke-width="1.5"/>
+<text x="578" y="122" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">continuous walk</text>
+<text x="24" y="190" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700">Outside trace   115</text>
+<path d="M237 186H397 M427 186H540" stroke="#132f41" stroke-width="4" stroke-dasharray="3 6" fill="none"/>
+<rect x="540" y="173" width="27" height="25" fill="#e7f0ed" stroke="#132f41" stroke-width="1.5"/>
+<text x="578" y="190" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">inspect ownership</text>
+<text x="24" y="258" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700">Cut pair   study</text>
+<path d="M237 254H397 M427 254H540" stroke="#132f41" stroke-width="4" stroke-dasharray="12 7" fill="none"/>
+<circle cx="397" cy="254" r="5" fill="#9b3f20"/>
+<circle cx="427" cy="254" r="5" fill="#9b3f20"/>
+<rect x="540" y="241" width="27" height="25" fill="#e7f0ed" stroke="#132f41" stroke-width="1.5"/>
+<text x="578" y="258" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">two open ends</text>
+<text x="25" y="298" fill="#132f41" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Port count tests existing ports. It cannot see an owner with none.</text>
+</svg>

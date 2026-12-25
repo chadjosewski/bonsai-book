@@ -118,7 +118,7 @@ P6 can't read a calendar's pattern, such as *every Saturday and Sunday*, so the 
 
 ## Bring back the planner's issue
 
-The planner's first issue, `RHQ-programme-contractor-1.xml` in the repository's [`project/harbour/programme`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/harbour/programme) folder, changes one thing: the envelope takes 70 working days, not 60.
+The planner's first issue, `RHQ-programme-contractor-1.xml` in the repository's [`project/harbour/programme`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/harbour/programme) folder, changes one thing: the envelope takes 70 working days, not 60.
 
 In Bonsai, *File › Import › Microsoft Project (.xml)* adds it as a second work schedule beside the tender programme. Two things then need doing that the import doesn't do:
 
@@ -195,7 +195,7 @@ The ten extra days on the envelope push the fit-out, which follows it, and the e
 !!! warning "Cascading doesn't recalculate a task's own finish"
     IfcOpenShell's `cascade_schedule` moves each task's start to follow its predecessors, but takes the task's finish from its existing dates, not from its duration. A task whose duration changed in the file keeps its old finish. Setting the duration again with `edit_task_time` recalculates the finish first, which is why the script does that before cascading.
 
-The build step [`s27_programme.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/build/s27_programme.py) does the same, and makes `ARC-27-programme.ifc`.
+The build step [`s27_programme.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/build/s27_programme.py) does the same, and makes `ARC-27-programme.ifc`.
 
 ## Use the contractor's dates
 
@@ -208,7 +208,7 @@ The model now holds both programmes, *RHQ programme, tender stage* and *RHQ prog
 - **4D.** In *Work Schedules*, choose the contractor's schedule and **Animate** it ([Chapter 36](../part-6-model-to-site/36-work-schedules-4d/index.md)).
 - **The cash flow.** Chapter 78's script takes the first task it finds for each element. With two schedules, pick the schedule: filter the tasks to those in the contractor's schedule (`ifcopenshell.util.sequence.get_task_work_schedule(task)`), and the S-curve stretches by two weeks at the end.
 
-    [`costs/cash_flow_chart.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/costs/cash_flow_chart.py) does that for each programme in the model and draws both. Its tender-stage months are Chapter 78's to the euro, which is the check that it's the same method:
+    [`costs/cash_flow_chart.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/costs/cash_flow_chart.py) does that for each programme in the model and draws both. Its tender-stage months are Chapter 78's to the euro, which is the check that it's the same method:
 
     ![Diagram 79-02 · The cash flow under the tender programme and the contractor's first issue: the same total, with spending moved from August to October into November and on to March 2028](images/79-02-cash-flow-two-programmes.svg)
 
@@ -264,7 +264,7 @@ The basement finished a week late, and the frame has carried the delay: level 2 
 
 ## Which delays matter: the critical path
 
-"Is the frame late?" is the first question; "does it matter?" is the second, and the programme's links answer it. [`programme/critical_path.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/programme/critical_path.py) works through the contractor's tasks and their finish-to-start links in working days, forwards for each task's earliest dates and backwards for its latest, and reports each task's **float**: how many working days it can slip before completion does. Its forward pass gives exactly the dates in the model, which is the check that it reads the links as the planner meant them:
+"Is the frame late?" is the first question; "does it matter?" is the second, and the programme's links answer it. [`programme/critical_path.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/programme/critical_path.py) works through the contractor's tasks and their finish-to-start links in working days, forwards for each task's earliest dates and backwards for its latest, and reports each task's **float**: how many working days it can slip before completion does. Its forward pass gives exactly the dates in the model, which is the check that it reads the links as the planner meant them:
 
 ```text
 $ python critical_path.py ARC-27-programme.ifc "issue 1"
@@ -289,7 +289,7 @@ So the July report's delays aren't equal. Building B's five days cost nothing. T
 
 ### A forecast from progress
 
-The same script forecasts completion from what's been recorded. Give it the progress as a small CSV file, [`progress-2027-07-30.csv`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/programme/progress-2027-07-30.csv): the status date, then each started task's actual start, its actual finish if it's finished, and its completion if not. Finished tasks keep their actual dates; a task under way finishes its remaining share of its duration from the status date; everything else starts as soon as its predecessors and the status date allow:
+The same script forecasts completion from what's been recorded. Give it the progress as a small CSV file, [`progress-2027-07-30.csv`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/programme/progress-2027-07-30.csv): the status date, then each started task's actual start, its actual finish if it's finished, and its completion if not. Finished tasks keep their actual dates; a task under way finishes its remaining share of its duration from the status date; everything else starts as soon as its predecessors and the status date allow:
 
 ```text
 $ python critical_path.py ARC-27-programme.ifc "issue 1" progress-2027-07-30.csv
@@ -304,7 +304,7 @@ Forecast at 2027-07-30: completion 2028-04-14, +10 working days against the prog
   X1  External works                       finish 2028-03-31 -> 2028-04-14
 ```
 
-[`programme/gantt.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/programme/gantt.py) draws both: the programme, with its critical tasks dark, and under each task that's moved, its forecast:
+[`programme/gantt.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/programme/gantt.py) draws both: the programme, with its critical tasks dark, and under each task that's moved, its forecast:
 
 ![Diagram 79-01 · The contractor's programme, with the critical path dark and the forecast at 30 July 2027 in red](images/79-01-critical-path-forecast.svg)
 

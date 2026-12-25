@@ -16,13 +16,13 @@ search:
 --8<-- "tested-on.md"
 
 !!! abstract "Open this file now"
-    **Start:** `ARC-06-openings.ifc`: Building A's frame, envelope and openings, without interiors. This goes back before Chapters 45 and 46. The warehouse's sloped tops are tried on a throwaway copy of `ARC-08-warehouse-existing.ifc`: open it, try the shed wall below, and close it without saving.
+    **Start:** `ARC-06-openings.ifc`. Open the complete supplied frame, envelope and openings. Set your practice corner aside.
 
-    **At the end:** `ARC-07-interiors.ifc`, with Building A's partitions. It doesn't include the warehouse test.
+    **At the end:** `ARC-07-interiors.ifc`. Continue from this file to [the warehouse](45-survey-site-levels-existing-warehouse.md#model-the-warehouse-as-found).
 
-    Part 7's files are in build order, not chapter order: [Chapter 43's table](43-rheinhafen-quarter-brief.md#how-the-models-are-made) shows the order.
+    Follow the [Part 7 project sequence](../v1-5-part-07/index.md#project-sequence) or check the [model history](../appendices/model-history.md).
 
-The Foundations tier's walls were simple: an outline, a height, corners that meet. Building A's interiors and the warehouse are less tidy. Partitions run between columns and stop against them, meet each other in T-junctions, and stop under slabs; the warehouse's gables follow its roof; the shed's walls slope down under its lean-to. In this chapter you'll build Building A's partitions and the doors in them, and see how Bonsai joins walls, stops them at columns and clips their tops. By the end you'll have the checkpoint `ARC-07-interiors.ifc`, with the balconies and spaces too.
+Building A’s partitions run between columns, meet in T-junctions and stop under slabs. You’ll build the partitions, join them to one another and to the columns, then fit their doors. By the end you’ll have `ARC-07-interiors.ifc`, with the balconies and spaces too. The next chapter uses the warehouse shed to show how to clip a wall to a sloping roof.
 
 ## Concepts
 
@@ -116,7 +116,7 @@ Above Level 3 the west core has ended, so `partition 2` runs past grid C to the 
 
 The tables give every partition its final length, so the junctions are already right in plan. Most partitions end at a column, a core or the façade, and Bonsai doesn't join walls to those. Where two partitions meet, record the junction as a join, so a later change keeps it.
 
-Which are they? Rather than read them off the plans, find them. [`checks/find_junctions.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/checks/find_junctions.py) takes each storey's `IW-100` partitions, finds the pairs whose plan outlines touch, works out from which ends touch whether it's a T (one wall's end on the other's side) or a corner (two ends), and says whether a join records it. On your model, with the partitions drawn and no joins recorded yet:
+Which are they? Rather than read them off the plans, find them. [`checks/find_junctions.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/checks/find_junctions.py) takes each storey's `IW-100` partitions, finds the pairs whose plan outlines touch, works out from which ends touch whether it's a T (one wall's end on the other's side) or a corner (two ends), and says whether a join records it. On your model, with the partitions drawn and no joins recorded yet:
 
 ```text
 $ python find_junctions.py my-interiors.ifc
@@ -145,17 +145,17 @@ Cutting each partition to length against what's already built gets the geometry 
 
 Use the right one. ++shift+t++ on a T makes it a corner: tested with IfcOpenShell's `connect_wall`, which **Butt** uses, the two Ts on Level 4 were recorded as ends meeting, `ATSTART` to `ATSTART`: a corner, which isn't what's built. Check what a join recorded in the wall's *Connections* panel.
 
-[`checks/junction_figure.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/checks/junction_figure.py) draws Figure 47-01 from the same test; change its `STOREYS` to draw others.
+[`checks/junction_figure.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/checks/junction_figure.py) draws Figure 47-01 from the same test; change its `STOREYS` to draw others.
 
 Then run the script again: it should end with `8 junctions, 0 not recorded`. A partition added later that touches another shows up as a new line, not recorded, which is the reminder to join it.
 
 ## Tops under slabs and roofs
 
-Every partition here stops at a flat slab, at the storey's height. If a slab above were sloped, or you weren't sure of its thickness, you'd use **Extend To Underside**: select the partitions, then the slab last, and press ++shift+e++. Try it on the warehouse:
+Keep the completed warehouse for the next lesson. Use **File › Save IFC Project As** to create `shed-test.ifc` from ARC-08 and reopen it. Check the active path. For a wall extending to a sloped slab, select the wall, select the slab last and use **Extend To Underside** (++shift+e++). The supplied shed is already clipped. Check what happens when its roof moves.
 
 1. Select `Shed wall east` and look at its body in *Geometry and Materials › Representations*: its type is *Clipping*, not *SweptSolid*.
 2. Move the shed's roof up 0.5 m (**Z** `4.5`). With the **Slab Tool** active and the roof selected, press ++shift+g++ (**Regen**). Bonsai rebuilds the roof and clips the walls connected to it again: their tops follow.
-3. Undo both.
+3. Close the trial and reopen the unchanged `ARC-08-warehouse-existing.ifc`. Check the roof is back at its original level before phasing.
 
 ## The rest of the checkpoint
 
@@ -177,7 +177,7 @@ Bonsai's **Railing Tool** makes frameless glass panels and wall-mounted handrail
 3. Apply the modifiers and join the parts into one object. Assign it the class `IfcRailing` with the predefined type `BALUSTRADE`, or `GUARDRAIL` for one in a window.
 4. Give it the material *Steel, hot-dip galvanised* and a dark grey style. Put it in the storey and set **Height** and **IsExternal** in `Pset_RailingCommon`.
 
-There are 40 of these railings, so the project makes them by script. [`build/bar_railings.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/build/bar_railings.py) takes a path and a height, and works out the posts and the bars' spacing. It writes each part as an extrusion, so the file holds exact sections, not triangles. A mesh made by hand looks the same but holds triangles.
+There are 40 of these railings, so the project makes them by script. [`build/bar_railings.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/build/bar_railings.py) takes a path and a height, and works out the posts and the bars' spacing. It writes each part as an extrusion, so the file holds exact sections, not triangles. A mesh made by hand looks the same but holds triangles.
 
 ## Check your model
 

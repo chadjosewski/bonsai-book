@@ -140,7 +140,7 @@ Where a beam meets a column, or a column meets a slab, the same block of concret
 
 ## Make the profiles
 
-If you're starting here, open [`16-roofs.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/16-roofs.ifc).
+If you're starting here, open [`16-roofs.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/16-roofs.ifc).
 
 1. In *Geometry and Materials › Profiles*, click the **load** icon. The list shows the project's named profiles: *500x600*, which came with the C1 column type.
 2. Click **500x600**, then the **duplicate** icon above the list. A copy called *500x600_copy* appears.
@@ -281,7 +281,7 @@ The steel libraries that come with Bonsai (*IFC4 EU Steel*, *IFC4 US Steel* and 
 
 ## Checkpoint
 
-[`17-structure.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/17-structure.ifc): everything from Chapter 16 plus named profiles RC 300x300 and RC 300x500, column type CO-300 with columns at B/02 and B/03 (±0.000 to +3.280), and beam type BE-300x500 with one beam along grid B (+3.280 to +3.780).
+[`17-structure.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/17-structure.ifc): everything from Chapter 16 plus named profiles RC 300x300 and RC 300x500, column type CO-300 with columns at B/02 and B/03 (±0.000 to +3.280), and beam type BE-300x500 with one beam along grid B (+3.280 to +3.780).
 
 ## Next
 

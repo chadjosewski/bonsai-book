@@ -97,7 +97,7 @@ Materials and styles belong to the building, so they're IFC data. Lights, camera
 
 ## Glass and frames for the windows
 
-The parametric windows from [Chapter 18](../../part-3-building-elements/18-openings-doors-windows.md) have no materials yet, so they render as plain grey. If you're starting here, open [`40-federated.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/40-federated.ifc).
+The parametric windows from [Chapter 18](../../part-3-building-elements/18-openings-doors-windows.md) have no materials yet, so they render as plain grey. If you're starting here, open [`40-federated.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/40-federated.ifc).
 
 1. Create two materials with styles, as in [Chapter 24](../../part-4-data/24-materials-layers-profiles.md): **Glass** (category *glass*, colour 0.55, 0.70, 0.75; edit its **Shade** to transparency 0.8) and **Aluminium** (category *aluminium*, colour 0.35, 0.36, 0.38).
 2. Select window **W01-01**. In *Geometry and Materials › Parametric Geometry › Window*, click the **edit** icon (the pencil).
@@ -139,7 +139,7 @@ Render styles are portable: other IFC tools can read them. But IFC's transparenc
 
 ## External styles
 
-[`kmu-materials.blend`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/render/kmu-materials.blend) holds three Cycles materials: **KMU Render**, an off-white render with a fine bump; **KMU Concrete**, mottled grey; and **KMU Glass**, a true glass shader with transmission. Put it in a `render` folder beside your IFC file.
+[`kmu-materials.blend`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/render/kmu-materials.blend) holds three Cycles materials: **KMU Render**, an off-white render with a fine bump; **KMU Concrete**, mottled grey; and **KMU Glass**, a true glass shader with transmission. Put it in a `render` folder beside your IFC file.
 
 For each pair (Render → KMU Render, Concrete → KMU Concrete, Glass → KMU Glass):
 
@@ -165,7 +165,7 @@ So the `.blend` library travels with the project. Keep it in the same folder str
 
 ## Set up the render scene
 
-The scene needs a sky, a sun, a ground plane and a camera. [`render_scene.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/kmu/render/render_scene.py) creates them all; run it from the Text Editor as in [Chapter 83](../../part-13-programming-bonsai/83-ifcopenshell-python.md#changing-a-model-inside-bonsai). What it does, and why:
+The scene needs a sky, a sun, a ground plane and a camera. [`render_scene.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/kmu/render/render_scene.py) creates them all; run it from the Text Editor as in [Chapter 83](../../part-13-programming-bonsai/83-ifcopenshell-python.md#changing-a-model-inside-bonsai). What it does, and why:
 
 | Setting | Value | Why |
 | --- | --- | --- |
@@ -213,7 +213,7 @@ The IFC file is the model; the render scene is presentation. Two ways to keep th
 
 ## Checkpoint
 
-[`42-render.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/42-render.ifc): Glass and Aluminium materials with Render styles, window frames and glazing, and External styles for render, concrete and glass. It needs [`render/kmu-materials.blend`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/render/kmu-materials.blend) beside it.
+[`42-render.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/42-render.ifc): Glass and Aluminium materials with Render styles, window frames and glazing, and External styles for render, concrete and glass. It needs [`render/kmu-materials.blend`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/render/kmu-materials.blend) beside it.
 
 ## Next
 

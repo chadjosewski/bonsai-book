@@ -457,7 +457,7 @@ Using a newer release? Steps may differ; see [This edition](../../about/edition.
 
 Chapter 5 named the snap settings, decorators and modes that Bonsai adds to the Viewport. This sub-chapter shows how to use them. You'll measure the reference building corner to corner, see how Bonsai picks what to snap to and how to steer it, switch on the decorators that draw extra information over the model, and look at an element in IFC Item Mode.
 
-Nothing here changes the model. Open the reference building at any checkpoint from Chapter 19 on, for example [`21-spaces.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/21-spaces.ifc) from Chapter 21, and close it without saving when you're done. The screenshots show only the ground floor: hide the upper storeys in the Outliner if you want the same view.
+Nothing here changes the model. Open the reference building at any checkpoint from Chapter 19 on, for example [`21-spaces.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/21-spaces.ifc) from Chapter 21, and close it without saving when you're done. The screenshots show only the ground floor: hide the upper storeys in the Outliner if you want the same view.
 
 ## Two kinds of snapping
 

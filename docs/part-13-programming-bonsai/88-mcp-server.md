@@ -126,7 +126,9 @@ Agents can also run *inside* Blender, in a terminal in a Blender area. Such set-
 
 ![Screenshot 88-02 · The tool's panel at version 1.1.0: below Add Corner Curtain Wall, the bridge's box, off, with its two buttons, Start, Read-Only and Start, With Edits](images/88-02-bridge-in-the-panel.png){ width="800" }
 
-[`bridge.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/corner_curtain_wall/bridge.py) uses only Python's standard library:
+[`bridge.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/corner_curtain_wall/bridge.py) uses only Python's standard library:
+
+*Blender Python · Studio extension process · stop the bridge after the trial*
 
 ```python
 --8<-- "project/tools/corner_curtain_wall/bridge.py"
@@ -134,15 +136,17 @@ Agents can also run *inside* Blender, in a terminal in a Blender area. Such set-
 
 A thread accepts connections and waits for requests; it never touches Blender. Each request goes onto a queue, and `process` handles the queue on the main thread. In Blender a timer calls it ten times a second. Read and edit commands are kept apart, and an edit is refused unless the bridge was started with edits allowed. `secrets.compare_digest` compares the token in constant time, so it can't be guessed one character at a time.
 
-**Every request gets an answer.** The first version of the bridge had a gap: a client's request waited for the main thread, and if the bridge was stopped (the extension turned off, Blender closing) before the next timer tick, nothing ever answered it. Now each request has an ID and a deadline, 30 s unless it asks for another. One that's still waiting at its deadline is answered *expired* and never runs, however late the timer comes. `stop` answers everything still waiting *shutdown* and runs none of it; a request already running finishes first, because both hold the same lock. Each answer says whether the edit was **applied**: `true` it was, `false` it wasn't, `null` it raised partway and may have changed part of the model. That last case, and a dropped connection with no answer at all, are why a client must never simply send an edit again: it checks the model first. [`tests/test_bridge.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/corner_curtain_wall/tests/test_bridge.py) queues a read and an edit, stops the bridge before the timer runs, and checks both clients get *shutdown* within seconds and neither command ran; and that an expired edit doesn't run on a late tick.
+**Every request gets an answer.** The first version of the bridge had a gap: a client's request waited for the main thread, and if the bridge was stopped (the extension turned off, Blender closing) before the next timer tick, nothing ever answered it. Now each request has an ID and a deadline, 30 s unless it asks for another. One that's still waiting at its deadline is answered *expired* and never runs, however late the timer comes. `stop` answers everything still waiting *shutdown* and runs none of it; a request already running finishes first, because both hold the same lock. Each answer says whether the edit was **applied**: `true` it was, `false` it wasn't, `null` it raised partway and may have changed part of the model. That last case, and a dropped connection with no answer at all, are why a client must never simply send an edit again: it checks the model first. [`tests/test_bridge.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/corner_curtain_wall/tests/test_bridge.py) queues a read and an edit, stops the bridge before the timer runs, and checks both clients get *shutdown* within seconds and neither command ran; and that an expired edit doesn't run on a late tick.
 
 The token and port go in a small JSON file in the system's temporary folder, created so that only the user who started Blender can read it. The MCP server reads it there.
 
-The commands, in [`commands.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/corner_curtain_wall/commands.py), are ordinary functions that take and return JSON values: `model_summary`, `list_types`, `find_elements` (a selector query, [Chapter 83](83-ifcopenshell-python.md#selector-queries), at most 200 results), `get_element`, and the one edit, `add_corner_curtain_wall`.
+The commands, in [`commands.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/corner_curtain_wall/commands.py), are ordinary functions that take and return JSON values: `model_summary`, `list_types`, `find_elements` (a selector query, [Chapter 83](83-ifcopenshell-python.md#selector-queries), at most 200 results), `get_element`, and the one edit, `add_corner_curtain_wall`.
 
 ## The edit, with its guard
 
 The edit runs a second operator, the same tool driven by values instead of a guide mesh. Because it's a `tool.Ifc.Operator` ([Chapter 86](86-operators-panels-properties.md)), the user can undo it like anything they did themselves:
+
+*External Python or extension core · evaluate the guard against the proposed elements*
 
 ```python
 def guard_failures(model, elements, ids_path=GUARD):
@@ -196,7 +200,7 @@ class AddCornerCurtainWallFromPoints(bpy.types.Operator, tool.Ifc.Operator):
         last_result.update(ok=True, global_id=wall.GlobalId, name=wall.Name, parts=len(parts))
 ```
 
-After building, it checks the new elements against [`guard.ids`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/corner_curtain_wall/guard.ids), the office's requirements for curtain walls, written with IfcTester as in [Chapter 80](../part-12-construction-and-operation/80-handover-brick-digital-twins.md#say-whats-required-the-handover-ids):
+After building, it checks the new elements against [`guard.ids`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/corner_curtain_wall/guard.ids), the office's requirements for curtain walls, written with IfcTester as in [Chapter 80](../part-12-construction-and-operation/80-handover-brick-digital-twins.md#say-whats-required-the-handover-ids):
 
 - every curtain wall is external;
 - every member that's part of a curtain wall is aluminium;
@@ -206,7 +210,9 @@ The existing model passes all three: 4 curtain walls, 208 members and 176 plates
 
 ## The MCP server
 
-[`mcp_server.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/corner_curtain_wall/mcp_server.py) is about 170 lines and needs nothing beyond Python's standard library. Each tool is described by name, a title, a description written for the agent, a JSON Schema for its input and **annotations**, which tell the client whether a tool only reads:
+[`mcp_server.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/corner_curtain_wall/mcp_server.py) is about 170 lines and needs nothing beyond Python's standard library. Each tool is described by name, a title, a description written for the agent, a JSON Schema for its input and **annotations**, which tell the client whether a tool only reads:
+
+*Server tool description · data only*
 
 ```python
     {"name": "add_corner_curtain_wall", "title": "Add corner curtain wall",
@@ -228,6 +234,8 @@ The existing model passes all three: 4 curtain walls, 208 members and 176 plates
 The description is part of the interface. It tells the agent what the tool needs ("all given by GlobalId"), what happens ("checked against the office's IDS"), and what the user controls ("Refused unless the user started the bridge with edits allowed"). An agent reads that, and an agent that's told the rules asks for permission instead of trying the call and failing.
 
 The protocol itself is small. The server answers `initialize` with the protocol version and its capabilities, `tools/list` with the tools, and `tools/call` by checking the arguments and calling the bridge:
+
+*External Python · server process · test with a private request folder*
 
 ```python
 def respond(message):
@@ -267,7 +275,7 @@ A failing tool call isn't a protocol error: it's a result with `isError` set and
 
 ## Tests without Blender
 
-[`tests/test_mcp.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/corner_curtain_wall/tests/test_mcp.py) runs the real bridge with stand-in commands, and the real server as its own process, and talks to it as a client would. It checks the handshake and the tool list; a read-only call; that edits are refused when the bridge is read-only and work when it isn't; that four kinds of bad arguments never reach the bridge; a wrong token; and an unknown method. With the earlier tests and the bridge's own three, 28 pass in about 16 s.
+[`tests/test_mcp.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/corner_curtain_wall/tests/test_mcp.py) runs the real bridge with stand-in commands, and the real server as its own process, and talks to it as a client would. It checks the handshake and the tool list; a read-only call; that edits are refused when the bridge is read-only and work when it isn't; that four kinds of bad arguments never reach the bridge; a wrong token; and an unknown method. With the earlier tests and the bridge's own three, 28 pass in about 16 s.
 
 ## A session
 

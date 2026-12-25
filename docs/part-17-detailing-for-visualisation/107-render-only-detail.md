@@ -51,7 +51,7 @@ Every piece of the layer is placed from the IFC: a valve's asset along the line 
 
 ## The detail layer for the gas plant
 
-[`detail_layer.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/deliverables/detail_layer.py) runs in a background Blender with Bonsai, on the federated model ([Chapter 105](../part-16-process-piping/105-deliverables-and-exchange/index.md#the-federated-model)):
+[`detail_layer.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/deliverables/detail_layer.py) runs in a background Blender with Bonsai, on the federated model ([Chapter 105](../part-16-process-piping/105-deliverables-and-exchange/index.md#the-federated-model)):
 
 ```bash
 cd project/gasplant/deliverables
@@ -70,7 +70,7 @@ DETAIL {'valves': 60, 'flanges': 66, 'cages': 4}
 DONE, model unchanged
 ```
 
-The dimensions come from [`swaps.json`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/gasplant/deliverables/swaps.json): for each size, a flange's outside diameter, thickness, number of bolts and bolt size, in the proportions of ASME B16.5's Class 300 flanges, rounded. They're render dimensions, near enough to look right, not a catalogue: the file says so. The colours for painted parts are there too: control valves yellow, relief valves red, cages safety yellow.
+The dimensions come from [`swaps.json`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/gasplant/deliverables/swaps.json): for each size, a flange's outside diameter, thickness, number of bolts and bolt size, in the proportions of ASME B16.5's Class 300 flanges, rounded. They're render dimensions, near enough to look right, not a catalogue: the file says so. The colours for painted parts are there too: control valves yellow, relief valves red, cages safety yellow.
 
 ![Compressor A's suction and discharge under the shelter, the same view from the same IFC: on the left the stand-ins as modelled, on the right with the render-only detail layer, flanged valve bodies, bolts and handwheels](images/107-01-stand-ins-and-detail.jpg)
 

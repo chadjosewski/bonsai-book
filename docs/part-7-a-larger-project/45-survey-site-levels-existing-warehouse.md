@@ -53,16 +53,7 @@ search:
 
 --8<-- "tested-on.md"
 
-!!! abstract "Open this file now"
-    **Start:** `ARC-07-interiors.ifc`, with Building A finished (the frame, the envelope, the openings and the interiors were built by the build steps in between, which belong to no chapter). To practise only the warehouse, `ARC-01-setup.ifc` will do.
-
-    **At the end:** `ARC-08-warehouse-existing.ifc`. A warehouse you build into `ARC-01` isn't the same file: carry on from the supplied `ARC-08`.
-
-    Part 7's files are in build order, not chapter order: [Chapter 43's table](43-rheinhafen-quarter-brief.md#how-the-models-are-made) shows the order.
-
-Before anyone designed Building A, a surveyor measured the site: the ground, the quay wall, the four plane trees, and the 1928 warehouse that the scheme keeps. In this chapter you'll take what the surveyor delivered, check that it lines up with the project, read the site's levels from it, and model the warehouse as it stands today. By the end you'll have the checkpoint `ARC-08-warehouse-existing.ifc`, and you'll have the surveyor's model, `SIT-01-survey.ifc`, linked to it.
-
-The survey comes from outside the office. You don't make it, you receive it, check it, and build on it. Chapter 46 then decides what of the warehouse goes, what stays, and what's new.
+Keep `ARC-01-setup.ifc` open. Use `SIT-01-survey.ifc` and the surveyor’s points to check the site levels and the position of the warehouse before anyone builds the basement. You should still have both spatial trees and no walls in your architecture file when you finish the survey check.
 
 ## Concepts
 
@@ -79,7 +70,7 @@ The points file is the raw measurement. Each point has a *code* that says what w
 
 The points are in *map coordinates*: eastings and northings in UTM zone 32N, heights above sea level in the German datum (NHN, DHHN2016). The site model has the same map conversion as the architecture model, set up in [Chapter 44](44-multi-building-project-setup.md#georeference-on-the-rotated-grid), so its local coordinates are the project's: A/1 at 0, 0, and ±0.00 at 107.50 m NHN.
 
-![Figure 45-01 · The survey's points on the project's grid](images/45-01-survey-points.svg){ width="900" }
+![Figure 45-01 · Survey points on the local grid. The quay coping is −0.82 m at 106.68 m NHN.](images/45-01-survey-points.svg){ width="1000" }
 
 ### The ground in IFC
 
@@ -99,6 +90,8 @@ The project's ±0.00 is 107.50 m NHN, the level of the warehouse's ground floor,
 | Basement's north wall, under the yard | 106.89 | −0.61 |
 | Quay wall's coping | 106.68 | −0.82 |
 
+Check point 1210 in `RHQ-VMW-ZZ-ZZ-SU-SIT-0001.csv`. The twelve QW points have the same height. Subtract the project zero from 106.680 m to get −0.820 m. The warehouse corner is printed to the nearest centimetre here. Use the full value from point 1233 for the calculator.
+
 So Building A's ground floor at ±0.00 stands at the street's level, and the yard north of it is up to 0.6 m above the old ground. That's fine over the basement, whose roof is the yard, but at its north edge the yard meets the quay strip 0.6 m higher than the trees stand.
 
 ### The existing building is modelled as found
@@ -109,7 +102,7 @@ Model it to the survey's accuracy and no further. The survey gives the walls' th
 
 ## Check the survey against the project
 
-If you're starting here, open the checkpoint `ARC-07-interiors.ifc`: Building A, finished. This chapter only touches Building B, so `ARC-01-setup.ifc` works as well.
+If you’re starting at the survey check, open `ARC-01-setup.ifc`. Keep both buildings at the agreed origin. Use the calculator before moving anything.
 
 ### A point from the file
 
@@ -128,7 +121,7 @@ If they agree to the millimetre, the survey and the project share one coordinate
 1. In *Project Overview › Links*, click **Link IFC**, choose `SIT-01-survey.ifc`, leave the options as they are, and click **Link IFC**.
 2. Press ++home++ in the Viewport.
 
-The terrain spreads under both buildings, the trees stand on the quay strip and the quay wall runs along the plot's north edge. The warehouse's corners, which you'll model below, land on the survey's `BLD` points.
+The ground spans both building footprints. Look for the four trees on the quay strip and the quay wall along the north edge. Check the warehouse corner against the point you just converted.
 
 Turn on **wireframe** for the link (the cube icon in its row) while you work, so the ground doesn't hide the floors.
 
@@ -149,12 +142,14 @@ The basement's north wall just touches the root protection area of tree 2, and t
 
 ### The same check in QGIS
 
+This optional check uses the dig geometry that the basement lesson adds. Keep your ARC-01 open. Run the script below against the separate supplied `ARC-02-basement.ifc`, or return after completing the basement.
+
 The table above is arithmetic on the project's grid, and it's easy to get wrong: the crowns are diameters, the dig has two parts and the grid is turned 2.3° from the map. QGIS will do it in map coordinates, from the surveyor's file as delivered, and draw it for the arborist.
 
-Two scripts in `project/harbour/gis/`. [`dig_to_gis.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/gis/dig_to_gis.py) takes the basement's raft and the ramp cut's walls from the architecture model and writes their footprints as map polygons, through the model's map conversion; [`qgis_survey.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/gis/qgis_survey.py) does the rest, headless with QGIS 4.2.3:
+Two scripts in `project/harbour/gis/`. [`dig_to_gis.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/gis/dig_to_gis.py) takes the basement's raft and the ramp cut's walls from the architecture model and writes their footprints as map polygons, through the model's map conversion; [`qgis_survey.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/gis/qgis_survey.py) does the rest, headless with QGIS 4.2.3:
 
 ```text
-$ python dig_to_gis.py ../ARC-08-warehouse-existing.ifc dig.csv
+$ python dig_to_gis.py ../ARC-02-basement.ifc dig.csv
 Basement  x   0.00 to  48.00, y  0.00 to 32.00
 Ramp cut  x  48.00 to  67.08, y 20.60 to 32.00
 $ python-qgis qgis_survey.py ../survey/RHQ-VMW-ZZ-ZZ-SU-SIT-0001.csv dig.csv out
@@ -186,6 +181,13 @@ The reach agrees with the table to the centimetre, which is the point of doing i
 The map is a print layout ([Chapter 97](../part-14-specialist-domains/97-gis-and-cityjson.md#open-it-in-qgis) builds one step by step). The ground surface is drawn faint under the contours: its grey ramp needs no key, since the contours carry the levels.
 
 ## Model the warehouse as found
+
+!!! abstract "Open this file now"
+    **Start:** `ARC-07-interiors.ifc` with Building A complete. Use **Save IFC Project As** to create your working `ARC-08-warehouse-existing.ifc`. Link `SIT-01-survey.ifc` if it is absent and repeat the [survey check](#check-the-survey-against-the-project) at point 1233.
+
+    **At the end:** `ARC-08-warehouse-existing.ifc` includes Building A, the existing warehouse and the shed. Keep a clean copy for phasing.
+
+    Follow the [Part 7 project sequence](../v1-5-part-07/index.md#project-sequence) or check the [model history](../appendices/model-history.md).
 
 ![Figure 45-02 · The measured survey of the warehouse](images/45-02-warehouse-survey.svg){ width="900" }
 
@@ -257,7 +259,7 @@ The gables still stand square up to +11.40. Clip them under the roof:
 2. With the **Wall Tool** active, press ++shift+e++ (**Extend To Underside**).
 3. Do the same with the north roof plane.
 
-Each gable now stops at the roof's underside, with a pointed top at the ridge. Bonsai records each roof plane as what the wall is clipped to, so if the roof moves, **Regen** (++shift+g++) on the roof clips the walls again. [Chapter 47](47-complex-walls.md) covers clipped and sloping tops in more detail.
+Each gable now stops at the roof's underside, with a pointed top at the ridge. Bonsai records each roof plane as what the wall is clipped to, so if the roof moves, **Regen** (++shift+g++) on the roof clips the walls again. [The clipping trial](47-complex-walls.md#tops-under-slabs-and-roofs) covers clipped and sloping tops in more detail.
 
 ### The original loading doors
 
@@ -343,6 +345,8 @@ Bonsai writes `EXISTING` into each element's `Pset_…Common` as its **Status**.
 ## Checkpoint
 
 `ARC-08-warehouse-existing.ifc`: Building A as before, and the warehouse and its shed as the survey found them, every element `EXISTING`. `SIT-01-survey.ifc` is the surveyor's site model, and `RHQ-VMW-ZZ-ZZ-SU-SIT-0001.csv` the points. `gis/dig_to_gis.py`, `gis/dig.csv` and `gis/qgis_survey.py` are the QGIS check.
+
+Keep this file unchanged. Use a separate copy for the clipping experiment below.
 
 ## Next
 

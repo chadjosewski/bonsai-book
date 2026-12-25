@@ -38,7 +38,7 @@ This is why Chapter 85 kept Blender out of `core.py`, and Chapter 88 put the bri
 
 ![Figure 90-01 · Where each test runs: the pre-push hook in your clone, the test and package jobs on GitHub on every push, a release on a tag, and the Blender tests on a test machine before tagging](images/90-01-where-tests-run.svg)
 
-The figure is drawn by [`scripts/ci_diagram.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/scripts/ci_diagram.py). Two of its boxes are dashed: they run only where someone runs them. Everything solid runs whoever pushes.
+The figure is drawn by [`scripts/ci_diagram.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/scripts/ci_diagram.py). Two of its boxes are dashed: they run only where someone runs them. Everything solid runs whoever pushes.
 
 ### Pins
 
@@ -46,7 +46,9 @@ CI is only as reproducible as its versions. The workflow installs exact versions
 
 ## The workflow
 
-[`.github/workflows/tools.yml`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/ci/tools.yml). In the example files' repository it's kept at `ci/tools.yml`, out of `.github/`, so it doesn't run there; in your repository it goes in `.github/workflows/`. Try changes to it in a test repository with releasing turned off, not in the office's. The `test` job checks the design issue, `ARC-28`, against the design IDS. The `issue` job does what [Chapter 57](../part-8-data-that-works/57-model-quality.md#make-git-check-every-commit)'s pre-commit hook does, on what was pushed: every model in `issue/` against the design policy, and the construction issue, `ARC-33`, against its own policy, `issue-checks-construction.json`. It runs whenever an issued model, an IDS file, a policy or the checker changes, so a commit made with `--no-verify` is still checked:
+[`.github/workflows/tools.yml`](https://github.com/chadjosewski/bonsai-book-development/blob/main/ci/tools.yml). In the example files' repository it's kept at `ci/tools.yml`, out of `.github/`, so it doesn't run there; in your repository it goes in `.github/workflows/`. Try changes to it in a test repository with releasing turned off, not in the office's. The `test` job checks the design issue, `ARC-28`, against the design IDS. The `issue` job does what [Chapter 57](../part-8-data-that-works/57-model-quality.md#make-git-check-every-commit)'s pre-commit hook does, on what was pushed: every model in `issue/` against the design policy, and the construction issue, `ARC-33`, against its own policy, `issue-checks-construction.json`. It runs whenever an issued model, an IDS file, a policy or the checker changes, so a commit made with `--no-verify` is still checked:
+
+*Hosted CI · workflow source · inspect the commands before running locally*
 
 ```yaml
 --8<-- ".github/workflows/tools.yml"
@@ -60,6 +62,8 @@ CI is only as reproducible as its versions. The workflow installs exact versions
 
 ### The tests
 
+*Terminal · checkout root · external pytest*
+
 ```text
 $ python -m pytest project/tools project/harbour/standard/recipes/tests project/harbour/standard/training/tests -q -p no:cacheprovider
 .....................................                                    [100%]
@@ -68,7 +72,9 @@ $ python -m pytest project/tools project/harbour/standard/recipes/tests project/
 
 The training tests check the exercises of [Chapter 100](../part-15-running-bim-in-a-practice/100-training-a-team.md): that each exercise's solution passes its IDS and its starting model doesn't.
 
-The recipe tests, in [`recipes/tests/test_recipes.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/standard/recipes/tests/test_recipes.py), run `ApplyMaterialData` on the Rheinhafen Quarter's models:
+The recipe tests, in [`recipes/tests/test_recipes.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/standard/recipes/tests/test_recipes.py), run `ApplyMaterialData` on the Rheinhafen Quarter's models:
+
+*External Python · test helper · use only with the fixture*
 
 ```python
 def apply(model, *arguments):
@@ -97,6 +103,8 @@ The recipe and build step 28 both read the office's table, so they should agree,
 
 The second step runs the office's issue checks ([Chapter 57](../part-8-data-that-works/57-model-quality.md)) on the latest architecture model, under the name it would be issued as:
 
+*Terminal · checkout root · external Python, report output*
+
 ```text
 $ python project/harbour/standard/check_issue.py project/harbour/ARC-28-sustainability.ifc --as RHQ-KMU-A-ZZ-M3-ARC-0001.ifc
 PASS  The file follows IFC's schema and its rules.
@@ -113,7 +121,9 @@ A model check in CI changes when such problems are found: on the commit that cau
 
 A failed check in CI ends as a red cross and a log. The log says *Building elements are classified in Uniclass: 344 failed*, which tells the person who broke it that something is wrong, but not what, and nobody else looks at logs. Two more steps put the results where people work: a table on the job's summary page, which GitHub shows on the run and links from the pull request, and, when the check fails, a BCF file of the failures to open in Bonsai.
 
-[`standard/ids_report.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/standard/ids_report.py) does both. IfcTester has a BCF reporter of its own, but it makes one topic per failing element, and a failure that matters usually comes in hundreds. The structural model, run against the design-stage IDS as [Chapter 98](../part-15-running-bim-in-a-practice/98-bim-execution-plan.md#check-the-register) runs it, shows why, and what grouping does instead. From `project/harbour`:
+[`standard/ids_report.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/standard/ids_report.py) does both. IfcTester has a BCF reporter of its own, but it makes one topic per failing element, and a failure that matters usually comes in hundreds. The structural model, run against the design-stage IDS as [Chapter 98](../part-15-running-bim-in-a-practice/98-bim-execution-plan.md#check-the-register) runs it, shows why, and what grouping does instead. From `project/harbour`:
+
+*Terminal · project/harbour · external Python, IDS report*
 
 ```text
 $ python standard/ids_report.py ../harbour-str/STR-02-analysis.ifc ids/RHQ-EIR-design.ids --bcf str.bcf
@@ -144,7 +154,7 @@ In the workflow, the report runs after the issue check, `if: always()`, so it ru
 
 ### Packaging
 
-The `package` job builds the extension's zip and its repository listing with [`build_extension.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/scripts/build_extension.py), a short script that does what `blender --command extension build` and `server-generate` do ([Chapter 87](87-packaging-an-extension.md)), without Blender. Its test checks it puts exactly the files in the zip that Blender's own build put in version 1.1.0's.
+The `package` job builds the extension's zip and its repository listing with [`build_extension.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/scripts/build_extension.py), a short script that does what `blender --command extension build` and `server-generate` do ([Chapter 87](87-packaging-an-extension.md)), without Blender. Its test checks it puts exactly the files in the zip that Blender's own build put in version 1.1.0's.
 
 Every run keeps the package as a downloadable artifact for 14 days, so a reviewer can install exactly what a pull request would release. On a tag such as `corner-curtain-wall-v1.1.0`, the job also checks the tag against the manifest's version, refusing to release a package whose version disagrees with its tag, and attaches the zip and `index.json` to a GitHub release. Copy them to the office's extension repository, and every Blender following it offers the update.
 
@@ -162,6 +172,8 @@ When a bug is found, the fix comes with a test that would have caught it, so it 
 
 Writing the test showed the bug had never reached the model. A part whose type defines its predefined type shouldn't repeat it, so assigning the type clears the part's own value, and every transom came out a `MULLION` because its type was one. The fix was still worth making, and the test still worth adding: it checks the property that matters, not the line that was wrong:
 
+*External Python · pytest · inspect types on a clean fixture*
+
 ```python
 def test_parts_take_their_kind_from_their_type(setup):
     """No part overrides its type's predefined type, or carries an object type of its own."""
@@ -176,7 +188,9 @@ If a later change makes parts without types, or gives them their own kind, this 
 
 ## Running it before you push
 
-Everything CI runs, you can run first. A Git **pre-push hook** makes it automatic: Git runs it before each push and stops the push if it fails. [`project/tools/hooks/pre-push`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/hooks/pre-push) runs the tool and recipe tests, but only when the commits being pushed change the tools or the standard:
+Everything CI runs, you can run first. A Git **pre-push hook** makes it automatic: Git runs it before each push and stops the push if it fails. [`project/tools/hooks/pre-push`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/hooks/pre-push) runs the tool and recipe tests, but only when the commits being pushed change the tools or the standard:
+
+*Shell · local hook source · external tests before push*
 
 ```sh
 while read local_ref local_sha remote_ref remote_sha; do
@@ -192,11 +206,13 @@ done
 
 Hooks aren't copied with a clone, so each person turns it on once in their clone:
 
+*Terminal · disposable checkout · record the previous hooks path and restore it after testing*
+
 ```text
 git config core.hooksPath project/tools/hooks
 ```
 
-That setting moves *all* of the clone's hooks to `project/tools/hooks/`: from then on Git ignores `.git/hooks`, including Chapter 57's pre-commit hook if you installed it there. So the folder has both. [`project/tools/hooks/pre-commit`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/hooks/pre-commit) runs Chapter 57's hook with `ISSUE_ROOT=project/harbour`, the project's folder in this repository. Check that both fire before you rely on them: a bad model staged in `project/harbour/issue/` is refused at commit, and a push that breaks a tool test is refused at push. [`test_pre_commit.sh`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/standard/test_pre_commit.sh) tests the commit side in both layouts.
+That setting moves *all* of the clone's hooks to `project/tools/hooks/`: from then on Git ignores `.git/hooks`, including Chapter 57's pre-commit hook if you installed it there. So the folder has both. [`project/tools/hooks/pre-commit`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/hooks/pre-commit) runs Chapter 57's hook with `ISSUE_ROOT=project/harbour`, the project's folder in this repository. Check that both fire before you rely on them: a bad model staged in `project/harbour/issue/` is refused at commit, and a push that breaks a tool test is refused at push. [`test_pre_commit.sh`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/standard/test_pre_commit.sh) tests the commit side in both layouts.
 
 Tested in a clone pushing to a scratch repository, a push that changed only a chapter went straight through, in a twentieth of a second. A push that moved the curtain wall's bottom transom up **half a millimetre** was stopped:
 

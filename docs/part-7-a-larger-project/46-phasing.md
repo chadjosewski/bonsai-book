@@ -1,5 +1,10 @@
 ---
 shots:
+- id: 46-p1
+  file: ../downloads/edition/roof-path.svg
+  kind: diagram
+  status: manual
+  note: Idealised load path, design intent only
 - id: 46-08
   file: images/46-08-hall-hoist.jpg
   kind: render
@@ -76,11 +81,11 @@ search:
 --8<-- "tested-on.md"
 
 !!! abstract "Open this file now"
-    **Start:** `ARC-08-warehouse-existing.ifc`. Keep an untouched copy: Chapter 47's warehouse test and the survey's check use it as delivered.
+    **Start:** `ARC-08-warehouse-existing.ifc`. Reopen the intact survey model after the shed test. Use **Save IFC Project As** to create your own `ARC-09-warehouse-phases.ifc` before changing any openings.
 
     **At the end:** `ARC-09-warehouse-phases.ifc`, which Part 8 starts from.
 
-    Part 7's files are in build order, not chapter order: [Chapter 43's table](43-rheinhafen-quarter-brief.md#how-the-models-are-made) shows the order.
+    Follow the [Part 7 project sequence](../v1-5-part-07/index.md#project-sequence) or check the [model history](../appendices/model-history.md).
 
 ## What changes at the bridge?
 
@@ -141,7 +146,7 @@ Think of the opening and the frame as two separate records. Mark all 36 original
 
 ## Split the first floor
 
-If you're starting here, open the checkpoint `ARC-08-warehouse-existing.ifc`.
+Check that your active IFC is the working `ARC-09-warehouse-phases.ifc`. If you came straight to this step, make the copy described at the start of this chapter.
 
 1. Select `Warehouse first floor` and duplicate it in place: ++shift+d++, then right-click to cancel the move. Rename the copy `Warehouse first floor, east`, and the original `Warehouse first floor, gallery`.
 2. With the **Slab Tool** active and the original selected, press ++shift+e++ to edit its outline. Select the two vertices on its east edge, at x = 88.49, press ++g++, ++x++, type `-19.49`, ++enter++. Click the **tick** to finish. The gallery's floor now ends at x = 69.0, the third bay line.
@@ -203,7 +208,11 @@ The roof is dark brown standing seam outside. Inside, the timber deck is left vi
 
 ### The roof ties
 
-The old trusses each had a tie. The new rafters lean on a ridge beam that spans 31 m from gable to gable, so under load each pair would push the tops of the brick walls outwards. A steel tie between the two rafters takes that push, and the walls carry only weight.
+In this simplified gravity-load sketch the rafters transfer load towards the supports. A tie carries tension between the feet of a pair and limits outward spread. Leaving horizontal reactions out of the wall sketch assumes an effective tie. It does not establish the actual reactions or the capacity of the old masonry.
+
+![Idealised section through a rafter pair with tension tie, ridge and wall reactions](../downloads/edition/roof-path.svg)
+
+Ask the structural engineer to check the ridge and bearing reactions, wind and asymmetric load cases, tie forces, hanger, plates, connections, welds and existing supports. The diagram describes a proposal.
 
 Each tie is six elements on the **Gallery**. Make the first at x = 61:
 
@@ -214,9 +223,11 @@ Each tie is six elements on the **Gallery**. Make the first at x = 61:
 | Hanger | **Member Tool**, `TR-24`, 2.507 long, upright, from the turnbuckle at **Y** 7, **Z** 8.396 to the ridge beam. It stops the bar sagging |
 | Two gusset plates | **Plate Tool**, `GP-20`, on the rafter's centreline from 0.60 to 1.10 m inside each wall's outer face. The bottom edge is at **Z** 8.30 and the top edge follows the rafter |
 
-Then array the six seven times, **X** 4, **Use Local Space** off. The lowest steel is 8.30 m above the hall floor, clear of the lamps' drops, the ducts and the lift.
+Select the six sources. In Bonsai’s **Array** use **Count 7**, **X** 4 m per step, **Y** and **Z** zero, **Use Local Space** off. In 0.9.0post1 Count includes the source. Six additional stations give **61, 65, 69, 73, 77, 81 and 85 m**. Check the preview for a last axis at 85 m before accepting. A station at 89 m means you made one too many.
 
-The structural designer has approved the ties. The structural engineer's check of the bars, the gussets and their welds is pending, so treat the sizes as provisional until it comes back.
+Save a working IFC, close it and reopen. Compare with ARC-09. Filter names beginning `Warehouse roof tie `. Exclude the old truss ties. You should find seven sets of four members and two plates, **42 components**. Check plate centrelines, since their insertion faces are 10 mm off axis. The lowest steel is at 8.30 m.
+
+The scheme includes seven ties. Sizes, connections and welds remain provisional pending structural review.
 
 ### Structure, brickwork and windows
 
@@ -293,7 +304,7 @@ Follow [the brief](43-rheinhafen-quarter-brief.md#the-bridge) from the centre of
 
 ![Looking west from the bridge into Building A. Check the strips of wall outside both jambs and the position of the truss posts.](images/46-04-apartment-bridge.jpg){ width="670" }
 
-[`build/s09_refurbishment.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/build/s09_refurbishment.py) does the same in its `_bridge` function, if you'd rather read the numbers than type them.
+[`build/s09_refurbishment.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/build/s09_refurbishment.py) does the same in its `_bridge` function, if you'd rather read the numbers than type them.
 
 Select every new element, including the rafters' array copies, the openings' windows and the bridge, and click the brush beside **NEW** in the **Status** panel.
 
@@ -311,7 +322,7 @@ Select every new element, including the rafters' array copies, the openings' win
 
 ### Check it by script, and total the phases
 
-The table above is checked by eye. Phases are worth checking by script too, because a wrong status doesn't show until a drawing or a quantity is wrong. [`phases/check_phases.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/phases/check_phases.py) checks three rules for every element in a building, then totals what each phase has:
+The table above is checked by eye. Phases are worth checking by script too, because a wrong status doesn't show until a drawing or a quantity is wrong. [`phases/check_phases.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/phases/check_phases.py) checks three rules for every element in a building, then totals what each phase has:
 
 - every element has exactly one status, and every assembly's parts agree on theirs;
 - no opening has more than one filling, the rule from [New in old openings](#new-in-old-openings);

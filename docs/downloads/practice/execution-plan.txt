@@ -1,0 +1,13 @@
+ONE-PAGE EXCHANGE AGREEMENT | issue ____ | decision date ____ | supersedes ____
+What decision will this exchange support? __________   Explicit exclusions _______
+Issuer + discipline ____     Receiver + checker ____     Who may accept? _______
+Authoring and receiving products, versions ____    IFC schema / exchange view ____
+Baseline files, checksums and permitted changes ____      Named working folder ____
+Horizontal CRS, unit, axes/sign ____    Vertical datum, benchmark and unit ____
+Two controls and expected positions ____    Independent limits (plan / height) ____
+Classification, IDs and required properties ____    IDS version and minimum count ____
+Link paths and dependencies ____   Drawing scales ____   Record of assistance ____
+Gate / check / threshold / evidence / owner / due ____    Failure action _______
+Open issues + BCF IDs ____   Revision / CDE status ____  Restore point _________
+Access, permitted recipients and retention ____   Reopen procedure _____________
+Return hash and independent result ____     Signed release or hold and reason ____

@@ -39,7 +39,7 @@ What makes a part *parametric* in Bonsai is how its shape is defined. A mullion 
 
 Where two runs meet without a post, one run's glass has to run through to the outer face and the other's has to stop against it, or the two panes overlap by the glass thickness. The transoms meet the same way. Which run goes through is a choice. On Building A it's the short returns, so the long south run keeps a regular setting-out.
 
-Cut through Level 1's curtain wall at mid-height, by [`corner_figure.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/scripts/corner_figure.py), the two corners show it: each return's glass runs down to the south face, and the south run's glass stops against it. There's no post at either corner: the first mullion is about a metre along the south front.
+Cut through Level 1's curtain wall at mid-height, by [`corner_figure.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/scripts/corner_figure.py), the two corners show it: each return's glass runs down to the south face, and the south run's glass stops against it. There's no post at either corner: the first mullion is about a metre along the south front.
 
 ![Diagram 84-01 · Level 1's curtain wall in plan at mid-height: at both corners the return's glass runs through to the outer face and the south run's glass stops against it; no corner post](images/84-01-glazed-corners.svg)
 
@@ -72,11 +72,13 @@ Bonsai's **Member Tool** and **Plate Tool** do make parametric parts: a member f
 
 ### What the model actually did
 
-The Rheinhafen Quarter's curtain walls were made neither way. Build step 5, [`s05_envelope.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/build/s05_envelope.py), makes them in about a hundred lines of IfcOpenShell, with the same API calls the Member and Plate Tools make. That's the right idea. But those lines know about Building A: its grid, its module, its three runs, the names of its storeys. They can't make a curtain wall anywhere else. The tool has to be the same idea, made general.
+The Rheinhafen Quarter's curtain walls were made neither way. Build step 5, [`s05_envelope.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/build/s05_envelope.py), makes them in about a hundred lines of IfcOpenShell, with the same API calls the Member and Plate Tools make. That's the right idea. But those lines know about Building A: its grid, its module, its three runs, the names of its storeys. They can't make a curtain wall anywhere else. The tool has to be the same idea, made general.
 
 ### Survey what's there
 
-Before writing a tool, count what it has to make. [`survey_curtain_walls.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/tools/scripts/survey_curtain_walls.py) lists each curtain wall's parts by type and job, and checks every pair of them for shared volume:
+Before writing a tool, count what it has to make. [`survey_curtain_walls.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/tools/scripts/survey_curtain_walls.py) lists each curtain wall's parts by type and job, and checks every pair of them for shared volume:
+
+*External Python · survey excerpt · existing architecture model in memory, read only*
 
 ```python
 for wall in model.by_type("IfcCurtainWall"):
@@ -108,7 +110,7 @@ Level 1 curtain wall south: 93 parts, 0 overlapping
 Levels 2 and 3 are the same as Level 1. Three things come out of it:
 
 - **Two types and a module make a storey.** Every Level 1 part is one of two types. A tool needs only those two types, a glass line and a height.
-- **The ground floor is different.** Build step 6 ([`s06_openings.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/build/s06_openings.py)) put each of the six entrances into one bay: a `D-129-230` door where the lower glass was, a transom at its head and the glass above kept as a fanlight. The bottom transom is cut into seven pieces around the doors. That's an edit to a curtain wall, not part of making one, so the tool leaves it out. The test below uses Level 1.
+- **The ground floor is different.** Build step 6 ([`s06_openings.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/build/s06_openings.py)) put each of the six entrances into one bay: a `D-129-230` door where the lower glass was, a transom at its head and the glass above kept as a fanlight. The bottom transom is cut into seven pieces around the doors. That's an edit to a curtain wall, not part of making one, so the tool leaves it out. The test below uses Level 1.
 - **Nothing overlaps.** The corners already meet as [A glazed corner](#a-glazed-corner) describes. If the tool produces even one overlap on Level 1, it's wrong.
 
 ## What the tool has to do

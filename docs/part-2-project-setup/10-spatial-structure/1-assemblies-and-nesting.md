@@ -98,7 +98,7 @@ Using a newer release? Steps may differ; see [This edition](../../about/edition.
 
 Chapter 10 built the spatial structure: the site, the building and its storeys, each the *whole* of the level below it. IFC uses the same whole-and-part relationship, called **aggregation**, for physical things too: a stair made of flights and landings, a roof made of slabs and rafters, a steel frame made of columns and beams, a prefabricated bathroom pod made of panels and fittings. A second relationship, **nesting**, attaches parts that belong *to* an element rather than make it up, such as the ports of a pipe.
 
-This sub-chapter shows how to make an aggregate, work inside it, and keep copies of one in step. It uses the reference building from Chapter 19 on; open [`21-spaces.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/21-spaces.ifc). The exercises change the model in ways the later chapters don't expect, so don't save over a checkpoint: save under another name, or close without saving.
+This sub-chapter shows how to make an aggregate, work inside it, and keep copies of one in step. It uses the reference building from Chapter 19 on; open [`21-spaces.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/21-spaces.ifc). The exercises change the model in ways the later chapters don't expect, so don't save over a checkpoint: save under another name, or close without saving.
 
 ## Aggregation, containment and nesting
 

@@ -28,13 +28,13 @@ Part 13 has a running example. Building A's curtain wall turns its corners in gl
 
 | Chapter | What it adds |
 | --- | --- |
-| 83 | The KMU building's [`82-scripted.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/82-scripted.ifc) and [scripts](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/kmu/scripts); no changes to the Rheinhafen Quarter |
-| 85–88 | The corner curtain wall tool, [`project/tools/corner_curtain_wall`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/tools/corner_curtain_wall), with its tests |
-| 89 | The office's recipe [`ApplyMaterialData`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/standard/recipes/ApplyMaterialData.py) and its table; the KMU building's `DaylightCheck` recipe |
-| 90 | `ARC-28-sustainability.ifc` with its roof covering classified; the [tools workflow](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/ci/tools.yml) |
+| 83 | The KMU building's [`82-scripted.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/82-scripted.ifc) and [scripts](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/kmu/scripts); no changes to the Rheinhafen Quarter |
+| 85–88 | The corner curtain wall tool, [`project/tools/corner_curtain_wall`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/tools/corner_curtain_wall), with its tests |
+| 89 | The office's recipe [`ApplyMaterialData`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/standard/recipes/ApplyMaterialData.py) and its table; the KMU building's `DaylightCheck` recipe |
+| 90 | `ARC-28-sustainability.ifc` with its roof covering classified; the [tools workflow](https://github.com/chadjosewski/bonsai-book-development/blob/main/ci/tools.yml) |
 
 ## What you need
 
-- Part 12 finished, or its checkpoints: `ARC-27-programme.ifc`, `ARC-28-sustainability.ifc` and `MEC-03-handover.ifc`. Chapter 83's first half and Chapter 89's first recipe use the KMU building's [`58-validated.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/58-validated.ifc).
+- Part 12 finished, or its checkpoints: `ARC-27-programme.ifc`, `ARC-28-sustainability.ifc` and `MEC-03-handover.ifc`. Chapter 83's first half and Chapter 89's first recipe use the KMU building's [`58-validated.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/58-validated.ifc).
 - Some Python: variables, loops, functions, classes and imports. The chapters explain the IFC and Blender parts, not the language.
 - A Python 3 outside Blender, with the book's pinned packages: `pip install ifcopenshell==0.9.0.post1 ifctester==0.9.0 ifcpatch==0.9.0 pytest trimesh manifold3d pandas`.

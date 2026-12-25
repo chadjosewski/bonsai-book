@@ -67,43 +67,23 @@ That's the core of a **digital twin**: the model says what's there and where, th
 
 ## Say what's required: the handover IDS
 
-The client's requirements for maintainable equipment, written as an IDS with IfcTester, in the repository as [`project/harbour/ids/RHQ-handover.ids`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour/ids/RHQ-handover.ids):
+The client's requirements for maintainable equipment, written as an IDS with IfcTester, in the repository as [`project/harbour/ids/RHQ-handover.ids`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour/ids/RHQ-handover.ids):
 
-```python
-from ifctester import ids
+**External Python 3.13.** From a disposable copy of `project/` run `harbour-mec/make_ids.py` with IfcTester 0.9.0. It writes a new `RHQ-handover.ids` in the working directory. Keep `harbour/ids/RHQ-handover.ids` intact as the reference. Inspect the complete file for the class-specific requirements and compare the two rules with the brief.
 
-spec_ids = ids.Ids(title="Rheinhafen Quarter: handover data for maintainable equipment",
-                   author="coordination@kmu-architekten.example", version="1.0", date="2027-11-01")
-for ifc_class, label in (("IFCUNITARYEQUIPMENT", "Unitary equipment"), ("IFCFAN", "Fans")):
-    spec = ids.Specification(name=f"{label}: handover data", ifcVersion=["IFC4"],
-                             identifier=f"HO-{ifc_class[3:6]}")
-    spec.applicability.append(ids.Entity(name=ifc_class))
-    for pset, prop in (("Pset_ManufacturerTypeInformation", "Manufacturer"),
-                       ("Pset_ManufacturerTypeInformation", "ModelLabel"),
-                       ("Pset_ManufacturerOccurrence", "SerialNumber"),
-                       ("Pset_ManufacturerOccurrence", "BarCode"),
-                       ("Pset_Warranty", "WarrantyEndDate")):
-        spec.requirements.append(ids.Property(propertySet=pset, baseName=prop, cardinality="required"))
-    spec_ids.specifications.append(spec)
-spec_ids.to_xml("RHQ-handover.ids")
-print("written RHQ-handover.ids")
+```bash
+python harbour-mec/make_ids.py
 ```
 
 One specification per class of equipment, each requiring five properties. A property required on an occurrence passes if the occurrence or its type has it, so the manufacturer's data can sit on the type and the serial number on each item.
 
 Check the mechanical model as the design team left it, and as handed over:
 
-```python
-import sys
-import ifcopenshell
-from ifctester import ids, reporter
+To validate against the issued IDS use `harbour-mec/bridge.py` as in [the equipment card](../v1-5-part-12/100.md). This excerpt shows the validation step. Compare the failed and applicable counts in the two runs.
 
-specs = ids.open("RHQ-handover.ids")
-for path in sys.argv[1:]:
-    specs.validate(ifcopenshell.open(path))
-    for spec in specs.specifications:
-        failed = len(spec.failed_entities)
-        print(f"{path.split('/')[-1]:<22}{spec.name:<36}{'passes' if spec.status else f'fails: {failed} of {len(spec.applicable_entities)}'}")
+```python
+specs = ids.open("harbour/ids/RHQ-handover.ids")
+specs.validate(model)
 ```
 
 ```text
@@ -117,36 +97,13 @@ The design model fails every item, as expected. Send the IDS to the contractor a
 
 ## Add the handover data
 
-The contractor collects the data on site and adds it to the model, in Bonsai's property set panels or, for a building's worth of equipment, from their records by script. The build step [`project/harbour-mec/build/s03_handover.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-mec/build/s03_handover.py) adds it from a table, as the contractor's handover records would arrive:
+The contractor collects the data on site and adds it to the model, in Bonsai's property set panels or, for a building's worth of equipment, from their records by script. The build step [`project/harbour-mec/build/s03_handover.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-mec/build/s03_handover.py) adds it from a table, as the contractor's handover records would arrive:
+
+The full builder is `project/harbour-mec/build/s03_handover.py`. Run it through the build in the equipment-card exercise. The following excerpt shows which two fields stay on the individual unit. In a copy remove only its serial number and run the check again. Reject that issue, restore the original and repeat.
 
 ```python
-def build(model):
-    for t in model.by_type("IfcTypeProduct"):
-        if t.Name in MAKERS:
-            maker, label, article = MAKERS[t.Name]
-            pset = ifcopenshell.api.pset.add_pset(model, product=t, name="Pset_ManufacturerTypeInformation")
-            ifcopenshell.api.pset.edit_pset(model, pset=pset, properties={
-                "Manufacturer": maker, "ModelLabel": label, "ArticleNumber": article})
-            warranty = ifcopenshell.api.pset.add_pset(model, product=t, name="Pset_Warranty")
-            ifcopenshell.api.pset.edit_pset(model, pset=warranty, properties={
-                "WarrantyIdentifier": f"W-{article}", "WarrantyStartDate": "2028-03-31",
-                "WarrantyEndDate": "2033-03-31" if t.Name.startswith("AHU") else "2030-03-31",
-                "WarrantyContent": "Parts and labour"})
-    equipment = sorted((e for cls in EQUIPMENT for e in model.by_type(cls)), key=lambda e: e.Name)
-    for n, element in enumerate(equipment, start=1):
-        pset = ifcopenshell.api.pset.add_pset(model, product=element, name="Pset_ManufacturerOccurrence")
-        ifcopenshell.api.pset.edit_pset(model, pset=pset, properties={
-            "SerialNumber": f"SN-2027-{n:04d}", "BarCode": f"RHQ-M-{n:04d}", "AssemblyPlace": "FACTORY"})
-        asset = ifcopenshell.api.pset.add_pset(model, product=element, name="Pset_ConstructionOccurrence")
-        ifcopenshell.api.pset.edit_pset(model, pset=asset, properties={"InstallationDate": "2027-11-15"})
-
-    organisation = ifcopenshell.api.owner.add_organisation(model)
-    organisation.Identification, organisation.Name = "HTS", "Haustechnik Süd GmbH"
-    person = ifcopenshell.api.owner.add_person(model, identification="service@haustechnik-sued.example",
-                                               family_name="Service desk", given_name="HTS")
-    role = ifcopenshell.api.owner.add_role(model, assigned_object=organisation, role="CONTRACTOR")
-    ifcopenshell.api.owner.add_person_and_organisation(model, person=person, organisation=organisation)
-    return model
+data = element.get_pset(unit, "Pset_ManufacturerOccurrence")
+print(data["SerialNumber"], data["BarCode"])
 ```
 
 Each of the four equipment types gets its manufacturer, model and article number, and a warranty: five years on the air handling unit, two on the rest. Each of the fifteen items of equipment, the AHU, the twelve apartments' MVHR units and the two car park fans, gets a serial number, an asset tag and its installation date. The manufacturers are fictitious; the structure is what a real handover needs. Haustechnik Süd's service desk is added as the contact.
@@ -182,81 +139,19 @@ The **COBie 2.4** engine, the newer one, fails at this release on this model too
 
 The ventilation's Brick model is generated from its systems: the AHU, each office diffuser it feeds through the *Office supply air* system, the zone each floor's diffusers serve, and the points the building management system measures. With `rdflib` (`pip install rdflib`):
 
-```python
-import ifcopenshell
-import ifcopenshell.util.element as U
-import ifcopenshell.util.system as S
-from rdflib import Graph, Literal, Namespace, RDF
+**External Python, disposable project copy.** Run the complete `harbour-mec/make_brick.py` from `project/` with RDFLib and IfcOpenShell. It replaces `harbour-mec/brick/RHQ-mechanical.ttl`. Compare with the untouched graph by triples, since serialisation order can differ. Restore the supplied file if a reference fails to resolve.
 
-BRICK = Namespace("https://brickschema.org/schema/Brick#")
-REF = Namespace("https://brickschema.org/schema/Brick/ref#")
-RHQ = Namespace("urn:rheinhafen-quarter#")
-
-model = ifcopenshell.open("harbour-mec/MEC-03-handover.ifc")
-g = Graph()
-g.bind("brick", BRICK)
-g.bind("ref", REF)
-g.bind("rhq", RHQ)
-
-# The IFC project the references point into: its own node, with the project's ID and the file's
-# location, as Brick's IFC example has it, not just a file name.
-ifc_project = model.by_type("IfcProject")[0]
-project = RHQ["ifc_project_MEC-03"]
-g.add((project, RDF.type, REF.ifcProject))
-g.add((project, REF.ifcProjectID, Literal(ifc_project.GlobalId)))
-# A path relative to this Turtle file, as plain text: "file://./…" would put "." where a URI's host goes.
-# Code that follows it resolves it from the graph's own folder, and checks the project ID it finds.
-g.add((project, REF.ifcFileLocation, Literal("../MEC-03-handover.ifc")))
-
-def node(element, brick_class):
-    """A Brick entity for an IFC element, with a reference back to it by GlobalId."""
-    subject = RHQ[element.Name.replace(" ", "_").replace("³", "3")]
-    g.add((subject, RDF.type, brick_class))
-    ifc = RHQ[f"ifc_{element.GlobalId}"]
-    g.add((subject, REF.hasExternalReference, ifc))
-    g.add((ifc, RDF.type, REF.IFCReference))
-    g.add((ifc, REF.hasIfcProjectReference, project))
-    g.add((ifc, REF.ifcName, Literal(element.Name)))
-    g.add((ifc, REF.ifcGlobalID, Literal(element.GlobalId)))
-    return subject
-
-def point(parent, name, brick_class, series):
-    subject = RHQ[name]
-    g.add((subject, RDF.type, brick_class))
-    g.add((parent, BRICK.hasPoint, subject))
-    ts = RHQ[f"{name}_ts"]
-    g.add((subject, REF.hasExternalReference, ts))
-    g.add((ts, RDF.type, REF.TimeseriesReference))
-    g.add((ts, REF.hasTimeseriesId, Literal(series)))
-    return subject
-
-ahu_element = next(e for e in model.by_type("IfcUnitaryEquipment") if e.Name == "AHU-01")
-ahu = node(ahu_element, BRICK.AHU)
-point(ahu, "AHU01_SAT", BRICK.Supply_Air_Temperature_Sensor, "ahu01_sat")
-point(ahu, "AHU01_SAT_SP", BRICK.Supply_Air_Temperature_Setpoint, "ahu01_sat_sp")
-
-supply = next(s for s in model.by_type("IfcDistributionSystem") if s.Name == "Office supply air")
-for level in ("Level 1", "Level 2", "Level 3"):
-    zone = RHQ[f"{level.replace(' ', '_')}_offices"]
-    g.add((zone, RDF.type, BRICK.HVAC_Zone))
-    point(zone, f"{level.replace(' ', '')}_ZAT", BRICK.Zone_Air_Temperature_Sensor, f"{level.replace(' ', '').lower()}_zat")
-    for terminal in S.get_system_elements(supply):
-        if terminal.is_a("IfcAirTerminal") and terminal.Name.startswith(level):
-            diffuser = node(terminal, BRICK.Diffuser)
-            g.add((ahu, BRICK.feeds, diffuser))
-            g.add((diffuser, BRICK.feeds, zone))
-
-g.serialize("harbour-mec/brick/RHQ-mechanical.ttl", format="turtle")
-print(len(g), "triples:", len(set(g.subjects(RDF.type, BRICK.Diffuser))), "diffusers,",
-      len(set(g.subjects(RDF.type, BRICK.HVAC_Zone))), "zones,",
-      len(set(g.objects(None, BRICK.hasPoint))), "points")
+```bash
+python harbour-mec/make_brick.py
 ```
+
+First assign each IFC reference to the same project node. Keep the IFC path relative to the graph. Attach its GlobalId to each referenced asset, follow system membership to the terminals and link the terminal, zone and point nodes. The timeseries ID must match a column heading in the adjacent CSV. Inspect the two `brick:feeds` edges for the selected Level 3 diffuser before querying the trend.
 
 ```text
 373 triples: 42 diffusers, 3 zones, 5 points
 ```
 
-Every entity made from an IFC element carries a `ref:IFCReference` with its GlobalId and name, pointing to one `ref:ifcProject` node, which holds the IFC project's own GlobalId and the file's location, `../MEC-03-handover.ifc`, relative to the Turtle file (code that opens the IFC from it resolves it from the graph's folder, then checks the project's GlobalId matches); every point, a `ref:TimeseriesReference` with the ID the building management system uses for it. The graph is saved as Turtle, `RHQ-mechanical.ttl`, in [`project/harbour-mec/brick`](https://github.com/chadjosewski/bonsai-book-v2-examples/tree/main/project/harbour-mec/brick). It loads in Bonsai's Brick panel ([Chapter 39.1](../part-6-model-to-site/39-facility-management/1-brick.md)) to browse, and in any tool that reads RDF.
+Every entity made from an IFC element carries a `ref:IFCReference` with its GlobalId and name, pointing to one `ref:ifcProject` node, which holds the IFC project's own GlobalId and the file's location, `../MEC-03-handover.ifc`, relative to the Turtle file (code that opens the IFC from it resolves it from the graph's folder, then checks the project's GlobalId matches); every point, a `ref:TimeseriesReference` with the ID the building management system uses for it. The graph is saved as Turtle, `RHQ-mechanical.ttl`, in [`project/harbour-mec/brick`](https://github.com/chadjosewski/bonsai-book-development/tree/main/project/harbour-mec/brick). It loads in Bonsai's Brick panel ([Chapter 39.1](../part-6-model-to-site/39-facility-management/1-brick.md)) to browse, and in any tool that reads RDF.
 
 The zones here are one per office floor, because the mechanical model has no rooms; in the real building's Brick model, each zone is a room or a group of rooms, and its IFC reference points at the architectural model's `IfcSpace`.
 
@@ -266,39 +161,16 @@ The zones here are one per office floor, because the mechanical model has no roo
 
 The building management system exports a week of hourly readings in January 2028, in the same folder as `RHQ-trend-2028-01-10.csv`: the AHU's supply air temperature and its setpoint, and each office floor's zone temperature. A facilities manager clicks a diffuser on Level 3 in Bonsai, which shows its GlobalId, and asks: what's the air like where this diffuser blows?
 
-```python
-import sys
-import pandas
-from rdflib import Graph, Literal
+**External Python, read-only.** Stay in `project/`. The complete `harbour-mec/twin.py` uses RDFLib and pandas. This SPARQL excerpt joins the occurrence to its unit and zone. The script then follows their sensor links to the matching CSV columns. Pass the MEC-03 terminal GlobalId below. With an unrecognised ID it must stop.
 
-graph = Graph().parse("harbour-mec/brick/RHQ-mechanical.ttl")
-trend = pandas.read_csv("harbour-mec/brick/RHQ-trend-2028-01-10.csv", parse_dates=["timestamp"])
-guid = sys.argv[1]   # an air terminal's GlobalId, as Bonsai shows it
-
-query = """
-PREFIX brick: <https://brickschema.org/schema/Brick#>
-PREFIX ref: <https://brickschema.org/schema/Brick/ref#>
-SELECT ?diffuser ?source ?zone ?sensor ?series WHERE {
-    ?diffuser ref:hasExternalReference/ref:ifcGlobalID ?guid .
-    ?source brick:feeds ?diffuser .
-    ?diffuser brick:feeds ?zone .
-    { ?zone brick:hasPoint ?sensor } UNION { ?source brick:hasPoint ?sensor }
-    ?sensor a ?kind ; ref:hasExternalReference/ref:hasTimeseriesId ?series .
-    FILTER (?kind IN (brick:Zone_Air_Temperature_Sensor, brick:Supply_Air_Temperature_Sensor))
-}"""
-rows = list(graph.query(query, initBindings={"guid": Literal(guid)}))
-if not rows:
-    sys.exit(f"{guid}: not in this graph. It's made from MEC-03-handover.ifc: a GlobalId from a later "
-             f"issue needs the reviewed old-to-new mapping first, or it's the wrong element")
-for row in rows:
-    values = trend[str(row.series)]
-    working = trend[(trend.timestamp.dt.weekday < 5) & trend.timestamp.dt.hour.between(8, 18)]
-    print(f"{row.sensor.split('#')[1]:<14} {row.series:<12} mean {values.mean():5.1f} °C, "
-          f"max {values.max():5.1f} °C, working hours over 24 °C: {(working[str(row.series)] > 24).sum()} h")
+```sparql
+?diffuser ref:hasExternalReference/ref:ifcGlobalID ?guid .
+?source brick:feeds ?diffuser .
+?diffuser brick:feeds ?zone .
 ```
 
 ```bash
-python twin.py 2kjTO_QoTOFvznJs4hI8Tw
+python harbour-mec/twin.py 2kjTO_QoTOFvznJs4hI8Tw
 ```
 
 ```text
@@ -315,7 +187,7 @@ The query follows the graph from the diffuser's GlobalId to the AHU that feeds i
 
     So don't attach the old trend to a same-named element of a later issue by its name, and don't trust a GlobalId on its own either: a bend that became a junction kept its GlobalId through the same change. To carry the graph to a later issue, make a mapping from old to new, element by element, with the reason for each change and the date from which it applies, check each pair against its role, the zone it serves and its system, and have it signed off. List what survives, what's retired, what changed and what's new. Until then, an element with no mapping stays unresolved.
 
-The numbers say what; a chart of the week says when. [`brick/trend_chart.py`](https://github.com/chadjosewski/bonsai-book-v2-examples/blob/main/project/harbour-mec/brick/trend_chart.py) draws the four series, with working hours shaded:
+The numbers say what; a chart of the week says when. [`brick/trend_chart.py`](https://github.com/chadjosewski/bonsai-book-development/blob/main/project/harbour-mec/brick/trend_chart.py) draws the four series, with working hours shaded:
 
 ![Diagram 80-01 · A January week from the BMS: Level 3's zone over 24 °C every working afternoon, Levels 1 and 2 below 23 °C, and the AHU's supply air at 18.6 to 19.4 °C while they do](images/80-01-trend-week.svg)
 

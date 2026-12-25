@@ -157,7 +157,7 @@ The Bulk Property Editor changes every *selected element*. Types are hidden in t
 
 ## Search for elements
 
-If you're starting here, open [`26-classification.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/26-classification.ifc).
+If you're starting here, open [`26-classification.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/26-classification.ifc).
 
 Find the one wall with REI 120:
 
@@ -338,7 +338,7 @@ For an enumerated property, **Add Enum** adds a choice below the row, with a tic
 
 ## Checkpoint
 
-[`27-bulk.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/kmu/27-bulk.ifc): everything from Chapter 26 plus `KMU_Handover` with **CostGroup** and **Supplier** on all twelve external walls.
+[`27-bulk.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/kmu/27-bulk.ifc): everything from Chapter 26 plus `KMU_Handover` with **CostGroup** and **Supplier** on all twelve external walls.
 
 ## Next
 

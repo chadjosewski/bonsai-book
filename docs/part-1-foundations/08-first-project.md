@@ -316,7 +316,7 @@ If it shows up correctly, a second program reads the column's class, name and st
 
 ## Checkpoint
 
-[`08-first-project.ifc`](https://github.com/chadjosewski/bonsai-book-v2-examples/raw/main/project/first/08-first-project.ifc): the project as this chapter leaves it, for comparing with your own. IFC4, metric units, the default *My Site*, *My Building* and *My Storey*, and one `IfcColumn` named *C-01*, 2 m tall, standing on the storey.
+[`08-first-project.ifc`](https://github.com/chadjosewski/bonsai-book-development/raw/main/project/first/08-first-project.ifc): the project as this chapter leaves it, for comparing with your own. IFC4, metric units, the default *My Site*, *My Building* and *My Storey*, and one `IfcColumn` named *C-01*, 2 m tall, standing on the storey.
 
 ## Part 1 complete
 
